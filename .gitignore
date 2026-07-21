@@ -100,6 +100,9 @@ __pycache__/
 *.pyc
 node_modules/
 .npm/
+coverage/
+*.tsbuildinfo
+package-lock.json
 
 # === Archives ===
 *.zip
