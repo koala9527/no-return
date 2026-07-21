@@ -37,7 +37,11 @@
 #   Each entry: name, status, source, referenced_by[], attributes{}, added, revised
 
 version: 1
-last_updated: ""
+last_updated: "2026-07-20"
+# ⚑ 2026-07-20 架构攻坚裁决(B 全架构攻坚)传播:ADR-001 帧时钟裁定"帧@60fps 为全项目
+#   规范时间单位,ms 仅存于渲染/IO 边界";所有 timing 常量/公式窗口一律以整数帧计。
+#   本次并入:hit_direction_check 方位向量修正、severity 30/10 单源枚举、耐久分侧计费、
+#   无敌帧半开区间修正,及 ADR-001~006 新增旋钮登记(见 constants 段 ⚑ 标注)。
 
 # ─── ENTITIES ────────────────────────────────────────────────────────────────
 # Named game-world objects: enemies, NPCs, characters, factions, bosses.
@@ -77,7 +81,69 @@ entities: []
 # Attribute fields: value_gold, weight, stackable, category, and any stat
 #   modifiers that another system (e.g., economy, crafting) might reference.
 
-items: []
+items:
+  # ─── WEAPONS (武器) — durability_max referenced by HUD (耐久条), combat (攻击属性), animation (武器动画) ───
+  - name: long_saber          # 长刀
+    status: active
+    source: design/gdd/weapon-system.md
+    referenced_by:
+      - design/gdd/weapon-system.md
+    category: base_weapon
+    durability_max: 100
+    durability_tier: 1.0
+    wear_multiplier: 1.0
+    can_block: true
+    added: 2026-07-14
+    revised: ""
+  - name: short_knife         # 短刀
+    status: active
+    source: design/gdd/weapon-system.md
+    referenced_by:
+      - design/gdd/weapon-system.md
+    category: base_weapon
+    durability_max: 90
+    durability_tier: 0.9
+    wear_multiplier: 1.0
+    can_block: true
+    added: 2026-07-14
+    revised: ""
+  - name: dual_blades         # 双刀
+    status: active
+    source: design/gdd/weapon-system.md
+    referenced_by:
+      - design/gdd/weapon-system.md
+    category: base_weapon
+    durability_max: 60
+    durability_tier: 0.6
+    wear_multiplier: 1.2
+    can_block: true
+    added: 2026-07-14
+    revised: ""
+  - name: spear               # 长枪
+    status: active
+    source: design/gdd/weapon-system.md
+    referenced_by:
+      - design/gdd/weapon-system.md
+    category: base_weapon
+    durability_max: 100
+    durability_tier: 1.0
+    wear_multiplier: 1.0
+    can_block: false
+    added: 2026-07-14
+    revised: ""
+  - name: heavy_saber         # 重刀
+    status: active
+    source: design/gdd/weapon-system.md
+    referenced_by:
+      - design/gdd/weapon-system.md
+    category: base_weapon
+    durability_max: 150
+    durability_tier: 1.5
+    wear_multiplier: 0.8
+    can_block: true
+    special: shield_break
+    added: 2026-07-14
+    revised: ""
 
 # Example:
 #
@@ -106,7 +172,100 @@ items: []
 #   output_range[min, max], added
 # Optional: expression (the actual formula), notes
 
-formulas: []
+formulas:
+  - name: durability_consumption
+    status: active
+    source: design/gdd/weapon-system.md
+    referenced_by:
+      - design/gdd/weapon-system.md
+      - design/gdd/combat-system.md   # ADR-004 D25:consumeDurability 唯一调用方=combat 裁决层
+    variables:
+      - durability_current
+      - consumption_cost   # DurabilitySource 分侧计费(ADR-004 D25): KILL_HIT=10(攻击方·仅斩杀命中) · WHIFF=0(攻击方挥空) · ATTACK_BLOCKED=0(攻击被格挡·攻击方免费) · BLOCK=20(防御方·2×) · HAZARD=15 · PARRY=0(防御方·离公式零消耗路径)
+      - weapon_wear_multiplier
+    output_range: [0, 150]
+    expression: "durability_new = max(0, durability_current - consumption_cost(source) * weapon_wear_multiplier)"
+    notes: "⚑ 2026-07-20 ADR-004 D25 分侧计费:攻击方仅斩杀命中(KILL_HIT)扣耐久,挥空/被格挡不扣(不惩罚试探);防御方付 BLOCK=20(招牌赌命格挡),弹反 PARRY=0。WHIFF/ATTACK_BLOCKED/PARRY 为显式 0 成本枚举成员(非'未调用'),便于单测断言。唯一调用方=combat 裁决层(删 player-control 自扣,修双重计费 40/20→20/10,机械修复#42)。expression 显式 max(0,..) 下限=0 触发 WEAPON_BROKEN(防 5% 拾取后转负,#51)。双刀两段独立计费:每活跃窗口各结算 KILL_HIT 或 WHIFF,单次干净斩杀仅计 1 段=10×1.2=12(ADR-004 D24)。Max=heavy_saber durability_max=150。"
+    added: 2026-07-14
+    revised: "2026-07-20"
+  - name: parry_window_check
+    status: active
+    source: design/gdd/player-control.md
+    referenced_by:
+      - design/gdd/player-control.md
+      - design/gdd/combat-system.md   # 命中裁决查询弹反状态
+    variables:
+      - frames_since_block_pressed
+      - parry_window   # 见 constants: parry_window=6 帧@60fps(单一权威源,归 player-control) — 删除 input 侧 ms 副本
+    output_range: [0, 1]   # boolean: 1=parry, 0=normal block
+    expression: "frames_since_block_pressed <= parry_window"
+    notes: "⚑ 2026-07-20 ADR-003 D15/机械修复#12:弹反窗口由 Block 按下时机单键派生,唯一以帧拥有者=player-control;删 input 侧独立 Parry 动作/200ms 分类边界/parry_window 旋钮(去除 ms 双源),input 只暴露 Block justDown+按住时长。弹反末位 f=6、首个普通格挡 f=7(含式边界)。弹反成功=0耐久+敌人 parry_counter_stun 硬直;窗口后续按=普通格挡消耗 BLOCK=20(2×);误时弹反退化为格挡并吃 parry_fail_recovery_frames 额外硬直(ADR-004 D21)。parry_window=6 帧在 60/120/144Hz 恒=100ms(ADR-001 帧规范)。combat 据此判定攻击结果。"
+    added: 2026-07-14
+    revised: "2026-07-20"
+  - name: dodge_iframe_check
+    status: active
+    source: design/gdd/player-control.md
+    referenced_by:
+      - design/gdd/player-control.md
+      - design/gdd/combat-system.md   # 命中裁决查询无敌状态
+    variables:
+      - frames_since_dodge
+      - dodge_startup       # 见 constants: dodge_startup=3 帧@60fps(归 player-control)
+      - iframe_duration     # 见 constants: iframe_duration=10 帧@60fps(归 player-control)
+    output_range: [0, 1]   # boolean: 1=invincible
+    expression: "dodge_startup <= frames_since_dodge < dodge_startup + iframe_duration"
+    notes: "⚑ 2026-07-20 机械修复#69:上界改严格不等号(半开区间),无敌窗=[dodge_startup, dodge_startup+iframe_duration)=[3,12) 共 10 帧(原含式两端得 11 帧,off-by-one)。进出边界 AC:f=2 非无敌 / f=3 进无敌 / f=11 无敌 / f=12 出无敌。前 3 帧(startup)非无敌维持'出招即承诺'张力(ADR-003 D14),配 dodge_cooldown=20 稀缺。无敌帧仅免疫常规攻击伤害,不阻止胜利优先/系统性死亡。combat 命中判定查询此状态。帧@60fps(ADR-001)。"
+    added: 2026-07-14
+    revised: "2026-07-20"
+  - name: hit_direction_check
+    status: active
+    source: design/gdd/combat-system.md
+    referenced_by:
+      - design/gdd/combat-system.md
+      - design/gdd/player-control.md   # 对称:玩家被背刀/侧击同一分类
+      - design/gdd/enemy-ai.md         # ADR-004 D22:flank/backstab 绕过敌人防御(guard)
+    variables:
+      - target_facing          # 目标朝向单位向量
+      - target_to_attacker     # = normalize(attacker_pos − target_pos),目标指向攻击者的单位向量
+      - frontal_angle          # 见 constants: frontal_angle=60° (≤此角=正面可防御)
+      - backstab_angle         # 见 constants: backstab_angle=120° (>此角=背刀必死)
+    output_range: [0, 2]   # enum: 0=frontal, 1=flank, 2=backstab
+    expression: "hit_angle = angle_between(target_facing, target_to_attacker); classify by frontal_angle/backstab_angle"
+    notes: "⚑ 2026-07-20 最致命机械修复#38:旧向量写反(attacker_to_target)。权威方位向量 target_to_attacker=normalize(attacker_pos−target_pos);hit_angle=acos(clamp(dot(target_facing,target_to_attacker),-1,1)),单位=度,epsilon=1e-4。#39:acos 前必 clamp dot∈[-1,1] 防 NaN 静默穿防杀;阈值绑 frontal_angle/backstab_angle 常量,禁硬编码。边界归属固定:≤60°→frontal(可格挡/弹反)、(60°,120°]→flank(致死不可挡)、>120°→backstab(无视防御必死);即 60°→frontal、120°→flank。#40 退化输入:d=0(攻击者/目标重合)或零朝向→沿用上次非零朝向,否则取一确定世界方向,防 acos 无定义。战斗系统命中裁决方位判定,全项目最高优先级公平玩测旋钮(连续单位向量,ADR-003 D12)。"
+    added: 2026-07-14
+    revised: "2026-07-20"
+  - name: durability_percent
+    status: active
+    source: design/gdd/weapon-system.md
+    referenced_by:
+      - design/gdd/weapon-system.md
+      - design/gdd/hud-system.md     # HUD F1 填充面积映射消费其输出
+    variables:
+      - durability_current
+      - durabilityMax
+    output_range: [0, 100]
+    expression: "durability_current / durabilityMax * 100"
+    notes: "武器系统公式 3。输出 % 喂入 HUD F1（fill_fraction）。分级黄≤30/红≤10 由 durability_severity 枚举承载(单一上游源·同帧翻转),HUD/刀身裂纹/刀鸣三处齐声均消费枚举,不自行分桶。⚑ 2026-07-20 除零守卫(#52,ADR-004):durabilityMax≥1(clamp base≥1、tier≥0.1、Dmax=round(base×tier));空手态抑制本公式,不计百分比。"
+    added: 2026-07-18
+    revised: "2026-07-20"
+  - name: durability_severity
+    status: active
+    source: design/gdd/weapon-system.md
+    referenced_by:
+      - design/gdd/weapon-system.md
+      - design/gdd/hud-system.md        # 耐久条 tint/ink-touch 消费枚举
+      - design/gdd/animation-system.md  # 刀身裂纹 tier 消费枚举(删自持 66/33)
+      - design/gdd/combat-system.md      # DURABILITY_CHANGED 载荷携 severity
+    variables:
+      - durability_current
+      - durabilityMax
+      - durability_warn_yellow   # =30 (percent, 见 constants)
+      - durability_warn_red      # =10 (percent, 见 constants)
+    output_range: "enum {healthy, worn, critical, BROKEN}"
+    expression: "if current==0: BROKEN; elif current*100 <= WARN_RED*max: critical; elif current*100 <= WARN_YELLOW*max: worn; else: healthy"
+    notes: "⚑ 2026-07-20 新登记(ADR-004 D18):severity 唯一上游枚举,weapon-system 独占所有权,30/10 统一阈值。整数比较 current*100<=threshold*max 避浮点(如 8/60≈13.3%→worn、5/60≈8.3%→critical、30/100→worn、10/100→critical)。同帧翻转:severity 由 DURABILITY_CHANGED 载荷携带的同一 current 一次算出并广播,HUD+刀身裂纹+刀鸣同逻辑帧翻转,无消费者从 % 二次分桶。取代 animation 自持 crack_tier_thresholds=[66/33](#62)与 weapon GDD 内联'≤30%变黄/≤10%变红'(#56)。"
+    added: 2026-07-20
+    revised: ""
 
 # Example:
 #
@@ -139,7 +298,307 @@ formulas: []
 #
 # Required fields: name, status, source, referenced_by, value, unit, added
 
-constants: []
+constants:
+  # ─── 帧时序常量（跨系统公平性核心 — 全项目最高优先级玩测项）───
+  - name: telegraph_frames        # 敌人蓄墨预告帧数（默认，按敌人/攻击数据驱动）
+    status: active
+    source: design/gdd/enemy-ai.md
+    referenced_by:
+      - design/gdd/enemy-ai.md
+      - design/gdd/combat-system.md   # 公平性方程组成部分
+      - design/gdd/animation-system.md # 敌人 Startup 帧长==telegraph_frames，动画只读驱动蓄墨
+    value: 18
+    unit: frames
+    # 范围 8–40；精英取低值(8–12)，普通取高值(18–24)。必须 ≥ 玩家反应窗口(~200ms)。
+    # ⚑ 2026-07-20 ADR-001 D4/D5:逻辑节流,每 keyPose 确定性可见(视觉签名恒定,learn-by-death 公平);
+    # 绝对地板=telegraph_min_frames(8),精英可低于普通反应下限至 [8,12] 但不破 8;渲染地板见 min_telegraph_render_frames(6)。
+    # 全项目最高优先级公平性旋钮，须与 parry_window/闪避帧/方位阈值整体玩测。帧@60fps。
+    added: 2026-07-17
+    revised: ""
+  - name: hitstop_kill            # 斩杀命中定格帧数
+    status: active
+    source: design/gdd/combat-system.md
+    referenced_by:
+      - design/gdd/combat-system.md
+      - design/gdd/animation-system.md # F4 顿帧查表消费；动画执行冻结，不拥有数值
+      - design/gdd/camera-system.md    # 死亡节拍 step① 定格 + shake 于释放帧对齐(ADR-001 D3)
+    value: 5
+    unit: frames
+    # 范围 2–10。⚑ 2026-07-20 ADR-001 D2:combat 唯一调用 requestHitStop;冻结作用域=受击尸壳(husk)+
+    # WORLD_VISUAL(背景/相机),绝不冻结攻击者(留活闪第二攻击者,解多敌公平漏洞)。相机 shake 于释放帧
+    # (KILL_FREEZE_EXIT / expiresAtMasterFrame)触发,绝不在定格期间。帧@60fps。
+    added: 2026-07-17
+    revised: ""
+  - name: hitstop_parry           # 弹反成功定格帧数（最长）
+    status: active
+    source: design/gdd/combat-system.md
+    referenced_by:
+      - design/gdd/combat-system.md
+      - design/gdd/animation-system.md
+    value: 8
+    unit: frames
+    # 范围 4–14。定格梯度：弹反(8) > 斩杀(5) > 格挡(2-3) > 挥空(0)。
+    added: 2026-07-17
+    revised: ""
+  - name: block_hitstop           # 格挡冲击定格帧数
+    status: active
+    source: design/gdd/combat-system.md
+    referenced_by:
+      - design/gdd/combat-system.md
+      - design/gdd/animation-system.md
+    value: 3
+    unit: frames
+    # 范围 2–3（combat 定格梯度中定义为"格挡(2-3)"）。⚑ 2026-07-20 ADR-001 正式并列登记(#46):
+    # 顿帧梯度权威 PARRY(8) > KILL(5) > BLOCK(3) > WHIFF(0),统一帧@60fps 规范单位。命名保留 block_hitstop。
+    added: 2026-07-17
+    revised: ""
+  - name: min_telegraph_render_frames  # 卡顿下敌人预告最少必显渲染姿态数
+    status: active
+    source: design/gdd/animation-system.md
+    referenced_by:
+      - design/gdd/animation-system.md
+    value: 6
+    unit: frames
+    # 范围 4–8；恒钳 ≤ telegraph_frames（可读性底线，仅渲染侧，不改逻辑）。
+    # 动画拥有，但约束依赖 enemy-ai 的 telegraph_frames，故登记为跨边界事实。
+    added: 2026-07-17
+    revised: ""
+  - name: durability_warn_yellow  # 耐久黄色预警阈值（worn 分级边界）
+    status: active
+    source: design/gdd/weapon-system.md
+    referenced_by:
+      - design/gdd/weapon-system.md
+      - design/gdd/hud-system.md    # 经 severity=worn 枚举消费；HUD 不硬编码此值
+    value: 30
+    unit: percent
+    # 范围 20–50。武器系统裁定 severity；刀身裂纹/刀鸣/HUD 三处齐声须共用同一阈值。
+    added: 2026-07-18
+    revised: ""
+  - name: durability_warn_red      # 耐久红色预警阈值（critical 分级边界）
+    status: active
+    source: design/gdd/weapon-system.md
+    referenced_by:
+      - design/gdd/weapon-system.md
+      - design/gdd/hud-system.md    # 经 severity=critical 枚举消费；HUD 不硬编码此值
+    value: 10
+    unit: percent
+    # 范围 5–20。critical 触发 HUD 危急脉冲 + 刀鸣沙哑；三处齐声核心。
+    added: 2026-07-18
+    revised: ""
+
+  # ─── 方位/防御角度阈值(战斗公平性核心 — hit_direction_check 消费)───
+  - name: frontal_angle           # 正面可防御角度阈值
+    status: active
+    source: design/gdd/combat-system.md
+    referenced_by:
+      - design/gdd/combat-system.md    # hit_direction_check ≤此角=frontal
+      - design/gdd/player-control.md    # 对称:玩家正面防御弧
+      - design/gdd/weapon-system.md     # block_frontal_angle = frontal_angle (ADR-004 D21)
+    value: 60
+    unit: degrees
+    # ⚑ 2026-07-20 具名登记(#39,禁硬编码)。≤60°→frontal(可格挡/弹反);60° 归 frontal。
+    # 全项目最高优先级公平旋钮,连续单位向量夹角(ADR-003 D12)。
+    added: 2026-07-20
+    revised: ""
+  - name: backstab_angle          # 背刀必死角度阈值
+    status: active
+    source: design/gdd/combat-system.md
+    referenced_by:
+      - design/gdd/combat-system.md    # hit_direction_check >此角=backstab
+      - design/gdd/player-control.md    # 对称:玩家背向被必杀
+      - design/gdd/enemy-ai.md          # 背刀盲区/绕背反制(ADR-003 D16)
+    value: 120
+    unit: degrees
+    # ⚑ 2026-07-20 具名登记(#39,禁硬编码)。(60°,120°]→flank(致死不可挡)、>120°→backstab;120° 归 flank。
+    added: 2026-07-20
+    revised: ""
+  - name: block_frontal_angle     # 格挡正面覆盖弧(= frontal_angle)
+    status: active
+    source: design/gdd/weapon-system.md
+    referenced_by:
+      - design/gdd/weapon-system.md
+      - design/gdd/combat-system.md
+    value: 60
+    unit: degrees
+    # ⚑ 2026-07-20 ADR-004 D21:长按格挡覆盖正面弧,恒 = frontal_angle=60°(单一源,勿分叉)。
+    added: 2026-07-20
+    revised: ""
+
+  # ─── 玩家动作帧窗(归 player-control,以帧@60fps 单一拥有 — 去 input 侧 ms 双源)───
+  - name: parry_window            # 弹反判定窗口
+    status: active
+    source: design/gdd/player-control.md
+    referenced_by:
+      - design/gdd/player-control.md
+      - design/gdd/combat-system.md    # 命中裁决查询弹反状态(parry_window_check)
+    value: 6
+    unit: frames
+    # ⚑ 2026-07-20 ADR-003 D15/#12:唯一权威源以帧计,删 input-system 侧 parry_window(原 100ms/50-200ms 双源)。
+    # 6 帧在 60/120/144Hz 恒=100ms(ADR-001 帧规范)。范围 4–10;公平核心,与 telegraph/闪避整体玩测。
+    added: 2026-07-20
+    revised: ""
+  - name: dodge_startup           # 闪避启动帧(前摇,非无敌)
+    status: active
+    source: design/gdd/player-control.md
+    referenced_by:
+      - design/gdd/player-control.md
+      - design/gdd/combat-system.md    # dodge_iframe_check 下界
+    value: 3
+    unit: frames
+    # ⚑ 2026-07-20 具名登记。前 3 帧非无敌维持'出招承诺'张力(ADR-003 D14)。范围 2–5。帧@60fps。
+    added: 2026-07-20
+    revised: ""
+  - name: iframe_duration         # 无敌帧时长
+    status: active
+    source: design/gdd/player-control.md
+    referenced_by:
+      - design/gdd/player-control.md
+      - design/gdd/combat-system.md    # dodge_iframe_check 窗长
+      - design/gdd/enemy-ai.md          # telegraph_min_frames 地板据其推导(ADR-001 D5)
+    value: 10
+    unit: frames
+    # ⚑ 2026-07-20 具名登记。无敌窗=[dodge_startup, dodge_startup+iframe_duration)=[3,12) 半开(#69)。范围 6–14。帧@60fps。
+    added: 2026-07-20
+    revised: ""
+  - name: dodge_cooldown          # 闪避冷却(稀缺性张力来源)
+    status: active
+    source: design/gdd/player-control.md
+    referenced_by:
+      - design/gdd/player-control.md
+    value: 20
+    unit: frames
+    # ⚑ 2026-07-20 ADR-003 D14:闪避可取消 recovery,以 cooldown=20 稀缺+前 3 帧脆弱窗维持'纯逃生但有代价'张力。范围 14–30。帧@60fps。
+    added: 2026-07-20
+    revised: ""
+  - name: parry_counter_stun      # 弹反成功施加于被弹反方的硬直
+    status: active
+    source: design/gdd/combat-system.md
+    referenced_by:
+      - design/gdd/combat-system.md
+      - design/gdd/player-control.md   # 玩家被精英弹反→吃此硬直
+      - design/gdd/enemy-ai.md          # 敌人被弹反→吃此硬直
+    value: 30
+    unit: frames
+    # ⚑ 2026-07-20 ADR-004 D21/D22:弹反成功=0 耐久 + 被弹反方 parry_counter_stun 硬直(反击窗)。范围 20–45。帧@60fps。
+    added: 2026-07-20
+    revised: ""
+  - name: block_counter_window    # 格挡后可直接反击(Blocking→Attacking)窗口
+    status: active
+    source: design/gdd/player-control.md
+    referenced_by:
+      - design/gdd/player-control.md
+      - design/gdd/combat-system.md
+      - design/gdd/weapon-system.md
+    value: 10
+    unit: frames
+    # ⚑ 2026-07-20 ADR-004 D21:成功 BLOCK 后开此窗,期内 Blocking→Attacking 绕过普通格挡 recovery(格挡的进攻价值)。范围 6–14。帧@60fps。
+    added: 2026-07-20
+    revised: ""
+  - name: parry_fail_recovery_frames  # 弹反误时(退化为格挡)的额外硬直
+    status: active
+    source: design/gdd/player-control.md
+    referenced_by:
+      - design/gdd/player-control.md
+      - design/gdd/combat-system.md
+      - design/gdd/weapon-system.md
+    value: 18
+    unit: frames
+    # ⚑ 2026-07-20 ADR-004 D21:弹反赌命落空(窗口已过仍按住)→退化 BLOCK 且吃此额外 recovery(赌注的真实代价)。范围 12–24。帧@60fps。
+    added: 2026-07-20
+    revised: ""
+
+  # ─── 结算/时钟裁决新增(ADR-001/002)───
+  - name: telegraph_min_frames    # 敌人预告绝对机械地板(含精英)
+    status: active
+    source: design/gdd/enemy-ai.md
+    referenced_by:
+      - design/gdd/enemy-ai.md
+      - design/gdd/combat-system.md
+      - design/gdd/animation-system.md
+    value: 8
+    unit: frames
+    # ⚑ 2026-07-20 ADR-001 D5:所有敌人(含精英)telegraph_frames 绝对地板,低于此 auto-clamp+warn。
+    # 由 dodge_startup(3)+iframe(10) 学习后可闪推导;精英豁免可取 [8,12](低于普通 ~18 反应下限),
+    # 但绝不低于 8。恒 ≤ telegraph_frames。与 min_telegraph_render_frames(=6,渲染地板)区分。帧@60fps。
+    added: 2026-07-20
+    revised: ""
+  - name: mutual_kill_window      # 同帧互中双死 tie-break 窗口
+    status: active
+    source: design/gdd/combat-system.md
+    referenced_by:
+      - design/gdd/combat-system.md
+      - design/gdd/scene-management.md   # 消费单一权威胜负结果
+    value: 0
+    unit: frames
+    # ⚑ 2026-07-20 ADR-002 D7:三相结算(collect→resolve→apply)+严格同帧双死。默认 0 使互杀几近不触发,
+    # 确定性最简(契合'绝对对称'支柱);取代已删孤儿旋钮 attacker_priority_window。>0 则改攻击者/更快者优先(备选 B)。帧@60fps。
+    added: 2026-07-20
+    revised: ""
+
+  # ─── 敌人防御/感知(ADR-003/004 新增 — 部分数值待 ADR-003 定稿玩测)───
+  - name: defend_reaction_frames  # 敌人 威胁→举盾/防御态 反应延迟
+    status: active
+    source: design/gdd/enemy-ai.md
+    referenced_by:
+      - design/gdd/enemy-ai.md
+      - design/gdd/combat-system.md
+      - design/gdd/weapon-system.md
+    value: 12
+    unit: frames
+    # ⚑ 2026-07-20 ADR-004 D22:确定性反应(非随机 parry_rate)。安全范围 8–20:须高到帧完美防御不成不可破正面墙
+    # (总存在赢的 flank/快角线)、低到敌人不僵死,且远低于 telegraph_frames。公平旋钮,与 telegraph 同批玩测。帧@60fps。
+    added: 2026-07-20
+    revised: ""
+  - name: enemy_parry_window      # 精英进入防御态后的弹反窗口
+    status: active
+    source: design/gdd/enemy-ai.md
+    referenced_by:
+      - design/gdd/enemy-ai.md
+      - design/gdd/combat-system.md
+    value: 6
+    unit: frames
+    # ⚑ 2026-07-20 ADR-004 D22:精英(canParry)进 Defend 后前 6 帧为弹反窗(镜像玩家 parry_window),
+    # 内接玩家正面命中→敌 PARRY、玩家吃 parry_counter_stun;窗后→BLOCK。反制:诱骗后惩罚 recovery/绕背。帧@60fps。
+    added: 2026-07-20
+    revised: ""
+  - name: turn_rate_deg_per_s     # 敌人转向速率(windup 预锁/追踪相位 + 防御转身)
+    status: active
+    source: design/gdd/enemy-ai.md
+    referenced_by:
+      - design/gdd/enemy-ai.md
+      - design/gdd/combat-system.md    # 命中瞬相对朝向
+      - design/gdd/animation-system.md
+      - design/gdd/player-control.md    # 对称参考
+    value: 360
+    unit: degrees_per_second
+    # ⚑ 2026-07-20 ADR-003 D17 新增旋钮(值待 ADR-003 定稿玩测,此为暂定默认)。telegraph 起始帧锁敌人朝向,
+    # 仅预锁/追踪相位以此速率小容差追瞄,保住无锁定侧步/绕背反制。逐帧应用 deg_per_frame=value/60(帧@60fps,ADR-001)。范围 180–720。
+    added: 2026-07-20
+    revised: ""
+  - name: vision_cone_angle       # 敌人视锥半角(背刀盲区模型)
+    status: active
+    source: design/gdd/enemy-ai.md
+    referenced_by:
+      - design/gdd/enemy-ai.md
+      - design/gdd/combat-system.md    # 背刀盲区=锥外 AND 超 close_awareness_radius
+    value: 120
+    unit: degrees
+    # ⚑ 2026-07-20 ADR-003 D16 新增旋钮(值待 ADR-003 定稿玩测,此为暂定默认)。Formula 1 改
+    # d≤Ra AND LoS AND(在锥内 OR d≤close_awareness_radius);背刀盲区=锥外。范围 90–160。
+    added: 2026-07-20
+    revised: ""
+  - name: close_awareness_radius  # 敌人近身全向感知半径(防永久贴背)
+    status: active
+    source: design/gdd/enemy-ai.md
+    referenced_by:
+      - design/gdd/enemy-ai.md
+      - design/gdd/combat-system.md
+    value: 48
+    unit: pixels
+    # ⚑ 2026-07-20 ADR-003 D16 新增旋钮(值待 ADR-003 定稿玩测,此为暂定默认)。近身内全向感知,
+    # 使锥外但极近的贴背不再永久安全;须量化后向过渡延迟。范围 32–96(参 pickup_range 尺度)。
+    added: 2026-07-20
+    revised: ""
 
 # Example:
 #
