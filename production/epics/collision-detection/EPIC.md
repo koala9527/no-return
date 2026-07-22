@@ -4,7 +4,7 @@
 > **GDD**: design/gdd/collision-detection.md
 > **Architecture Module**: Collision(AABB/圆形检测、分层、拾取目标发布)
 > **Status**: Ready
-> **Stories**: Not yet created — run `/create-stories collision-detection`
+> **Stories**: 5 created(见下方 Stories 表)
 
 ## Overview
 
@@ -38,6 +38,19 @@ Foundation 层的碰撞检测枢纽:AABB 与圆形重叠检测、分层碰撞组
 - Logic stories 有通过的 `tests/unit/collision/` 单测
 - 命中裁决确定性(相同输入同帧同结果)有单测证据
 
+## Stories
+
+| # | Story | Type | Status | ADR |
+|---|-------|------|--------|-----|
+| 001 | 重叠检测原语(AABB+圆形+像素边界) | Logic | Ready | ADR-001 |
+| 002 | 碰撞组装配与阻挡解算 | Integration | Ready | ADR-002 |
+| 003 | 攻击命中判定(onHit 恰一次+最近+确定性) | Logic | Ready | ADR-001/002 |
+| 004 | 拾取目标选择与 PICKUP_TARGET_CHANGED | Integration | Ready | ADR-002 |
+| 005 | 视线检测与退化输入守卫 | Logic | Ready | ADR-001 |
+
+> 依赖顺序:001 → 002 → {003, 004} → 005。
+> Hazard 行为 + 空间网格宽相/性能基准延后(VS / 待碰撞宽相 ADR)。
+
 ## Next Step
 
-Run `/create-stories collision-detection`。
+`/dev-story production/epics/collision-detection/story-001-overlap-primitives.md`(实现 + TDD 单测)。

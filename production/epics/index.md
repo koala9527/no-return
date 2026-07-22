@@ -9,7 +9,7 @@ Manifest Version: 2026-07-21
 
 | Epic | Layer | System | GDD | Governing ADRs | Stories | Status |
 |------|-------|--------|-----|----------------|---------|--------|
-| 碰撞检测系统 | Foundation | collision-detection | `collision-detection.md` | ADR-002, ADR-001 | Not yet created | Ready |
+| 碰撞检测系统 | Foundation | collision-detection | `collision-detection.md` | ADR-002, ADR-001 | 5 stories | Ready |
 | 输入系统 | Foundation | input-system | `input-system.md` | ADR-003, ADR-006, ADR-001 | Not yet created | Ready |
 | 场景管理系统 | Foundation | scene-management | `scene-management.md` | ADR-006, ADR-002, ADR-001 | Not yet created | Ready |
 | 相机系统 | Foundation | camera-system | `camera-system.md` | ADR-005, ADR-001 | Not yet created | Ready |
