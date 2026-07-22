@@ -1,0 +1,102 @@
+# Session State — Active
+
+## Current Task
+架构攻坚 2026-07-21 — 修订 player-control.md（机械修复 + ADR 契约传播）。仅改此一文件。
+- 依据：`design/gdd/reviews/player-control-review-log.md`（8 blocking + 8 recommended）、`docs/architecture/decision-agenda.md`（机械修复 #69-78 + #42/#43）、ADR-001/003/004（003/002/005 文件未落盘但 agenda + ADR-001/004 引用其编号与契约）。
+- 施加：i-frame 差一[3,12]、AC10 缓冲现实、min_move_speed_clamp 旋钮、性能 AC 拆分、依赖刷新+enemy-ai、accel_frames、加性接口(is_invincible/is_parrying/is_blocking + getActionStateView)、删 PLAYER_PARRIED/PLAYER_DIED 自发布、状态机补全、补 AC、per-action 帧、朝向连续向量(ADR-003 D12)、闪避运动学(B4)、闪避取消承诺张力(D14)、单键弹反派生(D15)、缓冲单一消费者(D13)、Blocking→Attacking + parry_fail_recovery(ADR-004 D21)、consumeDurability 唯一调用方=combat(#42)。
+- Status → 「Revised — 架构攻坚 2026-07-21」。
+
+## Prior Task
+MVP 10 GDD 独立评审（/design-review 批量,workflow 编排）— ✅ 完成（敌人AI 补跑复核中）
+
+## Status
+✅ 10/10 独立评审完成（2026-07-20）：**10 NEEDS REVISION / 0 需重构**（敌人AI 补跑后从 CD-only APPROVED 翻转）。10 份一致判「骨架稳固、契约层定向修订」。逐系统 verdict → `design/gdd/reviews/`；跨系统架构待办 → `docs/architecture/pre-architecture-contract-todo.md`。
+
+## MVP 进度
+**设计 10/10 + 独立评审 10/10**。门禁 `/gate-check systems-design` 仍 FAIL（10 NEEDS REVISION）。下一步:先 `/create-architecture`（帧钟+事件总线 ADR）而非逐个改 GDD。
+
+## HUD Sections — 全部完成
+A. Overview · B. Player Fantasy · C. Detailed Design · D. Formulas · E. Edge Cases · F. Dependencies · G. Tuning Knobs · Visual/Audio(V0-V11) · UI Requirements · H. Acceptance Criteria(AC-01..47) · Open Questions
+
+## Decisions Locked (this session)
+- HUD 哲学：**Minimal-diegetic**；耐久=递减水墨笔触（左下·UI 相机）、持续自适应显著度、为余光设计。
+- 玩家幻想：**第二证人**（余光·知而不看），非重复武器 GDD 的「借来的时间」。
+- 耐久分级由武器系统预计算 **severity 枚举** 承载（三处齐声同帧翻转），HUD 不分桶。
+- F2 危急脉冲：**恒定率**（≤1.5Hz），非加速心跳。
+- 断裂=**边缘晕染**非中央闪光；斩杀节拍 HUD **屏息**；空手=**空笔**空心字符。
+- 渲染模型更正：**in-scene UI 相机**（遵相机 GDD「HUD 层不震动」），非独立 HUD Scene。
+
+## Files Modified (this session)
+- `design/gdd/hud-system.md` — 新建，全 11 节完成，CD APPROVED
+- `design/gdd/systems-index.md` — HUD→Designed，MVP 10/10 (100%)，下一步→gate-check
+- `design/registry/entities.yaml` — 新增 durability_percent(公式) + durability_warn_yellow(30) + durability_warn_red(10)，ref_by 加 hud-system
+
+## Next Steps
+1. **独立评审** → 新会话 `/design-review design/gdd/hud-system.md`（勿本会话）
+2. **传播 severity 契约**（🔴阻塞实现）→ `/propagate-design-change`：武器系统 `DURABILITY_CHANGED{…,severity}` + `WEAPON_PICKED_UP{…,current,max,severity}` + `getCurrentDurability()` 快照含 severity + weaponId→图标映射
+3. **MVP 门** → `/gate-check systems-design`
+4. 可选：`/consistency-check` 跨 GDD 数值核对
+
+## Open Questions（HUD 关键遗留 — 详见 GDD Open Questions）
+- 🔴 severity 契约传播（阻塞 HUD 实现）
+- 🔴 拾取目标归属（谁发布 PICKUP_TARGET_CHANGED + 优先级规则）
+- 🔴 三处齐声/无障碍玩测（pulse+刀身裂+刀鸣校准，灰度/色盲签核）
+- 🟠 PLAYER_DIED 唯一发布者 · 斩杀事件具名 · 输入设备查询接口 · 事件总线归属 ADR
+- 🟠 系统索引依赖图须补 HUD←相机/场景/输入/战斗/视觉效果（producer）
+- 🟠 艺术圣经 V9 裁定清单（色值/飞白双义/图标语言等）
+
+## Session Extract — /review-all-gdds 2026-07-18
+- Verdict: **CONCERNS**
+- GDDs reviewed: 10
+- Flagged (contract propagation, NOT redesign): weapon-system, input-system, combat-system, player-control, enemy-ai, camera-system, systems-index
+- Blocking issues: None (no cross-GDD contradictions; Frame-Clock & Hit-Stop Authority = architecture ADR, not a GDD blocker)
+- New warnings tracked: block-dominance → weapon-system Open Q; telegraph-determinism → enemy-ai Open Q（并修复 enemy-ai 重复 Open Questions 占位符）
+- Method caveat: consistency + scenario passes were main-thread synthesis (2 agents timed out / 429) — re-run fresh for full independence
+- Recommended next: `/propagate-design-change`（severity + 契约）；优先 Frame-Clock ADR；10 个 MVP GDD 独立 `/design-review`（新会话）后再 `/gate-check systems-design`
+- Report: design/gdd/gdd-cross-review-2026-07-18.md
+
+## Session Extract — /propagate-design-change 2026-07-18
+- Outcome: **Nothing to propagate** — hud-system.md is a NEW GDD (not in HEAD) and no ADRs exist yet (skill targets GDD→ADR).
+- Decision: HUD-introduced contracts (severity 枚举、getActiveDevice/INPUT_DEVICE_CHANGED、PICKUP_TARGET_CHANGED 归属、唯一 PLAYER_DIED 发布者、ENEMY_KILLED、getActionStateView) **DEFERRED 到 /create-architecture**（其正当归宿；已完整记录于各 GDD Open Questions + 跨评审报告）。
+- **真正的门阻塞**：10 个 MVP GDD 独立 `/design-review`（新会话逐个）→ `/gate-check systems-design` → PASS → `/create-architecture`（届时形式化上述契约为 ADR + 控制清单）。
+
+## Session Extract — /setup-engine 2026-07-20
+- 引擎配置已对齐：CLAUDE.md 技术栈（Phaser 3.x / TypeScript 5.x / Vite）、@import → phaser/VERSION.md、docs/CLAUDE.md 指针、新建 docs/engine-reference/phaser/VERSION.md（LOW 风险，含 UI 相机/BitmapText/共享图集/tween 拆卸等本项目要点）。
+- 无 Phaser 专家 agent → 路由维持 general-purpose / gameplay-programmer（技术偏好既定）。
+- **遗留（follow-up）**：~~coding-standards.md 的 CI 段仍列 Godot/Unity/Unreal 测试命令~~ → **已由 /test-setup 解决**（改为 Phaser `npm test`）。
+
+## Session Extract — /test-setup 2026-07-20
+- 已搭建 Phaser/Jest 测试骨架：tests/{unit,integration,smoke,evidence} + README、jest.config.js、tsconfig.json、package.json（仅测试 devDeps）、.github/workflows/tests.yml；更新 coding-standards.md CI 命令→Phaser；.gitignore 加 coverage/。
+- **已验证通过（GREEN）**：npm install（280 包）+ npm test → **4/4 通过**（HUD F1 示例测试）。
+- ⚠️ **环境问题**：本机 `npm` 命令损坏（其 shim 把 npm-cli.js 解析到失效路径 D:\microsoft\Anaconda\...\nvm4w）。node 正常（C:\nvm4w\nodejs）。绕过办法：`node "C:/nvm4w/nodejs/node_modules/npm/bin/npm-cli.js" <cmd>`。用户宜修复 nvm4w/npm 的 PATH。
+- 现已生成 package-lock.json → CI 可改用 `npm ci`。
+
+## Session Extract — /art-bible 2026-07-20
+- 已创作 **design/art/art-bible.md**（全 9 节 + 裁定台账），收敛各 GDD 既有墨语并正式化。
+- **AD-ART-BIBLE 门：CONCERNS → 已解决 → APPROVED。**
+- 关键裁定：最终 7 色板（宣纸#E7DFCC / 焦墨#1B1712 / 淡墨#6E655A / 赭#9E6B3C / 朱砂#A6231A / 干朱#5E2A24 / 月白#E9EDEE）；单一 `INK_CINNABAR=#A6231A` 令牌；墨分五色 α 阶梯＝HUD α 阶梯；钤印**左下角**签名母题；**楷**主字/行楷标题；一笔图标＝刀光缩影；空手＝空笔环；灰度/色盲**常驻门**；环境即武器 diegetic 语法（朱砂武装端＋运动＝活＋蓄墨预告）。
+- **HUD V9 全 7 项 + 动画 VA-6 开产前置项**已在圣经中裁定。
+- 修正：弹反＝**纯月白无红**（已传播至动画 §VA-3）；毒沼越界赭绿加 §4/§9-8 交叉引用；补 §8 拖尾≤2帧衰减、§5 高速墨迹夸张上限。
+- 交接项（未执行）：KTX2/Basis 管线 + 楷体授权 → technical-artist/生产；两处 shader（刀光 alpha、死亡去饱和）→ technical-artist。
+- 📌 圣经已批准 → 可运行 `/asset-spec` 从 GDD+圣经生成逐资产规格。
+
+## Session Extract — pnpm 切换 2026-07-20
+- 本机 `npm` 与 `pnpm` 直连 shim 均坏（nvm4w 指向失效 Anaconda 路径）；**corepack 可用**。
+- 项目已切到 **pnpm（经 corepack）**：package.json 加 `packageManager: pnpm@11.15.1`；删 package-lock.json 并 gitignore；已生成并提交 pnpm-lock.yaml；CI 改为 `corepack enable` + `pnpm install --frozen-lockfile` + `pnpm test`；tests/README + coding-standards 命令改 pnpm。
+- **实测**：`corepack pnpm install`（278 包）+ `corepack pnpm test` → **4/4 通过**（pnpm v11.15.1）。
+- 本机运行：`corepack pnpm <cmd>`（或 `corepack enable` 后直接 `pnpm`）。
+
+## Session Extract — /design-review MVP 批量独立评审 2026-07-20
+- **workflow 编排**（每 GDD 独立 subagent context → 满足门禁「新会话独立」）：主批 42 agent（33 成功 / 9 断连或卡死）+ 补跑相机·武器综合（2/2）+ 补跑敌人AI 专家（4/4,翻转 APPROVED→NEEDS REVISION）。约 1150 万 token。
+- **结果 10 NEEDS REVISION / 0 需重构**（敌人AI 补跑后翻转,证补跑之值）；10 份一致「骨架稳固、契约层定向修订」。
+- 落盘：`design/gdd/reviews/<system>-review-log.md`（10 份全）；systems-index 状态列 → Needs Revision；架构待办 `docs/architecture/pre-architecture-contract-todo.md`。
+- **跨系统头号根因**：Frame-Clock & Hit-Stop Authority ADR（6 系统指向）、PLAYER_DIED 双发布者、severity 契约未传播、getActionStateView 接口未承诺、耐久阈值 66/33 vs 30/10。
+- **单点致命 bug**：战斗 Formula 1 方位向量写反（已污染 entities.yaml）、输入死区负半轴算错、武器双刀 wear 1.5/1.2 冲突、相机公式4 小关卡钳制反转。
+- **下一步**：`/create-architecture`（先帧钟+事件总线）→ `/propagate-design-change` → 修 GDD 单点 bug → 重跑 `/gate-check systems-design`。
+
+## Session Extract — 碰撞检测实现 2026-07-22
+- B 全架构攻坚完成:6 ADR + control-manifest + Foundation 4 epics;gate-check systems-design CONCERNS(接受推进)。
+- **碰撞检测系统 5 story 核心逻辑实现 + 42 单测全绿**:src/gameplay/collision/{overlap,collision-groups,target-selection,hit-ledger,pickup-target,line-of-sight,size-guard}.ts + tests/unit/collision/。
+- Phaser 场景装配(阻挡解算 integration + attack collider/pickup 接线)待 BattleScene。
+- main 上 4 commit:f3c7bab 设计 / 2237c5b 架构+脚手架 / 54ed44a epics / c3f22ec 碰撞实现。**单一分支**(无 feature 分支)。
+- 下一步选项:碰撞 Phaser 场景集成 / 下一 Foundation 系统(输入·场景·相机) / Core(战斗·武器·玩家)。
