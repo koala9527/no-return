@@ -43,3 +43,6 @@ export const WEAPON_REGISTRY: Readonly<Record<string, WeaponData>> = {
 
 /** MVP 起始武器。 */
 export const STARTING_WEAPON_ID = 'long_saber';
+
+/** 拾取半径(px):玩家中心到世界武器中心 ≤ 此值即可拾取候选。 */
+export const PICKUP_RADIUS = 46;

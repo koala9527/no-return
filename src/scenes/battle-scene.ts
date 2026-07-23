@@ -7,7 +7,7 @@ import { InputBuffer } from '@/gameplay/input/input-buffer';
 import { TouchControls } from '@/gameplay/input/touch-controls';
 import { PlayerController } from '@/gameplay/player/player-controller';
 import { WeaponManager } from '@/gameplay/weapon/weapon-manager';
-import { WEAPON_REGISTRY, STARTING_WEAPON_ID } from '@/config/weapon-config';
+import { WEAPON_REGISTRY, STARTING_WEAPON_ID, PICKUP_RADIUS } from '@/config/weapon-config';
 import { CombatSystem } from '@/gameplay/combat/combat-system';
 import type { CombatantView, CombatEvents } from '@/gameplay/combat/types';
 import { EnemyAI } from '@/gameplay/ai/enemy-ai';
@@ -18,6 +18,8 @@ import { CameraController } from '@/gameplay/camera/camera-controller';
 import { SceneFlow } from '@/gameplay/scene/scene-flow';
 import { DurabilityHud } from '@/gameplay/hud/durability-hud';
 import { HUD_CONFIG } from '@/config/hud-config';
+import { WeaponPickupField } from '@/gameplay/weapon/weapon-pickup-field';
+import { PickupTargetTracker } from '@/gameplay/collision/pickup-target';
 
 const PLAYER_RADIUS = 22;
 const ENEMY_RADIUS = 20;
@@ -54,6 +56,10 @@ export class BattleScene extends Phaser.Scene {
   private sceneFlow!: SceneFlow;
   private durabilityHud!: DurabilityHud;
   private hudElapsedSec = 0;
+  private pickupField!: WeaponPickupField;
+  private pickupTracker!: PickupTargetTracker;
+  private pickupTargetId: number | null = null;
+  private pickupPrompt!: Phaser.GameObjects.Text;
   private obstacles: AABB[] = [];
 
   private playerView!: CombatantView;
@@ -135,6 +141,13 @@ export class BattleScene extends Phaser.Scene {
       getLivingEnemyCount: () => (this.enemy.isAlive() ? 1 : 0),
     });
 
+    // 拾取(collision `PickupTargetTracker` 唯一裁定「拾哪把」;夺刀或死 pillar)
+    this.pickupField = new WeaponPickupField();
+    this.pickupTracker = new PickupTargetTracker();
+    // 环境武器(关卡保底:战斗房须 ≥1 把可达武器,空手求生窗内可够到)
+    this.pickupField.spawn('short_knife', { x: 760, y: 700 }, WEAPON_REGISTRY.short_knife.durabilityMax);
+    this.pickupField.spawn('spear', { x: 1240, y: 700 }, WEAPON_REGISTRY.spear.durabilityMax);
+
     // 相机(ADR-005):跟随 proxy + 死区 + 世界边界
     this.camera = new CameraController(WORLD, { ...PLAYER_START });
 
@@ -150,6 +163,12 @@ export class BattleScene extends Phaser.Scene {
     this.marker = this.add.circle(0, 0, PLAYER_RADIUS, 0xa6231a, 1).setStrokeStyle(3, 0xe7dfcc).setDepth(6);
     this.enemyMarker = this.add.circle(0, 0, ENEMY_RADIUS, 0x1b1712, 1).setStrokeStyle(3, 0x6e655a).setDepth(6);
     this.followProxy = this.add.rectangle(PLAYER_START.x, PLAYER_START.y, 2, 2, 0x000000, 0);
+    // 拾取提示(世界空间,浮于目标武器上方;HUD GDD §7)
+    this.pickupPrompt = this.add
+      .text(0, 0, '', { fontFamily: 'serif', fontSize: '18px', color: '#E7DFCC' })
+      .setOrigin(0.5, 1)
+      .setDepth(7)
+      .setVisible(false);
 
     // 世界相机:跟随 proxy、死区、边界
     const main = this.cameras.main;
@@ -169,11 +188,13 @@ export class BattleScene extends Phaser.Scene {
     // UI 相机:独立承载触控 + HUD,不随世界、不震动(HUD 层不震动)
     this.uiCamera = this.cameras.add(0, 0, width, height);
     const uiObjects: Phaser.GameObjects.GameObject[] = [...this.controls.getDisplayObjects(), instruction, this.hud, this.hudGfx];
-    const worldObjects: Phaser.GameObjects.GameObject[] = [this.gfx, this.marker, this.enemyMarker, this.followProxy];
+    const worldObjects: Phaser.GameObjects.GameObject[] = [this.gfx, this.marker, this.enemyMarker, this.followProxy, this.pickupPrompt];
     main.ignore(uiObjects);
     this.uiCamera.ignore(worldObjects);
 
     this.bus.on('ENEMY_KILLED', () => {
+      const wid = BASIC_ENEMY_CONFIG.weaponId;
+      this.pickupField.spawn(wid, this.enemy.getPosition(), WEAPON_REGISTRY[wid].durabilityMax); // 敌死掉刀(可抢)
       this.enemy.onKilled();
       this.camera.shake('strong', 7); // 施加的暴力 → 震动(D28)
       this.enemyRespawnTimer = 45;
@@ -314,6 +335,22 @@ export class BattleScene extends Phaser.Scene {
       this.followProxy.setPosition(fp.x, fp.y);
     }
 
+    // 拾取:半径内候选 → PickupTargetTracker 选最近(所见即所拾)→ 空手自动抢刀(夺刀或死)
+    const pPosPickup = this.player.getPosition();
+    const change = this.pickupTracker.update(pPosPickup, this.pickupField.overlapping(pPosPickup, PICKUP_RADIUS));
+    if (change) {
+      this.pickupTargetId = change.target?.id ?? null;
+    }
+    if (this.weapon.isEmptyHanded() && this.pickupTracker.currentTarget !== null) {
+      const grab = this.pickupField.get(this.pickupTracker.currentTarget.id);
+      if (grab !== undefined) {
+        this.weapon.pickUpWeapon(grab.weaponId, grab.durability); // 重新武装 → WEAPON_PICKED_UP → HUD
+        this.pickupField.remove(grab.id);
+        this.pickupTracker.update(this.player.getPosition(), this.pickupField.overlapping(this.player.getPosition(), PICKUP_RADIUS));
+        this.pickupTargetId = null;
+      }
+    }
+
     if (this.enemyRespawnTimer > 0 && --this.enemyRespawnTimer === 0) {
       this.enemy = this.spawnEnemy();
     }
@@ -370,6 +407,21 @@ export class BattleScene extends Phaser.Scene {
     }
     const ef = this.enemy.getFacing();
     g.lineStyle(3, 0x6e655a, 0.7).lineBetween(ePos.x, ePos.y, ePos.x + ef.x * (ENEMY_RADIUS + 12), ePos.y + ef.y * (ENEMY_RADIUS + 12));
+
+    // 世界武器拾取物(宣纸墨标 + 刀身;当前目标高亮)
+    for (const pk of this.pickupField.all()) {
+      const isTarget = pk.id === this.pickupTargetId;
+      g.fillStyle(0xe7dfcc, isTarget ? 0.95 : 0.5).fillCircle(pk.position.x, pk.position.y, 9);
+      g.lineStyle(3, 0x6e655a, 0.85).lineBetween(pk.position.x, pk.position.y - 13, pk.position.x, pk.position.y + 13);
+    }
+    // 拾取提示(浮于目标上方;空手时提示抢刀)
+    const target = this.pickupTargetId !== null ? this.pickupField.get(this.pickupTargetId) : undefined;
+    if (target !== undefined) {
+      const name = WEAPON_REGISTRY[target.weaponId]?.displayName ?? target.weaponId;
+      this.pickupPrompt.setText(`拾取 ${name}`).setPosition(target.position.x, target.position.y - 22).setVisible(true);
+    } else {
+      this.pickupPrompt.setVisible(false);
+    }
 
     this.hud.setText(
       `frame ${this.clock.masterFrame}  P:${pView.state}${this.player.is_invincible() ? '(inv)' : ''}  ` +

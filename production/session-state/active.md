@@ -1,16 +1,19 @@
 # Session State — Active
 
 ## Current Task
-**MVP 10/10 逻辑全部完成 2026-07-22** — ⑧ 动画选择器(资源阻塞→纯逻辑层)+ 弹反/格挡闭环接线。✅ **244/244 单测绿(22 套件)** + 0 类型错误 + 构建 + 无回归。
-- 动画 `src/gameplay/animation/animation-selector.ts`(纯逻辑,消费 AnimView=玩家/敌人快照公共子集):facingToOctant(8 向 +22.5° 迟滞)、selectMotion(解析优先级 Death>Dodging>Parrying>Attacking/Blocking>Moving>Idle,兼容敌态)、buildClipKey、frameIndex(活跃 1:1 / 非关键归一采样,吸附逻辑帧不落后判定)、crackTierFromSeverity。24 单测。**精灵资源就位前为可测契约层**(BattleScene 仍内联 state→色/形占位)。
-- 闭环接线 BattleScene:PARRY_SUCCESS→player.onParrySuccess+enemy.onParried(parry_counter_stun)、BLOCK_SUCCESS→player.onBlockSuccess、ATTACK_WHIFFED→player.onAttackWhiffed。combat 命中裁定现驱动实体状态,战斗回路闭合。
-- **MVP 10/10**:碰撞✅ 输入✅ 场景✅ 相机✅ 武器✅ 战斗✅ 玩家✅ **动画✅** 敌AI✅ HUD✅。
-- 累计:src **49** .ts · **22** 测试套件 · **244** 测试。全 6 ADR 契约落地。
+拾取闭环 2026-07-23 — **⑨ 武器拾取(闭合「武器损坏→抢刀」核心卖点)**。✅ 完成,**249/249 单测绿(23 套件)** + 构建 + 集成截图验证。
+- `src/gameplay/weapon/weapon-pickup-field.ts`(世界武器登记:spawn/remove/get、overlapping 半径内→Targetable)+ `PICKUP_RADIUS=46`。5 单测(含与 collision `PickupTargetTracker` 集成:所见即所拾最近选择)。
+- 集成 BattleScene:环境武器(短刀@760/长枪@1240,关卡保底 ≥1 可达)+ 敌死掉刀 + PickupTargetTracker 检测重叠 → PICKUP_TARGET_CHANGED → **空手自动抢刀**(pickUpWeapon 重新武装,WEAPON_PICKED_UP→HUD)+ 世界拾取图标/提示(世界相机)。回路:攻击→耐久降→断裂→空手(HUD 空笔环)→走向武器→抢刀重新武装。
+- 证据 `production/qa/evidence/pickup-weapons-integrated-2026-07-23.png`(两把世界武器随相机滚动、玩家居中)。
+- **git**:`feat/mvp-implementation` 分支;`50e68a8` = MVP 10/10 里程碑提交;拾取段**未提交**(待授权)。
+- 累计:src **50** .ts · **23** 套件 · **249** 测试。
 
-## MVP 完成度与后续
-- **逻辑层 10/10 完成**;动画/HUD 的**精灵与字体资源**未产(占位渲染),拾取物理(collision pickup-target)+ D31 设备字形契约(触控 'touch' 类型)+ 死亡四步 VFX 序列 为剩余集成缝。
-- 下一阶段 = **Vertical Slice**(+6 系统:环境机关/Boss/VFX/音频/关卡/UI),内容+资源重,量级远大于 MVP 剩余缝。
-- 建议:**提交 MVP 逻辑里程碑**(拆多 commit:Foundation/Core/Feature/Presentation/集成)。
+## 已提交里程碑
+- `50e68a8 feat(mvp): MVP 10/10 系统逻辑层 + 全系统集成战斗切片`(feat/mvp-implementation,63 文件/6345 增行)。
+
+## MVP + 后续
+- **逻辑层 10/10 完成 + 抢刀闭环**。剩:精灵/字体资源(动画/HUD 占位)· D31 设备字形('touch')· 死亡四步 VFX。
+- 下一阶段 = Vertical Slice(+6 系统:环境机关/Boss/VFX/音频/关卡/UI)。
 
 ## Prior Task (HUD ⑦)
 Presentation 2026-07-22 — ⑦ HUD 耐久(ADR-004 severity)。✅ 完成(见下方 Session Extract)。
