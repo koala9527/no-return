@@ -20,6 +20,8 @@ import { DurabilityHud } from '@/gameplay/hud/durability-hud';
 import { HUD_CONFIG } from '@/config/hud-config';
 import { WeaponPickupField } from '@/gameplay/weapon/weapon-pickup-field';
 import { PickupTargetTracker } from '@/gameplay/collision/pickup-target';
+import { InputDeviceManager } from '@/gameplay/input/input-device';
+import { DeathSequence } from '@/gameplay/animation/death-sequence';
 
 const PLAYER_RADIUS = 22;
 const ENEMY_RADIUS = 20;
@@ -60,6 +62,8 @@ export class BattleScene extends Phaser.Scene {
   private pickupTracker!: PickupTargetTracker;
   private pickupTargetId: number | null = null;
   private pickupPrompt!: Phaser.GameObjects.Text;
+  private inputDevice!: InputDeviceManager;
+  private deathSeq!: DeathSequence;
   private obstacles: AABB[] = [];
 
   private playerView!: CombatantView;
@@ -148,6 +152,10 @@ export class BattleScene extends Phaser.Scene {
     this.pickupField.spawn('short_knife', { x: 760, y: 700 }, WEAPON_REGISTRY.short_knife.durabilityMax);
     this.pickupField.spawn('spear', { x: 1240, y: 700 }, WEAPON_REGISTRY.spear.durabilityMax);
 
+    // 设备字形契约(ADR-006 D31,HUD 拾取提示解析)+ 死亡四步序列(ADR-001 D3)
+    this.inputDevice = new InputDeviceManager();
+    this.deathSeq = new DeathSequence();
+
     // 相机(ADR-005):跟随 proxy + 死区 + 世界边界
     this.camera = new CameraController(WORLD, { ...PLAYER_START });
 
@@ -202,6 +210,7 @@ export class BattleScene extends Phaser.Scene {
     this.bus.on('PLAYER_DIED', () => {
       this.playerAlive = false;
       this.camera.playDeathBeat(); // 承受的暴力 → 凝止无震(D28)
+      this.deathSeq.start(true); // 死亡四步:玩家死凝止(shakesOnExit=false)
     });
     // 弹反/格挡/挥空闭环:combat 命中裁定 → 驱动玩家/敌人状态(ADR-002/003)
     this.bus.on('PARRY_SUCCESS', (p) => {
@@ -233,6 +242,7 @@ export class BattleScene extends Phaser.Scene {
     this.weapon.equipStartingWeapon(STARTING_WEAPON_ID); // warm-respawn 武器状态重置(ADR-004 D19)
     this.player.setPosition({ ...PLAYER_START });
     this.playerAlive = true;
+    this.deathSeq.reset();
     this.camera.reset();
     this.followProxy.setPosition(PLAYER_START.x, PLAYER_START.y);
     this.cameras.main.centerOn(PLAYER_START.x, PLAYER_START.y); // 硬切回战场
@@ -307,6 +317,9 @@ export class BattleScene extends Phaser.Scene {
   private stepLogic(): void {
     this.player.update();
     this.enemy.update(this.playerView);
+    if (!this.playerAlive) {
+      this.deathSeq.step(); // 死亡四步序列推进
+    }
 
     // 命中检测
     const pPos = this.player.getPosition();
@@ -374,7 +387,8 @@ export class BattleScene extends Phaser.Scene {
     if (px !== pPos.x || py !== pPos.y) this.player.setPosition({ x: px, y: py });
     const pView = this.player.getActionStateView();
     if (!this.playerAlive) {
-      this.marker.setAlpha(0.15);
+      // 死亡四步:化墨归白(月白 + 随 whiteFade 淡出散入留白)
+      this.marker.setFillStyle(0xe9edee, Math.max(0.08, 1 - this.deathSeq.getWhiteFade() * 0.9)).setScale(1);
     } else if (pView.state === 'Blocking') {
       this.marker.setFillStyle(0xe9edee, 1).setAlpha(1).setScale(1);
     } else if (pView.state === 'Dodging') {
@@ -418,7 +432,8 @@ export class BattleScene extends Phaser.Scene {
     const target = this.pickupTargetId !== null ? this.pickupField.get(this.pickupTargetId) : undefined;
     if (target !== undefined) {
       const name = WEAPON_REGISTRY[target.weaponId]?.displayName ?? target.weaponId;
-      this.pickupPrompt.setText(`拾取 ${name}`).setPosition(target.position.x, target.position.y - 22).setVisible(true);
+      const glyph = this.inputDevice.getBinding('Pickup').key; // 设备字形(ADR-006 D31,绝不硬编码)
+      this.pickupPrompt.setText(`[${glyph}] ${name}`).setPosition(target.position.x, target.position.y - 22).setVisible(true);
     } else {
       this.pickupPrompt.setVisible(false);
     }

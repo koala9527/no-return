@@ -1,19 +1,18 @@
 # Session State — Active
 
 ## Current Task
-拾取闭环 2026-07-23 — **⑨ 武器拾取(闭合「武器损坏→抢刀」核心卖点)**。✅ 完成,**249/249 单测绿(23 套件)** + 构建 + 集成截图验证。
-- `src/gameplay/weapon/weapon-pickup-field.ts`(世界武器登记:spawn/remove/get、overlapping 半径内→Targetable)+ `PICKUP_RADIUS=46`。5 单测(含与 collision `PickupTargetTracker` 集成:所见即所拾最近选择)。
-- 集成 BattleScene:环境武器(短刀@760/长枪@1240,关卡保底 ≥1 可达)+ 敌死掉刀 + PickupTargetTracker 检测重叠 → PICKUP_TARGET_CHANGED → **空手自动抢刀**(pickUpWeapon 重新武装,WEAPON_PICKED_UP→HUD)+ 世界拾取图标/提示(世界相机)。回路:攻击→耐久降→断裂→空手(HUD 空笔环)→走向武器→抢刀重新武装。
-- 证据 `production/qa/evidence/pickup-weapons-integrated-2026-07-23.png`(两把世界武器随相机滚动、玩家居中)。
-- **git**:`feat/mvp-implementation` 分支;`50e68a8` = MVP 10/10 里程碑提交;拾取段**未提交**(待授权)。
-- 累计:src **50** .ts · **23** 套件 · **249** 测试。
+剩余未实现部分收尾 2026-07-23 — **⑩ D31 设备字形契约 + 死亡四步 VFX 序列**。✅ 完成,**263/263 单测绿(25 套件)** + 0 类型错误 + 构建 + 无回归。
+- **D31 设备契约**(ADR-006):`src/config/input-bindings.ts`(数据驱动,含 **'touch'** 类型)+ `src/gameplay/input/input-device.ts`(InputDeviceManager:getActiveDevice/getBinding 缺帧回退 / notifyDiscreteInput 切换 / notifyAxis 死区不切 / setDeviceOverride / onGamepadDisconnect / INPUT_DEVICE_CHANGED)。8 单测。HUD 拾取提示接 `getBinding('Pickup').key`(绝不硬编码)。
+- **死亡四步序列**(ADR-001 D3 / 动画§7 / D28):`src/gameplay/animation/death-sequence.ts`(入体定格 5→化墨归白→去饱和→回色→DEATH_ANIM_COMPLETE,shakesOnExit 敌震/玩家凝止)。6 单测。集成:PLAYER_DIED→deathSeq.start,玩家标记随 whiteFade 化墨归白淡出,respawn 重置。
+- 累计:src **54** .ts · **25** 套件 · **263** 测试。
 
-## 已提交里程碑
-- `50e68a8 feat(mvp): MVP 10/10 系统逻辑层 + 全系统集成战斗切片`(feat/mvp-implementation,63 文件/6345 增行)。
+## MVP 完成度(逻辑 + 集成层 100%)
+**所有非美术资源可实现的部分已全部完成**:10 系统逻辑 + 抢刀闭环 + 弹反/格挡回路 + D31 设备契约 + 死亡 VFX。全 6 ADR 契约落地。
+- git(feat/mvp-implementation):`50e68a8` MVP 里程碑 · `fbdd517` 拾取闭环 · (待提交)D31+死亡序列。
+- **真正剩余 = 需美术/音频资源 + 新阶段**:精灵表/楷体字体(动画/HUD 占位)· 死亡 shader(化墨/去饱和)· Vertical Slice +6 系统(环境机关/Boss/VFX/音频/关卡/UI)。
 
-## MVP + 后续
-- **逻辑层 10/10 完成 + 抢刀闭环**。剩:精灵/字体资源(动画/HUD 占位)· D31 设备字形('touch')· 死亡四步 VFX。
-- 下一阶段 = Vertical Slice(+6 系统:环境机关/Boss/VFX/音频/关卡/UI)。
+## Prior Task (拾取 ⑨)
+2026-07-23 — ⑨ 武器拾取闭环。✅ 完成(`fbdd517`)。
 
 ## Prior Task (HUD ⑦)
 Presentation 2026-07-22 — ⑦ HUD 耐久(ADR-004 severity)。✅ 完成(见下方 Session Extract)。
