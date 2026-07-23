@@ -9,12 +9,14 @@
 
 ## Input & Platform
 
-- **Target Platforms**: Web (PC browsers)
-- **Input Methods**: Keyboard/Mouse, Gamepad
-- **Primary Input**: Keyboard
-- **Gamepad Support**: Full
-- **Touch Support**: None (PC-focused)
-- **Platform Notes**: Top-down view optimized for desktop gameplay
+- **Target Platforms**: Mobile Web (landscape H5) — primary; desktop browsers — secondary
+- **Input Methods**: Touch (virtual joystick + on-screen skill buttons), Keyboard/Gamepad (secondary)
+- **Primary Input**: Touch (virtual joystick left, skill buttons right)
+- **Gamepad Support**: Supported (secondary)
+- **Touch Support**: Full — landscape-locked; multi-touch (movement + skills concurrent)
+- **Platform Notes**: Top-down view, mobile-first landscape H5. Design space 1280×720
+  (16:9), `Phaser.Scale.FIT`. Virtual joystick + skill-button layout in `src/config/touch-config.ts`.
+  Device-glyph contract (ADR-006 `getActiveDevice`) must add a `'touch'` device type.
 
 ## Naming Conventions
 

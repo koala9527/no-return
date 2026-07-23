@@ -1,6 +1,21 @@
 # Session State — Active
 
 ## Current Task
+**MVP 10/10 逻辑全部完成 2026-07-22** — ⑧ 动画选择器(资源阻塞→纯逻辑层)+ 弹反/格挡闭环接线。✅ **244/244 单测绿(22 套件)** + 0 类型错误 + 构建 + 无回归。
+- 动画 `src/gameplay/animation/animation-selector.ts`(纯逻辑,消费 AnimView=玩家/敌人快照公共子集):facingToOctant(8 向 +22.5° 迟滞)、selectMotion(解析优先级 Death>Dodging>Parrying>Attacking/Blocking>Moving>Idle,兼容敌态)、buildClipKey、frameIndex(活跃 1:1 / 非关键归一采样,吸附逻辑帧不落后判定)、crackTierFromSeverity。24 单测。**精灵资源就位前为可测契约层**(BattleScene 仍内联 state→色/形占位)。
+- 闭环接线 BattleScene:PARRY_SUCCESS→player.onParrySuccess+enemy.onParried(parry_counter_stun)、BLOCK_SUCCESS→player.onBlockSuccess、ATTACK_WHIFFED→player.onAttackWhiffed。combat 命中裁定现驱动实体状态,战斗回路闭合。
+- **MVP 10/10**:碰撞✅ 输入✅ 场景✅ 相机✅ 武器✅ 战斗✅ 玩家✅ **动画✅** 敌AI✅ HUD✅。
+- 累计:src **49** .ts · **22** 测试套件 · **244** 测试。全 6 ADR 契约落地。
+
+## MVP 完成度与后续
+- **逻辑层 10/10 完成**;动画/HUD 的**精灵与字体资源**未产(占位渲染),拾取物理(collision pickup-target)+ D31 设备字形契约(触控 'touch' 类型)+ 死亡四步 VFX 序列 为剩余集成缝。
+- 下一阶段 = **Vertical Slice**(+6 系统:环境机关/Boss/VFX/音频/关卡/UI),内容+资源重,量级远大于 MVP 剩余缝。
+- 建议:**提交 MVP 逻辑里程碑**(拆多 commit:Foundation/Core/Feature/Presentation/集成)。
+
+## Prior Task (HUD ⑦)
+Presentation 2026-07-22 — ⑦ HUD 耐久(ADR-004 severity)。✅ 完成(见下方 Session Extract)。
+
+## Prior Task (架构攻坚)
 架构攻坚 2026-07-21 — 修订 player-control.md（机械修复 + ADR 契约传播）。仅改此一文件。
 - 依据：`design/gdd/reviews/player-control-review-log.md`（8 blocking + 8 recommended）、`docs/architecture/decision-agenda.md`（机械修复 #69-78 + #42/#43）、ADR-001/003/004（003/002/005 文件未落盘但 agenda + ADR-001/004 引用其编号与契约）。
 - 施加：i-frame 差一[3,12]、AC10 缓冲现实、min_move_speed_clamp 旋钮、性能 AC 拆分、依赖刷新+enemy-ai、accel_frames、加性接口(is_invincible/is_parrying/is_blocking + getActionStateView)、删 PLAYER_PARRIED/PLAYER_DIED 自发布、状态机补全、补 AC、per-action 帧、朝向连续向量(ADR-003 D12)、闪避运动学(B4)、闪避取消承诺张力(D14)、单键弹反派生(D15)、缓冲单一消费者(D13)、Blocking→Attacking + parry_fail_recovery(ADR-004 D21)、consumeDurability 唯一调用方=combat(#42)。
@@ -100,3 +115,12 @@ A. Overview · B. Player Fantasy · C. Detailed Design · D. Formulas · E. Edge
 - Phaser 场景装配(阻挡解算 integration + attack collider/pickup 接线)待 BattleScene。
 - main 上 4 commit:f3c7bab 设计 / 2237c5b 架构+脚手架 / 54ed44a epics / c3f22ec 碰撞实现。**单一分支**(无 feature 分支)。
 - 下一步选项:碰撞 Phaser 场景集成 / 下一 Foundation 系统(输入·场景·相机) / Core(战斗·武器·玩家)。
+
+## Session Extract — 帧时钟 + 输入核心实现 2026-07-22
+- **6 ADR Accepted 后首批实现代码**(延续碰撞的纯逻辑 + Jest 套路,不碰 Phaser 场景)。范围经 AskUserQuestion 定为「帧时钟 + 输入核心」。
+- **FrameClock**(`src/core/frame-clock.ts`,ADR-001 D1/D2):`FIXED_DT_MS=1000/60`(全文件唯一 ms 字面量)、`MAX_ACCUM_MS=250`(≤15 步螺旋钳);IFrameClock 接口 + 类;masterFrame 单调、逐实体计数器惰性注册于当前 master、GLOBAL/WORLD_VISUAL 冻结源(+priority、dominantFreeze DeathHold100>KillStill50)、`step()` 测试缝、`advance(deltaMs)` 累积器。冻结语义:源在 `master<expiresAt` 活跃,恰在 `master===expiresAt` 释放(=KILL_FREEZE_EXIT/震动锚点)。多敌公平已单测:击杀者 husk 冻结,玩家计数器仍推进。
+- **输入死区**(`deadzone.ts`,F1):`sign(raw)·(|raw|−dz)/(1−dz)`,负半轴符号正确(修评审 bug);dz→1 除零守卫钳到 safeMax=0.25。工作例 0.4→0.2941 / −0.8→−0.7647 单测锚定。
+- **输入缓冲**(`input-buffer.ts`,ADR-003 D13):每动作独立单槽(Dodge/Attack 互不挤掉)、`is_valid=(now−f)<window`(严格<)、`consumeBufferedAction` 唯一消费者=player-control、覆盖自身槽、window=0 禁用、reset。旋钮入 `src/config/input-config.ts`。
+- **测试**:72/72 全绿(9 套件,新增 3 套 30 例);新增源文件严格模式 0 类型错误。
+- ⚠️ 本机 `corepack pnpm test` 现会触发重装(pnpm deps 状态检查判定 node_modules 与 lockfile 漂移,且 `@types/node` 实缺)→ 无 TTY 中止。**绕过**:`node node_modules/jest/bin/jest.js` 直跑(已全绿)。修复需 `corepack pnpm install`(设 CI=true 或补 @types/node)。
+- 未提交(待用户指令)。单一分支 main。

@@ -2,27 +2,69 @@
 <html lang="zh">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 手机横屏 H5:禁缩放/双击缩放,覆盖刘海安全区 -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
     <title>无归 · No Return</title>
     <style>
       html,
       body {
         margin: 0;
         padding: 0;
-        min-height: 100vh;
+        width: 100%;
+        height: 100%;
         background: #1b1712; /* 焦墨 — art-bible */
+        overflow: hidden;
+        /* 禁浏览器触摸手势(滚动/缩放/长按菜单),交给游戏 */
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior: none;
+      }
+      body {
         display: flex;
         align-items: center;
         justify-content: center;
-        overflow: hidden;
       }
       #game {
         line-height: 0;
+        touch-action: none;
+      }
+      #game canvas {
+        touch-action: none;
+      }
+      /* 竖屏旋转提示(横屏游戏) */
+      #rotate-hint {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: #1b1712;
+        color: #e7dfcc;
+        font-family: serif;
+        font-size: 24px;
+        text-align: center;
+        z-index: 10;
+      }
+      @media (orientation: portrait) and (max-width: 900px) {
+        #rotate-hint {
+          display: flex;
+        }
+        #game {
+          display: none;
+        }
       }
     </style>
   </head>
   <body>
     <div id="game"></div>
+    <div id="rotate-hint">请横屏持握以进入《无归》</div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
