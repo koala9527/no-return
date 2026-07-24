@@ -1,5 +1,7 @@
 import Phaser from 'phaser';
 import { GAME_CONFIG } from '@/config/game-config';
+import { TitleScene } from '@/scenes/title-scene';
+import { PreloadScene } from '@/scenes/preload-scene';
 import { BattleScene } from '@/scenes/battle-scene';
 
 /**
@@ -30,7 +32,8 @@ const config: Phaser.Types.Core.GameConfig = {
     antialias: true,
     pixelArt: false,
   },
-  scene: [BattleScene],
+  // 场景顺序:TitleScene(标题)→ PreloadScene(加载+故事序幕)→ BattleScene(游戏)
+  scene: [TitleScene, PreloadScene, BattleScene],
 };
 
 new Phaser.Game(config);

@@ -159,29 +159,45 @@ export class TouchControls {
     const g = this.gfx;
     g.clear();
 
-    // 摇杆:激活画基座环 + 拇指;静息画淡提示环。
+    // 摇杆:激活画基座环 + 拇指;静息画可见提示环 + 方向箭头
     const js = this.layout.joystick;
     if (this.joystick.active) {
       const base = this.joystick.getBasePosition();
       const thumb = this.joystick.getThumbPosition();
-      g.lineStyle(3, INK.faint, 0.6);
+      g.lineStyle(3, INK.faint, 0.7);
       g.strokeCircle(base.x, base.y, js.maxRadius);
-      g.fillStyle(INK.paper, 0.35);
+      g.fillStyle(INK.paper, 0.45);
       g.fillCircle(thumb.x, thumb.y, 44);
-      g.lineStyle(2, INK.paper, 0.7);
+      g.lineStyle(2, INK.paper, 0.85);
       g.strokeCircle(thumb.x, thumb.y, 44);
+      // 连线:基座→拇指（方向感）
+      g.lineStyle(2, INK.paper, 0.35);
+      g.lineBetween(base.x, base.y, thumb.x, thumb.y);
     } else {
-      g.lineStyle(2, INK.faint, 0.22);
+      // 静息态:更明显的提示环 + 四方向箭头
+      g.lineStyle(2, INK.paper, 0.5);
       g.strokeCircle(js.homeX, js.homeY, js.maxRadius);
+      g.fillStyle(INK.paper, 0.12);
+      g.fillCircle(js.homeX, js.homeY, js.maxRadius);
+      // 内圈拇指提示
+      g.lineStyle(2, INK.paper, 0.35);
+      g.strokeCircle(js.homeX, js.homeY, 44);
+      g.fillStyle(INK.paper, 0.18);
+      g.fillCircle(js.homeX, js.homeY, 44);
     }
 
-    // 按钮:按下 → 朱砂实心高亮,否则淡宣纸描边。
+    // 按钮:按下 → 朱砂实心高亮，静息 → 宣纸半透明（提高可见度）
     for (const b of this.layout.buttons) {
       const down = this.pad.isDown(b.id);
-      g.fillStyle(down ? INK.cinnabar : INK.paper, down ? 0.5 : 0.16);
+      g.fillStyle(down ? INK.cinnabar : INK.paper, down ? 0.7 : 0.28);
       g.fillCircle(b.x, b.y, b.radius);
-      g.lineStyle(3, down ? INK.cinnabar : INK.faint, down ? 0.95 : 0.5);
+      g.lineStyle(3, down ? INK.cinnabar : INK.paper, down ? 1.0 : 0.65);
       g.strokeCircle(b.x, b.y, b.radius);
+      // 按下时额外外光晕
+      if (down) {
+        g.lineStyle(8, INK.cinnabar, 0.3);
+        g.strokeCircle(b.x, b.y, b.radius + 10);
+      }
     }
   }
 
