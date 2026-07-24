@@ -1,0 +1,87 @@
+{
+  "base": "public\\art\\map\\huanlan-shrine-base.png",
+  "placements": "data\\huanlan-shrine-preview-placements.json",
+  "output": "public\\art\\map\\huanlan-shrine-layered-preview.png",
+  "pasted": [
+    {
+      "id": "lamp-west",
+      "image": "D:\\Code\\no-return\\public\\art\\props\\huanlan-shrine\\lamp\\prop.png",
+      "left": 624,
+      "top": 181,
+      "w": 132,
+      "h": 199,
+      "sortY": 380,
+      "layer": "props"
+    },
+    {
+      "id": "lamp-east",
+      "image": "D:\\Code\\no-return\\public\\art\\props\\huanlan-shrine\\lamp\\prop.png",
+      "left": 1244,
+      "top": 181,
+      "w": 132,
+      "h": 199,
+      "sortY": 380,
+      "layer": "props"
+    },
+    {
+      "id": "shrine-stone",
+      "image": "D:\\Code\\no-return\\public\\art\\props\\huanlan-shrine\\shrine-stone\\prop.png",
+      "left": 924,
+      "top": 332,
+      "w": 152,
+      "h": 188,
+      "sortY": 520,
+      "layer": "props"
+    },
+    {
+      "id": "crate-east",
+      "image": "D:\\Code\\no-return\\public\\art\\props\\huanlan-shrine\\crate\\prop.png",
+      "left": 1404,
+      "top": 715,
+      "w": 172,
+      "h": 155,
+      "sortY": 870,
+      "layer": "props"
+    },
+    {
+      "id": "flower-south",
+      "image": "D:\\Code\\no-return\\public\\art\\props\\huanlan-shrine\\flower\\prop.png",
+      "left": 607,
+      "top": 787,
+      "w": 166,
+      "h": 143,
+      "sortY": 930,
+      "layer": "props"
+    },
+    {
+      "id": "sign-southwest",
+      "image": "D:\\Code\\no-return\\public\\art\\props\\huanlan-shrine\\sign\\prop.png",
+      "left": 393,
+      "top": 887,
+      "w": 154,
+      "h": 173,
+      "sortY": 1060,
+      "layer": "props"
+    },
+    {
+      "id": "stump-east",
+      "image": "D:\\Code\\no-return\\public\\art\\props\\huanlan-shrine\\stump\\prop.png",
+      "left": 1424,
+      "top": 953,
+      "w": 172,
+      "h": 157,
+      "sortY": 1110,
+      "layer": "props"
+    },
+    {
+      "id": "reed-northwest",
+      "image": "D:\\Code\\no-return\\public\\art\\props\\huanlan-shrine\\reed\\prop.png",
+      "left": 288,
+      "top": 336,
+      "w": 163,
+      "h": 174,
+      "sortY": 510,
+      "layer": "foreground"
+    }
+  ]
+}

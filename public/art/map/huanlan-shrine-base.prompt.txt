@@ -1,0 +1,10 @@
+Use case: stylized-concept
+Asset type: playable top-down RPG foundation map
+Primary request: a clean hand-painted HD 2D wuxia shrine arena foundation for a Phaser game
+Scene/backdrop: elevated mountain shrine clearing with a broad central dirt path, stone terraces, red autumn foliage, dark rock walls, and a narrow waterfall at the right edge
+Composition/framing: orthographic top-down, wide playable arena, clear open walkable center, stable landmarks at the edges, 10:7 target canvas
+Lighting/mood: late-afternoon amber light with cool blue water accents, readable contrast for small combatants
+Color palette: ink black, cedar brown, muted jade, autumn vermilion, parchment gold, waterfall blue
+Materials/textures: hand-painted ground, compact low-noise gravel, mossy stone boundaries, layered dirt paths
+Constraints: foundation-only runtime layer; no characters, enemies, weapons, pickups, UI, labels, text, or reusable foreground props baked into the image
+Avoid: photorealism, perspective buildings, oversized props, decorative overlays, grid lines, annotations, watermarks

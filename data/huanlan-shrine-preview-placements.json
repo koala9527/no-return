@@ -1,0 +1,12 @@
+{
+  "props": [
+    { "id": "lamp-west", "image": "public/art/props/huanlan-shrine/lamp/prop.png", "x": 690, "y": 380, "w": 132, "h": 199 },
+    { "id": "lamp-east", "image": "public/art/props/huanlan-shrine/lamp/prop.png", "x": 1310, "y": 380, "w": 132, "h": 199 },
+    { "id": "shrine-stone", "image": "public/art/props/huanlan-shrine/shrine-stone/prop.png", "x": 1000, "y": 520, "w": 152, "h": 188 },
+    { "id": "crate-east", "image": "public/art/props/huanlan-shrine/crate/prop.png", "x": 1490, "y": 870, "w": 172, "h": 155 },
+    { "id": "sign-southwest", "image": "public/art/props/huanlan-shrine/sign/prop.png", "x": 470, "y": 1060, "w": 154, "h": 173 },
+    { "id": "flower-south", "image": "public/art/props/huanlan-shrine/flower/prop.png", "x": 690, "y": 930, "w": 166, "h": 143 },
+    { "id": "stump-east", "image": "public/art/props/huanlan-shrine/stump/prop.png", "x": 1510, "y": 1110, "w": 172, "h": 157 },
+    { "id": "reed-northwest", "image": "public/art/props/huanlan-shrine/reed/prop.png", "x": 370, "y": 510, "w": 163, "h": 174, "layer": "foreground" }
+  ]
+}

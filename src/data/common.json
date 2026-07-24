@@ -1,0 +1,101 @@
+[
+  {
+    "name": "music_battle_ink",
+    "url": "https://assets.capybara.build/bgm/b8841ba2-2a56-44f6-9710-a1342da6ba19.mp3"
+  },
+  {
+    "name": "char_grunt",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/char_grunt_despilled.png"
+  },
+  {
+    "name": "hud_chapter_select",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/hud_chapter_select_image-edit-76e610ba-973a-445f-b607-a376a2959dd5.png"
+  },
+  {
+    "name": "char_wugui",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/char_wugui_despilled.png"
+  },
+  {
+    "name": "char_elite",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/char_elite_despilled.png"
+  },
+  {
+    "name": "char_boss_traitor",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/char_boss_traitor_despilled.png"
+  },
+  {
+    "name": "hud_start_screen",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/hud_start_screen_image-edit-75cda81a-d083-47a6-bf07-bf8d0b8309f7.png"
+  },
+  {
+    "name": "prop_short_knife",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/prop_short_knife_despilled.png"
+  },
+  {
+    "name": "prop_dual_blades",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/prop_dual_blades_despilled.png"
+  },
+  {
+    "name": "prop_heavy_saber",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/prop_heavy_saber_despilled.png"
+  },
+  {
+    "name": "prop_long_saber",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/prop_long_saber_despilled.png"
+  },
+  {
+    "name": "hud_battle_widgets_durability_full",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/hud_battle_widgets_prop_durability_full_0.png",
+    "description": "Charcoal-black ink-wash brush stroke representing full weapon durability."
+  },
+  {
+    "name": "hud_battle_widgets_durability_warn",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/hud_battle_widgets_prop_durability_warn_1.png",
+    "description": "Two-thirds length ink-wash brush stroke with dry-brush texture representing warning durability state."
+  },
+  {
+    "name": "hud_battle_widgets_durability_critical",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/hud_battle_widgets_prop_durability_critical_2.png",
+    "description": "Faint, broken one-third length ink-wash brush stroke representing critical durability."
+  },
+  {
+    "name": "hud_battle_widgets_durability_broken",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/hud_battle_widgets_prop_durability_broken_3.png",
+    "description": "Nearly vanished ghost ink-wash brush stroke representing broken durability."
+  },
+  {
+    "name": "hud_battle_widgets_empty_hand_ring",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/hud_battle_widgets_prop_empty_hand_ring_4.png",
+    "description": "Hollow ink-wash brush ring icon representing the unarmed state."
+  },
+  {
+    "name": "hud_battle_widgets_cinnabar_seal",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/hud_battle_widgets_prop_cinnabar_seal_6.png",
+    "description": "Red cinnabar seal stamp used as a decorative UI signature motif."
+  },
+  {
+    "name": "hud_battle_widgets_parry_burst",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/hud_battle_widgets_prop_parry_burst_7.png",
+    "description": "Moon-white parry-success circular burst effect texture."
+  },
+  {
+    "name": "prop_spear",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/prop_spear_despilled.png"
+  },
+  {
+    "name": "char_boss_traitor_armed",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/char_boss_traitor_armed_despilled.png"
+  },
+  {
+    "name": "char_grunt_armed",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/char_grunt_armed_despilled.png"
+  },
+  {
+    "name": "char_wugui_armed",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/char_wugui_armed_despilled.png"
+  },
+  {
+    "name": "char_elite_armed",
+    "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/char_elite_armed_despilled.png"
+  }
+]

@@ -1,0 +1,4 @@
+Asset provenance: reuse the project's existing generated wuxia sprite set for player, enemy, and weapon pickups, paired with the Huanlan Shrine clean-HD map and transparent prop pack.
+Character style: compact readable top-down 2D wuxia silhouettes, warm cinnabar hero and cool ink enemy, strong feet/shadow readability at Phaser gameplay scale.
+Item style: hand-painted weapon icons with parchment steel and cedar handles, transparent PNGs, no labels or UI.
+Map style: clean hand-painted HD shrine clearing with autumn foliage, mossy cliffs, dirt paths, and blue waterfall accents; props remain separate from the foundation.

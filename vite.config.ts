@@ -22,5 +22,6 @@ export default defineConfig({
     outDir: 'dist',
     target: 'es2020',
     sourcemap: true,
+    assetsInlineLimit: 0,
   },
 });

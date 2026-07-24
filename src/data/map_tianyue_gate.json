@@ -1,0 +1,563 @@
+{
+  "name": "map_tianyue_gate",
+  "masks": [
+    {
+      "box_2d": [
+        314,
+        388,
+        362,
+        456
+      ],
+      "label": "The small, rectangular stone bench located in the upper-middle section of the flagstone courtyard.",
+      "collider": [
+        {
+          "box_2d": [
+            327,
+            396,
+            356,
+            449
+          ],
+          "label": "collider"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-afcb6cf6-60a4-4fd9-95c4-d3e6cadfd545.png",
+      "backgroundImageBox2d": [
+        260,
+        351,
+        417,
+        493
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-f945d9fe-3cb8-49e9-9d2e-eafcb5ec2746.png",
+      "type": "walkable_area",
+      "name": "Stone bench"
+    },
+    {
+      "box_2d": [
+        0,
+        0,
+        398,
+        1000
+      ],
+      "label": "The background mountain ranges, rock faces, and waterfall forming the natural absolute outer limit along the top, top-left, and top-right edges of the arena.",
+      "collider": [],
+      "backgroundImage": "",
+      "obstacleImage": "",
+      "type": "boundary",
+      "name": "Background mountains"
+    },
+    {
+      "box_2d": [
+        6,
+        121,
+        272,
+        490
+      ],
+      "label": "The ruined wooden gate tower on the left side of the northern gap, along with its surrounding piles of collapsed timbers and wooden barricades.",
+      "collider": [
+        {
+          "box_2d": [
+            183,
+            131,
+            265,
+            490
+          ],
+          "label": "collider"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-cce6ae81-62f6-4b3e-b5fd-546e41dff32a.png",
+      "backgroundImageBox2d": [
+        0,
+        84,
+        327,
+        527
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-c0f59e52-44bb-426b-9dd5-41cf16f8382f.png",
+      "type": "walkable_area",
+      "name": "Left gate ruins"
+    },
+    {
+      "box_2d": [
+        13,
+        490,
+        277,
+        798
+      ],
+      "label": "The ruined wooden gate tower on the right side of the northern gap, along with its surrounding piles of collapsed timbers, rocks, and debris.",
+      "collider": [
+        {
+          "box_2d": [
+            169,
+            504,
+            252,
+            793
+          ],
+          "label": "collider"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-bae24a9a-c094-4a36-a0b1-bd2dc589a2b8.png",
+      "backgroundImageBox2d": [
+        0,
+        453,
+        332,
+        835
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-5cc27cb5-aa71-4421-a161-77b76db2c837.png",
+      "type": "walkable_area",
+      "name": "Right gate ruins"
+    },
+    {
+      "box_2d": [
+        354,
+        89,
+        469,
+        166
+      ],
+      "label": "The topmost wooden defense rack/spiked barricade standing along the left boundary.",
+      "collider": [
+        {
+          "box_2d": [
+            424,
+            97,
+            465,
+            158
+          ],
+          "label": "collider"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-6599d250-564a-4fba-a967-0185dc517552.png",
+      "backgroundImageBox2d": [
+        300,
+        52,
+        524,
+        203
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-e1d1160f-f803-4c71-8102-18508b8f33da.png",
+      "type": "walkable_area",
+      "name": "Spiked barricade"
+    },
+    {
+      "box_2d": [
+        459,
+        54,
+        550,
+        148
+      ],
+      "label": "The second, partially collapsed wooden barricade lying on the ground just below the first one on the left boundary.",
+      "collider": [
+        {
+          "box_2d": [
+            496,
+            64,
+            546,
+            142
+          ],
+          "label": "collider"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-423596aa-08d2-462a-b9c7-479bf09cde01.png",
+      "backgroundImageBox2d": [
+        405,
+        17,
+        605,
+        185
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-9d8d7ee3-1bf0-45fa-b6ac-6bf8d89e02ff.png",
+      "type": "walkable_area",
+      "name": "Collapsed barricade"
+    },
+    {
+      "box_2d": [
+        533,
+        35,
+        657,
+        122
+      ],
+      "label": "The third wooden defense rack/spiked barricade standing along the mid-lower left boundary.",
+      "collider": [
+        {
+          "box_2d": [
+            606,
+            45,
+            648,
+            114
+          ],
+          "label": "collider"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-c3aaecad-aa4f-4122-be6e-773094b19e8e.png",
+      "backgroundImageBox2d": [
+        479,
+        0,
+        712,
+        159
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-b59d9add-f1b7-4f5a-ab3e-77fbdd98fe9e.png",
+      "type": "walkable_area",
+      "name": "Mid-left barricade"
+    },
+    {
+      "box_2d": [
+        695,
+        25,
+        850,
+        112
+      ],
+      "label": "The fourth wooden defense rack/spiked barricade standing near the bottom-left boundary.",
+      "collider": [
+        {
+          "box_2d": [
+            784,
+            37,
+            850,
+            109
+          ],
+          "label": "collider"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-9c291182-e0c1-47bc-9818-8494619340e2.png",
+      "backgroundImageBox2d": [
+        641,
+        0,
+        905,
+        149
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-68b862ba-5504-418e-a7e7-f07036f26239.png",
+      "type": "walkable_area",
+      "name": "Bottom-left barricade"
+    },
+    {
+      "box_2d": [
+        335,
+        837,
+        467,
+        902
+      ],
+      "label": "The stone pagoda lantern structure along the upper-right boundary.",
+      "collider": [
+        {
+          "box_2d": [
+            417,
+            860,
+            460,
+            898
+          ],
+          "label": "collider"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-9fa71bf0-28c8-48d3-8dbc-6a0a71607ae7.png",
+      "backgroundImageBox2d": [
+        281,
+        800,
+        522,
+        939
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-5137c974-99d2-4877-b9c1-f2a9936a101b.png",
+      "type": "walkable_area",
+      "name": "Upper pagoda lantern"
+    },
+    {
+      "box_2d": [
+        505,
+        853,
+        616,
+        924
+      ],
+      "label": "The cluster of broken rectangular stone blocks/ruins along the mid-right boundary.",
+      "collider": [
+        {
+          "box_2d": [
+            533,
+            861,
+            606,
+            927
+          ],
+          "label": "collider"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-6b930a15-5cbf-429f-a5ca-68760097958e.png",
+      "backgroundImageBox2d": [
+        451,
+        816,
+        671,
+        961
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-4bedf9f6-9f7f-4e14-b182-9a8e2369f192.png",
+      "type": "walkable_area",
+      "name": "Mid-right stone rubble"
+    },
+    {
+      "box_2d": [
+        645,
+        869,
+        783,
+        930
+      ],
+      "label": "The second stone pagoda lantern structure along the lower-right boundary.",
+      "collider": [
+        {
+          "box_2d": [
+            728,
+            873,
+            773,
+            914
+          ],
+          "label": "collider"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-4d5a1350-49f1-4d86-908f-b79c0263a778.png",
+      "backgroundImageBox2d": [
+        591,
+        832,
+        838,
+        967
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-338b10c8-6d1d-4286-b637-840eca32c04e.png",
+      "type": "walkable_area",
+      "name": "Lower pagoda lantern"
+    },
+    {
+      "box_2d": [
+        792,
+        771,
+        933,
+        899
+      ],
+      "label": "The cluster of broken rectangular stone blocks/rubble along the bottom-right boundary.",
+      "collider": [
+        {
+          "box_2d": [
+            878,
+            835,
+            924,
+            892
+          ],
+          "label": "collider"
+        },
+        {
+          "box_2d": [
+            834,
+            780,
+            879,
+            823
+          ],
+          "label": "collider_2"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-5933f6f9-da2f-4117-bb3d-d7826f9316ee.png",
+      "backgroundImageBox2d": [
+        738,
+        734,
+        988,
+        936
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-edfa3692-eb91-4903-9c9c-b3592bf0d195.png",
+      "type": "walkable_area",
+      "name": "Bottom-right stone rubble"
+    },
+    {
+      "box_2d": [
+        835,
+        343,
+        967,
+        437
+      ],
+      "label": "The left-hand stone post/pillar and debris flanking the base of the southern entrance stairs.",
+      "collider": [
+        {
+          "box_2d": [
+            910,
+            352,
+            949,
+            379
+          ],
+          "label": "collider"
+        },
+        {
+          "box_2d": [
+            869,
+            394,
+            908,
+            422
+          ],
+          "label": "collider_2"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-81f6664a-e785-4fbc-85d5-cf0cfde09867.png",
+      "backgroundImageBox2d": [
+        781,
+        306,
+        1000,
+        474
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-d201bbfc-c2b6-4bce-a96a-5dd02fb95dae.png",
+      "type": "walkable_area",
+      "name": "Left entry post"
+    },
+    {
+      "box_2d": [
+        849,
+        593,
+        985,
+        656
+      ],
+      "label": "The right-hand stone post/pillar and debris flanking the base of the southern entrance stairs.",
+      "collider": [
+        {
+          "box_2d": [
+            930,
+            613,
+            966,
+            647
+          ],
+          "label": "collider"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-6e9a807c-d275-47f1-946f-6ef5fb537525.png",
+      "backgroundImageBox2d": [
+        795,
+        556,
+        1000,
+        693
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-abaf6d0c-ea75-46a8-80dd-c5c75aa89b10.png",
+      "type": "walkable_area",
+      "name": "Right entry post"
+    }
+  ],
+  "walkableBoxes": [
+    {
+      "box_2d": [
+        220,
+        0,
+        1000,
+        1000
+      ],
+      "label": "overall floor footprint"
+    }
+  ],
+  "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/map_tianyue_gate_obstacle-removal.png",
+  "spriteSheets": [],
+  "errors": [],
+  "renderedUrl": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/map_tianyue_gate_map-generation-db43103f-d0c9-47cd-8474-e943e9011186.png",
+  "placement": [
+    {
+      "id": "player-spawn-point-1",
+      "element_name": "Player Spawn Point",
+      "placement_type": "character",
+      "contents": "Player Character",
+      "reasoning": "The player starts their journey at the south stone stair path, ascending into the ruined courtyard to begin Chapter 1.",
+      "grid_dimensions": [
+        1,
+        1
+      ],
+      "box_2d": [
+        850,
+        420,
+        990,
+        580
+      ]
+    },
+    {
+      "id": "boss-spawn-traitor-senior",
+      "element_name": "Traitor Senior Boss",
+      "placement_type": "character",
+      "contents": "Traitor Senior Boss NPC",
+      "reasoning": "The primary boss encounter triggers in the north third of the courtyard near the stone bench.",
+      "grid_dimensions": [
+        1,
+        1
+      ],
+      "box_2d": [
+        310,
+        390,
+        365,
+        455
+      ]
+    },
+    {
+      "id": "courtyard-combat-arena",
+      "element_name": "Courtyard Combat Arena",
+      "placement_type": "zone",
+      "contents": "Walkable Combat Area",
+      "reasoning": "The main open flat flagstone area of the courtyard designed for free movement and dodging during combat.",
+      "grid_dimensions": [
+        10,
+        8
+      ],
+      "box_2d": [
+        300,
+        180,
+        850,
+        820
+      ]
+    },
+    {
+      "id": "left-gate-tower-rubble",
+      "element_name": "Left Gate Tower Rubble",
+      "placement_type": "zone",
+      "contents": "Environmental Obstacle Rubble",
+      "reasoning": "Collapsed gate structures and heavy charcoal charcoal-ink debris on the northwest side block player passage.",
+      "grid_dimensions": [
+        3,
+        2
+      ],
+      "box_2d": [
+        15,
+        120,
+        250,
+        480
+      ]
+    },
+    {
+      "id": "right-gate-tower-rubble",
+      "element_name": "Right Gate Tower Rubble",
+      "placement_type": "zone",
+      "contents": "Environmental Obstacle Rubble",
+      "reasoning": "Collapsed right gate structure and charred wood wreckage on the northeast side acting as a solid physical boundary.",
+      "grid_dimensions": [
+        3,
+        2
+      ],
+      "box_2d": [
+        20,
+        500,
+        250,
+        810
+      ]
+    },
+    {
+      "id": "west-practice-racks-barrier",
+      "element_name": "West Practice Racks Barrier",
+      "placement_type": "zone",
+      "contents": "Broken Wood Racks Collision",
+      "reasoning": "Broken practice racks and barriers lining the western edge of the courtyard block player escape.",
+      "grid_dimensions": [
+        1,
+        4
+      ],
+      "box_2d": [
+        350,
+        30,
+        850,
+        170
+      ]
+    },
+    {
+      "id": "east-lanterns-barrier",
+      "element_name": "East Lanterns Barrier",
+      "placement_type": "zone",
+      "contents": "Stone Lanterns Collision",
+      "reasoning": "Toppled stone lanterns and rocks on the eastern edge provide physical collision to bound the arena.",
+      "grid_dimensions": [
+        1,
+        4
+      ],
+      "box_2d": [
+        330,
+        750,
+        920,
+        930
+      ]
+    }
+  ]
+}

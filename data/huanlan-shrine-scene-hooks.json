@@ -1,0 +1,14 @@
+{
+  "version": "generate2dmap.scene_hooks.v1",
+  "mapId": "huanlan-shrine",
+  "playerSpawn": { "x": 1000, "y": 700 },
+  "actorSpawnMarkers": [
+    { "id": "north", "x": 1000, "y": 300, "facing": { "x": 0, "y": 1 } },
+    { "id": "west", "x": 640, "y": 760, "facing": { "x": 1, "y": 0 } },
+    { "id": "east", "x": 1360, "y": 760, "facing": { "x": -1, "y": 0 } },
+    { "id": "south", "x": 1000, "y": 1120, "facing": { "x": 0, "y": -1 } }
+  ],
+  "cameraBounds": { "x": 0, "y": 0, "width": 2000, "height": 1400 },
+  "arenaTriggers": ["shrine-approach"],
+  "exitLinks": [{ "zone": "south-exit", "target": "mountain-pass" }]
+}

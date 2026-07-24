@@ -1,0 +1,74 @@
+{
+  "version": "generate2dmap.layered_raster.v1",
+  "mapId": "huanlan-shrine",
+  "base": "/art/map/huanlan-shrine-base.png",
+  "canvas": { "width": 2000, "height": 1400 },
+  "artStyle": "clean_hd",
+  "visualAssetSource": "existing_assets_generated_by_image_gen",
+  "props": [
+    {
+      "id": "lamp-west",
+      "image": "/art/props/huanlan-shrine/lamp/prop.png",
+      "x": 690, "y": 380, "w": 132, "h": 199,
+      "layer": "props", "sortY": 380,
+      "occlusionClass": "tall", "actorSafeArea": { "x": 652, "y": 344, "width": 76, "height": 28 },
+      "occupantPolicy": "rear_shift_and_fade", "collision": false
+    },
+    {
+      "id": "lamp-east",
+      "image": "/art/props/huanlan-shrine/lamp/prop.png",
+      "x": 1310, "y": 380, "w": 132, "h": 199,
+      "layer": "props", "sortY": 380,
+      "occlusionClass": "tall", "actorSafeArea": { "x": 1272, "y": 344, "width": 76, "height": 28 },
+      "occupantPolicy": "rear_shift_and_fade", "collision": false
+    },
+    {
+      "id": "shrine-stone",
+      "image": "/art/props/huanlan-shrine/shrine-stone/prop.png",
+      "x": 1000, "y": 520, "w": 152, "h": 188,
+      "layer": "props", "sortY": 520,
+      "occlusionClass": "tall", "actorSafeArea": { "x": 956, "y": 493, "width": 88, "height": 24 },
+      "occupantPolicy": "rear_shift_and_fade", "collision": true
+    },
+    {
+      "id": "crate-east",
+      "image": "/art/props/huanlan-shrine/crate/prop.png",
+      "x": 1490, "y": 870, "w": 172, "h": 155,
+      "layer": "props", "sortY": 870,
+      "occlusionClass": "low", "actorSafeArea": { "x": 1454, "y": 820, "width": 72, "height": 36 },
+      "occupantPolicy": "none", "collision": true
+    },
+    {
+      "id": "sign-southwest",
+      "image": "/art/props/huanlan-shrine/sign/prop.png",
+      "x": 470, "y": 1060, "w": 154, "h": 173,
+      "layer": "props", "sortY": 1060,
+      "occlusionClass": "tall", "actorSafeArea": { "x": 432, "y": 1016, "width": 76, "height": 28 },
+      "occupantPolicy": "rear_shift_and_fade", "collision": false
+    },
+    {
+      "id": "flower-south",
+      "image": "/art/props/huanlan-shrine/flower/prop.png",
+      "x": 690, "y": 930, "w": 166, "h": 143,
+      "layer": "props", "sortY": 930,
+      "occlusionClass": "low", "actorSafeArea": { "x": 660, "y": 890, "width": 60, "height": 30 },
+      "occupantPolicy": "none", "collision": false
+    },
+    {
+      "id": "stump-east",
+      "image": "/art/props/huanlan-shrine/stump/prop.png",
+      "x": 1510, "y": 1110, "w": 172, "h": 157,
+      "layer": "props", "sortY": 1110,
+      "occlusionClass": "low", "actorSafeArea": { "x": 1474, "y": 1070, "width": 72, "height": 28 },
+      "occupantPolicy": "none", "collision": true
+    },
+    {
+      "id": "reed-northwest",
+      "image": "/art/props/huanlan-shrine/reed/prop.png",
+      "x": 370, "y": 510, "w": 163, "h": 174,
+      "layer": "foreground", "sortY": 510,
+      "occlusionClass": "tall", "actorSafeArea": { "x": 334, "y": 468, "width": 72, "height": 28 },
+      "occupantPolicy": "rear_shift_and_fade", "collision": false
+    }
+  ]
+}

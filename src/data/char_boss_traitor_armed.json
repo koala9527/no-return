@@ -1,0 +1,19 @@
+{
+  "label": "char_boss_traitor_armed",
+  "spriteSheets": [
+    {
+      "frame_count": 12,
+      "height": 400,
+      "name": "char_boss_traitor_walk",
+      "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/char_boss_traitor_walk_character_animation_transparent.png",
+      "width": 400
+    },
+    {
+      "frame_count": 8,
+      "height": 400,
+      "name": "char_boss_traitor_armed_default_animation",
+      "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/char_boss_traitor_armed_default_animation_character_animation_transparent.png",
+      "width": 400
+    }
+  ]
+}

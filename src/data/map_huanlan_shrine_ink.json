@@ -1,0 +1,474 @@
+{
+  "name": "map_huanlan_shrine_ink",
+  "masks": [
+    {
+      "box_2d": [
+        517,
+        219,
+        638,
+        328
+      ],
+      "label": "The stone torii gate in the lower-left area.",
+      "collider": [
+        {
+          "box_2d": [
+            588,
+            233,
+            630,
+            254
+          ],
+          "label": "collider"
+        },
+        {
+          "box_2d": [
+            588,
+            295,
+            630,
+            317
+          ],
+          "label": "collider_2"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-d86bf5b3-c429-4b2f-8c15-4cd04ea85f6a.png",
+      "backgroundImageBox2d": [
+        463,
+        182,
+        693,
+        365
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-8b42b304-ca86-40a7-8315-bf651ff5b4c8.png",
+      "type": "walkable_area",
+      "name": "Stone torii gate"
+    },
+    {
+      "box_2d": [
+        249,
+        371,
+        316,
+        455
+      ],
+      "label": "The rectangular stone chest/slab in the upper-middle area.",
+      "collider": [
+        {
+          "box_2d": [
+            261,
+            379,
+            305,
+            449
+          ],
+          "label": "collider"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-e417a1bc-f14b-4866-853f-5686379988c4.png",
+      "backgroundImageBox2d": [
+        195,
+        334,
+        371,
+        492
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-e9dab66f-18d5-4611-a60a-129fec47e63c.png",
+      "type": "walkable_area",
+      "name": "Rectangular stone chest"
+    },
+    {
+      "box_2d": [
+        304,
+        550,
+        489,
+        679
+      ],
+      "label": "The single pine tree in the center-right area.",
+      "collider": [
+        {
+          "box_2d": [
+            402,
+            592,
+            476,
+            632
+          ],
+          "label": "collider"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-8edad532-e5ec-489d-b81e-354f64b5413c.png",
+      "backgroundImageBox2d": [
+        250,
+        513,
+        544,
+        716
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-eabe5ee7-206d-4998-8429-de339879cb35.png",
+      "type": "walkable_area",
+      "name": "Pine tree"
+    },
+    {
+      "box_2d": [
+        575,
+        701,
+        672,
+        765
+      ],
+      "label": "The square stone altar/pedestal in the lower-right area.",
+      "collider": [
+        {
+          "box_2d": [
+            610,
+            709,
+            661,
+            757
+          ],
+          "label": "collider"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-7c01c490-4dd6-4fae-9924-375a2eb3f861.png",
+      "backgroundImageBox2d": [
+        521,
+        664,
+        727,
+        802
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-8e21941e-cd68-4a09-8306-3853dde74265.png",
+      "type": "walkable_area",
+      "name": "Square stone pedestal"
+    },
+    {
+      "box_2d": [
+        766,
+        449,
+        832,
+        539
+      ],
+      "label": "The wooden bench in the bottom-middle area.",
+      "collider": [
+        {
+          "box_2d": [
+            790,
+            457,
+            822,
+            533
+          ],
+          "label": "collider"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-72b79a7b-53c8-4d49-bd58-5230fcafe143.png",
+      "backgroundImageBox2d": [
+        712,
+        412,
+        887,
+        576
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-a7996129-8657-4c2f-b16d-d087c192d1a2.png",
+      "type": "walkable_area",
+      "name": "Wooden bench"
+    },
+    {
+      "box_2d": [
+        93,
+        0,
+        197,
+        71
+      ],
+      "label": "The leftmost segment of the raised stone terrace wall lining the top boundary.",
+      "collider": [],
+      "backgroundImage": "",
+      "obstacleImage": "",
+      "type": "boundary",
+      "name": "Terrace wall segment 1"
+    },
+    {
+      "box_2d": [
+        95,
+        132,
+        198,
+        360
+      ],
+      "label": "The middle-left segment of the raised stone terrace wall lining the top boundary.",
+      "collider": [],
+      "backgroundImage": "",
+      "obstacleImage": "",
+      "type": "boundary",
+      "name": "Terrace wall segment 2"
+    },
+    {
+      "box_2d": [
+        95,
+        389,
+        199,
+        643
+      ],
+      "label": "The middle-right segment of the raised stone terrace wall lining the top boundary.",
+      "collider": [],
+      "backgroundImage": "",
+      "obstacleImage": "",
+      "type": "boundary",
+      "name": "Terrace wall segment 3"
+    },
+    {
+      "box_2d": [
+        102,
+        669,
+        199,
+        824
+      ],
+      "label": "The rightmost segment of the raised stone terrace wall lining the top boundary.",
+      "collider": [],
+      "backgroundImage": "",
+      "obstacleImage": "",
+      "type": "boundary",
+      "name": "Terrace wall segment 4"
+    },
+    {
+      "box_2d": [
+        3,
+        810,
+        261,
+        1000
+      ],
+      "label": "The large rocky cliff and waterfall structure on the upper-right edge.",
+      "collider": [
+        {
+          "box_2d": [
+            196,
+            815,
+            253,
+            993
+          ],
+          "label": "collider"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-aa5f00e8-609c-468b-bd48-c0fe0b85f8ee.png",
+      "backgroundImageBox2d": [
+        0,
+        773,
+        316,
+        1000
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-87de7bf9-973d-4b88-b4c6-430054fdf59a.png",
+      "type": "walkable_area",
+      "name": "Rocky cliff"
+    },
+    {
+      "box_2d": [
+        87,
+        696,
+        142,
+        749
+      ],
+      "label": "The small wooden signpost standing on the top-right stone terrace wall.",
+      "collider": [
+        {
+          "box_2d": [
+            104,
+            706,
+            134,
+            739
+          ],
+          "label": "collider"
+        }
+      ],
+      "backgroundImage": "https://assets.capybara.build/unknown/collider-crop-15c6524a-492c-436f-b843-bd0b2d6e6ff5.png",
+      "backgroundImageBox2d": [
+        33,
+        659,
+        197,
+        786
+      ],
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-20ee5bf1-40fa-40db-a821-5230eba24be9.png",
+      "type": "walkable_area",
+      "name": "Wooden signpost"
+    },
+    {
+      "box_2d": [
+        66,
+        876,
+        284,
+        940
+      ],
+      "label": "The water flow/stream area at the base of the waterfall on the right edge.",
+      "collider": [
+        {
+          "box_2d": [
+            74,
+            881,
+            276,
+            935
+          ],
+          "label": "collider"
+        }
+      ],
+      "backgroundImage": "",
+      "obstacleImage": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/obstacle-ceac7752-158f-4adf-93ea-dabb761e8483.png",
+      "type": "ground_patch",
+      "name": "Waterfall water flow"
+    }
+  ],
+  "walkableBoxes": [
+    {
+      "box_2d": [
+        180,
+        0,
+        1000,
+        1000
+      ],
+      "label": "overall floor footprint"
+    }
+  ],
+  "url": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/map_huanlan_shrine_ink_obstacle-removal.png",
+  "spriteSheets": [],
+  "errors": [],
+  "renderedUrl": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/map-generation-f1d3fe84-38f3-4e34-a657-96f2890d8b11.png",
+  "placement": [
+    {
+      "id": "player-spawn-point-huanlan",
+      "element_name": "Player Spawn Point",
+      "placement_type": "character",
+      "contents": "Player Character",
+      "reasoning": "Located in the center-south region of the arena, safely positioned in front of the resting bench, allowing the player to look northward toward the enemies.",
+      "grid_dimensions": [
+        1,
+        1
+      ],
+      "box_2d": [
+        700,
+        470,
+        760,
+        520
+      ]
+    },
+    {
+      "id": "enemy-spawn-zone-north",
+      "element_name": "Enemy Spawn Zone",
+      "placement_type": "zone",
+      "contents": "Elite Samurai and Ninja Enemies",
+      "reasoning": "Covers the wide northern walkable clearing below the stone wall, creating a challenge for players approaching from the south.",
+      "grid_dimensions": [
+        6,
+        2
+      ],
+      "box_2d": [
+        220,
+        200,
+        420,
+        800
+      ]
+    },
+    {
+      "id": "stone-terrace-wall-boundary",
+      "element_name": "Stone Terrace Wall",
+      "placement_type": "zone",
+      "contents": "Impassable Stone Wall Blocks",
+      "reasoning": "The solid stone wall boundary spanning the northern edge of the map, preventing player escape.",
+      "grid_dimensions": [
+        8,
+        1
+      ],
+      "box_2d": [
+        100,
+        0,
+        195,
+        820
+      ]
+    },
+    {
+      "id": "waterfall-blocked-area",
+      "element_name": "Waterfall Blocked Area",
+      "placement_type": "zone",
+      "contents": "Impending Torrent and Rocks",
+      "reasoning": "Marks the rocky waterfall cliff on the upper right edge of the arena as impassable terrain.",
+      "grid_dimensions": [
+        2,
+        3
+      ],
+      "box_2d": [
+        0,
+        800,
+        300,
+        1000
+      ]
+    },
+    {
+      "id": "broken-torii-gate-prop",
+      "element_name": "Broken Torii Gate",
+      "placement_type": "single_prop",
+      "contents": "Broken Stone Torii Obstacle",
+      "reasoning": "The crumbling stone torii on the left side of the map serves as a major line-of-sight block and cover element.",
+      "grid_dimensions": [
+        1,
+        1
+      ],
+      "box_2d": [
+        525,
+        222,
+        630,
+        325
+      ]
+    },
+    {
+      "id": "lone-pine-tree-prop",
+      "element_name": "Lone Pine Tree",
+      "placement_type": "single_prop",
+      "contents": "Gnarled Pine Tree Obstacle",
+      "reasoning": "The tall gnarled pine in the center-right of the arena acts as a central tactical obstacle for movement and ranged attacks.",
+      "grid_dimensions": [
+        1,
+        1
+      ],
+      "box_2d": [
+        310,
+        555,
+        480,
+        675
+      ]
+    },
+    {
+      "id": "stone-offering-pedestal-prop",
+      "element_name": "Stone Offering Pedestal",
+      "placement_type": "single_prop",
+      "contents": "Stone Slab Pedestal",
+      "reasoning": "A flat stone altar in the upper half of the arena that can block projectiles or serve as a minor obstacle.",
+      "grid_dimensions": [
+        1,
+        1
+      ],
+      "box_2d": [
+        255,
+        375,
+        310,
+        450
+      ]
+    },
+    {
+      "id": "stone-shrine-chest-prop",
+      "element_name": "Stone Shrine Chest",
+      "placement_type": "single_prop",
+      "contents": "Loot Chest",
+      "reasoning": "A stone chest-like monument near the lower right quadrant of the arena, suitable as an interactive loot point.",
+      "grid_dimensions": [
+        1,
+        1
+      ],
+      "box_2d": [
+        580,
+        705,
+        665,
+        760
+      ]
+    },
+    {
+      "id": "resting-bench-prop",
+      "element_name": "Resting Bench",
+      "placement_type": "single_prop",
+      "contents": "Wooden Bench Obstacle",
+      "reasoning": "A small decorative wooden bench located at the very south center, right behind the player spawn point.",
+      "grid_dimensions": [
+        1,
+        1
+      ],
+      "box_2d": [
+        775,
+        455,
+        825,
+        535
+      ]
+    }
+  ]
+}

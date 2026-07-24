@@ -1,0 +1,15 @@
+{
+  "version": "generate2dmap.collision.v1",
+  "mapId": "huanlan-shrine",
+  "world": { "x": 0, "y": 0, "width": 2000, "height": 1400 },
+  "model": "precise_shapes",
+  "solids": [
+    { "id": "north-cliff", "x": 0, "y": 0, "width": 2000, "height": 56 },
+    { "id": "south-cliff", "x": 0, "y": 1344, "width": 2000, "height": 56 },
+    { "id": "west-cliff", "x": 0, "y": 0, "width": 56, "height": 1400 },
+    { "id": "east-cliff", "x": 1944, "y": 0, "width": 56, "height": 1400 },
+    { "id": "shrine-stone", "x": 936, "y": 486, "width": 128, "height": 54 },
+    { "id": "crate-east", "x": 1438, "y": 810, "width": 104, "height": 72 },
+    { "id": "stump-east", "x": 1464, "y": 1064, "width": 92, "height": 62 }
+  ]
+}
