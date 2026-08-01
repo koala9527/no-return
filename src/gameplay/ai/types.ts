@@ -32,6 +32,7 @@ export interface EnemyConfig {
   attackCooldownFrames: number; // 60
   moveSpeed: number; // 180 px/s
   weaponAttackRange: number; // 武器 reach
+  weaponAttackArcDegrees: number;
   attackBuffer: number; // 20;attackRadius = weaponAttackRange + attackBuffer
   visionConeAngle: number; // 120(registry 半角)
   closeAwarenessRadius: number; // 48(registry)
@@ -43,6 +44,8 @@ export interface EnemyConfig {
   alertPauseFrames: number; // 24
   defendReactionFrames?: number; // 12
   enemyParryWindow?: number; // 6
+  defendDurationFrames?: number;
+  defendCooldownFrames?: number;
 }
 
 /** 敌人对称只读快照(与玩家 ActionStateView 同形,combat/animation 消费)。 */
@@ -55,6 +58,7 @@ export type EnemyActionStateView = Omit<ActionStateView, 'state' | 'action'> & {
 export interface PlayerView {
   getPosition(): Vec2;
   getFacing(): Vec2;
+  getActionStateView?(): ActionStateView;
 }
 
 /** 感知输入。 */

@@ -14,11 +14,12 @@ export type EntityState =
   | 'Parrying'
   | 'Dodging'
   | 'Pickup'
+  | 'Stagger'
   | 'Disabled';
 
 /**
  * 逻辑动作 id(与输入层按钮 id 对齐:Attack/Dodge/Block/HeavySlash 由触控提供;
- * DashSlash/Pickup 由手势/情境触发,MVP 触控未接按钮)。
+ * DashSlash/Pickup 由独立键位或触控按钮触发。
  */
 export type ActionId = 'Attack' | 'HeavySlash' | 'DashSlash' | 'Block' | 'Dodge' | 'Pickup';
 
@@ -70,6 +71,8 @@ export interface WeaponStateProvider {
   canBlock(): boolean;
   /** 是否空手(禁用攻击类动作,保留移动/闪避/拾取)。 */
   isEmptyHanded(): boolean;
+  /** 当前武器的普通攻击三段时序。 */
+  getAttackFrames(): { startup: number; active: number; recovery: number };
 }
 
 /**

@@ -126,3 +126,17 @@ A. Overview · B. Player Fantasy · C. Detailed Design · D. Formulas · E. Edge
 - **测试**:72/72 全绿(9 套件,新增 3 套 30 例);新增源文件严格模式 0 类型错误。
 - ⚠️ 本机 `corepack pnpm test` 现会触发重装(pnpm deps 状态检查判定 node_modules 与 lockfile 漂移,且 `@types/node` 实缺)→ 无 TTY 中止。**绕过**:`node node_modules/jest/bin/jest.js` 直跑(已全绿)。修复需 `corepack pnpm install`(设 CI=true 或补 @types/node)。
 - 未提交(待用户指令)。单一分支 main。
+
+## Session Extract — 打击感 / 立体感 / 动作贴图 2026-07-27
+- 诊断:三项抱怨都是**最后一公里没接线**,不是设计缺失。hit-stop 已由 combat 发 KILL_FREEZE_ENTER/EXIT 且 FrameClock 已实现逐实体冻结,渲染层从未读;震动错锚在命中帧(ENEMY_KILLED);environmentProps 恒空、无影子/视差/暗角;animation-selector 无消费者且无图集(美术阻塞)。
+- 新增纯逻辑层 `src/gameplay/feel/`(无 Phaser、无 Math.random、无墙钟):
+  - `impact-feel.ts` 憋→炸→回:freeze 期只定格+白闪+冲击环;**释放帧**才切割闪线+墨溅+震动+满额击退;`suppress=true`(玩家死亡路径)→ 凝止无震无溅无击退(ADR-005 D28)。冻结帧数由 combat 传入,feel 不拥有。
+  - `telegraph-decals.ts` 敌人 telegraph 贴地扇形(充能填充 + 末段 imminent 帧奇偶闪烁)+ 玩家 active 挥砍残影;帧数全取自 authoritative view,绝不自计时。
+  - `ground-shadow.ts` 影心 y **不随** liftPx 移动(只缩小+淡化)—— 立体感单点主因。
+  - 旋钮全入 `src/config/feel-config.ts`(表现值;不含权威 gameplay 数值)。
+- BattleScene 接线:三层绘制序(ground depth2 影+扇形 / 角色 depth10+ / air depth14 刀弧+墨溅+闪线)、KILL_FREEZE_ENTER/EXIT 订阅、震动改锚释放帧、战斗 zoom lerp(DeathHold 时跳过)、视差双层跟随 scroll、暗角(UI 相机)、石柱 prop 遮挡、掉落武器影子、respawn 时 impact.reset()。
+- 修:`pView.state === 'Attack'` → `pView.action`(EntityState 无 Attack);敌人相位判断去掉 `'telegraph'`(getActionStateView 已按 ADR-003 对称映射为 startup)。
+- 补装缺失的已声明依赖 `@types/node@22.10.2`(tsconfig types 里声明但未安装 → TS2688)。
+- **验证**:tsc --noEmit 新增/改动文件 0 错(`src/widgets/*` 3 文件 TS2307 为 9e89b46 遗留、与本次无关);Jest **300/300 全绿**(27 套件,新增 feel 2 套 37 例)。
+- 未提交(待用户指令)。分支 feat/mvp-implementation。
+- 仍缺(非本次范围):音频未接(`consumeSfx()` 已产出 'impact'/'kill_ring' 但无播放器,项目零 load.audio);KILL_FREEZE_ENTER 载荷无 signedAngle → 墨溅侧偏当前传 0(中性);精灵图集 + animation-selector `setFrame()` 消费(美术阻塞,禁用 anims.play() 以免与判定帧漂移)。

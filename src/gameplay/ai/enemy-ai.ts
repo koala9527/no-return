@@ -56,6 +56,7 @@ export class EnemyAI {
   private readonly clock: IFrameClock;
   private readonly cfg: EnemyConfig;
   private readonly attacks: EnemyAttack[];
+  private nextAttackIndex = 0;
   private readonly los: (from: Vec2, to: Vec2) => boolean;
   private readonly hasAttackToken: () => boolean;
   private readonly attackRadius: number;
@@ -71,6 +72,10 @@ export class EnemyAI {
 
   private cooldownRemaining = 0;
   private parriedStunRemaining = 0;
+  private defendRemaining = 0;
+  private defendCooldownRemaining = 0;
+  private defendStartLocalFrame = 0;
+  private threatFrames = 0;
   private searchTimer = 0;
   private hadAwareness = false;
   private dead = false;
@@ -132,10 +137,18 @@ export class EnemyAI {
     if (this.cooldownRemaining > 0) {
       this.cooldownRemaining -= 1;
     }
+    if (this.defendCooldownRemaining > 0) this.defendCooldownRemaining -= 1;
     if (this.parriedStunRemaining > 0) {
       this.parriedStunRemaining -= 1;
       this.state = 'Stagger';
       return; // 硬直中不行动
+    }
+
+    if (this.state === 'Defend') {
+      this.facing = rotateToward(this.facing, this.dirToPlayer(player), this.turnRatePerFrame);
+      this.defendRemaining -= 1;
+      if (this.defendRemaining <= 0) this.state = 'Alert';
+      return;
     }
 
     // 攻击中:推进相位(committed,除 Dead/parry 已在上处理)
@@ -144,12 +157,38 @@ export class EnemyAI {
       return;
     }
 
+    if (this.shouldReactToThreat(player)) {
+      this.threatFrames += 1;
+      const reactionFrames = Math.max(1, this.cfg.defendReactionFrames ?? 1);
+      if (this.threatFrames >= reactionFrames) this.startDefend();
+      else this.state = 'Alert';
+      return;
+    }
+    this.threatFrames = 0;
+
     // 预锁相位:朝玩家转向(≤ turn_rate/frame)
     if (this.aware) {
       this.facing = rotateToward(this.facing, this.dirToPlayer(player), this.turnRatePerFrame);
     }
 
     this.applyTier(this.decideAction(), player);
+  }
+
+  private shouldReactToThreat(player: PlayerView): boolean {
+    if (!this.cfg.canDefend || this.defendCooldownRemaining > 0 || !this.aware) return false;
+    const action = player.getActionStateView?.();
+    return action?.state === 'Attacking' && action.phase === 'startup' && this.distance <= this.attackRadius + 48;
+  }
+
+  private startDefend(): void {
+    this.state = 'Defend';
+    this.attackPhase = 'none';
+    this.currentAttack = null;
+    this.aimLocked = false;
+    this.threatFrames = 0;
+    this.defendRemaining = Math.max(1, this.cfg.defendDurationFrames ?? 1);
+    this.defendCooldownRemaining = Math.max(this.defendRemaining, this.cfg.defendCooldownFrames ?? this.defendRemaining);
+    this.defendStartLocalFrame = this.clock.localFrame(this.id);
   }
 
   private perceive(player: PlayerView): void {
@@ -242,7 +281,8 @@ export class EnemyAI {
   private startAttack(player: PlayerView): void {
     this.state = 'Attack';
     this.attackPhase = 'telegraph';
-    this.currentAttack = this.attacks[0];
+    this.currentAttack = this.attacks[this.nextAttackIndex % this.attacks.length];
+    this.nextAttackIndex = (this.nextAttackIndex + 1) % this.attacks.length;
     this.phaseStartLocalFrame = this.clock.localFrame(this.id);
     this.facing = this.dirToPlayer(player); // 起始帧锁定朝向(D17)
     this.aimLocked = true;
@@ -369,11 +409,12 @@ export class EnemyAI {
   }
 
   is_parrying(): boolean {
-    return this.state === 'Defend' && (this.cfg.enemyParryWindow ?? 0) > 0;
+    return this.state === 'Defend' && this.cfg.canParry &&
+      this.clock.localFrame(this.id) - this.defendStartLocalFrame < (this.cfg.enemyParryWindow ?? 0);
   }
 
   is_blocking(): boolean {
-    return this.state === 'Defend';
+    return this.state === 'Defend' && this.cfg.canDefend;
   }
 
   isAlive(): boolean {

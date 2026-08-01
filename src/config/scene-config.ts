@@ -6,6 +6,4 @@ export const SCENE_CONFIG = {
   stackMaxDepth: 2,
   /** readiness 完成度阈值(2% 非关键容差)。 */
   preloadThreshold: 0.98,
-  /** warm-respawn 武器重置目标(ADR-004 D19:武器状态不跨场景持久)。 */
-  startingWeaponId: 'long_saber',
 } as const;

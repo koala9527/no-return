@@ -60,6 +60,7 @@ export class PlayerController {
 
   private framesSinceBlockPressed = 0;
   private blockCounterRemaining = 0;
+  private staggerRemaining = 0;
   private hitboxActive = false;
   private suspended = false;
 
@@ -82,6 +83,13 @@ export class PlayerController {
   /** 前进一个逻辑帧(场景固定步循环每步调一次)。 */
   update(): void {
     if (this.suspended || this.state === 'Disabled') {
+      return;
+    }
+
+    if (this.staggerRemaining > 0) {
+      this.staggerRemaining -= 1;
+      this.velocityPxPerSec = { x: 0, y: 0 };
+      if (this.staggerRemaining === 0) this.exitToIdleOrMoving();
       return;
     }
 
@@ -286,7 +294,7 @@ export class PlayerController {
   private actionFrames(action: ActionId | null): { startup: number; active: number; recovery: number } {
     switch (action) {
       case 'Attack':
-        return this.cfg.actions.Attack;
+        return this.weapon.isEmptyHanded() ? this.cfg.actions.Attack : this.weapon.getAttackFrames();
       case 'HeavySlash':
         return this.cfg.actions.HeavySlash;
       case 'DashSlash':
@@ -307,6 +315,16 @@ export class PlayerController {
     this.phase = null;
     this.framesInPhase = 0;
     this.blockCounterRemaining = this.cfg.block.counterWindow;
+  }
+
+  /** 被精英/首领弹反：攻击承诺被打断并进入不可行动硬直。 */
+  onParried(): void {
+    this.state = 'Stagger';
+    this.currentAction = null;
+    this.phase = null;
+    this.framesInPhase = 0;
+    this.hitboxActive = false;
+    this.staggerRemaining = this.cfg.parryCounterStun;
   }
 
   /** combat 裁定普通格挡成功。开启格挡反击窗(Blocking→Attacking,D21)。 */
@@ -350,6 +368,7 @@ export class PlayerController {
       this.currentAction = null;
       this.phase = null;
       this.hitboxActive = false;
+      this.staggerRemaining = 0;
       this.clearInputBuffer();
     } else if (this.state === 'Disabled') {
       this.exitToIdleOrMoving();

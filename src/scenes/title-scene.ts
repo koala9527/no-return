@@ -1,11 +1,12 @@
 import Phaser from 'phaser';
 import { GAME_CONFIG } from '@/config/game-config';
-import { HUD_IMAGE_URL } from '@/widgets/HudStartScreen';
+import { getCommonAssetUrl } from '@/data/common';
+import { LevelProgressStore } from '@/gameplay/level/level-progress';
 
 /**
  * TitleScene —— 水墨风主标题画面。
  *
- * 点击「开始游戏」→ PreloadScene（资源加载 + 故事序幕）→ BattleScene。
+ * 「开始/继续」进入当前进度，「章节选择」打开卷宗，再经 PreloadScene 进入 BattleScene。
  * 背景图复用 capybara 生成的 HUD 起始画面；
  * 菜单以 Phaser.Text 实现，不依赖 HTML overlay，保持纯 Phaser 架构。
  */
@@ -15,17 +16,22 @@ export class TitleScene extends Phaser.Scene {
   }
 
   preload(): void {
-    this.load.image('title_bg', HUD_IMAGE_URL);
+    const url = getCommonAssetUrl('hud_start_screen');
+    if (url !== undefined && !this.textures.exists('title_bg')) {
+      this.load.image('title_bg', url);
+    }
   }
 
   create(): void {
     const { width, height } = GAME_CONFIG;
     const cx = width / 2;
 
-    // 背景图 — cover 模式填满画布
-    const bg = this.add.image(cx, height / 2, 'title_bg').setDepth(0);
-    const scaleToFill = Math.max(width / bg.width, height / bg.height);
-    bg.setScale(scaleToFill);
+    // 背景图 — cover 模式填满画布；素材不可用时仍保留焦墨底。
+    if (this.textures.exists('title_bg')) {
+      const bg = this.add.image(cx, height / 2, 'title_bg').setDepth(0);
+      const scaleToFill = Math.max(width / bg.width, height / bg.height);
+      bg.setScale(scaleToFill);
+    }
 
     // 半透明墨色蒙版，提升文字可读性
     this.add
@@ -62,14 +68,23 @@ export class TitleScene extends Phaser.Scene {
       .lineStyle(1, 0xa6231a, 0.45)
       .lineBetween(cx - 180, height / 2 + 8, cx + 180, height / 2 + 8);
 
-    // 菜单项（仅「开始游戏」可交互；其余占位）
-    const menuItems: { label: string; active: boolean }[] = [
-      { label: '开始游戏', active: true },
-      { label: '章节选择', active: false },
-      { label: '设置选项', active: false },
+    const progress = new LevelProgressStore();
+    const completedCount = progress.getLevelStates().filter((state) => state.isCompleted).length;
+    let transitioning = false;
+    const menuItems: { label: string; active: boolean; action?: () => void }[] = [
+      {
+        label: completedCount > 0 ? '继续游戏' : '开始游戏',
+        active: true,
+        action: () => this.scene.start('PreloadScene', { levelId: progress.getContinueLevelId() }),
+      },
+      {
+        label: '章节选择',
+        active: true,
+        action: () => this.scene.start('ChapterSelectScene', { selectedLevelId: progress.getContinueLevelId() }),
+      },
     ];
 
-    menuItems.forEach(({ label, active }, i) => {
+    menuItems.forEach(({ label, active, action }, i) => {
       const y = height / 2 + 58 + i * 54;
       const color = active ? '#E7DFCC' : '#6E655A';
 
@@ -94,13 +109,24 @@ export class TitleScene extends Phaser.Scene {
         txt.setFontSize(28);
       });
       txt.on('pointerdown', () => {
+        if (transitioning || action === undefined) return;
+        transitioning = true;
         txt.setColor('#6e655a');
         this.cameras.main.fadeOut(400, 27, 23, 18);
         this.cameras.main.once('camerafadeoutcomplete', () => {
-          this.scene.start('PreloadScene');
+          action();
         });
       });
     });
+
+    this.add
+      .text(cx, height - 30, `江湖卷宗　${completedCount}/6`, {
+        fontFamily: '"STKaiti", "KaiTi", "SimSun", serif',
+        fontSize: '14px',
+        color: '#6E655A',
+      })
+      .setOrigin(0.5)
+      .setDepth(2);
 
     // 钤印签名（左下角，art-bible 约定位）
     this.add

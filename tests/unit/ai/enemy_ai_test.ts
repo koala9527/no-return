@@ -1,21 +1,28 @@
 import { computeAwareness } from '@/gameplay/ai/perception';
 import { arbitrateAttackTokens } from '@/gameplay/ai/attack-token';
 import { EnemyAI } from '@/gameplay/ai/enemy-ai';
-import { BASIC_ENEMY_CONFIG } from '@/config/enemy-config';
+import { BASIC_ENEMY_CONFIG, TRAITOR_BOSS_CONFIG } from '@/config/enemy-config';
 import { FrameClock } from '@/core/frame-clock';
 import type { Vec2 } from '@/gameplay/collision/types';
 import type { EnemyConfig, PlayerView } from '@/gameplay/ai/types';
+import type { ActionStateView } from '@/gameplay/player/types';
 
 const clear = (): boolean => true;
 
 class FakePlayer implements PlayerView {
   pos: Vec2 = { x: 0, y: 0 };
   facing: Vec2 = { x: 0, y: 1 };
+  action: ActionStateView = {
+    state: 'Idle', action: null, phase: null, framesInPhase: 0, phaseFrameCount: 0, facing: { x: 1, y: 0 }, invincible: false,
+  };
   getPosition(): Vec2 {
     return this.pos;
   }
   getFacing(): Vec2 {
     return this.facing;
+  }
+  getActionStateView() {
+    return this.action;
   }
 }
 
@@ -167,6 +174,39 @@ describe('ai — EnemyAI 状态机 (D6)', () => {
     clock.pushFreeze({ scope: 'WORLD_VISUAL', entityIds: [2], priority: 50 }); // 冻结该敌 husk
     tick(enemy, player, clock, 4); // 冻结期间
     expect(enemy.getActionStateView().framesInPhase).toBe(before); // 相位计数不进
+  });
+
+  test('boss alternates its configured attack patterns', () => {
+    const cfg: EnemyConfig = { ...TRAITOR_BOSS_CONFIG, attackCooldownFrames: 0 };
+    const { enemy, player, clock } = makeEnemy(cfg);
+    player.pos = { x: 50, y: 0 };
+    tick(enemy, player, clock, 1);
+    expect(enemy.getActionStateView().action).toBe('traitor_cross');
+    for (let i = 0; i < 80 && enemy.getAttackPhase() !== 'none'; i++) tick(enemy, player, clock, 1);
+    tick(enemy, player, clock, 1);
+    expect(enemy.getActionStateView().action).toBe('traitor_feint');
+  });
+
+  test('elite reacts to a long startup, parries briefly, then only blocks', () => {
+    const cfg: EnemyConfig = {
+      ...TRAITOR_BOSS_CONFIG,
+      defendReactionFrames: 2,
+      enemyParryWindow: 2,
+      defendDurationFrames: 5,
+      defendCooldownFrames: 10,
+    };
+    const { enemy, player, clock } = makeEnemy(cfg);
+    player.pos = { x: 50, y: 0 };
+    player.action = {
+      state: 'Attacking', action: 'HeavySlash', phase: 'startup', framesInPhase: 1,
+      phaseFrameCount: 14, facing: { x: -1, y: 0 }, invincible: false,
+    };
+    tick(enemy, player, clock, 2);
+    expect(enemy.getState()).toBe('Defend');
+    expect(enemy.is_parrying()).toBe(true);
+    tick(enemy, player, clock, 2);
+    expect(enemy.is_parrying()).toBe(false);
+    expect(enemy.is_blocking()).toBe(true);
   });
 
   test('test_AC11_search_timeout_to_idle', () => {

@@ -15,6 +15,27 @@ export const HUD_CONFIG = {
   strokeMaxLengthPx: 220,
   /** 无障碍:移除运动(脉冲→静态峰值保持,信息不删)。 */
   reduceMotion: false,
+  battle: {
+    weaponLabelX: 56,
+    weaponLabelY: 626,
+    enemyIntentY: 62,
+    enemyIntentWidth: 280,
+    enemyIntentStrokePx: 7,
+    enemyIndicatorPaddingPx: 62,
+    enemyIndicatorSizePx: 15,
+    encounterBannerFrames: 84,
+    pauseButton: { x: 32, y: 32, radius: 20 },
+    pausePanel: { width: 620, height: 410 },
+    colors: {
+      ink: 0x1b1712,
+      soot: 0x302820,
+      faded: 0x6e655a,
+      paper: 0xe7dfcc,
+      cinnabar: 0xa6231a,
+      jade: 0x8ca5a5,
+      gold: 0xb58b3d,
+    },
+  },
 } as const;
 
 /** F2 脉冲频率硬上限(WCAG 2.3.1 通用闪烁阈 3Hz 之半)。 */

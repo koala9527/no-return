@@ -25,7 +25,7 @@ export interface TouchLayout {
 /**
  * 手机横屏 H5 触控布局 —— data-driven(禁硬编码于逻辑,见 gameplay-code 规则)。
  *
- * 左半屏 = 浮动摇杆走位区;右下 = 技能按钮簇(Attack/Dodge/Block/HeavySlash)。
+ * 左半屏 = 浮动摇杆走位区;右下 = 技能按钮簇(Attack/Dodge/Block/HeavySlash/Pickup)。
  * 坐标为 1280×720 设计空间;Phaser Scale.FIT 等比缩放到实际屏幕,拇指相对位置不变。
  * 数值为 UI 布局(非 gameplay 平衡值);按钮 id 对应 input-system 逻辑动作。
  */
@@ -44,5 +44,7 @@ export const TOUCH_CONFIG: TouchLayout = {
     { id: 'Dodge', x: 968, y: 636, radius: 58 },
     { id: 'Block', x: 1176, y: 468, radius: 62 },
     { id: 'HeavySlash', x: 1004, y: 470, radius: 56 },
+    { id: 'Pickup', x: 870, y: 526, radius: 48 },
+    { id: 'DashSlash', x: 840, y: 640, radius: 44 },
   ],
 };

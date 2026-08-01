@@ -2,15 +2,13 @@ import Phaser from 'phaser';
 import { GAME_CONFIG } from '@/config/game-config';
 import { commonAssets } from '@/data/common';
 import mapHuanlanShrineInkData from '@/data/map_huanlan_shrine_ink.json';
+import { DEFAULT_LEVEL_ID, getLevelConfig } from '@/config/level-config';
+import type { LevelConfig } from '@/gameplay/level/types';
+import { SHRINE_PROP_ASSETS } from '@/config/environment-config';
 
-/** 故事序幕文字（占位）—— 最终文案定稿后替换此数组。 */
-const STORY_LINES = [
-  '乱世离乱，江湖路远。',
-  '侠者游走于生死之间。',
-  '刀出无归，人去无还。',
-  '此门入，无退路。',
-  '——踏入者，自知。',
-] as const;
+interface PreloadSceneData {
+  levelId?: string;
+}
 
 const WEAPON_IDS = ['long_saber', 'short_knife', 'dual_blades', 'spear', 'heavy_saber'] as const;
 
@@ -29,18 +27,32 @@ export class PreloadScene extends Phaser.Scene {
   private textDone = false;
   private lineIndex = 0;
   private progressBar!: Phaser.GameObjects.Graphics;
+  private level: LevelConfig = getLevelConfig(DEFAULT_LEVEL_ID);
+  private transitionScheduled = false;
 
   constructor() {
     super({ key: 'PreloadScene' });
+  }
+
+  init(data: PreloadSceneData): void {
+    this.level = getLevelConfig(data?.levelId);
+    this.loadDone = false;
+    this.textDone = false;
+    this.lineIndex = 0;
+    this.transitionScheduled = false;
   }
 
   preload(): void {
     const { width, height } = GAME_CONFIG;
     const byName = new Map(commonAssets.map((a) => [a.name, a.url]));
 
-    // 角色立绘
-    this.load.image('char_wugui_armed', byName.get('char_wugui_armed')!);
-    this.load.image('char_grunt_armed', byName.get('char_grunt_armed')!);
+    // 已通过严格 QC 的 4×4 方向动作表；替代单张 armed 立绘纸偶。
+    if (!this.textures.exists('fighter_directional')) {
+      this.load.spritesheet('fighter_directional', '/art/actors/player/sheet-transparent.png', {
+        frameWidth: 128,
+        frameHeight: 128,
+      });
+    }
 
     // 场景底图
     this.load.image('map_huanlan_shrine_ink', mapHuanlanShrineInkData.url);
@@ -49,6 +61,15 @@ export class PreloadScene extends Phaser.Scene {
     for (const id of WEAPON_IDS) {
       const url = byName.get(`prop_${id}`);
       if (url) this.load.image(`wpn_${id}`, url);
+    }
+
+    for (const [id, url] of Object.entries(SHRINE_PROP_ASSETS)) {
+      if (!this.textures.exists(`env_${id}`)) this.load.image(`env_${id}`, url);
+    }
+
+    const battleMusic = byName.get('music_battle_ink');
+    if (battleMusic && !this.cache.audio.exists('music_battle_ink')) {
+      this.load.audio('music_battle_ink', battleMusic);
     }
 
     // 进度条底轨
@@ -76,6 +97,8 @@ export class PreloadScene extends Phaser.Scene {
 
   create(): void {
     const { width, height } = GAME_CONFIG;
+    // Phaser 只会在本轮预加载结束后调用 create；缓存命中导致零新增文件时同样视为完成。
+    this.loadDone = true;
 
     // 焦墨底色
     this.add.rectangle(0, 0, width, height, 0x1b1712).setOrigin(0).setDepth(0);
@@ -101,29 +124,37 @@ export class PreloadScene extends Phaser.Scene {
         .setDepth(30);
       this.input.once(Phaser.Input.Events.POINTER_DOWN, () => {
         skipHint.destroy();
-        this.scene.start('BattleScene');
+        this.textDone = true;
+        this.lineIndex = Number.MAX_SAFE_INTEGER;
+        this.tryTransition();
       });
     }
 
     // 等第一帧渲染后开始文字序列（留200ms让进度条先出现）
     this.time.delayedCall(200, () => this.revealNextLine());
+    this.tryTransition();
   }
 
   /** 逐行淡入故事文字；全部展示后标记 textDone 并尝试过渡。 */
   private revealNextLine(): void {
-    if (this.lineIndex >= STORY_LINES.length) {
+    const storyLines = [
+      `${this.level.chapterLabel} · ${this.level.title}`,
+      ...this.level.intro,
+      '刀出无归，人去无还。',
+    ];
+    if (this.lineIndex >= storyLines.length) {
       this.textDone = true;
       this.tryTransition();
       return;
     }
 
     const { width, height } = GAME_CONFIG;
-    const totalH = STORY_LINES.length * 48;
+    const totalH = storyLines.length * 48;
     const startY = (height - totalH) / 2 - 24;
     const y = startY + this.lineIndex * 48;
 
     const txt = this.add
-      .text(width / 2, y, STORY_LINES[this.lineIndex], {
+      .text(width / 2, y, storyLines[this.lineIndex], {
         fontFamily: '"STKaiti", "KaiTi", "SimSun", serif',
         fontSize: '26px',
         color: '#E7DFCC',
@@ -149,12 +180,13 @@ export class PreloadScene extends Phaser.Scene {
 
   /** 加载 AND 文字均完成后，延迟淡出进入 BattleScene。 */
   private tryTransition(): void {
-    if (!this.loadDone || !this.textDone) return;
+    if (!this.loadDone || !this.textDone || this.transitionScheduled) return;
+    this.transitionScheduled = true;
 
     this.time.delayedCall(900, () => {
       this.cameras.main.fadeOut(700, 27, 23, 18);
       this.cameras.main.once('camerafadeoutcomplete', () => {
-        this.scene.start('BattleScene');
+        this.scene.start('BattleScene', { levelId: this.level.id });
       });
     });
   }

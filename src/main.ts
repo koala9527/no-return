@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { GAME_CONFIG } from '@/config/game-config';
 import { TitleScene } from '@/scenes/title-scene';
+import { ChapterSelectScene } from '@/scenes/chapter-select-scene';
 import { PreloadScene } from '@/scenes/preload-scene';
 import { BattleScene } from '@/scenes/battle-scene';
 
@@ -8,7 +9,7 @@ import { BattleScene } from '@/scenes/battle-scene';
  * 《无归》引擎入口 —— 构造 Phaser.Game 实例。
  *
  * 目标平台:**手机横屏 H5**(触控优先:虚拟摇杆 + 技能按钮),兼容桌面浏览器。
- * 引导直入 BattleScene(可玩触控 stub);战斗/武器/敌AI 等 gameplay 待 Core 层。
+ * 标题与选章进入数据驱动战斗；触控与键鼠共享同一输入、动作和帧钟契约。
  *
  * - `Scale.FIT` 等比缩放 1280×720 设计空间到实际横屏,触控相对位置不变。
  * - `input.activePointers: 3` —— 多点触控(摇杆 + 两枚技能键可同时按)。
@@ -32,8 +33,8 @@ const config: Phaser.Types.Core.GameConfig = {
     antialias: true,
     pixelArt: false,
   },
-  // 场景顺序:TitleScene(标题)→ PreloadScene(加载+故事序幕)→ BattleScene(游戏)
-  scene: [TitleScene, PreloadScene, BattleScene],
+  // 场景顺序:标题/选章 → 加载+章节序幕 → 关卡战斗
+  scene: [TitleScene, ChapterSelectScene, PreloadScene, BattleScene],
 };
 
 new Phaser.Game(config);

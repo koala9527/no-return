@@ -46,11 +46,15 @@ class FakeInput implements PlayerInputSource {
 class FakeWeapon implements WeaponStateProvider {
   empty = false;
   block = true;
+  attackFrames = { startup: 4, active: 3, recovery: 12 };
   canBlock(): boolean {
     return this.block;
   }
   isEmptyHanded(): boolean {
     return this.empty;
+  }
+  getAttackFrames(): { startup: number; active: number; recovery: number } {
+    return this.attackFrames;
   }
 }
 
@@ -136,6 +140,19 @@ describe('player — 动作时序 (三段帧)', () => {
     input.move = { x: -1, y: 0 }; // 试图反向
     step(pc, 1);
     expect(pc.getFacing()).toEqual({ x: 1, y: 0 }); // 锁定不变
+  });
+
+  test('normal attack timing comes from the equipped weapon', () => {
+    const { pc, input, weapon } = make();
+    weapon.attackFrames = { startup: 2, active: 1, recovery: 3 };
+    input.buffer('Attack');
+    step(pc, 1);
+    step(pc, 2);
+    expect(pc.getActionStateView().phase).toBe('active');
+    step(pc, 1);
+    expect(pc.getActionStateView().phase).toBe('recovery');
+    step(pc, 3);
+    expect(pc.getState()).toBe('Idle');
   });
 });
 
@@ -271,6 +288,20 @@ describe('player — 挂起 / Disabled', () => {
     pc.setDisabled(false); // 恢复
     step(pc, 1);
     expect(pc.getState()).toBe('Idle'); // 缓冲已清,旧 Attack 不执行
+  });
+
+  test('enemy parry forces the configured stagger and closes hitbox', () => {
+    const { pc, input } = make();
+    input.buffer('Attack');
+    step(pc, 5);
+    expect(pc.isHitboxActive()).toBe(true);
+    pc.onParried();
+    expect(pc.getState()).toBe('Stagger');
+    expect(pc.isHitboxActive()).toBe(false);
+    step(pc, 29);
+    expect(pc.getState()).toBe('Stagger');
+    step(pc, 1);
+    expect(pc.getState()).toBe('Idle');
   });
 });
 

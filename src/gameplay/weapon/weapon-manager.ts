@@ -147,6 +147,15 @@ export class WeaponManager implements WeaponStateProvider {
     return this.currentWeaponId === null;
   }
 
+  getAttackFrames(): { startup: number; active: number; recovery: number } {
+    const weapon = this.getCurrentWeapon();
+    return {
+      startup: weapon.startupFrames,
+      active: weapon.activeFrames,
+      recovery: weapon.recoveryFrames,
+    };
+  }
+
   // ============ 内部 ============
 
   private requireWeapon(weaponId: string): WeaponData {

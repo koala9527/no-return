@@ -5,6 +5,8 @@ import { VirtualJoystick } from './virtual-joystick';
 import { TouchButtonPad } from './touch-button';
 import { InputBuffer, type ActionId } from './input-buffer';
 import { TOUCH_CONFIG, type TouchLayout } from '@/config/touch-config';
+import { KEYBOARD_INPUT_CONFIG, type DeviceKind } from '@/config/input-bindings';
+import { KeyboardInputState } from './keyboard-input';
 
 /** art-bible 色板(见 design/art/art-bible.md)。 */
 const INK = {
@@ -19,6 +21,8 @@ const BUTTON_GLYPH: Record<string, string> = {
   Dodge: '闪',
   Block: '格',
   HeavySlash: '重',
+  Pickup: '拾',
+  DashSlash: '突',
 };
 
 /**
@@ -37,19 +41,25 @@ export class TouchControls {
   private readonly layout: TouchLayout;
   private readonly joystick: VirtualJoystick;
   private readonly pad: TouchButtonPad;
+  private readonly keyboard = new KeyboardInputState();
+  private readonly onDeviceInput: (kind: DeviceKind) => void;
   private readonly gfx: Phaser.GameObjects.Graphics;
   private readonly labels: Phaser.GameObjects.Text[] = [];
+  private visible = true;
+  private touchUiVisible = true;
 
   constructor(
     scene: Phaser.Scene,
     clock: IFrameClock,
     buffer: InputBuffer,
     layout: TouchLayout = TOUCH_CONFIG,
+    onDeviceInput: (kind: DeviceKind) => void = (): void => undefined,
   ) {
     this.scene = scene;
     this.clock = clock;
     this.buffer = buffer;
     this.layout = layout;
+    this.onDeviceInput = onDeviceInput;
     this.joystick = new VirtualJoystick(layout.joystick);
     this.pad = new TouchButtonPad(layout.buttons);
 
@@ -74,10 +84,13 @@ export class TouchControls {
     scene.input.on(Phaser.Input.Events.POINTER_MOVE, this.onPointerMove, this);
     scene.input.on(Phaser.Input.Events.POINTER_UP, this.onPointerUp, this);
     scene.input.on(Phaser.Input.Events.POINTER_UP_OUTSIDE, this.onPointerUp, this);
+    scene.input.keyboard?.on('keydown', this.onKeyDown, this);
+    scene.input.keyboard?.on('keyup', this.onKeyUp, this);
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, this.destroy, this);
   }
 
   private onPointerDown(pointer: Phaser.Input.Pointer): void {
+    this.onDeviceInput('touch');
     const frame = this.clock.masterFrame;
     // 先判技能按钮命中;命中即入该动作缓冲(ADR-003 D13:input 只入队,player-control 消费)。
     const hit = this.pad.press(pointer.id, pointer.x, pointer.y, frame);
@@ -100,36 +113,53 @@ export class TouchControls {
     this.pad.release(pointer.id);
   }
 
+  private onKeyDown(event: KeyboardEvent): void {
+    if (KEYBOARD_INPUT_CONFIG.preventDefault.includes(event.code as never)) event.preventDefault();
+    const action = this.keyboard.press(event.code, this.clock.masterFrame);
+    if (action !== null) this.buffer.buffer(action, this.clock.masterFrame);
+    if (action !== null || this.hasKeyboardMovement()) this.onDeviceInput('keyboard-mouse');
+  }
+
+  private onKeyUp(event: KeyboardEvent): void {
+    if (KEYBOARD_INPUT_CONFIG.preventDefault.includes(event.code as never)) event.preventDefault();
+    this.keyboard.release(event.code);
+  }
+
   // ---- 公开输入接口(input-system.md §134;供 player-control 消费)----
 
   /** 过滤后的移动向量(死区后),各分量 ∈ [-1, 1]。 */
   getMoveVector(): Vec2 {
-    return this.joystick.getVector();
+    const keyboard = this.keyboard.getMoveVector();
+    return keyboard.x !== 0 || keyboard.y !== 0 ? keyboard : this.joystick.getVector();
   }
 
   /** 单轴移动值。 */
   getAxisValue(axis: 'horizontal' | 'vertical'): number {
-    return this.joystick.getAxis(axis);
+    const move = this.getMoveVector();
+    return axis === 'horizontal' ? move.x : move.y;
   }
 
   /** 连续单位朝向(ADR-003 D12:MVP 朝向 = 移动方向)。 */
   getFacing(): Vec2 {
-    return this.joystick.getDirection();
+    return this.getMoveVector();
   }
 
   /** 该动作本帧是否刚按下(边缘)。 */
   isActionJustPressed(action: ActionId): boolean {
-    return this.pad.justPressed(action);
+    return this.pad.justPressed(action) || this.keyboard.isActionJustPressed(action);
   }
 
   /** 该动作是否正被按住。 */
   isActionDown(action: ActionId): boolean {
-    return this.pad.isDown(action);
+    return this.pad.isDown(action) || this.keyboard.isActionDown(action);
   }
 
   /** 该动作按住帧数(供 Block 弹反派生,ADR-003 D15)。 */
   getActionHoldFrames(action: ActionId): number {
-    return this.pad.getHoldFrames(action, this.clock.masterFrame);
+    return Math.max(
+      this.pad.getHoldFrames(action, this.clock.masterFrame),
+      this.keyboard.getActionHoldFrames(action, this.clock.masterFrame),
+    );
   }
 
   /** 消费该动作缓冲槽 —— 唯一消费者语义(player-control 调用)。 */
@@ -141,12 +171,14 @@ export class TouchControls {
   resetInputState(): void {
     this.joystick.reset();
     this.pad.reset();
+    this.keyboard.reset();
     this.buffer.reset();
   }
 
   /** 每帧 poll 之后调用:清边缘标志。 */
   endFrame(): void {
     this.pad.clearEdges();
+    this.keyboard.clearEdges();
   }
 
   /** 显示对象(Graphics + 字形标签)—— 供场景分配到 UI 相机(HUD 层不随世界相机/不震动)。 */
@@ -154,8 +186,26 @@ export class TouchControls {
     return [this.gfx, ...this.labels];
   }
 
+  /** 显示或隐藏整组触控控件；结算弹层期间隐藏但保留实例。 */
+  setVisible(visible: boolean): void {
+    this.visible = visible;
+    this.applyDisplayVisibility();
+    if (!visible) this.resetInputState();
+  }
+
+  /** 键鼠接管时只收起触控图元，键盘监听和动作状态继续工作。 */
+  setTouchUiVisible(visible: boolean): void {
+    this.touchUiVisible = visible;
+    if (!visible) {
+      this.joystick.reset();
+      this.pad.reset();
+    }
+    this.applyDisplayVisibility();
+  }
+
   /** 重绘摇杆 + 按钮(每帧)。 */
   draw(): void {
+    if (!this.visible || !this.touchUiVisible) return;
     const g = this.gfx;
     g.clear();
 
@@ -207,10 +257,23 @@ export class TouchControls {
     this.scene.input.off(Phaser.Input.Events.POINTER_MOVE, this.onPointerMove, this);
     this.scene.input.off(Phaser.Input.Events.POINTER_UP, this.onPointerUp, this);
     this.scene.input.off(Phaser.Input.Events.POINTER_UP_OUTSIDE, this.onPointerUp, this);
+    this.scene.input.keyboard?.off('keydown', this.onKeyDown, this);
+    this.scene.input.keyboard?.off('keyup', this.onKeyUp, this);
     this.gfx.destroy();
     for (const label of this.labels) {
       label.destroy();
     }
     this.labels.length = 0;
+  }
+
+  private hasKeyboardMovement(): boolean {
+    const move = this.keyboard.getMoveVector();
+    return move.x !== 0 || move.y !== 0;
+  }
+
+  private applyDisplayVisibility(): void {
+    const display = this.visible && this.touchUiVisible;
+    this.gfx.setVisible(display);
+    for (const label of this.labels) label.setVisible(display);
   }
 }
