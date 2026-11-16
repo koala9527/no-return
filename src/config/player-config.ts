@@ -79,3 +79,11 @@ export const PLAYER_CONFIG = {
   /** 初始朝向(俯视角,零输入默认;GDD:静止保持最后非零朝向)。 */
   defaultFacing: { x: 0, y: 1 },
 } as const;
+
+/** 无心诀时保持既有玩家行为；所有修正字段都显式给出中性值。 */
+export const COMBAT_MODIFIER_DEFAULTS = {
+  moveMultiplier: 1, dodgeSpeedMultiplier: 1, dodgeCooldownReduction: 0,
+  dodgeIframeBonus: 0, dashMultiplier: 1, reachBonus: 0, arcBonus: 0,
+  attackRecoveryReduction: 0, heavyStartupReduction: 0, heavyRecoveryReduction: 0,
+  parryWindowBonus: 0, blockMoveBonus: 0, wearMultiplier: 1,
+} satisfies import('@/gameplay/player/types').CombatModifiers;

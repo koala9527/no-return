@@ -25,6 +25,7 @@ export class WeaponManager implements WeaponStateProvider {
   private readonly warnRed: number;
   private readonly emit: WeaponEmit;
   private readonly positionProvider: () => Vec2;
+  private readonly wearMultiplier: () => number;
 
   private currentWeaponId: string | null = null;
   private current = 0;
@@ -35,12 +36,15 @@ export class WeaponManager implements WeaponStateProvider {
     warnRed?: number;
     emit?: WeaponEmit;
     positionProvider?: () => Vec2;
+    /** 心诀提供的额外磨损系数，默认 1；仍由 combat 调用 consumeDurability。 */
+    wearMultiplier?: () => number;
   }) {
     this.registry = deps.registry;
     this.warnYellow = deps.warnYellow ?? WARN_YELLOW;
     this.warnRed = deps.warnRed ?? WARN_RED;
     this.emit = deps.emit ?? ((): void => undefined);
     this.positionProvider = deps.positionProvider ?? ((): Vec2 => ({ x: 0, y: 0 }));
+    this.wearMultiplier = deps.wearMultiplier ?? (() => 1);
   }
 
   // ============ 装备 / 拾取 ============
@@ -78,7 +82,7 @@ export class WeaponManager implements WeaponStateProvider {
       return; // 空手,无耐久可扣(combat 已按 canBlock/isEmptyHanded 门控)
     }
     const weapon = this.registry[this.currentWeaponId];
-    this.current = applyWear(this.current, source, weapon.wearMultiplier);
+    this.current = applyWear(this.current, source, weapon.wearMultiplier * this.wearMultiplier());
     const severity = this.armedSeverity(this.current, weapon.durabilityMax);
 
     this.emit('DURABILITY_CHANGED', {

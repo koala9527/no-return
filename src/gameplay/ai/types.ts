@@ -46,6 +46,10 @@ export interface EnemyConfig {
   enemyParryWindow?: number; // 6
   defendDurationFrames?: number;
   defendCooldownFrames?: number;
+  /** 一组攻击依次连段，最后一刀之后才进入组间冷却。 */
+  chainAttacks?: boolean;
+  /** 首领在末刀后摇/弹反硬直以外保持正面守式；侧后方仍能一击杀。 */
+  guardOutsideOpening?: boolean;
 }
 
 /** 敌人对称只读快照(与玩家 ActionStateView 同形,combat/animation 消费)。 */

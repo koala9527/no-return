@@ -1,5 +1,8 @@
 # Session State — Active
 
+> **当前阅读入口（2026-11-13）：[项目现状](../../docs/PROJECT_STATUS.md) / [第一章体验说明](../../docs/CHAPTER_ONE_PLAYTEST.md) / [继续开发指南](../../docs/DEVELOPMENT_GUIDE.md)。**
+> 下文是 2026 年 7 月的历史记录，“Current Task”“100%”“Next Steps”等保留当时语境。当前第一章包含六段、24 场遭遇、九张组合心诀和三处可选彩蛋；第二至六章仍为原型。修改版单测、类型与构建最新记录见项目现状，勿把下方旧计数当成当前状态。
+
 ## Current Task
 剩余未实现部分收尾 2026-07-23 — **⑩ D31 设备字形契约 + 死亡四步 VFX 序列**。✅ 完成,**263/263 单测绿(25 套件)** + 0 类型错误 + 构建 + 无回归。
 - **D31 设备契约**(ADR-006):`src/config/input-bindings.ts`(数据驱动,含 **'touch'** 类型)+ `src/gameplay/input/input-device.ts`(InputDeviceManager:getActiveDevice/getBinding 缺帧回退 / notifyDiscreteInput 切换 / notifyAxis 死区不切 / setDeviceOverride / onGamepadDisconnect / INPUT_DEVICE_CHANGED)。8 单测。HUD 拾取提示接 `getBinding('Pickup').key`(绝不硬编码)。

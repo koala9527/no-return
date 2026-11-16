@@ -180,21 +180,25 @@ export class CombatSystem {
         if (attacker === undefined || target === undefined || !target.isAlive()) {
           return null;
         }
-        return { attacker, target, result: this.resolveHit(attacker, target, p.sourceType) };
+        return { attacker, target, sourceType: p.sourceType, result: this.resolveHit(attacker, target, p.sourceType) };
       })
-      .filter((r): r is { attacker: CombatantView; target: CombatantView; result: HitResult } => r !== null);
+      .filter((r): r is { attacker: CombatantView; target: CombatantView; sourceType: HitSourceType; result: HitResult } => r !== null);
     this.pending.length = 0;
 
     // 裁决:胜利优先(玩家击杀致存活敌人归零 → 抑制同帧 PLAYER_DIED)
-    const enemyVictims = resolved.filter((r) => r.result === 'KILL' && r.target.isEnemy()).length;
+    const enemyVictims = new Set(resolved.filter((r) => r.result === 'KILL' && r.target.isEnemy()).map((r) => r.target.id)).size;
     const livingAfter = this.getLivingEnemyCount() - enemyVictims;
     const victory = enemyVictims > 0 && livingAfter <= 0;
     let lastEnemyId = -1;
 
     // 应用(同时;mutual_kill_window=0 → 严格同帧双死)
-    for (const { attacker, target, result } of resolved) {
+    const killedTargets = new Set<number>();
+    for (const { attacker, target, sourceType, result } of resolved) {
+      if (killedTargets.has(target.id)) continue;
       const direction = this.incomingDirection(attacker, target);
       if (result === 'KILL') {
+        if (!target.isEnemy() && victory) continue;
+        killedTargets.add(target.id);
         const signedAngle = this.signedHitAngle(attacker, target);
         const weaponWeight = this.getWeapon(attacker.id)?.getCurrentWeapon().weight ?? 'medium';
         this.events.emit('ENTITY_KILLED', { attackerId: attacker.id, targetId: target.id, result, signedAngle, weaponWeight });
@@ -202,7 +206,7 @@ export class CombatSystem {
           this.events.emit('ENEMY_KILLED', { enemyId: target.id, signedAngle, weaponWeight });
           lastEnemyId = target.id;
         } else if (!victory) {
-          this.events.emit('PLAYER_DIED', { cause: 'MELEE', killerId: attacker.id, direction });
+          this.events.emit('PLAYER_DIED', { cause: sourceType, killerId: attacker.id, direction });
         }
         this.getWeapon(attacker.id)?.consumeDurability('KILL_HIT'); // 攻击方仅斩杀扣
         this.requestHitStop('KILL', target.id, attacker.id, direction);

@@ -4,6 +4,7 @@ import { TitleScene } from '@/scenes/title-scene';
 import { ChapterSelectScene } from '@/scenes/chapter-select-scene';
 import { PreloadScene } from '@/scenes/preload-scene';
 import { BattleScene } from '@/scenes/battle-scene';
+import { getGameSession } from '@/gameplay/level/game-session';
 
 /**
  * 《无归》引擎入口 —— 构造 Phaser.Game 实例。
@@ -37,4 +38,19 @@ const config: Phaser.Types.Core.GameConfig = {
   scene: [TitleScene, ChapterSelectScene, PreloadScene, BattleScene],
 };
 
-new Phaser.Game(config);
+const game = new Phaser.Game(config);
+
+// 只在开发构建中暴露只读观察器：浏览器验收仍使用真实键盘/触控，不修改战斗状态。
+if (import.meta.env.DEV) {
+  const inspector = Object.freeze({
+    snapshot: (): object => {
+      const scene = game.scene.getScenes(true)[0];
+      return {
+        scene: scene?.sys.settings.key ?? 'Boot',
+        ...(scene instanceof BattleScene || scene instanceof TitleScene ? scene.inspectionSnapshot() : {}),
+        progress: getGameSession(game.registry).progress.getLevelStates().map(({ level, isUnlocked, isCompleted }) => ({ id: level.id, unlocked: isUnlocked, completed: isCompleted })),
+      };
+    },
+  });
+  Object.defineProperty(window, '__NO_RETURN__', { value: inspector, configurable: true });
+}

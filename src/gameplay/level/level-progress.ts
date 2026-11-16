@@ -24,9 +24,12 @@ function initialProgress(): ProgressData {
  */
 export class LevelProgressStore {
   private readonly storage: ProgressStorage | null;
+  private memory = initialProgress();
+  private persistent: boolean;
 
   constructor(storage: ProgressStorage | null = LevelProgressStore.browserStorage()) {
     this.storage = storage;
+    this.persistent = storage !== null;
   }
 
   /** 返回所有章节的锁定与完成状态。 */
@@ -68,33 +71,40 @@ export class LevelProgressStore {
     return unlocked[unlocked.length - 1]?.level.id ?? DEFAULT_LEVEL_ID;
   }
 
+  /** 最近的进度是否能持久保存；失败时场景共用此实例继续会话内进度。 */
+  isPersisted(): boolean { return this.persistent; }
+
   private read(): ProgressData {
-    if (this.storage === null) return initialProgress();
+    if (this.storage === null || !this.persistent) return this.memory;
     try {
       const raw = this.storage.getItem(SAVE_KEY);
-      if (raw === null) return initialProgress();
-      const parsed = JSON.parse(raw) as Partial<ProgressData>;
+      if (raw === null) return this.memory;
+      const value: unknown = JSON.parse(raw);
+      if (value === null || typeof value !== 'object' || Array.isArray(value)) return this.memory;
+      const parsed = value as Partial<ProgressData>;
       const validIds = new Set(LEVEL_CONFIGS.map((level) => level.id));
       const highestUnlocked = Number.isInteger(parsed.highestUnlocked)
         ? Math.min(LEVEL_CONFIGS.length, Math.max(1, parsed.highestUnlocked as number))
         : 1;
-      return {
+      this.memory = {
         version: 1,
         highestUnlocked,
         completedLevelIds: Array.isArray(parsed.completedLevelIds)
           ? parsed.completedLevelIds.filter((id): id is string => typeof id === 'string' && validIds.has(id))
           : [],
       };
+      return this.memory;
     } catch {
-      return initialProgress();
+      return this.memory;
     }
   }
 
   private write(progress: ProgressData): void {
+    this.memory = progress;
     try {
       this.storage?.setItem(SAVE_KEY, JSON.stringify(progress));
     } catch {
-      // 隐私模式或存储配额不足时保持本次游戏可玩。
+      this.persistent = false;
     }
   }
 

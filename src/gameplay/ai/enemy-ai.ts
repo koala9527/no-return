@@ -59,6 +59,7 @@ export class EnemyAI {
   private nextAttackIndex = 0;
   private readonly los: (from: Vec2, to: Vec2) => boolean;
   private readonly hasAttackToken: () => boolean;
+  private readonly move: (from: Vec2, delta: Vec2) => Vec2;
   private readonly attackRadius: number;
   private readonly turnRatePerFrame: number;
 
@@ -97,12 +98,14 @@ export class EnemyAI {
     initialPosition: Vec2;
     initialFacing?: Vec2;
     hasAttackToken?: () => boolean;
+    move?: (from: Vec2, delta: Vec2) => Vec2;
   }) {
     this.id = deps.entityId;
     this.clock = deps.clock;
     this.cfg = deps.config;
     this.los = deps.los;
     this.hasAttackToken = deps.hasAttackToken ?? ((): boolean => true);
+    this.move = deps.move ?? ((_from, delta) => delta);
     this.position = { ...deps.initialPosition };
     this.facing = deps.initialFacing ? normalize(deps.initialFacing) : { x: 0, y: 1 };
     this.attackRadius = deps.config.weaponAttackRange + deps.config.attackBuffer;
@@ -153,7 +156,7 @@ export class EnemyAI {
 
     // 攻击中:推进相位(committed,除 Dead/parry 已在上处理)
     if (this.state === 'Attack' && this.attackPhase !== 'none') {
-      this.advanceAttack();
+      this.advanceAttack(player);
       return;
     }
 
@@ -288,7 +291,7 @@ export class EnemyAI {
     this.aimLocked = true;
   }
 
-  private advanceAttack(): void {
+  private advanceAttack(player: PlayerView): void {
     const framesInPhase = this.clock.localFrame(this.id) - this.phaseStartLocalFrame;
     const atk = this.currentAttack;
     if (atk === null) {
@@ -301,6 +304,10 @@ export class EnemyAI {
       this.attackPhase = 'recovery';
       this.phaseStartLocalFrame = this.clock.localFrame(this.id);
     } else if (this.attackPhase === 'recovery' && framesInPhase >= atk.recoveryFrames) {
+      if (this.cfg.chainAttacks && this.nextAttackIndex !== 0) {
+        this.startAttack(player);
+        return;
+      }
       this.attackPhase = 'none';
       this.currentAttack = null;
       this.aimLocked = false;
@@ -313,7 +320,8 @@ export class EnemyAI {
   private moveToward(target: Vec2): void {
     const dir = normalize({ x: target.x - this.position.x, y: target.y - this.position.y });
     const step = this.cfg.moveSpeed / FPS;
-    this.position = { x: this.position.x + dir.x * step, y: this.position.y + dir.y * step };
+    const delta = this.move(this.position, { x: dir.x * step, y: dir.y * step });
+    this.position = { x: this.position.x + delta.x, y: this.position.y + delta.y };
   }
 
   private dirToPlayer(player: PlayerView): Vec2 {
@@ -337,6 +345,7 @@ export class EnemyAI {
     this.attackPhase = 'none';
     this.currentAttack = null;
     this.aimLocked = false;
+    if (this.cfg.chainAttacks) this.nextAttackIndex = 0;
   }
 
   /** 武器断裂 → 空手不能攻击。 */
@@ -414,6 +423,10 @@ export class EnemyAI {
   }
 
   is_blocking(): boolean {
+    if (this.dead || this.emptyHanded || this.state === 'Stagger') return false;
+    if (this.cfg.guardOutsideOpening && this.cfg.canDefend) {
+      return !(this.state === 'Attack' && this.attackPhase === 'recovery' && this.nextAttackIndex === 0);
+    }
     return this.state === 'Defend' && this.cfg.canDefend;
   }
 

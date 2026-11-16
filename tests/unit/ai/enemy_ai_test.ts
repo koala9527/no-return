@@ -6,8 +6,22 @@ import { FrameClock } from '@/core/frame-clock';
 import type { Vec2 } from '@/gameplay/collision/types';
 import type { EnemyConfig, PlayerView } from '@/gameplay/ai/types';
 import type { ActionStateView } from '@/gameplay/player/types';
+import { makeMoveResolver } from '@/gameplay/collision/move-resolver';
 
 const clear = (): boolean => true;
+
+test('enemy movement uses the same solid collision resolver as the player', () => {
+  const clock = new FrameClock();
+  const enemy = new EnemyAI({
+    entityId: 2, clock, config: BASIC_ENEMY_CONFIG, los: clear,
+    initialPosition: { x: 0, y: 0 }, initialFacing: { x: 1, y: 0 },
+    move: makeMoveResolver({ x: 20, y: 20 }, [{ x: 45, y: -100, width: 30, height: 200 }]),
+  });
+  const player: PlayerView = { getPosition: () => ({ x: 200, y: 0 }), getFacing: () => ({ x: -1, y: 0 }) };
+  for (let i = 0; i < 120; i++) { clock.step(); enemy.update(player); }
+  expect(enemy.getPosition().x).toBeGreaterThan(0);
+  expect(enemy.getPosition().x).toBeLessThanOrEqual(25);
+});
 
 class FakePlayer implements PlayerView {
   pos: Vec2 = { x: 0, y: 0 };
@@ -89,6 +103,46 @@ function tick(enemy: EnemyAI, player: PlayerView, clock: FrameClock, n = 1): voi
     enemy.update(player);
   }
 }
+
+describe('ai — 首领两刀连段', () => {
+  const duel: EnemyConfig = {
+    ...BASIC_ENEMY_CONFIG, canDefend: true, chainAttacks: true, guardOutsideOpening: true,
+    attacks: [
+      { id: 'first', telegraphFrames: 8, activeFrames: 2, recoveryFrames: 2 },
+      { id: 'last', telegraphFrames: 8, activeFrames: 2, recoveryFrames: 40 },
+    ],
+  };
+
+  test('first recovery chains immediately, last recovery exposes a real opening', () => {
+    const { enemy, player, clock } = makeEnemy(duel);
+    player.pos = { x: 50, y: 0 };
+    tick(enemy, player, clock);
+    expect(enemy.getActionStateView().action).toBe('first');
+    expect(enemy.is_blocking()).toBe(true);
+    tick(enemy, player, clock, 12);
+    expect(enemy.getActionStateView().action).toBe('last');
+    expect(enemy.getActionStateView().phase).toBe('startup');
+    tick(enemy, player, clock, 10);
+    expect(enemy.getActionStateView().phase).toBe('recovery');
+    expect(enemy.is_blocking()).toBe(false);
+    tick(enemy, player, clock, 40);
+    expect(enemy.getState()).toBe('Alert');
+    expect(enemy.is_blocking()).toBe(true);
+  });
+
+  test('parry breaks the whole chain and death remains terminal', () => {
+    const { enemy, player, clock } = makeEnemy(duel);
+    player.pos = { x: 50, y: 0 };
+    tick(enemy, player, clock, 13);
+    enemy.onParried();
+    expect(enemy.is_blocking()).toBe(false);
+    tick(enemy, player, clock, 31);
+    expect(enemy.getActionStateView().action).toBe('first');
+    enemy.onKilled(); tick(enemy, player, clock, 100);
+    expect(enemy.getState()).toBe('Dead');
+    expect(enemy.is_blocking()).toBe(false);
+  });
+});
 
 describe('ai — EnemyAI 状态机 (D6)', () => {
   test('test_AC2_dead_overrides_all', () => {

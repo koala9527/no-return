@@ -1,33 +1,13 @@
 import type { LevelConfig } from '@/gameplay/level/types';
+import { BLOOD_NIGHT } from './chapter-one-config';
 
 /**
  * 六章关卡注册表。
  *
- * 当前 Vertical Slice 复用同一张幻澜祠大地图，通过出生点、遭遇数量和补给分布形成独立关卡；
- * 后续替换章节地图时，战斗流程与进度契约无需改变。
+ * 第一章有独立样板布局；后续五章暂保留共用幻澜祠大地图的原型。
  */
 export const LEVEL_CONFIGS: readonly LevelConfig[] = [
-  {
-    id: 'blood-night',
-    chapter: 1,
-    chapterLabel: '第一章',
-    title: '血夜',
-    tagline: '故山门前，血迹未干',
-    intro: ['山门焚尽，唯余刀痕。', '循着血迹，找出活口。'],
-    objective: '肃清山门',
-    playerStart: { x: 400, y: 700 },
-    startingWeaponId: 'long_saber',
-    enemyEncounters: [
-      { position: { x: 700, y: 460 }, kind: 'grunt' },
-      { position: { x: 960, y: 780 }, kind: 'grunt' },
-      { position: { x: 1440, y: 560 }, kind: 'elite', label: '守门人' },
-    ],
-    weaponPickups: [
-      { weaponId: 'short_knife', position: { x: 700, y: 700 } },
-      { weaponId: 'spear', position: { x: 1550, y: 640 } },
-    ],
-    atmosphere: { groundTint: 0xb9aea0, mistColor: 0x676f69, mistAlpha: 0.1, accentColor: 0xa6231a, moteColor: 0xd4c5aa, moteCount: 18 },
-  },
+  BLOOD_NIGHT,
   {
     id: 'lone-city',
     chapter: 2,

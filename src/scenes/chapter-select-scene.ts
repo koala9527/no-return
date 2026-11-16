@@ -3,6 +3,7 @@ import { GAME_CONFIG } from '@/config/game-config';
 import { LEVEL_CONFIGS } from '@/config/level-config';
 import { getCommonAssetUrl } from '@/data/common';
 import { LevelProgressStore } from '@/gameplay/level/level-progress';
+import { getGameSession } from '@/gameplay/level/game-session';
 import type { LevelSelectState } from '@/gameplay/level/types';
 
 interface ChapterSelectData {
@@ -19,7 +20,7 @@ const COLORS = {
 
 /** 六章卷轴式选关场景。 */
 export class ChapterSelectScene extends Phaser.Scene {
-  private readonly progress = new LevelProgressStore();
+  private progress!: LevelProgressStore;
   private selectedIndex = 0;
   private preferredLevelId: string | undefined;
   private cards: Phaser.GameObjects.Container[] = [];
@@ -43,6 +44,7 @@ export class ChapterSelectScene extends Phaser.Scene {
   }
 
   create(): void {
+    this.progress = getGameSession(this.registry).progress;
     const { width, height } = GAME_CONFIG;
     const states = this.progress.getLevelStates();
     this.transitioning = false;
@@ -159,7 +161,8 @@ export class ChapterSelectScene extends Phaser.Scene {
 
     const state = states[this.selectedIndex];
     this.detailTitle.setText(`${state.level.chapterLabel} · ${state.level.title}`);
-    this.detailCopy.setText(state.isUnlocked ? `${state.level.tagline}　｜　${state.level.objective}` : '此卷尚未解封');
+    const stage = state.level.chapter === 1 ? '可体验样板' : '开发中原型';
+    this.detailCopy.setText(state.isUnlocked ? `${stage}　｜　${state.level.tagline}　｜　${state.level.objective}` : `此卷尚未解封 · ${stage}`);
   }
 
   private tryStart(state: LevelSelectState): void {

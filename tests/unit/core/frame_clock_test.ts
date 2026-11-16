@@ -1,5 +1,37 @@
 import { FrameClock, FIXED_DT_MS, MAX_ACCUM_MS } from '@/core/frame-clock';
 
+describe('FrameClock — 场景固定步回归', () => {
+  test('each catch-up step sees its own frame and immediate freeze effects', () => {
+    const clock = new FrameClock();
+    clock.localFrame(2);
+    const observed: number[][] = [];
+    clock.advance(70, () => {
+      observed.push([clock.masterFrame, clock.localFrame(2)]);
+      if (clock.masterFrame === 1) {
+        clock.pushFreeze({ scope: 'WORLD_VISUAL', entityIds: [2], priority: 50, expiresAtMasterFrame: 4 });
+      }
+    });
+    expect(observed).toEqual([[1, 1], [2, 1], [3, 1], [4, 2]]);
+  });
+
+  test('a render with no logic step does not consume input callback', () => {
+    const clock = new FrameClock();
+    const inputTick = jest.fn();
+    clock.advance(4, inputTick);
+    expect(inputTick).not.toHaveBeenCalled();
+    clock.advance(14, inputTick);
+    expect(inputTick).toHaveBeenCalledTimes(1);
+  });
+
+  test('nonfinite delta does not poison future timing', () => {
+    const clock = new FrameClock();
+    expect(clock.advance(Number.NaN)).toBe(0);
+    expect(clock.advance(Number.POSITIVE_INFINITY)).toBe(0);
+    expect(clock.advance(17)).toBe(1);
+    expect(clock.renderAlpha).toBeGreaterThanOrEqual(0);
+  });
+});
+
 /**
  * ADR-001 D1/D2 —— FrameClock。
  * 固定步推进、逐实体冻结作用域(多敌公平)、到期释放、累积器螺旋钳。

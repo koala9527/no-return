@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "typecheck": "tsc --noEmit",
+    "test:chapter-one": "node tools/verify-chapter-one.mjs"
   },
   "devDependencies": {
     "@types/jest": "^29.5.14",

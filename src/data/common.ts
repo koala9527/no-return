@@ -7,14 +7,23 @@ export interface CommonAssetEntry {
   description?: string;
 }
 
-/** 所有通用 CDN 素材（角色立绘、武器、HUD 小组件、背景音乐等）。 */
-export const commonAssets: CommonAssetEntry[] = rawCommon as CommonAssetEntry[];
+/** 实际运行资源随构建分发；原生成清单保留作来源记录，不参与联网加载。 */
+const local: Record<string, string> = {
+  hud_start_screen: '/art/runtime/title.png',
+  hud_chapter_select: '/art/runtime/chapters.png',
+  music_battle_ink: '/art/runtime/battle.mp3',
+  ...Object.fromEntries(['long_saber', 'short_knife', 'dual_blades', 'spear', 'heavy_saber']
+    .map((id) => [`prop_${id}`, `/art/weapon-${id}.png`])),
+};
+
+/** 通用素材目录；运行中的标题、选章、音乐和武器全部使用本地副本。 */
+export const commonAssets: CommonAssetEntry[] = (rawCommon as CommonAssetEntry[])
+  .map((asset) => ({ ...asset, url: local[asset.name] ?? asset.url }));
 
 const _byName = new Map<string, string>(commonAssets.map((a) => [a.name, a.url]));
 
 /**
- * 按名称查找 CDN URL。
- * @example getCommonAssetUrl('char_wugui_armed') → 'https://assets.capybara.build/...'
+ * 按名称查找素材地址，优先使用本地运行资源。
  */
 export function getCommonAssetUrl(name: string): string | undefined {
   return _byName.get(name);

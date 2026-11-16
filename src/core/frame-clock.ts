@@ -174,10 +174,11 @@ export class FrameClock implements IFrameClock {
    * 每满一个 {@link FIXED_DT_MS} 触发一次 `step()`;剩余占比写入 {@link renderAlpha}。
    *
    * @param deltaMs 距上帧的墙钟增量(ms);负值(时钟回拨)钳为 0。
+   * @param onStep 在每次时钟 step 后立即运行逻辑，避免慢帧中所有逻辑读到同一个帧号。
    * @returns 本次执行的逻辑步数(0..15)。
    */
-  advance(deltaMs: number): number {
-    const clamped = Math.min(Math.max(deltaMs, 0), MAX_ACCUM_MS);
+  advance(deltaMs: number, onStep?: () => void): number {
+    const clamped = Number.isFinite(deltaMs) ? Math.min(Math.max(deltaMs, 0), MAX_ACCUM_MS) : 0;
     this.accumulatorMs = Math.min(this.accumulatorMs + clamped, MAX_ACCUM_MS);
 
     let steps = 0;
@@ -185,6 +186,7 @@ export class FrameClock implements IFrameClock {
       this.step();
       this.accumulatorMs -= FIXED_DT_MS;
       steps += 1;
+      onStep?.();
     }
     this._renderAlpha = this.accumulatorMs / FIXED_DT_MS;
     return steps;

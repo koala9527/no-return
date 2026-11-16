@@ -89,6 +89,40 @@ function place(target: FakeCombatant, facing: Vec2, attacker: FakeCombatant, att
   attacker.pos = attackerPos;
 }
 
+describe('combat — 机关与同帧唯一结果', () => {
+  test('hazard death reports its actual cause', () => {
+    const h = harness({ livingEnemies: 2 });
+    h.combatants.set(1, new FakeCombatant(1, false));
+    h.combatants.set(100, new FakeCombatant(100, false));
+    h.combat.enqueueHit(100, 1, 'HAZARD');
+    h.combat.resolveFrame();
+    expect(h.captured.find((event) => event.name === 'PLAYER_DIED')?.payload)
+      .toEqual(expect.objectContaining({ cause: 'HAZARD', killerId: 100 }));
+  });
+
+  test('overlapping hazard and sword cannot count the same enemy twice or win early', () => {
+    const h = harness({ livingEnemies: 2 });
+    h.combatants.set(1, new FakeCombatant(1, false));
+    h.combatants.set(2, new FakeCombatant(2, true));
+    h.combatants.set(100, new FakeCombatant(100, false));
+    h.combat.enqueueHit(1, 2);
+    h.combat.enqueueHit(100, 2, 'HAZARD');
+    h.combat.resolveFrame();
+    expect(h.captured.filter((event) => event.name === 'ENEMY_KILLED')).toHaveLength(1);
+    expect(h.captured.filter((event) => event.name === 'VICTORY')).toHaveLength(0);
+  });
+
+  test('two hazards cannot emit player death twice in one frame', () => {
+    const h = harness();
+    h.combatants.set(1, new FakeCombatant(1, false));
+    h.combatants.set(100, new FakeCombatant(100, false));
+    h.combat.enqueueHit(100, 1, 'HAZARD');
+    h.combat.enqueueHit(100, 1, 'HAZARD');
+    h.combat.resolveFrame();
+    expect(h.captured.filter((event) => event.name === 'PLAYER_DIED')).toHaveLength(1);
+  });
+});
+
 describe('combat — resolveHit 纯裁决 (Formula 2)', () => {
   const H = () => harness();
 

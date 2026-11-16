@@ -1,7 +1,9 @@
 import Phaser from 'phaser';
 import { GAME_CONFIG } from '@/config/game-config';
 import { getCommonAssetUrl } from '@/data/common';
-import { LevelProgressStore } from '@/gameplay/level/level-progress';
+import { getGameSession } from '@/gameplay/level/game-session';
+import { DEFAULT_LEVEL_ID } from '@/config/level-config';
+import { ChapterMenus } from './components/chapter-menus';
 
 /**
  * TitleScene —— 水墨风主标题画面。
@@ -11,6 +13,7 @@ import { LevelProgressStore } from '@/gameplay/level/level-progress';
  * 菜单以 Phaser.Text 实现，不依赖 HTML overlay，保持纯 Phaser 架构。
  */
 export class TitleScene extends Phaser.Scene {
+  private menus?: ChapterMenus;
   constructor() {
     super({ key: 'TitleScene' });
   }
@@ -25,6 +28,7 @@ export class TitleScene extends Phaser.Scene {
   create(): void {
     const { width, height } = GAME_CONFIG;
     const cx = width / 2;
+    this.menus = new ChapterMenus(this);
 
     // 背景图 — cover 模式填满画布；素材不可用时仍保留焦墨底。
     if (this.textures.exists('title_bg')) {
@@ -68,10 +72,11 @@ export class TitleScene extends Phaser.Scene {
       .lineStyle(1, 0xa6231a, 0.45)
       .lineBetween(cx - 180, height / 2 + 8, cx + 180, height / 2 + 8);
 
-    const progress = new LevelProgressStore();
+    const { progress } = getGameSession(this.registry);
     const completedCount = progress.getLevelStates().filter((state) => state.isCompleted).length;
     let transitioning = false;
-    const menuItems: { label: string; active: boolean; action?: () => void }[] = [
+    const showCatalog = (): void => this.menus?.showCatalog(() => this.menus?.hide());
+    const menuItems: { label: string; active: boolean; modal?: boolean; action?: () => void }[] = [
       {
         label: completedCount > 0 ? '继续游戏' : '开始游戏',
         active: true,
@@ -83,8 +88,13 @@ export class TitleScene extends Phaser.Scene {
         action: () => this.scene.start('ChapterSelectScene', { selectedLevelId: progress.getContinueLevelId() }),
       },
     ];
+    if (completedCount > 0) menuItems.push({
+      label: '重玩第一章 · 五分钟', active: true,
+      action: () => this.scene.start('PreloadScene', { levelId: DEFAULT_LEVEL_ID }),
+    });
+    menuItems.push({ label: '心诀图鉴 · C', active: true, modal: true, action: showCatalog });
 
-    menuItems.forEach(({ label, active, action }, i) => {
+    menuItems.forEach(({ label, active, action, modal }, i) => {
       const y = height / 2 + 58 + i * 54;
       const color = active ? '#E7DFCC' : '#6E655A';
 
@@ -110,6 +120,7 @@ export class TitleScene extends Phaser.Scene {
       });
       txt.on('pointerdown', () => {
         if (transitioning || action === undefined) return;
+        if (modal) { action(); return; }
         transitioning = true;
         txt.setColor('#6e655a');
         this.cameras.main.fadeOut(400, 27, 23, 18);
@@ -120,7 +131,7 @@ export class TitleScene extends Phaser.Scene {
     });
 
     this.add
-      .text(cx, height - 30, `江湖卷宗　${completedCount}/6`, {
+      .text(cx, height - 30, `首章约 5 分钟 · 六段山道 · 组合心诀 · 三处彩蛋　｜　卷宗 ${completedCount}/6`, {
         fontFamily: '"STKaiti", "KaiTi", "SimSun", serif',
         fontSize: '14px',
         color: '#6E655A',
@@ -139,5 +150,16 @@ export class TitleScene extends Phaser.Scene {
 
     // 入场淡入
     this.cameras.main.fadeIn(700, 27, 23, 18);
+    const keyboard = (event: KeyboardEvent): void => {
+      if (event.repeat || transitioning) return;
+      if (this.menus?.container.visible) { this.menus.handleKey(event); return; }
+      if (event.code === 'KeyC') showCatalog();
+      else if (event.code === 'Enter') { transitioning = true; menuItems[0].action?.(); }
+    };
+    this.input.keyboard?.on('keydown', keyboard);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.input.keyboard?.off('keydown', keyboard));
   }
+
+  /** 开发构建只读观察图鉴状态。 */
+  inspectionSnapshot(): object { return { menus: this.menus?.snapshot() ?? null }; }
 }

@@ -14,6 +14,11 @@ export type InkForm = 'solid' | 'drybrush' | 'cracked' | 'empty';
 /** HUD 分级态。 */
 export type HudState = 'Healthy' | 'Worn' | 'Critical' | 'EmptyHanded';
 
+/** 心诀可产生小数磨损；HUD 最多显示一位小数，不改变战斗持有的精确耐久。 */
+export function formatDurability(current: number, max: number): string {
+  return `${Number(current.toFixed(1))}/${max}`;
+}
+
 /**
  * F1 — 填充笔长:`fill = area_floor + (1 − area_floor) × (percent/100)`(带下限线性)。
  * 深危急仍可见(下限);percent 钳 [0,100]。

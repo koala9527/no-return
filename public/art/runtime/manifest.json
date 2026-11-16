@@ -1,0 +1,37 @@
+[
+  {
+    "id": "hud_start_screen",
+    "local": "/art/runtime/title.png",
+    "source": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/hud_start_screen_image-edit-75cda81a-d083-47a6-bf07-bf8d0b8309f7.png",
+    "sha256": "58f483c5deb7c0da3bf4bfe5e0adf8a4630aec881ceeae1a75a6d733c682c2f8",
+    "bytes": 2782931
+  },
+  {
+    "id": "hud_chapter_select",
+    "local": "/art/runtime/chapters.png",
+    "source": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/hud_chapter_select_image-edit-76e610ba-973a-445f-b607-a376a2959dd5.png",
+    "sha256": "a99ecdc4a0891d774fe85e7a3f7fe2bbed8b41c3db559da0cacd4ef2e865d8b2",
+    "bytes": 2720352
+  },
+  {
+    "id": "music_battle_ink",
+    "local": "/art/runtime/battle.mp3",
+    "source": "https://assets.capybara.build/bgm/b8841ba2-2a56-44f6-9710-a1342da6ba19.mp3",
+    "sha256": "c8311e4ef65dcf37988133b334983b7de892f7a5dddf88b7aeab565958c7deea",
+    "bytes": 5038960
+  },
+  {
+    "id": "map_tianyue_gate",
+    "local": "/art/runtime/map_tianyue_gate.png",
+    "source": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/map_tianyue_gate_obstacle-removal.png",
+    "sha256": "617181b3156884ce90f7a7837f3428f741edbba6f765c6ed006a52026da16402",
+    "bytes": 3291491
+  },
+  {
+    "id": "map_huanlan_shrine_ink",
+    "local": "/art/runtime/map_huanlan_shrine_ink.png",
+    "source": "https://assets.capybara.build/0YXYFrXR4GcxPn9O/map_huanlan_shrine_ink_obstacle-removal.png",
+    "sha256": "32d0044336ed382fa3633aba330727f36a5dad8dd6022468e641adf1a37e4d1b",
+    "bytes": 3272774
+  }
+]

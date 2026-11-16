@@ -1,4 +1,12 @@
-import { fillFraction, pulseMultiplier, DurabilityHud } from '@/gameplay/hud/durability-hud';
+import { fillFraction, pulseMultiplier, DurabilityHud, formatDurability } from '@/gameplay/hud/durability-hud';
+
+test('fractional card wear has a short readable label without changing the combat value', () => {
+  const view = { current: 72.80000000000001, max: 100 };
+  expect(formatDurability(view.current, view.max)).toBe('72.8/100');
+  expect(formatDurability(100, 100)).toBe('100/100');
+  expect(formatDurability(86.4, 150)).toBe('86.4/150');
+  expect(view.current).toBe(72.80000000000001);
+});
 
 describe('hud — F1 填充笔长', () => {
   test('test_fill_with_floor', () => {

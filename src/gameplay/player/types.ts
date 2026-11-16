@@ -26,6 +26,23 @@ export type ActionId = 'Attack' | 'HeavySlash' | 'DashSlash' | 'Block' | 'Dodge'
 /** 动作三段相位。 */
 export type ActionPhase = 'startup' | 'active' | 'recovery';
 
+/** 局内心诀的有限数值修正；不包含血量、免死或伤害倍率。 */
+export interface CombatModifiers {
+  moveMultiplier: number;
+  dodgeSpeedMultiplier: number;
+  dodgeCooldownReduction: number;
+  dodgeIframeBonus: number;
+  dashMultiplier: number;
+  reachBonus: number;
+  arcBonus: number;
+  attackRecoveryReduction: number;
+  heavyStartupReduction: number;
+  heavyRecoveryReduction: number;
+  parryWindowBonus: number;
+  blockMoveBonus: number;
+  wearMultiplier: number;
+}
+
 /**
  * 动作状态只读原子快照(ADR-003 · control-manifest)。
  * player-control 与 enemy-ai 对称实现;单帧一致(不返回撕裂状态)。

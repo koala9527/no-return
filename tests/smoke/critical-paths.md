@@ -1,25 +1,68 @@
-# Smoke Test: Critical Paths
+# 冒烟检查：关键路径
 
-**Purpose**: Run these checks in under 15 minutes before any QA hand-off.
-**Run via**: `/smoke-check` (which reads this file).
-**Update**: Add entries as core systems are implemented.
+**用途：** 每次修改后检查是否破坏基本流程。
+**核对日期：** 2026-11-13。以下复选框是人工玩测清单，不是自动验收通过证明。
+**记录要求：** 提交、日期、浏览器/设备、分辨率、实际结果和证据位置。
 
-## Core Stability (always run)
-1. Game boots to the main menu with no console errors (Phaser boot + first Scene)
-2. A test/combat scene can be entered from the menu
-3. Input responds (keyboard + gamepad) without freezing
+## A. 启动与场景
 
-## Core Mechanic (update per sprint — currently pre-implementation)
-4. [MVP] Player moves 8-directionally; camera follows; facing updates (no lock-on)
-5. [MVP] A landed strike kills an enemy in one hit; an enemy strike kills the player in one hit
-6. [MVP] Weapon durability drops on attack/block/hazard; at 0 the weapon shatters → empty-handed → can pick up a fallen weapon
-7. [MVP] HUD durability stroke reflects severity (healthy/worn/critical) and does NOT move under camera shake
+- [ ] 标题页加载完成，检查控制台异常和失败请求。
+- [ ] “开始游戏”进入正确章节；选章正确处理已解锁/锁定状态。
+- [ ] 本地素材齐备后“启程 / Enter”可跳过序幕；资源失败显示重试，不带缺图进入战斗。
+- [ ] 初次操作卡与决战卡打开时，世界与机关不行动；确认后开始。
+- [ ] 暂停后战斗逻辑停止；继续、重开、返回选章分别正确。
+- [ ] 死亡后显示近战/机关死因；从歇脚点重试保留点前进度，补齐武器，无残留输入。
+- [ ] 从头重开本章清本次死亡/时间，不抹掉其他已保存章节进度。
 
-## Data Integrity (once implemented — Alpha)
-8. Save completes without error
-9. Load restores correct chapter / progress state
+## B. 核心玩法
 
-## Performance
-10. Sustained 60 FPS in a combat scene on target hardware
-11. Draw calls < 100 / frame during combat (HUD peak ~5)
-12. No memory growth over 5 minutes of the core loop (512 MB ceiling)
+- [ ] 键盘/触控八方向移动、朝向、相机跟随与障碍阻挡正确。
+- [ ] J 普攻、K 重斩、Q 突进斩、L 格挡/弹反、Space 闪避、E 拾取均可触发。
+- [ ] 判定遵守窗口和角度；有效杀伤为一击必杀，格挡/弹反反馈正确。
+- [ ] 耐久按规则变化，归零断裂，空手后可拾取掉落武器。
+- [ ] 持武器拾取时留下旧武器与剩余耐久；长枪不支持格挡/弹反。
+- [ ] 同一次攻击的持续重叠不对同一目标重复结算。
+- [ ] 首章六段各 4 战顺序推进；检查点清场后补满武器并只出现一次心诀奖励。
+- [ ] 心诀候选三张各异；Esc 重开候选不变，换签消耗一枚机会但不直接领取心诀。
+- [ ] 行囊最多三张生效；同系二件/三件组合条件与实际战斗加成一致。
+- [ ] 旧钟需探查三次；狸奴和旧信按主线进度解锁，重复探查和死亡重试不重复奖励。
+- [ ] 三处彩蛋全收集追加章终回忆；不收集也能完成章节。
+- [ ] HUD 耐久与严重程度一致；世界震动不带动按钮与 HUD。
+- [ ] 当前敌人击败后下一名按配置出场，精英防御与首领招式正确。
+- [ ] 师兄横断接回锋，第一刀后继续守式；第二刀后显示破绽，可格挡后反击、弹反或绕后取胜。
+- [ ] 竹刺“已收回 / 即将刺出 / 刺出”文字和地面形状对应；激活时玩家/敌人同样受害；暂停不继续周期。
+
+## C. 章节与保存
+
+- [ ] 本章敌人全部击败后通关并解锁下一章；最终章不进入不存在的第七章。
+- [ ] 刷新保留完成/解锁记录，“继续”进入正确章节。
+- [ ] 在独立测试环境检查损坏进度数据，启动回退到第一章。
+- [ ] 重开本章不误清已经完成的其他章节记录。
+- [ ] 通关有结语、用时/死亡数；只解锁紧邻下一章，下一章明确标为原型。
+- [ ] 禁用 localStorage 时显示未保存；当前页面内的跨场景解锁保留，刷新则恢复未完成。
+
+跨刷新只保存章节进度。歇脚点是会话状态；中途持久存档、剧情变量和结局记录另列任务。
+
+## D. 画面、输入与声音
+
+- [ ] 桌面 1280×720、横屏模拟 896×414 的标题、选章、战斗、暂停可读可操作。
+- [ ] 真实手机验证摇杆与技能同时按、多点触控、切后台恢复与方向变化。
+- [ ] 切后台/转为竖屏自动暂停；回横屏仍等待确认，不在隐藏时战斗。
+- [ ] 键盘接管收起触控 UI；触控接管恢复；没有残留按住状态。
+- [ ] 方向动作、前摇、刀光和命中一致，死亡/重开没有残留贴图。
+- [ ] 试听音乐和命中/格挡/弹反音效；暂停、死亡、重复切场景不叠播。
+- [ ] 声音四档同时控制音乐/合成音；静音不会因恢复、顿帧或换场景意外解除。
+
+## E. 待接入功能
+
+- [ ] 手柄真实输入接入后专项验收；仅有设备/字形定义不算支持完成。
+- [ ] 新增滚石/火海等机关后沿用与竹刺相同的权威/无敌/唯一死亡回归。
+- [ ] 完整剧情、设置页、多结局实现后补对应步骤；首章引导已在 A 段检查。
+
+## F. 性能目标（待目标设备测量）
+
+- [ ] 目标设备持续 60 FPS，记录设备和采样时长。
+- [ ] 战斗绘制调用小于 100 次/帧；HUD 峰值目标约 5 次。
+- [ ] 核心循环至少 5 分钟，检查持续内存增长和 512 MB 预算。
+
+性能数值来自既有清单，是待验证目标，不是本次实测结果。完整通关、真机和性能另做专项记录，短时冒烟不替代它们。

@@ -90,6 +90,7 @@ export class TouchControls {
   }
 
   private onPointerDown(pointer: Phaser.Input.Pointer): void {
+    if (!this.visible) return;
     this.onDeviceInput('touch');
     const frame = this.clock.masterFrame;
     // 先判技能按钮命中;命中即入该动作缓冲(ADR-003 D13:input 只入队,player-control 消费)。
@@ -105,6 +106,7 @@ export class TouchControls {
   }
 
   private onPointerMove(pointer: Phaser.Input.Pointer): void {
+    if (!this.visible) return;
     this.joystick.move(pointer.id, pointer.x, pointer.y);
   }
 
@@ -114,6 +116,7 @@ export class TouchControls {
   }
 
   private onKeyDown(event: KeyboardEvent): void {
+    if (!this.visible) return;
     if (KEYBOARD_INPUT_CONFIG.preventDefault.includes(event.code as never)) event.preventDefault();
     const action = this.keyboard.press(event.code, this.clock.masterFrame);
     if (action !== null) this.buffer.buffer(action, this.clock.masterFrame);
@@ -188,9 +191,9 @@ export class TouchControls {
 
   /** 显示或隐藏整组触控控件；结算弹层期间隐藏但保留实例。 */
   setVisible(visible: boolean): void {
+    this.resetInputState();
     this.visible = visible;
     this.applyDisplayVisibility();
-    if (!visible) this.resetInputState();
   }
 
   /** 键鼠接管时只收起触控图元，键盘监听和动作状态继续工作。 */

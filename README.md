@@ -1,312 +1,105 @@
-<p align="center">
-  <h1 align="center">Claude Code Game Studios</h1>
-  <p align="center">
-    Turn a single Claude Code session into a full game development studio.
-    <br />
-    49 agents. 73 skills. One coordinated AI team.
-  </p>
-</p>
+# 《无归》 No Return
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
-  <a href=".claude/agents"><img src="https://img.shields.io/badge/agents-49-blueviolet" alt="49 Agents"></a>
-  <a href=".claude/skills"><img src="https://img.shields.io/badge/skills-73-green" alt="73 Skills"></a>
-  <a href=".claude/hooks"><img src="https://img.shields.io/badge/hooks-12-orange" alt="12 Hooks"></a>
-  <a href=".claude/rules"><img src="https://img.shields.io/badge/rules-11-red" alt="11 Rules"></a>
-  <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/built%20for-Claude%20Code-f5f5f5?logo=anthropic" alt="Built for Claude Code"></a>
-  <a href="https://www.buymeacoffee.com/donchitos3"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20this%20project-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
-  <a href="https://github.com/sponsors/Donchitos"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Support%20this%20project-ea4aaa?logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
-</p>
+> 刀出无归，人去无还。
 
----
+使用 **Phaser 3 + TypeScript + Vite** 开发的俯视角武侠动作游戏。核心是“一击必杀、武器会损坏、断刀后夺刀再战”。当前程序以**手机横屏 H5** 为主要交互形态，同时支持桌面浏览器键盘操作。
 
-## Why This Exists
+## 现在开发到哪了？
 
-Building a game solo with AI is powerful — but a single chat session has no structure. No one stops you from hardcoding magic numbers, skipping design docs, or writing spaghetti code. There's no QA pass, no design review, no one asking "does this actually fit the game's vision?"
+**截至 2026-11-13：第一章《血夜》已扩展为六段、24 场的可通关切片，并接入心诀组合与可选彩蛋；第二至六章仍是原型，还不是六章内容齐备的完整游戏。**
 
-**Claude Code Game Studios** solves this by giving your AI session the structure of a real studio. Instead of one general-purpose assistant, you get 49 specialized agents organized into a studio hierarchy — directors who guard the vision, department leads who own their domains, and specialists who do the hands-on work. Each agent has defined responsibilities, escalation paths, and quality gates.
+本地未提交改动：**南山门 → 竹影道 → 演武坪 → 藏经阁 → 问心阶 → 正殿**，地图 21600×4400、面积扩大 3.6 倍；18 栋建筑可进入阅读遗闻，五位小 Boss 有靠近出场对白。保留 24 场顺序遭遇、六次免费三选一、九张心诀与三系组合、三处可选彩蛋。先读[第一章体验说明](docs/CHAPTER_ONE_PLAYTEST.md)，再看[项目现状](docs/PROJECT_STATUS.md)、[继续开发指南](docs/DEVELOPMENT_GUIDE.md)及[院落探索规格](design/gdd/chapter-one-exploration.md)。
 
-The result: you still make every decision, but now you have a team that asks the right questions, catches mistakes early, and keeps your project organized from first brainstorm to launch.
+| 已有功能 | 当前边界 |
+| --- | --- |
+| 普攻、重斩、突进斩、闪避、格挡/弹反、一击必杀 | 核心逻辑已有测试；手感和平衡仍需玩测 |
+| 长刀、短刀、双刀、长枪、重刀；耐久、断裂、掉落、拾取与替换 | 武器差异已接入；长枪不支持格挡/弹反 |
+| 首章六段布局、竹刺、检查点、心诀抽卡和组合、三处彩蛋、师兄决战 | 当前逐个交战；第二至六章没有套用首章完成声明 |
+| 中文引导、首领读招、暂停/音量、死亡原因、通关结语 | 尚无多结局与完整设置页；歇脚点是本次会话状态 |
+| 方向动作帧、刀光、残影、命中停顿、相机反馈与音频接线 | 角色共享基础动作表；音画还需统一打磨 |
+| 浏览器保存已完成章节和解锁进度 | 不是战斗中途存档，也不是云存档 |
 
----
+## 第一次了解项目，按这个顺序读
 
-## Table of Contents
+1. **[项目现状（中文）](docs/PROJECT_STATUS.md)**：已有、部分完成、待做、实测结果和文档冲突。
+   - 想先玩：**[第一章体验说明](docs/CHAPTER_ONE_PLAYTEST.md)**，含路线、操作、失败与通关说明。
+2. **[继续开发指南（中文）](docs/DEVELOPMENT_GUIDE.md)**：代码地图、修改入口、建议顺序与验收方式。
+3. **[游戏总体设计](design/gdd/game-concept.md)**：世界观、六章故事、最终愿景；它不是当前功能清单。
+4. **[系统设计索引](design/gdd/systems-index.md)**、[美术规范](design/art/art-bible.md)：系统规划与视觉方向。
+5. **[测试说明（中文）](tests/README.md)**、[冒烟检查（中文）](tests/smoke/critical-paths.md)：每次改动后如何检查。
 
-- [What's Included](#whats-included)
-- [Studio Hierarchy](#studio-hierarchy)
-- [Slash Commands](#slash-commands)
-- [Getting Started](#getting-started)
-- [Upgrading](#upgrading)
-- [Project Structure](#project-structure)
-- [How It Works](#how-it-works)
-- [Design Philosophy](#design-philosophy)
-- [Customization](#customization)
-- [Platform Support](#platform-support)
-- [Community](#community)
-- [Supporting This Project](#supporting-this-project)
-- [License](#license)
+## 本地运行
 
----
+建议使用 **Node.js 22.12+ 的 22.x 版本**和项目固定的 **pnpm 11.15.1**。本次实际验证环境为 Node.js `22.23.2`、pnpm `11.15.1`。
 
-## What's Included
+在仓库根目录执行：
 
-| Category | Count | Description |
-|----------|-------|-------------|
-| **Agents** | 49 | Specialized subagents across design, programming, art, audio, narrative, QA, and production |
-| **Skills** | 73 | Slash commands for every workflow phase (`/start`, `/design-system`, `/create-epics`, `/create-stories`, `/dev-story`, `/story-done`, etc.) |
-| **Hooks** | 12 | Automated validation on commits, pushes, asset changes, session lifecycle, agent audit trail, and gap detection |
-| **Rules** | 11 | Path-scoped coding standards enforced when editing gameplay, engine, AI, UI, network code, and more |
-| **Templates** | 41 | Document templates for GDDs, UX specs, ADRs, sprint plans, HUD design, accessibility, and more |
-
-## Studio Hierarchy
-
-Agents are organized into three tiers, matching how real studios operate:
-
-```
-Tier 1 — Directors (Opus)
-  creative-director    technical-director    producer
-
-Tier 2 — Department Leads (Sonnet)
-  game-designer        lead-programmer       art-director
-  audio-director       narrative-director    qa-lead
-  release-manager      localization-lead
-
-Tier 3 — Specialists (Sonnet/Haiku)
-  gameplay-programmer  engine-programmer     ai-programmer
-  network-programmer   tools-programmer      ui-programmer
-  systems-designer     level-designer        economy-designer
-  technical-artist     sound-designer        writer
-  world-builder        ux-designer           prototyper
-  performance-analyst  devops-engineer       analytics-engineer
-  security-engineer    qa-tester             accessibility-specialist
-  live-ops-designer    community-manager
+```powershell
+node --version
+pnpm --version
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-### Engine Specialists
+默认访问 [http://localhost:5173/](http://localhost:5173/)。在“章节选择”中进入第一章；资源就绪后可点击“启程”或按 Enter 跳过序幕。进场先显示操作说明，确认前敌人和机关都不行动。已通关时标题页另有“重玩第一章 · 样板”。
 
-The template includes agent sets for all three major engines. Use the set that matches your project:
+若环境通过 Corepack 管理 pnpm，可先执行 `corepack enable`，或使用 `corepack pnpm install --frozen-lockfile`、`corepack pnpm dev`。保留 `pnpm-lock.yaml`，不要混用另一套锁文件。
 
-| Engine | Lead Agent | Sub-Specialists |
-|--------|-----------|-----------------|
-| **Godot 4** | `godot-specialist` | GDScript, Shaders, GDExtension |
-| **Unity** | `unity-specialist` | DOTS/ECS, Shaders/VFX, Addressables, UI Toolkit |
-| **Unreal Engine 5** | `unreal-specialist` | GAS, Blueprints, Replication, UMG/CommonUI |
+### 操作方式
 
-## Slash Commands
+| 动作 | 键盘 | 触控 |
+| --- | --- | --- |
+| 移动与朝向 | WASD / 方向键 | 左侧虚拟摇杆 |
+| 普通攻击 | J | 斩 |
+| 重斩 | K | 重 |
+| 突进斩 | Q | 突 |
+| 格挡 / 时机弹反 | L | 格 |
+| 闪避 | Space | 闪 |
+| 拾取 / 替换附近武器 | E | 拾 |
+| 心诀 / 行囊 / 待选抽卡 | C | 左上角“心诀” |
+| 路线 / 彩蛋线索与回忆 | M | 左上角“拾遗” |
+| 探查附近彩蛋 | F | “探查”按钮 |
+| 候选选择 / 换签 | 1–3、左右键 / Enter、R | 卡面 / 对应按钮 |
+| 暂停 / 继续 | Esc | 左上角暂停按钮 / 面板按钮 |
+| 确认引导 / 重试 / 重玩 | Enter | 面板主按钮 |
 
-Type `/` in Claude Code to access all 73 skills:
+当前朝向跟随移动方向，不是鼠标瞄准。使用键盘后触控按钮会收起，切回触控可重新显示。手柄已有设备类型和字形定义，但尚未看到实际采集输入并接入战斗的实现。
 
-**Onboarding & Navigation**
-`/start` `/help` `/project-stage-detect` `/setup-engine` `/adopt`
+## 常用检查命令
 
-**Game Design**
-`/brainstorm` `/map-systems` `/design-system` `/quick-design` `/review-all-gdds` `/propagate-design-change`
-
-**Art & Assets**
-`/art-bible` `/asset-spec` `/asset-audit`
-
-**UX & Interface Design**
-`/ux-design` `/ux-review`
-
-**Architecture**
-`/create-architecture` `/architecture-decision` `/architecture-review` `/create-control-manifest`
-
-**Stories & Sprints**
-`/create-epics` `/create-stories` `/dev-story` `/sprint-plan` `/sprint-status` `/story-readiness` `/story-done` `/estimate`
-
-**Reviews & Analysis**
-`/design-review` `/code-review` `/balance-check` `/content-audit` `/scope-check` `/perf-profile` `/tech-debt` `/gate-check` `/consistency-check` `/security-audit`
-
-**QA & Testing**
-`/qa-plan` `/smoke-check` `/soak-test` `/regression-suite` `/test-setup` `/test-helpers` `/test-evidence-review` `/test-flakiness` `/skill-test` `/skill-improve`
-
-**Production**
-`/milestone-review` `/retrospective` `/bug-report` `/bug-triage` `/reverse-document` `/playtest-report`
-
-**Release**
-`/release-checklist` `/launch-checklist` `/changelog` `/patch-notes` `/hotfix` `/day-one-patch`
-
-**Creative & Content**
-`/prototype` `/onboard` `/localize`
-
-**Team Orchestration** (coordinate multiple agents on a single feature)
-`/team-combat` `/team-narrative` `/team-ui` `/team-release` `/team-polish` `/team-audio` `/team-level` `/team-live-ops` `/team-qa`
-
-## Getting Started
-
-### Prerequisites
-
-- [Git](https://git-scm.com/)
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (`npm install -g @anthropic-ai/claude-code`)
-- **Recommended**: [jq](https://jqlang.github.io/jq/) (for hook validation) and Python 3 (for JSON validation)
-
-All hooks fail gracefully if optional tools are missing — nothing breaks, you just lose validation.
-
-### Setup
-
-1. **Clone or use as template**:
-   ```bash
-   git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git my-game
-   cd my-game
-   ```
-
-2. **Open Claude Code** and start a session:
-   ```bash
-   claude
-   ```
-
-3. **Run `/start`** — the system asks where you are (no idea, vague concept,
-   clear design, existing work) and guides you to the right workflow. No assumptions.
-
-   Or jump directly to a specific skill if you already know what you need:
-   - `/brainstorm` — explore game ideas from scratch
-   - `/setup-engine godot 4.6` — configure your engine if you already know
-   - `/project-stage-detect` — analyze an existing project
-
-## Upgrading
-
-Already using an older version of this template? See [UPGRADING.md](UPGRADING.md)
-for step-by-step migration instructions, a breakdown of what changed between
-versions, and which files are safe to overwrite vs. which need a manual merge.
-
-## Project Structure
-
-```
-CLAUDE.md                           # Master configuration
-.claude/
-  settings.json                     # Hooks, permissions, safety rules
-  agents/                           # 49 agent definitions (markdown + YAML frontmatter)
-  skills/                           # 73 slash commands (subdirectory per skill)
-  hooks/                            # 12 hook scripts (bash, cross-platform)
-  rules/                            # 11 path-scoped coding standards
-  statusline.sh                     # Status line script (context%, model, stage, epic breadcrumb)
-  docs/
-    workflow-catalog.yaml           # 7-phase pipeline definition (read by /help)
-    templates/                      # 41 document templates
-src/                                # Game source code
-assets/                             # Art, audio, VFX, shaders, data files
-design/                             # GDDs, narrative docs, level designs
-docs/                               # Technical documentation and ADRs
-tests/                              # Test suites (unit, integration, performance, playtest)
-tools/                              # Build and pipeline tools
-prototypes/                         # Throwaway prototypes (isolated from src/)
-production/                         # Sprint plans, milestones, release tracking
+```powershell
+pnpm test --runInBand
+pnpm typecheck
+pnpm build
+pnpm preview
 ```
 
-## How It Works
+扩图版本地结果：**45 套测试 / 418 个用例通过，完整浏览器 20 项检查通过**。类型检查、构建、回滚与实际快跑计时见[项目现状](docs/PROJECT_STATUS.md)和证据报告。浏览器验收使用真实键盘/触控推进，不直接修改战斗状态。
 
-### Agent Coordination
+保持开发服务器运行后，可复跑：
 
-Agents follow a structured delegation model:
+```powershell
+$env:ACCEPTANCE_URL = 'http://localhost:5173/'
+pnpm test:chapter-one
+```
 
-1. **Vertical delegation** — directors delegate to leads, leads delegate to specialists
-2. **Horizontal consultation** — same-tier agents can consult each other but can't make binding cross-domain decisions
-3. **Conflict resolution** — disagreements escalate up to the shared parent (`creative-director` for design, `technical-director` for technical)
-4. **Change propagation** — cross-department changes are coordinated by `producer`
-5. **Domain boundaries** — agents don't modify files outside their domain without explicit delegation
+默认需要已安装 Chrome（可用 `CHROME_PATH` 指定路径），产物写入 `tests/evidence/chapter-one/`。核心素材随项目分发，不再从第三方素材站加载。真机手感、长时性能与音频听感仍需玩家玩测；详见[测试说明](tests/README.md)。
 
-### Collaborative, Not Autonomous
+## 目录速览
 
-This is **not** an auto-pilot system. Every agent follows a strict collaboration protocol:
+| 目录 | 用途 |
+| --- | --- |
+| `src/scenes/` | 真正在运行的 Phaser 页面与战斗装配 |
+| `src/gameplay/`、`src/core/` | 玩家、战斗、武器、AI、输入、帧时钟与事件等逻辑 |
+| `src/config/` | 章节、武器、敌人、操作、音画参数 |
+| `src/data/`、`data/`、`public/art/` | 资源清单、地图碰撞/摆放数据、本地美术 |
+| `tests/` | 自动化测试、检查清单、历史截图证据 |
+| `design/`、`docs/architecture/` | 游戏设计与架构决策 |
+| `production/` | 历史任务、阶段门记录和工作日志 |
+| `.claude/` | 开发工作室工具模板，不是游戏运行代码 |
 
-1. **Ask** — agents ask questions before proposing solutions
-2. **Present options** — agents show 2-4 options with pros/cons
-3. **You decide** — the user always makes the call
-4. **Draft** — agents show work before finalizing
-5. **Approve** — nothing gets written without your sign-off
+## 原模板说明与许可证
 
-You stay in control. The agents provide structure and expertise, not autonomy.
+仓库基于 Claude Code Game Studios 工作室模板。原英文 README 已原样保留在 [README.template.en.md](README.template.en.md)，供查阅其代理、技能和工作流；运行游戏不依赖启动这些代理。
 
-### Automated Safety
-
-**Hooks** run automatically on every session:
-
-| Hook | Trigger | What It Does |
-|------|---------|--------------|
-| `validate-commit.sh` | PreToolUse (Bash) | Checks for hardcoded values, TODO format, JSON validity, design doc sections — exits early if the command is not `git commit` |
-| `validate-push.sh` | PreToolUse (Bash) | Warns on pushes to protected branches — exits early if the command is not `git push` |
-| `validate-assets.sh` | PostToolUse (Write/Edit) | Validates naming conventions and JSON structure — exits early if the file is not in `assets/` |
-| `session-start.sh` | Session open | Shows current branch and recent commits for orientation |
-| `detect-gaps.sh` | Session open | Detects fresh projects (suggests `/start`) and missing design docs when code or prototypes exist |
-| `pre-compact.sh` | Before compaction | Preserves session progress notes |
-| `post-compact.sh` | After compaction | Reminds Claude to restore session state from `active.md` |
-| `notify.sh` | Notification event | Shows Windows toast notification via PowerShell |
-| `session-stop.sh` | Session close | Archives `active.md` to session log and records git activity |
-| `log-agent.sh` | Agent spawned | Audit trail start — logs subagent invocation |
-| `log-agent-stop.sh` | Agent stops | Audit trail stop — completes subagent record |
-| `validate-skill-change.sh` | PostToolUse (Write/Edit) | Advises running `/skill-test` after any `.claude/skills/` change |
-
-> **Note**: `validate-commit.sh`, `validate-assets.sh`, and `validate-skill-change.sh` fire on every Bash/Write tool call and exit immediately (exit 0) when the command or file path is not relevant. This is normal hook behavior — not a performance concern.
-
-**Permission rules** in `settings.json` auto-allow safe operations (git status, test runs) and block dangerous ones (force push, `rm -rf`, reading `.env` files).
-
-### Path-Scoped Rules
-
-Coding standards are automatically enforced based on file location:
-
-| Path | Enforces |
-|------|----------|
-| `src/gameplay/**` | Data-driven values, delta time usage, no UI references |
-| `src/core/**` | Zero allocations in hot paths, thread safety, API stability |
-| `src/ai/**` | Performance budgets, debuggability, data-driven parameters |
-| `src/networking/**` | Server-authoritative, versioned messages, security |
-| `src/ui/**` | No game state ownership, localization-ready, accessibility |
-| `design/gdd/**` | Required 8 sections, formula format, edge cases |
-| `tests/**` | Test naming, coverage requirements, fixture patterns |
-| `prototypes/**` | Relaxed standards, README required, hypothesis documented |
-
-## Design Philosophy
-
-This template is grounded in professional game development practices:
-
-- **MDA Framework** — Mechanics, Dynamics, Aesthetics analysis for game design
-- **Self-Determination Theory** — Autonomy, Competence, Relatedness for player motivation
-- **Flow State Design** — Challenge-skill balance for player engagement
-- **Bartle Player Types** — Audience targeting and validation
-- **Verification-Driven Development** — Tests first, then implementation
-
-## Customization
-
-This is a **template**, not a locked framework. Everything is meant to be customized:
-
-- **Add/remove agents** — delete agent files you don't need, add new ones for your domains
-- **Edit agent prompts** — tune agent behavior, add project-specific knowledge
-- **Modify skills** — adjust workflows to match your team's process
-- **Add rules** — create new path-scoped rules for your project's directory structure
-- **Tune hooks** — adjust validation strictness, add new checks
-- **Pick your engine** — use the Godot, Unity, or Unreal agent set (or none)
-- **Set review intensity** — `full` (all director gates), `lean` (phase gates only), or `solo` (none). Set during `/start` or edit `production/review-mode.txt`. Override per-run with `--review solo` on any skill.
-
-## Platform Support
-
-Primary development and testing on **Windows 10** with Git Bash. All hooks use POSIX-compatible patterns (`grep -E`, not `grep -P`) and include fallbacks for missing tools, so they should run on macOS and Linux. The `notify.sh` hook uses PowerShell for Windows toast notifications and is a no-op elsewhere — desktop notifications on macOS/Linux are not yet wired. Cross-platform testing is ongoing; please file issues for any platform-specific breakage.
-
-## Community
-
-- **Discussions** — [GitHub Discussions](https://github.com/Donchitos/Claude-Code-Game-Studios/discussions) for questions, ideas, and showcasing what you've built
-- **Issues** — [Bug reports and feature requests](https://github.com/Donchitos/Claude-Code-Game-Studios/issues)
-
----
-
-## Supporting This Project
-
-Claude Code Game Studios is free and open source. If it saves you time or helps you ship your game, consider supporting continued development:
-
-<p>
-  <a href="https://www.buymeacoffee.com/donchitos3"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee"></a>
-  &nbsp;
-  <a href="https://github.com/sponsors/Donchitos"><img src="https://img.shields.io/badge/GitHub%20Sponsors-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
-</p>
-
-- **[Buy Me a Coffee](https://www.buymeacoffee.com/donchitos3)** — one-time support
-- **[GitHub Sponsors](https://github.com/sponsors/Donchitos)** — recurring support through GitHub
-
-Sponsorships help fund time spent maintaining skills, adding new agents, keeping up with Claude Code and engine API changes, and responding to community issues.
-
----
-
-*Built for Claude Code. Maintained and extended — contributions welcome via [GitHub Discussions](https://github.com/Donchitos/Claude-Code-Game-Studios/discussions).*
-
-## License
-
-MIT License. See [LICENSE](LICENSE) for details.
+许可证见 [LICENSE](LICENSE)。

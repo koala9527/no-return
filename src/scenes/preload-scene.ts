@@ -1,10 +1,10 @@
 import Phaser from 'phaser';
 import { GAME_CONFIG } from '@/config/game-config';
 import { commonAssets } from '@/data/common';
-import mapHuanlanShrineInkData from '@/data/map_huanlan_shrine_ink.json';
 import { DEFAULT_LEVEL_ID, getLevelConfig } from '@/config/level-config';
 import type { LevelConfig } from '@/gameplay/level/types';
 import { SHRINE_PROP_ASSETS } from '@/config/environment-config';
+import { BattlePanels } from './components/battle-panels';
 
 interface PreloadSceneData {
   levelId?: string;
@@ -29,6 +29,7 @@ export class PreloadScene extends Phaser.Scene {
   private progressBar!: Phaser.GameObjects.Graphics;
   private level: LevelConfig = getLevelConfig(DEFAULT_LEVEL_ID);
   private transitionScheduled = false;
+  private readonly failedKeys = new Set<string>();
 
   constructor() {
     super({ key: 'PreloadScene' });
@@ -40,6 +41,7 @@ export class PreloadScene extends Phaser.Scene {
     this.textDone = false;
     this.lineIndex = 0;
     this.transitionScheduled = false;
+    this.failedKeys.clear();
   }
 
   preload(): void {
@@ -55,12 +57,13 @@ export class PreloadScene extends Phaser.Scene {
     }
 
     // 场景底图
-    this.load.image('map_huanlan_shrine_ink', mapHuanlanShrineInkData.url);
+    if (!this.textures.exists('map_huanlan_shrine_ink')) this.load.image('map_huanlan_shrine_ink', '/art/runtime/map_huanlan_shrine_ink.png');
+    if (!this.textures.exists('map_blood_night')) this.load.image('map_blood_night', '/art/runtime/map_tianyue_gate.png');
 
     // 武器
     for (const id of WEAPON_IDS) {
       const url = byName.get(`prop_${id}`);
-      if (url) this.load.image(`wpn_${id}`, url);
+      if (url && !this.textures.exists(`wpn_${id}`)) this.load.image(`wpn_${id}`, url);
     }
 
     for (const [id, url] of Object.entries(SHRINE_PROP_ASSETS)) {
@@ -85,13 +88,22 @@ export class PreloadScene extends Phaser.Scene {
 
     this.progressBar = this.add.graphics().setDepth(21);
 
-    this.load.on('progress', (v: number) => {
+    const progress = (v: number): void => {
       this.progressBar.clear().fillStyle(0x9e6b3c, 1).fillRect(barX, barY, barW * v, barH);
-    });
+    };
+    const failed = (file: Phaser.Loader.File): void => { this.failedKeys.add(file.key); };
+    this.load.on('progress', progress);
+    this.load.on('loaderror', failed);
 
-    this.load.on('complete', () => {
+    const complete = (): void => {
       this.loadDone = true;
       this.tryTransition();
+    };
+    this.load.once('complete', complete);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.load.off('progress', progress);
+      this.load.off('loaderror', failed);
+      this.load.off('complete', complete);
     });
   }
 
@@ -103,32 +115,40 @@ export class PreloadScene extends Phaser.Scene {
     // 焦墨底色
     this.add.rectangle(0, 0, width, height, 0x1b1712).setOrigin(0).setDepth(0);
 
+    if (this.failedKeys.size > 0) {
+      new BattlePanels(this).show({
+        seal: '候', title: '行装尚未齐备', subtitle: '部分本地资源加载失败',
+        body: `请确认页面服务仍在运行，然后重试。\n\n${[...this.failedKeys].join('、')}`,
+        footnote: '重试只补齐缺失资源，不会修改章节存档。',
+        buttons: [
+          { label: '重新加载', action: () => this.scene.restart({ levelId: this.level.id }) },
+          { label: '返回标题', action: () => this.scene.start('TitleScene') },
+        ],
+      });
+      return;
+    }
+
     // 加载提示文字
     this.add
-      .text(GAME_CONFIG.width * 0.15, GAME_CONFIG.height - 64, '加载中…', {
+      .text(GAME_CONFIG.width * 0.15, GAME_CONFIG.height - 64, '行装已备 · 本地资源就绪', {
         fontFamily: 'monospace',
         fontSize: '12px',
         color: '#6E655A',
       })
       .setDepth(20);
 
-    // 开发阶段：任意点击立即跳过序幕进入游戏
-    if (import.meta.env.DEV) {
-      const skipHint = this.add
-        .text(width / 2, height / 2, '点击任意处跳过（开发模式）', {
-          fontFamily: 'monospace',
-          fontSize: '14px',
-          color: '#6E655A',
-        })
-        .setOrigin(0.5)
-        .setDepth(30);
-      this.input.once(Phaser.Input.Events.POINTER_DOWN, () => {
-        skipHint.destroy();
+    const skipHint = this.add.text(width - 185, height - 64, '启程 · Enter  ›', {
+      fontFamily: 'serif', fontSize: '22px', color: '#E7DFCC', padding: { x: 12, y: 8 },
+    }).setOrigin(0.5).setDepth(30).setInteractive({ useHandCursor: true });
+    const skip = (): void => {
+        skipHint.disableInteractive().setAlpha(0.4);
         this.textDone = true;
         this.lineIndex = Number.MAX_SAFE_INTEGER;
         this.tryTransition();
-      });
-    }
+    };
+    skipHint.once('pointerdown', skip);
+    this.input.keyboard?.once('keydown-ENTER', skip);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.input.keyboard?.off('keydown-ENTER', skip));
 
     // 等第一帧渲染后开始文字序列（留200ms让进度条先出现）
     this.time.delayedCall(200, () => this.revealNextLine());
@@ -180,7 +200,7 @@ export class PreloadScene extends Phaser.Scene {
 
   /** 加载 AND 文字均完成后，延迟淡出进入 BattleScene。 */
   private tryTransition(): void {
-    if (!this.loadDone || !this.textDone || this.transitionScheduled) return;
+    if (!this.loadDone || !this.textDone || this.transitionScheduled || this.failedKeys.size > 0) return;
     this.transitionScheduled = true;
 
     this.time.delayedCall(900, () => {

@@ -1,10 +1,11 @@
 import type { Vec2 } from '@/gameplay/collision/types';
-import { PLAYER_CONFIG } from '@/config/player-config';
+import { COMBAT_MODIFIER_DEFAULTS, PLAYER_CONFIG } from '@/config/player-config';
 import { normalizeMoveInput, approach, normalize } from './movement';
 import type {
   ActionId,
   ActionPhase,
   ActionStateView,
+  CombatModifiers,
   EntityState,
   MoveResolver,
   PlayerInputSource,
@@ -40,6 +41,7 @@ export class PlayerController {
   private readonly input: PlayerInputSource;
   private readonly weapon: WeaponStateProvider;
   private readonly move: MoveResolver;
+  private readonly modifiers: () => Readonly<CombatModifiers>;
   private readonly cfg = PLAYER_CONFIG;
 
   private state: EntityState = 'Idle';
@@ -69,10 +71,12 @@ export class PlayerController {
     weapon: WeaponStateProvider;
     move?: MoveResolver;
     initialPosition?: Vec2;
+    modifiers?: () => Readonly<CombatModifiers>;
   }) {
     this.input = deps.input;
     this.weapon = deps.weapon;
     this.move = deps.move ?? ((_from, delta) => delta); // 默认恒等(无碰撞阻挡)
+    this.modifiers = deps.modifiers ?? (() => COMBAT_MODIFIER_DEFAULTS);
     if (deps.initialPosition) {
       this.position = { ...deps.initialPosition };
     }
@@ -232,7 +236,7 @@ export class PlayerController {
     this.framesInPhase = 0;
     this.framesSinceDodge = 0;
     this.hitboxActive = false; // 取消瞬间即时关闭已生效 hitbox(纯逃生,D14)
-    this.dodgeCooldownRemaining = this.cfg.dodge.cooldown; // 冷却从闪避启动计
+    this.dodgeCooldownRemaining = Math.max(1, this.cfg.dodge.cooldown - this.modifiers().dodgeCooldownReduction);
     // 闪避方向 = 移动输入方向;无输入向后(背对朝向)
     this.dodgeDir =
       Math.hypot(this.moveDir.x, this.moveDir.y) > EPS
@@ -268,15 +272,18 @@ export class PlayerController {
 
   private applyMovement(): void {
     let velPxPerSec: Vec2 = { x: 0, y: 0 };
+    const mods = this.modifiers();
 
     if (this.state === 'Dodging' && this.phase === 'active') {
-      velPxPerSec = { x: this.dodgeDir.x * this.cfg.dodge.speed, y: this.dodgeDir.y * this.cfg.dodge.speed };
+      const speed = this.cfg.dodge.speed * mods.dodgeSpeedMultiplier;
+      velPxPerSec = { x: this.dodgeDir.x * speed, y: this.dodgeDir.y * speed };
     } else if (this.state === 'Attacking' && this.currentAction === 'DashSlash' && this.phase === 'active') {
-      velPxPerSec = { x: this.actionDir.x * this.cfg.dash.speed, y: this.actionDir.y * this.cfg.dash.speed };
+      const speed = this.cfg.dash.speed * mods.dashMultiplier;
+      velPxPerSec = { x: this.actionDir.x * speed, y: this.actionDir.y * speed };
     } else if (this.state === 'Idle' || this.state === 'Moving' || this.state === 'Blocking') {
-      const modifier = this.state === 'Blocking' ? this.cfg.stateModifier.blocking : this.cfg.stateModifier.moving;
+      const modifier = this.state === 'Blocking' ? this.cfg.stateModifier.blocking + mods.blockMoveBonus : this.cfg.stateModifier.moving;
       const hasInput = Math.hypot(this.moveDir.x, this.moveDir.y) > EPS;
-      const base = Math.max(this.cfg.baseMoveSpeed, this.cfg.minMoveSpeedClamp); // base≤0 钳制(GDD Edge)
+      const base = Math.max(this.cfg.baseMoveSpeed * mods.moveMultiplier, this.cfg.minMoveSpeedClamp);
       const target = hasInput ? base * modifier : 0;
       this.speedScalar = approach(this.speedScalar, target, base / this.cfg.accelFrames);
       velPxPerSec = { x: this.moveDir.x * this.speedScalar, y: this.moveDir.y * this.speedScalar };
@@ -292,11 +299,16 @@ export class PlayerController {
   }
 
   private actionFrames(action: ActionId | null): { startup: number; active: number; recovery: number } {
+    const mods = this.modifiers();
     switch (action) {
-      case 'Attack':
-        return this.weapon.isEmptyHanded() ? this.cfg.actions.Attack : this.weapon.getAttackFrames();
+      case 'Attack': {
+        const frames = this.weapon.isEmptyHanded() ? this.cfg.actions.Attack : this.weapon.getAttackFrames();
+        return { ...frames, recovery: Math.max(1, frames.recovery - mods.attackRecoveryReduction) };
+      }
       case 'HeavySlash':
-        return this.cfg.actions.HeavySlash;
+        return { ...this.cfg.actions.HeavySlash,
+          startup: Math.max(1, this.cfg.actions.HeavySlash.startup - mods.heavyStartupReduction),
+          recovery: Math.max(1, this.cfg.actions.HeavySlash.recovery - mods.heavyRecoveryReduction) };
       case 'DashSlash':
         return this.cfg.actions.DashSlash;
       case 'Pickup':
@@ -433,12 +445,12 @@ export class PlayerController {
   /** 无敌帧(闪避半开窗 [startup, startup+iframe)=[3,13),共 10 帧,ADR-003/Formula 4)。 */
   is_invincible(): boolean {
     const d = this.cfg.dodge;
-    return this.state === 'Dodging' && this.framesSinceDodge >= d.startup && this.framesSinceDodge < d.startup + d.iframeDuration;
+    return this.state === 'Dodging' && this.framesSinceDodge >= d.startup && this.framesSinceDodge < d.startup + d.iframeDuration + this.modifiers().dodgeIframeBonus;
   }
 
   /** 弹反态谓词:持防御 + 在弹反窗内(成败最终由 combat 命中裁定,本系统不自判)。 */
   is_parrying(): boolean {
-    return this.state === 'Blocking' && this.framesSinceBlockPressed < this.cfg.block.parryWindow;
+    return this.state === 'Blocking' && this.framesSinceBlockPressed < this.cfg.block.parryWindow + this.modifiers().parryWindowBonus;
   }
 
   /** 格挡态谓词。 */
