@@ -1,0 +1,37 @@
+COMMAND: pnpm test --runInBand tests/unit/level/campaign_graybox_test.ts
+$ jest "--runInBand" "tests/unit/level/campaign_graybox_test.ts"
+FAIL tests/unit/level/campaign_graybox_test.ts
+  ● Test suite failed to run
+
+    tests/unit/level/campaign_graybox_test.ts:1:37 - error TS2307: Cannot find module '@/config/chapter-one-graybox' or its corresponding type declarations.
+
+    1 import { CHAPTER_ONE_GRAYBOX } from '@/config/chapter-one-graybox';
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    tests/unit/level/campaign_graybox_test.ts:2:81 - error TS2307: Cannot find module '@/gameplay/level/campaign-graybox' or its corresponding type declarations.
+
+    2 import { stepGrayboxActor, validateGrayboxSpec, type CampaignGrayboxSpec } from '@/gameplay/level/campaign-graybox';
+                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    tests/unit/level/campaign_graybox_test.ts:5:86 - error TS7006: Parameter 'issue' implicitly has an 'any' type.
+
+    5 const codes = (spec: CampaignGrayboxSpec): string[] => validateGrayboxSpec(spec).map(issue => issue.code);
+                                                                                           ~~~~~
+    tests/unit/level/campaign_graybox_test.ts:25:35 - error TS7006: Parameter 'e' implicitly has an 'any' type.
+
+    25     expect(chapter.encounters.map(e => [e.id, e.role])).toEqual([
+                                         ~
+    tests/unit/level/campaign_graybox_test.ts:30:46 - error TS7006: Parameter 'npc' implicitly has an 'any' type.
+
+    30     expect(CHAPTER_ONE_GRAYBOX.npcSpawns.map(npc => npc.name)).toEqual(expect.arrayContaining(['阿禾', '胡杏娘']));
+                                                    ~~~
+    tests/unit/level/campaign_graybox_test.ts:41:37 - error TS7006: Parameter 'route' implicitly has an 'any' type.
+
+    41     expect(spec.chapter.routes.some(route => route.from === 'herb-garden')).toBe(true);
+                                           ~~~~~
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        4.983 s
+Ran all test suites matching /tests\\unit\\level\\campaign_graybox_test.ts/i.
+[ELIFECYCLE] Test failed. See above for more details.
+EXIT_STATUS: 1

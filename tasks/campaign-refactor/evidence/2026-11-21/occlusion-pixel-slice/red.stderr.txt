@@ -1,0 +1,14 @@
+$ jest "--runInBand" "--runTestsByPath" "tests/unit/level/campaign_occlusion_test.ts"
+FAIL tests/unit/level/campaign_occlusion_test.ts
+  ● Test suite failed to run
+
+    tests/unit/level/campaign_occlusion_test.ts:5:8 - error TS2307: Cannot find module '@/gameplay/level/campaign-occlusion' or its corresponding type declarations.
+
+    5 } from '@/gameplay/level/campaign-occlusion';
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        27.312 s
+Ran all test suites within paths "tests/unit/level/campaign_occlusion_test.ts".

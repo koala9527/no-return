@@ -1,0 +1,18 @@
+[
+  {
+    "path": "src/gameplay/input/keyboard-event-gate.ts",
+    "sha256": "8848b0394d933db5116fa48e2c26edc58f882467186b466c5700fe09d3586f01"
+  },
+  {
+    "path": "tests/unit/input/keyboard_event_gate_test.ts",
+    "sha256": "13793a4f6c4d4a04bc54439e19bf0dda5711e17175cd6909daba0990d3cf7130"
+  },
+  {
+    "path": "src/scenes/battle-scene.ts",
+    "sha256": "1763a455ceb341d4a26c6426808f94ac9856ccbcb0af1654f177ca6abf90155d"
+  },
+  {
+    "path": "src/scenes/campaign-map-lab-scene.ts",
+    "sha256": "0b056f92b1c255196a64cdcc5322fbdb33be5cf74e0bfad879852fd705215191"
+  }
+]

@@ -1,0 +1,106 @@
+diff --git a/src/gameplay/input/keyboard-event-gate.ts b/src/gameplay/input/keyboard-event-gate.ts
+new file mode 100644
+--- /dev/null
++++ b/src/gameplay/input/keyboard-event-gate.ts
+@@ -0,0 +1,11 @@
++/** 按原生事件对象去重；同一键的下一次真实按下不受时间或键名限制。 */
++export class KeyboardEventGate {
++  private readonly seen = new WeakSet<Pick<KeyboardEvent, 'repeat'>>();
++
++  /** 每个非长按事件只接受一次，不修改或强引用原生事件。 */
++  accept(event: Pick<KeyboardEvent, 'repeat'>): boolean {
++    if (this.seen.has(event)) return false;
++    this.seen.add(event);
++    return !event.repeat;
++  }
++}
+diff --git a/tests/unit/input/keyboard_event_gate_test.ts b/tests/unit/input/keyboard_event_gate_test.ts
+new file mode 100644
+--- /dev/null
++++ b/tests/unit/input/keyboard_event_gate_test.ts
+@@ -0,0 +1,38 @@
++import { KeyboardEventGate } from '@/gameplay/input/keyboard-event-gate';
++
++describe('keyboard event gate', () => {
++  test('rejects replay of the same native event after a different key interleaves', () => {
++    const gate = new KeyboardEventGate();
++    const enter = { code: 'Enter', repeat: false };
++    const otherKey = { code: 'KeyX', repeat: false };
++    expect(gate.accept(enter)).toBe(true);
++    expect(gate.accept(otherKey)).toBe(true);
++    expect(gate.accept(enter)).toBe(false);
++  });
++
++  test('accepts a new event object for the same key even with an equal timestamp', () => {
++    const gate = new KeyboardEventGate();
++    const first = { code: 'Enter', repeat: false, timeStamp: 42 };
++    const nextPhysicalPress = { ...first };
++    expect(gate.accept(first)).toBe(true);
++    expect(gate.accept(nextPhysicalPress)).toBe(true);
++  });
++
++  test('rejects auto-repeat without swallowing the next non-repeating event', () => {
++    const gate = new KeyboardEventGate();
++    const repeated = { repeat: true };
++    expect(gate.accept(repeated)).toBe(false);
++    expect(gate.accept(repeated)).toBe(false);
++    expect(gate.accept({ repeat: false })).toBe(true);
++  });
++
++  test('leaves frozen event objects unchanged', () => {
++    const gate = new KeyboardEventGate();
++    const event = Object.freeze({ code: 'KeyM', repeat: false, timeStamp: 123 });
++    const before = { ...event };
++    expect(gate.accept(event)).toBe(true);
++    expect(gate.accept(event)).toBe(false);
++    expect(event).toEqual(before);
++    expect(Object.isFrozen(event)).toBe(true);
++  });
++});
+diff --git a/src/scenes/battle-scene.ts b/src/scenes/battle-scene.ts
+index 73d9ece..c4274cc 100644
+--- a/src/scenes/battle-scene.ts
++++ b/src/scenes/battle-scene.ts
+@@ -4,6 +4,7 @@ import { GAME_CONFIG } from '@/config/game-config';
+ import { FrameClock } from '@/core/frame-clock';
+ import { EventBus } from '@/core/event-bus';
+ import { InputBuffer } from '@/gameplay/input/input-buffer';
++import { KeyboardEventGate } from '@/gameplay/input/keyboard-event-gate';
+ import { TouchControls } from '@/gameplay/input/touch-controls';
+ import { PlayerController } from '@/gameplay/player/player-controller';
+ import { WeaponManager } from '@/gameplay/weapon/weapon-manager';
+@@ -200,8 +201,9 @@ export class BattleScene extends Phaser.Scene {
+     else if (this.panel === 'secret') this.resumeBattle();
+     else if (!this.levelComplete && this.playerAlive) this.togglePause();
+   };
++  private readonly keyboardEvents = new KeyboardEventGate();
+   private readonly onKeyboard = (event: KeyboardEvent): void => {
+-    if (event.repeat) return;
++    if (!this.keyboardEvents.accept(event)) return;
+     if (this.menus.container.visible) { this.menus.handleKey(event); return; }
+     if (event.code === 'Escape') this.onEscape(event);
+     else if (event.code === 'Enter') this.panels.confirm();
+diff --git a/src/scenes/campaign-map-lab-scene.ts b/src/scenes/campaign-map-lab-scene.ts
+index 96817f3..37b885e 100644
+--- a/src/scenes/campaign-map-lab-scene.ts
++++ b/src/scenes/campaign-map-lab-scene.ts
+@@ -4,6 +4,7 @@ import { ANIMATION_CONFIG } from '@/config/animation-config';
+ import { CHAPTER_ONE_GRAYBOX } from '@/config/chapter-one-graybox';
+ import { directionRow } from '@/gameplay/animation/action-choreography';
+ import { stepGrayboxActor, validateGrayboxSpec } from '@/gameplay/level/campaign-graybox';
++import { KeyboardEventGate } from '@/gameplay/input/keyboard-event-gate';
+ import type { AABB, Vec2 } from '@/gameplay/collision/types';
+ 
+ const PAPER = 0xe7dfcc, INK = 0x1b1712, PALE = 0x6e655a, OCHRE = 0x9e6b3c;
+@@ -207,9 +208,10 @@ export class CampaignMapLabScene extends Phaser.Scene {
+ 
+   private bindInput(): void {
+     const keyboard = this.input.keyboard;
++    const keyboardEvents = new KeyboardEventGate();
+     const down = (event: KeyboardEvent): void => {
++      if (!keyboardEvents.accept(event)) return;
+       this.keys.add(event.code);
+-      if (event.repeat) return;
+       if (event.code === 'KeyR') this.resetActor();
+       else if (event.code === 'KeyM') this.setMode(this.mode === 'follow' ? 'overview' : 'follow');
+       else if (event.code === 'KeyF' || event.code === 'KeyE') this.inspectNearby();

@@ -1,0 +1,330 @@
+{
+  "date": "2026-11-21",
+  "tool": "Real-ESRGAN_x4plus upstream CPU tiled inference",
+  "settings": {
+    "outscale": 4,
+    "tile": 128,
+    "tilePad": 10,
+    "prePad": 0,
+    "precision": "fp32",
+    "tilesProcessed": 64
+  },
+  "inference": {
+    "officialCliSeconds": 1765.9984982999958,
+    "wrapperWithImportsSeconds": 1769.2126709000004,
+    "peakWorkingSetBytes": 1614913536,
+    "peakPagefileBytes": 1692692480,
+    "recordedRunExitStatus": null,
+    "exitStatusNote": "The launch wrapper did not persist the child exit code. Candidate presence and decode are validated here; run is not claimed as a recorded exit-0 process."
+  },
+  "source": {
+    "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\01-blood-night.png",
+    "format": "png",
+    "width": 1024,
+    "height": 1024,
+    "channels": 3,
+    "bytes": 1623144,
+    "sha256": "b12235d8dea8def2dcdbf00aac96cfd109be7b813211a6b019d21db8d55231f9",
+    "decodedRgbSha256": "8b4f20e31a695fead2cbe61e1c46ce8811e25b0f08eaebb0fe0028503e0fd5eb",
+    "rawBytes": 3145728,
+    "rawChannels": 3
+  },
+  "upscaled": {
+    "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\01-blood-night_x4-cpu.png",
+    "format": "png",
+    "width": 4096,
+    "height": 4096,
+    "channels": 3,
+    "bytes": 18407389,
+    "sha256": "b6c9b465cc08df97126dd983911966285e1666cb2ffa5246e112ac9b3661b08c",
+    "decodedRgbSha256": "f8fe0b61f74a0ba806bda5d71a23943b248b19151813438ef532205d84a80691",
+    "rawBytes": 50331648,
+    "rawChannels": 3
+  },
+  "mask": {
+    "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\01-blood-night_x4-occlusion-candidate.png",
+    "format": "png",
+    "width": 4096,
+    "height": 4096,
+    "channels": 3,
+    "bytes": 59646,
+    "sha256": "9b6e95c5803721652edefbe66097a528178c77e55d1d27fdc9c3ec5b61580b81",
+    "decodedRgbSha256": "7b006030eeeea28f05262cd411c24b7d9fd9b64ec48696723baad14810d3ab48",
+    "rawBytes": 50331648,
+    "rawChannels": 3,
+    "method": "nearest-neighbour scaling of 1024 provisional candidate mask to match 4096 candidate for pipeline smoke test only; not a production mask"
+  },
+  "manifest": {
+    "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\manifest.json",
+    "chapterId": "blood-night",
+    "mapId": "blood-night-ink-production-candidate-x4",
+    "width": 4096,
+    "height": 4096,
+    "columns": 4,
+    "rows": 4,
+    "tileWidth": 1024,
+    "tileHeight": 1024,
+    "processing": {
+      "operation": "lossless-crop-only",
+      "resized": false
+    },
+    "metadata": {
+      "notFinal": true,
+      "maskMethod": "nearest-neighbour from reviewed 1024 candidate; provisional",
+      "userApproval": "pending",
+      "collisionStatus": "independent-candidate-awaiting-runtime-validation",
+      "upscaleMethod": "CPU tiled inference",
+      "upscaleTool": "Real-ESRGAN_x4plus",
+      "purpose": "high-resolution-production-candidate",
+      "sourceResolution": "4096x4096",
+      "spawnStatus": "independent-candidate-awaiting-runtime-validation"
+    },
+    "tileCount": 16
+  },
+  "tiles": {
+    "count": 32,
+    "pngCount": 32,
+    "colourBytes": 20847726,
+    "maskBytes": 28086,
+    "totalBytes": 20875812,
+    "files": [
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\colour\\r00-c00.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 821808,
+        "sha256": "be064fb75254b2705867a6a8b42f1247fc2e4b41ed1e48c2997ebaba904369d0"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\colour\\r00-c01.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1375806,
+        "sha256": "6dba235c10491d2c89f21466446abfd3a881996fe68acdb0bda3ea21fd6a0c20"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\colour\\r00-c02.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1268026,
+        "sha256": "e031b52414a0834e78c672b8a3e7bbd3929303dd2cfb9c8a992581f79c3477d8"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\colour\\r00-c03.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1048108,
+        "sha256": "29db8ec299e5ab19ad68e9aa6c7587efa8387652e35d80eb15d42d5079e03075"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\colour\\r01-c00.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1294178,
+        "sha256": "d0ed8042aad9eac4ec0b9bfef946ab37990fdbe258e953b884d2d371f57fd292"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\colour\\r01-c01.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1515840,
+        "sha256": "c203577be92aec1077bae11f26410ac76d1546576bfda32213b9825910f8eab8"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\colour\\r01-c02.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1293961,
+        "sha256": "bc922bbc71def85690f8d5eff41bc40616878d5cb31e8044ae036585ee2c64ee"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\colour\\r01-c03.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1477832,
+        "sha256": "0ddd48f4ed9b65e9e31a27afa25201c922427bf6c1aef36b1ede7490b9d3c4ff"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\colour\\r02-c00.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1405298,
+        "sha256": "7298bf7d5b0652bcd5101014e9c184e6bea84be4e95936c5172c009ee63c4f08"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\colour\\r02-c01.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1454747,
+        "sha256": "45923c042cf595b2e854700e713c97a01b754715c6cfd1c471292ade6f874bd8"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\colour\\r02-c02.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1330397,
+        "sha256": "82de42812998ef2d2e3da8e9353ba40bffbb0a18b4d159e0560b692bbbb4c69f"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\colour\\r02-c03.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1475491,
+        "sha256": "65967c1181afa31690da9e5555f5730ce7fd2f3c33f138e6f549166257bb42ab"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\colour\\r03-c00.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 967715,
+        "sha256": "c259f0ac3d0a439d2e8849f3d2f66120d4c07591f2c37a18117d92d9c467ee4b"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\colour\\r03-c01.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1501279,
+        "sha256": "19c4550ac775f95dfc9c81e4739949bd9a9e3bcd0ad4de8dbd9ed5c88b7d1d3a"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\colour\\r03-c02.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1702953,
+        "sha256": "ac2e561a1ea19c4806a1868b1c9a2611e24062ba7826c886e2c65db8cc402030"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\colour\\r03-c03.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 914287,
+        "sha256": "570c497b3bfc3f7908aed3262cad5dce0d05026e549cd1508750a74dd6a950e4"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\mask\\r00-c00.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1118,
+        "sha256": "b7698ed8e6dc91db05b317a38999fa95803a9ccf7647ff99f459ab7cf3c315f6"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\mask\\r00-c01.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 3022,
+        "sha256": "3d759bb26e0e5eb470f1bb95782f75cf16a40e09fb058d88d41eec8a84ddfb42"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\mask\\r00-c02.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 2263,
+        "sha256": "e3158d72a18808cc515789af2ab4906c33fd9adce3154c82ca561041d422013a"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\mask\\r00-c03.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1118,
+        "sha256": "b7698ed8e6dc91db05b317a38999fa95803a9ccf7647ff99f459ab7cf3c315f6"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\mask\\r01-c00.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 2627,
+        "sha256": "b6eb79a7df30af3e9ab3d79149115b2d76c0c44a81ddaa5838ae4904b0b4fdb5"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\mask\\r01-c01.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1635,
+        "sha256": "3bb829e8d03f333a814049d5882a402f1f933d9be71f00f378d19630d8dde51f"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\mask\\r01-c02.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 2324,
+        "sha256": "84316dbf17ea65397b0a9cc29ddda6c0e214decfd8ef73e1c527520ffc84e01f"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\mask\\r01-c03.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 2294,
+        "sha256": "ef09d9db6def55e9ea1c2e7651945a9046271affc7c6671bfa7b6fc719c17d3e"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\mask\\r02-c00.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1634,
+        "sha256": "1d0efacbf5b3abaacd22c540982abbbe1c561728fee7c149b0c824caa8c0f27f"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\mask\\r02-c01.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1560,
+        "sha256": "c96d2c72d1024db4658f2e138c15402334ed37537e649aeefda2dc07ec88cfa4"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\mask\\r02-c02.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1355,
+        "sha256": "fd82820268dcfc33fc10fb4678af9ad977f3a0ad039e24a7b55a04483a5c0a3b"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\mask\\r02-c03.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1118,
+        "sha256": "b7698ed8e6dc91db05b317a38999fa95803a9ccf7647ff99f459ab7cf3c315f6"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\mask\\r03-c00.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1118,
+        "sha256": "b7698ed8e6dc91db05b317a38999fa95803a9ccf7647ff99f459ab7cf3c315f6"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\mask\\r03-c01.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1669,
+        "sha256": "a80cd444c74d28a70484af72cdda440ebb47739240d861b59db95661c6013ce7"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\mask\\r03-c02.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 2113,
+        "sha256": "3f5b50428174a4b85810e259bbf8cdb91160f3cbe759a14bd67aae274535c089"
+      },
+      {
+        "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\candidates-2026-11-21\\chapter-one-4096-tiles\\mask\\r03-c03.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1118,
+        "sha256": "b7698ed8e6dc91db05b317a38999fa95803a9ccf7647ff99f459ab7cf3c315f6"
+      }
+    ]
+  },
+  "claims": {
+    "nativePixelReconstructionVerified": true,
+    "binaryMaskVerified": true,
+    "highResolutionUpscaleExecuted": true,
+    "approvedMaster": false,
+    "productionMask": false,
+    "collisionVerified": false,
+    "spawnVerified": false,
+    "runtimeOcclusionVerified": false,
+    "userReview": "pending",
+    "firstPlayerTesting": "pending",
+    "sourceAndWeightsLicensing": "unresolved"
+  }
+}

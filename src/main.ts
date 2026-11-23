@@ -38,19 +38,32 @@ const config: Phaser.Types.Core.GameConfig = {
   scene: [TitleScene, ChapterSelectScene, PreloadScene, BattleScene],
 };
 
-const game = new Phaser.Game(config);
+async function startGame(): Promise<void> {
+  // 灰盒仅用于开发空间验收；生产构建裁掉导入，普通入口仍从标题开始。
+  const params = new URLSearchParams(window.location.search);
+  const tileLabScene = import.meta.env.DEV && params.get('campaignTileLab') === '1'
+    ? (await import('@/scenes/campaign-map-tile-lab-scene')).CampaignMapTileLabScene : undefined;
+  const labScene = tileLabScene ?? (import.meta.env.DEV && params.get('campaignLab') === '1'
+    ? (await import('@/scenes/campaign-map-lab-scene')).CampaignMapLabScene : undefined);
+  const game = new Phaser.Game(labScene
+    ? { ...config, scene: [labScene, TitleScene, ChapterSelectScene, PreloadScene, BattleScene] }
+    : config);
 
-// 只在开发构建中暴露只读观察器：浏览器验收仍使用真实键盘/触控，不修改战斗状态。
-if (import.meta.env.DEV) {
-  const inspector = Object.freeze({
-    snapshot: (): object => {
-      const scene = game.scene.getScenes(true)[0];
-      return {
-        scene: scene?.sys.settings.key ?? 'Boot',
-        ...(scene instanceof BattleScene || scene instanceof TitleScene ? scene.inspectionSnapshot() : {}),
-        progress: getGameSession(game.registry).progress.getLevelStates().map(({ level, isUnlocked, isCompleted }) => ({ id: level.id, unlocked: isUnlocked, completed: isCompleted })),
-      };
-    },
-  });
-  Object.defineProperty(window, '__NO_RETURN__', { value: inspector, configurable: true });
+  // 只在开发构建中暴露只读观察器：浏览器验收仍使用真实键盘/触控，不修改战斗状态。
+  if (import.meta.env.DEV) {
+    const inspector = Object.freeze({
+      snapshot: (): object => {
+        const scene = game.scene.getScenes(true)[0];
+        return {
+          scene: scene?.sys.settings.key ?? 'Boot',
+          ...(scene instanceof BattleScene || scene instanceof TitleScene || (labScene && scene instanceof labScene)
+            ? scene.inspectionSnapshot() : {}),
+          progress: getGameSession(game.registry).progress.getLevelStates().map(({ level, isUnlocked, isCompleted }) => ({ id: level.id, unlocked: isUnlocked, completed: isCompleted })),
+        };
+      },
+    });
+    Object.defineProperty(window, '__NO_RETURN__', { value: inspector, configurable: true });
+  }
 }
+
+void startGame();

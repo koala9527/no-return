@@ -1,0 +1,103 @@
+{
+  "url": "http://127.0.0.1:5173/?campaignLab=1",
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "development entry loads four-encounter spatial graybox",
+      "result": "PASS",
+      "actual": {
+        "worldBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 8192,
+          "height": 8192
+        },
+        "obstacles": 18
+      }
+    },
+    {
+      "name": "keyboard moves the actor and resets through actual input",
+      "result": "PASS",
+      "actual": {
+        "x": 4004.209599999999,
+        "y": 7500
+      }
+    },
+    {
+      "name": "overview and follow modes preserve spatial state",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "name": "a solid wall blocks actual movement with the actor radius",
+      "result": "PASS",
+      "actual": {
+        "x": 3452.5208000000066,
+        "y": 6583.497400000083
+      }
+    },
+    {
+      "name": "the entry NPC is reachable and dialogue pauses actor movement",
+      "result": "PASS",
+      "actual": "a-he"
+    },
+    {
+      "name": "authored route reaches luo-hui and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 4096,
+        "y": 6206.513000000011
+      }
+    },
+    {
+      "name": "safe checkpoint gate-respite is reachable from its encounter",
+      "result": "PASS",
+      "actual": {
+        "x": 4096,
+        "y": 6745.99740000001
+      }
+    },
+    {
+      "name": "authored route reaches duan-su and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 2206.7204000000006,
+        "y": 4002.9739999999238
+      }
+    },
+    {
+      "name": "safe checkpoint archive-respite is reachable from its encounter",
+      "result": "PASS",
+      "actual": {
+        "x": 2206.7204000000006,
+        "y": 4865.341999999944
+      }
+    },
+    {
+      "name": "authored route reaches a-que and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 6095.8679999999595,
+        "y": 3504.6476000000016
+      }
+    },
+    {
+      "name": "safe checkpoint bell-respite is reachable from its encounter",
+      "result": "PASS",
+      "actual": {
+        "x": 6095.8679999999595,
+        "y": 4367.002600000002
+      }
+    }
+  ],
+  "diagnostics": [],
+  "screenshots": [
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\graybox-route-smoke\\01-start.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\graybox-route-smoke\\02-overview.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\graybox-route-smoke\\03-entry-npc.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\graybox-route-smoke\\03-luo-hui.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\graybox-route-smoke\\03-duan-su.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\graybox-route-smoke\\03-a-que.png"
+  ],
+  "error": "Error: Real-input walk stalled before {\"x\":6100,\"y\":5100}; state={\"scene\":\"CampaignMapLabScene\",\"ready\":true,\"mode\":\"follow\",\"mapId\":\"blood-night-graybox-v1\",\"player\":{\"position\":{\"x\":5809.881000000025,\"y\":5097.139800000044}},\"playerStart\":{\"x\":4096,\"y\":7500},\"moveSpeed\":260,\"worldBounds\":{\"x\":0,\"y\":0,\"width\":8192,\"height\":8192},\"actorRadius\":22,\"obstacles\":[{\"x\":3000,\"y\":6500,\"width\":876,\"height\":60},{\"x\":4316,\"y\":6500,\"width\":984,\"height\":60},{\"x\":1250,\"y\":3400,\"width\":1800,\"height\":60},{\"x\":1250,\"y\":3400,\"width\":60,\"height\":1450},{\"x\":2990,\"y\":3400,\"width\":60,\"height\":1450},{\"x\":1250,\"y\":4790,\"width\":780,\"height\":60},{\"x\":2370,\"y\":4790,\"width\":680,\"height\":60},{\"x\":5350,\"y\":2900,\"width\":1500,\"height\":60},{\"x\":5350,\"y\":2900,\"width\":60,\"height\":1450},{\"x\":6790,\"y\":2900,\"width\":60,\"height\":1450},{\"x\":5350,\"y\":4290,\"width\":580,\"height\":60},{\"x\":6270,\"y\":4290,\"width\":580,\"height\":60},{\"x\":3100,\"y\":700,\"width\":826,\"height\":60},{\"x\":4266,\"y\":700,\"width\":834,\"height\":60},{\"x\":3100,\"y\":700,\"width\":60,\"height\":1650},{\"x\":5040,\"y\":700,\"width\":60,\"height\":1650},{\"x\":3100,\"y\":2290,\"width\":826,\"height\":60},{\"x\":4266,\"y\":2290,\"width\":834,\"height\":60}],\"hazards\":[],\"locations\":[{\"id\":\"south-entry\",\"bounds\":{\"x\":3200,\"y\":7000,\"width\":1800,\"height\":1000}},{\"id\":\"south-gate\",\"bounds\":{\"x\":3000,\"y\":5700,\"width\":2300,\"height\":1200}},{\"id\":\"herb-garden\",\"bounds\":{\"x\":5700,\"y\":5100,\"width\":1500,\"height\":1800}},{\"id\":\"scripture-archive\",\"bounds\":{\"x\":1100,\"y\":3300,\"width\":2200,\"height\":1800}},{\"id\":\"bell-tower\",\"bounds\":{\"x\":5200,\"y\":2800,\"width\":1800,\"height\":1800}},{\"id\":\"main-temple\",\"bounds\":{\"x\":3000,\"y\":600,\"width\":2200,\"height\":1900}},{\"id\":\"mountain-exit\",\"bounds\":{\"x\":5900,\"y\":7100,\"width\":1200,\"height\":700}}],\"routes\":[{\"id\":\"approach-gate\",\"from\":\"south-entry\",\"to\":\"south-gate\",\"points\":[{\"x\":4096,\"y\":7500},{\"x\":4096,\"y\":6200}]},{\"id\":\"approach-archive\",\"from\":\"south-gate\",\"to\":\"scripture-archive\",\"points\":[{\"x\":4096,\"y\":6200},{\"x\":2200,\"y\":6200},{\"x\":2200,\"y\":5100},{\"x\":2200,\"y\":4000}]},{\"id\":\"approach-bell\",\"from\":\"scripture-archive\",\"to\":\"bell-tower\",\"points\":[{\"x\":2200,\"y\":4000},{\"x\":2200,\"y\":5100},{\"x\":6100,\"y\":5100},{\"x\":6100,\"y\":3500}]},{\"id\":\"approach-temple\",\"from\":\"bell-tower\",\"to\":\"main-temple\",\"points\":[{\"x\":6100,\"y\":3500},{\"x\":6100,\"y\":4600},{\"x\":4096,\"y\":4600},{\"x\":4096,\"y\":1500}]},{\"id\":\"temple-to-evacuation\",\"from\":\"main-temple\",\"to\":\"herb-garden\",\"points\":[{\"x\":4096,\"y\":1500},{\"x\":4096,\"y\":5100},{\"x\":6400,\"y\":5100},{\"x\":6400,\"y\":6200}]},{\"id\":\"evacuation-to-exit\",\"from\":\"herb-garden\",\"to\":\"mountain-exit\",\"points\":[{\"x\":6400,\"y\":6200},{\"x\":6400,\"y\":7500}]},{\"id\":\"evacuation-out\",\"from\":\"south-gate\",\"to\":\"herb-garden\",\"points\":[{\"x\":4096,\"y\":6200},{\"x\":5600,\"y\":6200},{\"x\":6400,\"y\":6200}]},{\"id\":\"evacuation-return\",\"from\":\"herb-garden\",\"to\":\"south-gate\",\"points\":[{\"x\":6400,\"y\":6200},{\"x\":5600,\"y\":6200},{\"x\":4096,\"y\":6200}]}],\"entryLocationId\":\"south-entry\",\"exitLocationId\":\"mountain-exit\",\"exit\":{\"x\":6400,\"y\":7500},\"checkpoints\":[{\"id\":\"gate-respite\",\"locationId\":\"south-gate\",\"position\":{\"x\":4096,\"y\":6750}},{\"id\":\"archive-respite\",\"locationId\":\"scripture-archive\",\"position\":{\"x\":2200,\"y\":4870}},{\"id\":\"bell-respite\",\"locationId\":\"bell-tower\",\"position\":{\"x\":6100,\"y\":4370}},{\"id\":\"temple-respite\",\"locationId\":\"main-temple\",\"position\":{\"x\":4096,\"y\":2400}}],\"encounters\":[{\"id\":\"luo-hui\",\"chapterId\":\"blood-night\",\"role\":\"mini-boss\",\"locationId\":\"south-gate\",\"spawn\":{\"x\":4096,\"y\":6200},\"trigger\":{\"x\":3500,\"y\":5900,\"width\":1200,\"height\":800},\"approachRouteId\":\"approach-gate\",\"prerequisiteFacts\":[\"night-assault\"],\"dialogueId\":\"luo-hui-arrival\",\"moveId\":\"gate-leaf-intercept\",\"outcomeId\":\"luo-hui-opens-drainage\",\"rewardId\":\"luo-hui-fixed-reward\",\"safeCheckpointId\":\"gate-respite\",\"name\":\"罗回\"},{\"id\":\"duan-su\",\"chapterId\":\"blood-night\",\"role\":\"mini-boss\",\"locationId\":\"scripture-archive\",\"spawn\":{\"x\":2200,\"y\":4000},\"trigger\":{\"x\":1700,\"y\":3650,\"width\":1000,\"height\":850},\"approachRouteId\":\"approach-archive\",\"prerequisiteFacts\":[\"drainage-open\"],\"dialogueId\":\"duan-su-arrival\",\"moveId\":\"ash-covered-feint\",\"outcomeId\":\"duan-su-keeps-testimony\",\"rewardId\":\"duan-su-fixed-reward\",\"safeCheckpointId\":\"archive-respite\",\"name\":\"段素\"},{\"id\":\"a-que\",\"chapterId\":\"blood-night\",\"role\":\"mini-boss\",\"locationId\":\"bell-tower\",\"spawn\":{\"x\":6100,\"y\":3500},\"trigger\":{\"x\":5600,\"y\":3150,\"width\":1000,\"height\":850},\"approachRouteId\":\"approach-bell\",\"prerequisiteFacts\":[\"half-report-collected\"],\"dialogueId\":\"a-que-arrival\",\"moveId\":\"three-swing-hammer\",\"outcomeId\":\"a-que-rings-third-bell\",\"rewardId\":\"a-que-fixed-reward\",\"safeCheckpointId\":\"bell-respite\",\"name\":\"阿阙\"},{\"id\":\"shen-ji-ming\",\"chapterId\":\"blood-night\",\"role\":\"boss\",\"locationId\":\"main-temple\",\"spawn\":{\"x\":4096,\"y\":1500},\"trigger\":{\"x\":3500,\"y\":1100,\"width\":1200,\"height\":900},\"approachRouteId\":\"approach-temple\",\"prerequisiteFacts\":[\"temple-side-key\"],\"dialogueId\":\"shen-ji-ming-arrival\",\"moveId\":\"two-edge-turnback\",\"outcomeId\":\"shen-ji-ming-yields-order\",\"rewardId\":\"shen-ji-ming-fixed-reward\",\"safeCheckpointId\":\"temple-respite\",\"name\":\"沈既明\"}],\"npcSpawns\":[{\"id\":\"a-he\",\"name\":\"阿禾\",\"locationId\":\"south-entry\",\"position\":{\"x\":4096,\"y\":7200},\"prerequisiteFacts\":[],\"lines\":[\"胡婶的鞋。她没法走了，跟几个人躲在药圃。\"]},{\"id\":\"hu-xing-niang\",\"name\":\"胡杏娘\",\"locationId\":\"herb-garden\",\"position\":{\"x\":6400,\"y\":6000},\"prerequisiteFacts\":[\"drainage-open\"],\"lines\":[\"胡杏娘在药圃里等待下撤，阿禾举灯为伤者引路。\"]}],\"labels\":{\"south-entry\":\"南坡山道\",\"south-gate\":\"染血山门\",\"herb-garden\":\"避难药圃\",\"scripture-archive\":\"藏经楼\",\"bell-tower\":\"断钟楼\",\"main-temple\":\"正殿\",\"mountain-exit\":\"伤员下撤山道\",\"luo-hui\":\"罗回\",\"duan-su\":\"段素\",\"a-que\":\"阿阙\",\"shen-ji-ming\":\"沈既明\"},\"visitedLocationIds\":[\"south-entry\",\"south-gate\",\"scripture-archive\",\"bell-tower\"],\"nearbyEncounterId\":null,\"nearbyNpcId\":null,\"dialogue\":null,\"controls\":{\"up\":{\"x\":152,\"y\":571},\"down\":{\"x\":152,\"y\":679},\"left\":{\"x\":64,\"y\":625},\"right\":{\"x\":240,\"y\":625},\"reset\":{\"x\":918,\"y\":650},\"overview\":{\"x\":1060,\"y\":650},\"back\":{\"x\":1190,\"y\":650},\"inspect\":{\"x\":740,\"y\":650}},\"progress\":[{\"id\":\"blood-night\",\"unlocked\":true,\"completed\":false},{\"id\":\"lone-city\",\"unlocked\":false,\"completed\":false},{\"id\":\"black-market\",\"unlocked\":false,\"completed\":false},{\"id\":\"northern-wastes\",\"unlocked\":false,\"completed\":false},{\"id\":\"imperial-city\",\"unlocked\":false,\"completed\":false},{\"id\":\"no-return\",\"unlocked\":false,\"completed\":false}]}\n    at walkTo (file:///C:/Code/GameProject/no-return/tools/verify-campaign-graybox.mjs:38:9)\n    at async goToLocation (file:///C:/Code/GameProject/no-return/tools/verify-campaign-graybox.mjs:59:33)\n    at async file:///C:/Code/GameProject/no-return/tools/verify-campaign-graybox.mjs:113:5"
+}

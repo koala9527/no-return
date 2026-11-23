@@ -1,0 +1,44 @@
+2026-11-20 · Goal 阻塞审计与文档状态同步
+分支：codex/story-campaign；HEAD：2fb60c55df42fc3e6d4d7660210f422e7c9e9846。
+变更字段：goal.status 从 active 更新为 blocked，完整 objective 未变；文档和 validation-results.json 同步为 blocked。新增逐项审计，续写生图失败记录。地图状态仍为 4 初审通过／2 待复核／3 失败／1 未生成。
+本轮没有生产代码或地图像素变更。
+
+MODIFIED_FILE=C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/blocked-audit/MODIFIED_FILE.md
+DIFF_FILE=C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/blocked-audit/DIFF_FILE.patch
+VERIFICATION=C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/blocked-audit/VERIFICATION.txt
+ROLLBACK=C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/blocked-audit/ROLLBACK.sh
+实际主文档：C:/Code/GameProject/no-return/tasks/campaign-refactor/execution-2026-11-20.md。
+原始六个文件在 before/ 保留，SHA256 在 before-manifest.json；七个文件的最终哈希在 transaction-manifest.json。
+
+BASELINE
+命令：node tasks/campaign-refactor/evidence/2026-11-20/check-deliverables.mjs
+输入：本轮文档状态修改前的实际工作区及现有图片／代码／快照。
+字面输出摘录："result":"PASS","exitStatus":0,"documentsChecked":15,"localLinksChecked":88
+退出状态：0。
+
+MODIFIED
+命令：node tasks/campaign-refactor/evidence/2026-11-20/check-deliverables.mjs
+输入：本轮状态同步后的实际文档、9 张原生地图、8 个源码／夹具哈希及原有回滚副本。
+字面输出摘录："result":"PASS","exitStatus":0,"documentsChecked":15,"localLinksChecked":88
+退出状态：0。完整报告位于上级 final-deliverables-audit.json。
+命令：git diff --check
+字面输出：空。
+退出状态：0。新增文档另由审计脚本检查，不只依赖 Git 已跟踪差异。
+
+生图与目标状态
+输入：prompts-08-10.md 中第十章原确切提示词；内置 image_gen；transparent_background=false。
+结果：HTTP 429，rate_limit_error，重置提示 4h3m4s；无图像和 live job handle。
+完整字面返回位于上级 generation-retries.json。
+前一 goal 回合为 no progress，不是仍在运行的后台等待。
+同一外部限流连续三个 goal 回合出现后，执行 update_goal({"status":"blocked"})。
+字面结果字段："status":"blocked"；原 objective 完整保留。
+逐项审计位于上级 goal-blocked-audit.json：十章重制／逐章镜头审核未完成，最小契约、基线和工具交付保留。
+
+ROLLBACK（独立文档副本）
+命令（PowerShell）：& 'C:\Program Files\Git\bin\bash.exe' 'C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/blocked-audit/ROLLBACK.sh' 'C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/blocked-audit/rollback-copy'
+输入：带身份标记的独立副本，含本轮修改的六个文件及一个新增审计文件；执行前验证全部 modifiedSha256 和快照 beforeSha256。
+字面输出：ROLLBACK PASS: 6 document files restored; 1 audit file removed; hashes match
+退出状态：0。
+恢复状态：副本六个原文件逐字节回到本轮前的 SHA256，新增审计文件恢复为不存在；主工作区七个文件保留修改后状态。
+此脚本仅回滚明确目标中的文档文件，不调用 goal API。实际 goal 仍为 blocked。
+四个交付工件均重新读取；主工作区与副本逐文件哈希复验见 readback.json。

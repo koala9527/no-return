@@ -1,0 +1,51 @@
+{
+  "workspace": "C:\\Code\\GameProject\\no-return",
+  "head": "2fb60c55df42fc3e6d4d7660210f422e7c9e9846",
+  "createdFiles": [
+    {
+      "file": "src/gameplay/level/campaign-contract.ts",
+      "sha256": "e9356989b3c3bff0f5baac00d84e178fc9335b51899568354dc68600c197ccc1",
+      "original": "absent"
+    },
+    {
+      "file": "src/config/chapter-one-campaign.ts",
+      "sha256": "01030fff6dfb4fc229604b4e5f18bd61ccc4ffab40162d57594971c2266f74d9",
+      "original": "absent"
+    },
+    {
+      "file": "tests/unit/level/campaign_contract_test.ts",
+      "sha256": "d40c0822bdf5be37aa61b179357dc63673ce534435335809be33295084096353",
+      "original": "absent"
+    },
+    {
+      "file": "tests/unit/level/campaign_v1_fixtures_test.ts",
+      "sha256": "3917c64b2bcba4f8a44674ba6395d93b8b6ea523149eea1df3cabef41ef1b748",
+      "original": "absent"
+    },
+    {
+      "file": "tests/fixtures/campaign-v1-progress.json",
+      "sha256": "eb3ec7e8dfec3b5b0be1ae92f6276417112a246115c2a4af2c6d140c0814f3e5",
+      "original": "absent"
+    }
+  ],
+  "unchangedFiles": [
+    {
+      "file": "src/gameplay/level/level-progress.ts",
+      "sha256": "ba180e1152098161aacf2e08f9fba3ce4430db4579159c90b2209439094df1bf",
+      "gitBlob": "204479c9e0936fd03e98760db2b2207b4e9a666b",
+      "originalGitBlob": "204479c9e0936fd03e98760db2b2207b4e9a666b"
+    },
+    {
+      "file": "src/config/chapter-one-config.ts",
+      "sha256": "6d0b3560ca402f0d478b6e3dde09189c1b0d1ff1678fc612cd0032a220e83ba6",
+      "gitBlob": "5a920eb204a5f3ed772734048b1755bd70993405",
+      "originalGitBlob": "5a920eb204a5f3ed772734048b1755bd70993405"
+    },
+    {
+      "file": "src/scenes/battle-scene.ts",
+      "sha256": "0f1e7d998b533ade723a74464b8da81f9547a63919941f3fe5369f060d577279",
+      "gitBlob": "73d9ecefc8aa39ec826ffda1ac83b4ebd2e3ffdd",
+      "originalGitBlob": "73d9ecefc8aa39ec826ffda1ac83b4ebd2e3ffdd"
+    }
+  ]
+}

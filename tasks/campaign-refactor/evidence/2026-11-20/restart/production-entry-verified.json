@@ -1,0 +1,11 @@
+{
+  "url": "http://127.0.0.1:4180/",
+  "expected": "ProductionTitle",
+  "status": "PASS",
+  "state": {
+    "inspector": "undefined",
+    "canvas": true,
+    "screenshotEntropy": 4.687669631493918
+  },
+  "diagnostics": []
+}

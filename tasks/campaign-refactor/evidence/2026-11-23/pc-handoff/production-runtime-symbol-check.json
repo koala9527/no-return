@@ -1,0 +1,8 @@
+{
+  "purpose": "static production JS check, not a browser runtime acceptance",
+  "files": [
+    "index-BQImayIR.js"
+  ],
+  "hits": [],
+  "exitStatus": 0
+}

@@ -4,6 +4,7 @@ import { GAME_CONFIG } from '@/config/game-config';
 import { FrameClock } from '@/core/frame-clock';
 import { EventBus } from '@/core/event-bus';
 import { InputBuffer } from '@/gameplay/input/input-buffer';
+import { KeyboardEventGate } from '@/gameplay/input/keyboard-event-gate';
 import { TouchControls } from '@/gameplay/input/touch-controls';
 import { PlayerController } from '@/gameplay/player/player-controller';
 import { WeaponManager } from '@/gameplay/weapon/weapon-manager';
@@ -200,8 +201,9 @@ export class BattleScene extends Phaser.Scene {
     else if (this.panel === 'secret') this.resumeBattle();
     else if (!this.levelComplete && this.playerAlive) this.togglePause();
   };
+  private readonly keyboardEvents = new KeyboardEventGate();
   private readonly onKeyboard = (event: KeyboardEvent): void => {
-    if (event.repeat) return;
+    if (!this.keyboardEvents.accept(event)) return;
     if (this.menus.container.visible) { this.menus.handleKey(event); return; }
     if (event.code === 'Escape') this.onEscape(event);
     else if (event.code === 'Enter') this.panels.confirm();

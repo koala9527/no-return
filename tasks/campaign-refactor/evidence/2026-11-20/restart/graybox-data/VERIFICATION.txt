@@ -1,0 +1,285 @@
+GRAYBOX DATA + BOUNDARY P2 VERIFICATION — 2026-11-20
+
+Changed branch: codex/story-campaign
+HEAD: 2fb60c55df42fc3e6d4d7660210f422e7c9e9846
+Changed fields: CampaignGrayboxSpec; validateGrayboxSpec; stepGrayboxActor per-substep bounded requested displacement BEFORE makeMoveResolver collision.
+The independently authored map config, route coordinates, moveSpeed260 and18 walls are unchanged by the P2 repair. No weakened assertions or hash checks.
+
+FOUR ARTIFACT PATHS
+MODIFIED_FILE: C:\Code\GameProject\no-return\src\gameplay\level\campaign-graybox.ts
+DIFF_FILE: C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\graybox-data\changes.patch
+VERIFICATION: C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\graybox-data\VERIFICATION.txt
+ROLLBACK: C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\graybox-data\ROLLBACK.sh
+Additional changed file: C:\Code\GameProject\no-return\tests\unit\level\campaign_graybox_test.ts
+Frozen map config: C:\Code\GameProject\no-return\src\config\chapter-one-graybox.ts
+
+ROOT CAUSE AND FIX
+Previously makeMoveResolver checked an outward X displacement; clamp then added unchecked X motion back into the world, so a Y move that had cleared a wall with the outward X position could overlap the wall after clamp.
+Now each substep clamps its requested target first, then passes only the bounded target-current delta to makeMoveResolver. No post-collision displacement is added. All four world edges preserve away-from-corner sliding.
+
+BASELINE — ORIGINAL A02 CONTRACT
+Input: original A02 source and V1 Store fixtures; all3 new graybox files were absent in baseline.json.
+Cwd: C:\Code\GameProject\no-return
+COMMAND: pnpm test --runInBand tests/unit/level/campaign_contract_test.ts tests/unit/level/campaign_v1_fixtures_test.ts
+$ jest "--runInBand" "tests/unit/level/campaign_contract_test.ts" "tests/unit/level/campaign_v1_fixtures_test.ts"
+PASS tests/unit/level/campaign_contract_test.ts (9.507 s)
+PASS tests/unit/level/campaign_v1_fixtures_test.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       31 passed, 31 total
+Snapshots:   0 total
+Time:        12.959 s
+Ran all test suites matching /tests\\unit\\level\\campaign_contract_test.ts|tests\\unit\\level\\campaign_v1_fixtures_test.ts/i.
+EXIT_STATUS: 0
+
+BASELINE — P2 RED BEFORE PRODUCTION FIX
+Input: clone(CHAPTER_ONE_GRAYBOX), add wall{x:43,y:150,width:20,height:200}; from{x:22,y:127}, input{x:-1,y:1}, deltaMs16, plus reflected right/top/bottom regressions. validateGrayboxSpec still returns[].
+No source/config changed until root completed its browser run and explicitly sent green light.
+COMMAND: pnpm test --runInBand tests/unit/level/campaign_graybox_test.ts
+$ jest "--runInBand" "tests/unit/level/campaign_graybox_test.ts"
+FAIL tests/unit/level/campaign_graybox_test.ts (16.493 s)
+  chapter-one independently authored graybox
+    √ 完整四场剧情、入口出口、检查点与 NPC 通过契约和灰盒校验 (100 ms)
+    √ 真实移动解算器能逐段穿过门洞走完主路与回流支路 (174 ms)
+    √ 正殿结束后有实体路线回接药圃，再沿伤员疏散道下山 (7 ms)
+    √ 同一地点的进出路线端点不能隔墙只在节点图上相接 (82 ms)
+    √ playerStart 不能落在墙内、危险区或世界之外 (102 ms)
+    √ exit 不能落在墙内、危险区或世界之外 (92 ms)
+    √ NPC 的 ID、地点、出生位置、事实和文本引用须完整 (152 ms)
+    √ NPC 出生点不能在墙或危险区域 (75 ms)
+    √ NPC 和玩家不能仅因地点可达，就被误判为围墙内出生点可达 (39 ms)
+    √ 地图标签和移动速度都是可验证的数据 (75 ms)
+  stepGrayboxActor absolute movement
+    √ 返回绝对新坐标、保留模拟摇杆幅度、不改变输入数据 (6 ms)
+    √ 斜向输入不会更快 (2 ms)
+    √ 大 delta 分步检测不能越过 1 像素薄墙，且超大 delta 有工作量上限 (5 ms)
+    √ 沿墙滑动保留未被阻挡方向 (2 ms)
+    √ 世界边界按角色碰撞半径钳制 (2 ms)
+    × left 边界外向斜移不得在钳制后嵌入墙角，反向沿边仍可滑动 (50 ms)
+    × right 边界外向斜移不得在钳制后嵌入墙角，反向沿边仍可滑动 (91 ms)
+    √ top 边界外向斜移不得在钳制后嵌入墙角，反向沿边仍可滑动 (50 ms)
+    √ bottom 边界外向斜移不得在钳制后嵌入墙角，反向沿边仍可滑动 (48 ms)
+    √ 无效或非正 delta 0 不推进角色 (4 ms)
+    √ 无效或非正 delta -1 不推进角色 (2 ms)
+    √ 无效或非正 delta NaN 不推进角色 (1 ms)
+    √ 无效或非正 delta Infinity 不推进角色 (2 ms)
+    √ 非有限输入 {"x":null,"y":0} 不污染坐标 (3 ms)
+    √ 非有限输入 {"x":0,"y":null} 不污染坐标 (3 ms)
+
+  ● stepGrayboxActor absolute movement › left 边界外向斜移不得在钳制后嵌入墙角，反向沿边仍可滑动
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "x": 22,
+    -   "y": 127,
+    +   "y": 129.94156420973604,
+      }
+
+      164 |     spec.chapter.map.collisions.push(wall);
+      165 |     expect(validateGrayboxSpec(spec)).toEqual([]);
+    > 166 |     expect(stepGrayboxActor(spec, from, toward, 16)).toEqual(from);
+          |                                                      ^
+      167 |     const sliding = stepGrayboxActor(spec, from, away, 16);
+      168 |     const distance = spec.moveSpeed * 0.016 / Math.SQRT2;
+      169 |     if (edge === 'left' || edge === 'right') {
+
+      at tests/unit/level/campaign_graybox_test.ts:166:54
+
+  ● stepGrayboxActor absolute movement › right 边界外向斜移不得在钳制后嵌入墙角，反向沿边仍可滑动
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "x": 8170,
+    -   "y": 127,
+    +   "y": 129.94156420973604,
+      }
+
+      164 |     spec.chapter.map.collisions.push(wall);
+      165 |     expect(validateGrayboxSpec(spec)).toEqual([]);
+    > 166 |     expect(stepGrayboxActor(spec, from, toward, 16)).toEqual(from);
+          |                                                      ^
+      167 |     const sliding = stepGrayboxActor(spec, from, away, 16);
+      168 |     const distance = spec.moveSpeed * 0.016 / Math.SQRT2;
+      169 |     if (edge === 'left' || edge === 'right') {
+
+      at tests/unit/level/campaign_graybox_test.ts:166:54
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 23 passed, 25 total
+Snapshots:   0 total
+Time:        18.014 s
+Ran all test suites matching /tests\\unit\\level\\campaign_graybox_test.ts/i.
+[ELIFECYCLE] Test failed. See above for more details.
+EXIT_STATUS: 1
+
+MODIFIED — P2 GREEN
+Input: same four-edge cases, same map/walls/speed; full graybox+A02 focused regressions.
+COMMAND: pnpm test --runInBand tests/unit/level/campaign_graybox_test.ts tests/unit/level/campaign_contract_test.ts tests/unit/level/campaign_v1_fixtures_test.ts
+$ jest "--runInBand" "tests/unit/level/campaign_graybox_test.ts" "tests/unit/level/campaign_contract_test.ts" "tests/unit/level/campaign_v1_fixtures_test.ts"
+PASS tests/unit/level/campaign_graybox_test.ts (26.135 s)
+PASS tests/unit/level/campaign_contract_test.ts
+PASS tests/unit/level/campaign_v1_fixtures_test.ts
+
+Test Suites: 3 passed, 3 total
+Tests:       56 passed, 56 total
+Snapshots:   0 total
+Time:        28.715 s
+Ran all test suites matching /tests\\unit\\level\\campaign_graybox_test.ts|tests\\unit\\level\\campaign_contract_test.ts|tests\\unit\\level\\campaign_v1_fixtures_test.ts/i.
+EXIT_STATUS: 0
+
+MODIFIED — FULL REGRESSION
+COMMAND: pnpm test --runInBand
+$ jest "--runInBand"
+PASS tests/unit/level/campaign_graybox_test.ts (27.426 s)
+PASS tests/unit/cards/card_run_test.ts
+PASS tests/unit/assets/runtime_assets_test.ts
+PASS tests/unit/scene/scene_test.ts
+PASS tests/unit/combat/combat_test.ts
+PASS tests/unit/animation/pose_solver_test.ts
+PASS tests/unit/level/campaign_contract_test.ts
+PASS tests/unit/level/chapter_route_test.ts
+PASS tests/unit/environment/hazard_field_test.ts
+PASS tests/unit/ai/enemy_ai_test.ts
+PASS tests/unit/feel/telegraph_shadow_test.ts
+PASS tests/unit/level/chapter_journey_test.ts
+PASS tests/unit/hud/hud_test.ts
+PASS tests/unit/input/input_deadzone_test.ts
+PASS tests/unit/feel/impact_feel_test.ts
+PASS tests/unit/input/keyboard_input_test.ts
+PASS tests/unit/player/player_controller_test.ts
+PASS tests/unit/collision/collision_los_clamp_test.ts
+PASS tests/unit/weapon/weapon_test.ts
+PASS tests/unit/collision/collision_pickup_test.ts
+PASS tests/unit/input/input_buffer_test.ts
+PASS tests/unit/core/frame_clock_test.ts
+PASS tests/unit/animation/action_choreography_test.ts
+PASS tests/unit/collision/collision_groups_test.ts
+PASS tests/unit/camera/camera_test.ts
+PASS tests/unit/feel/skill_effects_test.ts
+PASS tests/unit/collision/attack_sector_test.ts
+PASS tests/unit/hud/enemy_intent_test.ts
+PASS tests/unit/animation/animation_test.ts
+PASS tests/unit/input/input_device_test.ts
+PASS tests/unit/example/example_test.ts
+PASS tests/unit/scene/battle_audio_test.ts
+PASS tests/unit/level/game_session_test.ts
+PASS tests/unit/level/chapter_secrets_test.ts
+PASS tests/unit/collision/collision_attack_hit_test.ts
+PASS tests/unit/weapon/weapon_pickup_test.ts
+PASS tests/unit/collision/collision_overlap_test.ts
+PASS tests/unit/core/event_bus_test.ts
+PASS tests/unit/level/campaign_v1_fixtures_test.ts
+PASS tests/unit/animation/death_sequence_test.ts
+PASS tests/unit/input/touch_button_test.ts
+PASS tests/unit/cards/card_combat_test.ts
+PASS tests/unit/level/level_progress_test.ts
+PASS tests/unit/weapon/weapon_swap_test.ts
+PASS tests/unit/input/virtual_joystick_test.ts
+PASS tests/unit/hud/offscreen_indicator_test.ts
+PASS tests/unit/player/movement_test.ts
+PASS tests/unit/collision/move_resolver_test.ts
+
+Test Suites: 48 passed, 48 total
+Tests:       474 passed, 474 total
+Snapshots:   0 total
+Time:        48.361 s
+Ran all test suites.
+EXIT_STATUS: 0
+
+TYPECHECK
+COMMAND: pnpm typecheck
+$ tsc --noEmit
+EXIT_STATUS: 0
+
+BUILD
+COMMAND: pnpm build
+$ vite build
+vite v8.1.5 building client environment for production...
+[2K
+transforming...✓ 84 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                    2.06 kB │ gzip:   1.01 kB
+dist/assets/index-Cc9Pzcq3.js  1,375.19 kB │ gzip: 376.59 kB │ map: 10,418.70 kB
+
+✓ built in 9.99s
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+EXIT_STATUS: 0
+
+The existing production bundle-size warning is retained; exit0.
+
+ROLLBACK — INDEPENDENT COPY
+Input: C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\graybox-data\rollback-copy
+COMMAND: bash.exe C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/ROLLBACK.sh C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/rollback-copy
+[stdin]:18
+  if (hash(resolveFile(entry.file)) !== entry.sha256) throw new Error(`Hash drift; nothing removed: ${entry.file}`);
+                                                      ^
+
+Error: Hash drift; nothing removed: src/gameplay/level/campaign-graybox.ts
+    at [stdin]:18:61
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [stdin]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_stdin:53:5
+    at Socket.<anonymous> (node:internal/process/execution:201:5)
+    at Socket.emit (node:events:531:35)
+
+Node.js v22.23.2
+EXIT_STATUS: 1
+DIAGNOSIS: git apply canonicalized LF to CRLF; no files removed. Normalized equality checked in patch-eol-check-boundary-clamp.json. Recreated exact-byte modified copy; no hash checks weakened.
+CORRECTED_COMMAND: bash.exe C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/ROLLBACK.sh C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/rollback-copy
+ROLLBACK PASS: 3 new files removed; 3 A02 hashes preserved
+RESTORED STATUS: graybox data/movement/test files absent; original A02 data contract and V1 fixtures intact
+EXIT_STATUS: 0
+
+The first rollback attempt correctly stopped before deleting anything because git apply converted LF to CRLF. patch-eol-check-boundary-clamp.json proves normalized equality for all3 files. An exact-byte source copy was then made, with strict SHA256 guards unchanged, and rollback passed.
+COMMAND (cwd=rollback-copy): pnpm test --runInBand tests/unit/level/campaign_contract_test.ts tests/unit/level/campaign_v1_fixtures_test.ts
+$ jest "--runInBand" "tests/unit/level/campaign_contract_test.ts" "tests/unit/level/campaign_v1_fixtures_test.ts"
+PASS tests/unit/level/campaign_contract_test.ts (10.8 s)
+PASS tests/unit/level/campaign_v1_fixtures_test.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       31 passed, 31 total
+Snapshots:   0 total
+Time:        14.854 s, estimated 20 s
+Ran all test suites matching /tests\\unit\\level\\campaign_contract_test.ts|tests\\unit\\level\\campaign_v1_fixtures_test.ts/i.
+EXIT_STATUS: 0
+
+Restored status: all3 originally absent new files are absent in the independent copy; original A02 behavior31/31passes and all3 A02 hashes preserved. Actual workspace remains MODIFIED with all3 files present and matching the hashes below.
+
+PATCH RECONSTRUCTION
+COMMAND: git apply --check --directory=tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/rollback-copy tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/changes.patch
+CHECK_EXIT_STATUS: 0
+COMMAND: git apply --directory=tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/rollback-copy tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/changes.patch
+APPLY_EXIT_STATUS: 0
+
+Patch applies to the restored copy; Git's EOL conversion is recorded separately.
+
+FROZEN SOURCE SHA256
+0ffa8888a0d85236d2fca6337a311dfa5decd1fdb7b33313c21569c54084457b  src/gameplay/level/campaign-graybox.ts
+38876595a62b73fc0d5f1350d0c3640458c6b99536969a305aaf3bbe4bad620e  src/config/chapter-one-graybox.ts
+ecc312bd341788961766c08c173acd10cb6a58d268b0f359330b06549e09a6dc  tests/unit/level/campaign_graybox_test.ts
+e9356989b3c3bff0f5baac00d84e178fc9335b51899568354dc68600c197ccc1  src/gameplay/level/campaign-contract.ts
+01030fff6dfb4fc229604b4e5f18bd61ccc4ffab40162d57594971c2266f74d9  src/config/chapter-one-campaign.ts
+eb3ec7e8dfec3b5b0be1ae92f6276417112a246115c2a4af2c6d140c0814f3e5  tests/fixtures/campaign-v1-progress.json
+
+EARLIER TDD EVIDENCE
+red.txt: missing production modules, exit1. red-return-route.txt: missing narrative ending route, exit1. red-route-handoff.txt: disconnected geometry despite valid node graph, exit1. Previous52-test acceptance is green.txt. Their complete literal outputs are retained. Pre-P2 source, patch, manifest and verification copies are retained alongside this file.
+
+PENDING
+Dynamic gate closure/drainage/key-driven collision changes, actual boss skill execution and AI ink-map collision fitting remain separate work; M01 is not fully complete. Parent owns final browser acceptance and ADR.

@@ -1,0 +1,101 @@
+COMMAND: $env:ACCEPTANCE_URL='http://127.0.0.1:4179/'; node "C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\legacy-boss-trace\bounded-repeat-1\trace-encounter-8.mjs"
+INPUT: single allowed bounded repeat only; exact same isolated driver and opening/checkpoint prep; encounter8 trace ring30; no strategy or production edits
+{
+  "result": "DEFEATED",
+  "fight8": {
+    "label": "竹影守卫",
+    "bossFlag": true,
+    "sampleCount": 53,
+    "totalKeyEvents": 12,
+    "phases": [
+      "null:null:guard=true",
+      "沉锋:startup:guard=true",
+      "沉锋:active:guard=true",
+      "沉锋:recovery:guard=false"
+    ],
+    "lastSample": {
+      "frame": 3036,
+      "distance": 65.8374655184335,
+      "facingDot": 0.9196245588554437,
+      "player": {
+        "alive": true,
+        "position": {
+          "x": 6630.152821435571,
+          "y": 3419.5193117711797
+        },
+        "state": "Blocking",
+        "action": "Block",
+        "phase": null,
+        "facing": {
+          "x": 0,
+          "y": 1
+        },
+        "speed": 0,
+        "parrying": false,
+        "invincible": false
+      },
+      "enemy": {
+        "alive": true,
+        "guard": false,
+        "state": "Attack",
+        "action": "沉锋",
+        "phase": "recovery",
+        "framesInPhase": 1,
+        "phaseFrameCount": 60,
+        "position": {
+          "x": 6656.013679901641,
+          "y": 3480.0650619547296
+        },
+        "facing": {
+          "x": -0.47927486824075816,
+          "y": -0.8776648566923506
+        }
+      }
+    },
+    "terminal": {
+      "player": {
+        "alive": true,
+        "position": {
+          "x": 6633.103526900694,
+          "y": 3421.24779501408
+        },
+        "state": "Attacking",
+        "action": "Attack",
+        "phase": "active",
+        "framesInPhase": 1,
+        "phaseFrameCount": 3,
+        "facing": {
+          "x": 0.7071067811865475,
+          "y": 0.7071067811865475
+        },
+        "invincible": false,
+        "speed": 0,
+        "parrying": false,
+        "dodgeCooldown": 0
+      },
+      "enemy": {
+        "alive": false,
+        "position": {
+          "x": 6656.013679901641,
+          "y": 3480.0650619547296
+        },
+        "guard": false,
+        "state": "Dead",
+        "action": "沉锋",
+        "phase": null,
+        "framesInPhase": 0,
+        "phaseFrameCount": 0,
+        "facing": {
+          "x": -0.47927486824075816,
+          "y": -0.8776648566923506
+        },
+        "invincible": false
+      }
+    }
+  },
+  "error": null,
+  "tracePath": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\legacy-boss-trace\\bounded-repeat-1\\trace.json",
+  "screenshot": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\legacy-boss-trace\\bounded-repeat-1\\failure.png"
+}
+DEFEATED: C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\legacy-boss-trace\bounded-repeat-1\trace.json
+EXIT_STATUS: 0

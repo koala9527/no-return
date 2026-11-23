@@ -1,0 +1,14 @@
+[
+  {
+    "file": "tools/map-pipeline.mjs",
+    "baseline": "absent",
+    "baselineSha256": null,
+    "modifiedSha256": "4a081c661fb40d020b03428b22800ee9bb529bb71cec442d6747f9f8a83a09fa"
+  },
+  {
+    "file": "tests/tools/map-pipeline.test.mjs",
+    "baseline": "absent",
+    "baselineSha256": null,
+    "modifiedSha256": "d0f5e7836eb88d73f55c01470e24be399b59637f219c18d1a55c0ecdaa9fc659"
+  }
+]

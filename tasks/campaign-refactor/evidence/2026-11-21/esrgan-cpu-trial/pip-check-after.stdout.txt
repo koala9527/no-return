@@ -1,0 +1,5 @@
+basicsr 1.4.2 requires opencv-python, which is not installed.
+basicsr 1.4.2 requires tb-nightly, which is not installed.
+realesrgan 0.3.0 requires facexlib, which is not installed.
+realesrgan 0.3.0 requires gfpgan, which is not installed.
+realesrgan 0.3.0 requires opencv-python, which is not installed.

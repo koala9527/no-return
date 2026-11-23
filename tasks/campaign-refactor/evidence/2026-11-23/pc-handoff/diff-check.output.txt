@@ -1,0 +1,298 @@
+tasks/campaign-refactor/evidence/2026-11-20/baseline-contract/baseline-build.log:12: trailing whitespace.
++[plugin builtin:vite-reporter] 
+tasks/campaign-refactor/evidence/2026-11-20/baseline-contract/baseline-build.txt:12: trailing whitespace.
++[plugin builtin:vite-reporter] 
+tasks/campaign-refactor/evidence/2026-11-20/baseline-contract/modified-build.log:12: trailing whitespace.
++[plugin builtin:vite-reporter] 
+tasks/campaign-refactor/evidence/2026-11-20/baseline-contract/modified-build.txt:12: trailing whitespace.
++[plugin builtin:vite-reporter] 
+tasks/campaign-refactor/evidence/2026-11-20/final-build.txt:11: trailing whitespace.
++[plugin builtin:vite-reporter] 
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/metadata-red.txt:12: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/metadata-red.txt:18: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:13: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:25: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:27: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:28: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:30: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:60: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:72: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:74: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:75: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:77: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:105: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:123: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:131: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:143: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:145: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:162: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:180: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:188: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:200: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:202: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:219: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:237: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:245: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:257: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:259: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:276: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:294: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:302: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:314: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:316: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:333: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:351: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:359: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:371: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:373: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:390: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:408: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:416: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:428: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:430: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:447: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:465: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:473: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:485: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:487: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:504: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:522: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:530: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:542: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:544: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:561: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:579: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:587: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:599: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:601: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:618: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:636: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:644: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:656: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:658: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:675: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:693: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:701: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:713: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:715: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:734: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:746: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:748: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:749: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:751: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:781: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:793: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:795: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:796: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:798: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:828: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:840: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:842: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:843: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:845: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:875: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:887: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:889: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:890: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:892: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:922: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:934: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:936: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:937: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:939: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:969: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:981: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:983: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:984: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:986: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1016: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1028: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1030: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1031: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1033: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1063: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1075: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1077: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1078: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1080: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1110: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1122: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1124: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1125: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1127: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1155: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1173: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1181: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1193: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt:1195: trailing whitespace.
++    
+tasks/campaign-refactor/evidence/2026-11-20/restart/build.txt:11: trailing whitespace.
++[plugin builtin:vite-reporter] 
+tasks/campaign-refactor/evidence/2026-11-20/restart/final-build.txt:11: trailing whitespace.
++[plugin builtin:vite-reporter] 
+tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/VERIFICATION.txt:214: trailing whitespace.
++[plugin builtin:vite-reporter] 
+tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/build-boundary-clamp.txt:12: trailing whitespace.
++[plugin builtin:vite-reporter] 
+tasks/campaign-refactor/evidence/2026-11-20/restart/integration/changes.patch:7: trailing whitespace.
++ 
+tasks/campaign-refactor/evidence/2026-11-20/restart/integration/changes.patch:16: trailing whitespace.
++ 
+tasks/campaign-refactor/evidence/2026-11-20/restart/integration/changes.patch:1201: trailing whitespace.
++ 
+tasks/campaign-refactor/evidence/2026-11-20/restart/integration/changes.patch:1204: trailing whitespace.
++ 
+tasks/campaign-refactor/evidence/2026-11-20/restart/integration/changes.patch:1206: trailing whitespace.
++ 
+tasks/campaign-refactor/evidence/2026-11-20/restart/integration/changes.patch:1209: trailing whitespace.
++ 
+tasks/campaign-refactor/evidence/2026-11-20/restart/integration/changes.patch:1220: trailing whitespace.
++ 
+tasks/campaign-refactor/evidence/2026-11-20/restart/integration/changes.patch:1222: trailing whitespace.
++ 
+tasks/campaign-refactor/evidence/2026-11-20/restart/integration/changes.patch:1225: trailing whitespace.
++ 
+tasks/campaign-refactor/evidence/2026-11-20/restart/integration/changes.patch:1227: trailing whitespace.
++ 
+tasks/campaign-refactor/evidence/2026-11-20/restart/integration/changes.patch:1229: trailing whitespace.
++ 
+tasks/campaign-refactor/evidence/2026-11-20/restart/integration/changes.patch:1241: trailing whitespace.
++ 
+tasks/campaign-refactor/evidence/2026-11-20/restart/integration/changes.patch:1245: trailing whitespace.
++ 
+tasks/campaign-refactor/evidence/2026-11-20/restart/integration/changes.patch:1431: trailing whitespace.
++ 
+tasks/campaign-refactor/evidence/2026-11-20/restart/integration/changes.patch:1433: trailing whitespace.
++ 
+tasks/campaign-refactor/evidence/2026-11-20/restart/integration/changes.patch:1436: trailing whitespace.
++ 
+tasks/campaign-refactor/evidence/2026-11-20/restart/integration/changes.patch:1438: trailing whitespace.
++ 
+tasks/campaign-refactor/evidence/2026-11-20/restart/menu-input-fix/fix.patch:93: trailing whitespace.
++ 
+tasks/campaign-refactor/evidence/2026-11-20/restart/menu-input-fix/fix.patch:96: trailing whitespace.
++ 
+tasks/campaign-refactor/evidence/2026-11-21/build.stdout.txt:11: trailing whitespace.
++[plugin builtin:vite-reporter] 
+tasks/campaign-refactor/evidence/2026-11-23/pc-handoff/VERIFICATION.txt:208: trailing whitespace.
++[plugin builtin:vite-reporter] 
+tasks/campaign-refactor/evidence/2026-11-23/pc-handoff/build.stderr.txt:2: trailing whitespace.
++[plugin builtin:vite-reporter] 
+tasks/campaign-refactor/evidence/2026-11-23/pc-handoff/snapshot-baseline.stderr.txt:6: new blank line at EOF.
+tasks/campaign-refactor/evidence/2026-11-23/pc-handoff/snapshot-rollback.stderr.txt:6: new blank line at EOF.

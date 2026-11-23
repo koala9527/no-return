@@ -1,0 +1,9 @@
+vite v8.1.5 building client environment for production...
+[2K
+transforming...✓ 85 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                    2.06 kB │ gzip:   1.01 kB
+dist/assets/index-BQImayIR.js  1,375.39 kB │ gzip: 376.67 kB │ map: 10,419.80 kB
+
+✓ built in 2.49s

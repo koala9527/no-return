@@ -1,0 +1,24 @@
+$ jest "--runInBand" "--runTestsByPath" "tests/unit/level/campaign_occlusion_test.ts"
+PASS tests/unit/level/campaign_occlusion_test.ts (9.813 s)
+  extractTileOcclusion
+    √ copies the selected source RGBA exactly, with a tight crop and transparent holes; leaves both inputs untouched (20 ms)
+    √ adds opaque alpha to selected RGB pixels and omits groups with no white pixels in the tile (4 ms)
+    √ does not allocate foreground fragments on an all-black tile, even where a polygon covers it (1 ms)
+    √ keeps a group’s two adjacent tile fragments contiguous, including noninteger world scales (6 ms)
+    √ does not copy another group’s white pixel within a fragment crop (3 ms)
+    √ matches the mask generator’s half-open pixel centre rule on a diagonal edge (60 ms)
+    √ rejects an equal-size colour and mask at different rows and rejects a transposed mask with equal byte count (4 ms)
+    √ rejects nonbinary values and truncated raw colour or mask buffers (5 ms)
+    √ rejects white pixels with no owner, including outside any polygon (2 ms)
+    √ rejects a white pixel claimed by two groups regardless of group order (3 ms)
+    √ rejects duplicate IDs, invalid or out-of-bounds polygons, and invalid depth anchors (8 ms)
+    √ enforces a positive 4×4 geometry, tile indices and world bounds (3 ms)
+  compareOcclusionDepth
+    √ draws in ascending world Y including fractional values, drawing the actor after the foreground at exact ties (1 ms)
+    √ returns zero for equal kinds at identical anchors, including fragments of the same group
+
+Test Suites: 1 passed, 1 total
+Tests:       14 passed, 14 total
+Snapshots:   0 total
+Time:        10.397 s
+Ran all test suites within paths "tests/unit/level/campaign_occlusion_test.ts".

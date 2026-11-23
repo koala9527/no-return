@@ -1,0 +1,4 @@
+COMMAND: git apply --check --directory=tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/rollback-copy tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/changes.patch
+CHECK_EXIT_STATUS: 0
+COMMAND: git apply --directory=tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/rollback-copy tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/changes.patch
+APPLY_EXIT_STATUS: 0

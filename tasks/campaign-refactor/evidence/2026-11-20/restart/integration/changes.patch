@@ -1,0 +1,1475 @@
+diff --git a/src/main.ts b/src/main.ts
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -38,19 +38,29 @@ const config: Phaser.Types.Core.GameConfig = {
+   scene: [TitleScene, ChapterSelectScene, PreloadScene, BattleScene],
+ };
+ 
+-const game = new Phaser.Game(config);
++async function startGame(): Promise<void> {
++  // 灰盒仅用于开发空间验收；生产构建裁掉导入，普通入口仍从标题开始。
++  const labScene = import.meta.env.DEV && new URLSearchParams(window.location.search).get('campaignLab') === '1'
++    ? (await import('@/scenes/campaign-map-lab-scene')).CampaignMapLabScene : undefined;
++  const game = new Phaser.Game(labScene
++    ? { ...config, scene: [labScene, TitleScene, ChapterSelectScene, PreloadScene, BattleScene] }
++    : config);
+ 
+-// 只在开发构建中暴露只读观察器：浏览器验收仍使用真实键盘/触控，不修改战斗状态。
+-if (import.meta.env.DEV) {
+-  const inspector = Object.freeze({
+-    snapshot: (): object => {
+-      const scene = game.scene.getScenes(true)[0];
+-      return {
+-        scene: scene?.sys.settings.key ?? 'Boot',
+-        ...(scene instanceof BattleScene || scene instanceof TitleScene ? scene.inspectionSnapshot() : {}),
+-        progress: getGameSession(game.registry).progress.getLevelStates().map(({ level, isUnlocked, isCompleted }) => ({ id: level.id, unlocked: isUnlocked, completed: isCompleted })),
+-      };
+-    },
+-  });
+-  Object.defineProperty(window, '__NO_RETURN__', { value: inspector, configurable: true });
++  // 只在开发构建中暴露只读观察器：浏览器验收仍使用真实键盘/触控，不修改战斗状态。
++  if (import.meta.env.DEV) {
++    const inspector = Object.freeze({
++      snapshot: (): object => {
++        const scene = game.scene.getScenes(true)[0];
++        return {
++          scene: scene?.sys.settings.key ?? 'Boot',
++          ...(scene instanceof BattleScene || scene instanceof TitleScene || (labScene && scene instanceof labScene)
++            ? scene.inspectionSnapshot() : {}),
++          progress: getGameSession(game.registry).progress.getLevelStates().map(({ level, isUnlocked, isCompleted }) => ({ id: level.id, unlocked: isUnlocked, completed: isCompleted })),
++        };
++      },
++    });
++    Object.defineProperty(window, '__NO_RETURN__', { value: inspector, configurable: true });
++  }
+ }
++
++void startGame();
+diff --git a/src/scenes/battle-scene.ts b/src/scenes/battle-scene.ts
+--- a/src/scenes/battle-scene.ts
++++ b/src/scenes/battle-scene.ts
+@@ -4,6 +4,7 @@ import { GAME_CONFIG } from '@/config/game-config';
+ import { FrameClock } from '@/core/frame-clock';
+ import { EventBus } from '@/core/event-bus';
+ import { InputBuffer } from '@/gameplay/input/input-buffer';
++import { KeyboardEventGate } from '@/gameplay/input/keyboard-event-gate';
+ import { TouchControls } from '@/gameplay/input/touch-controls';
+ import { PlayerController } from '@/gameplay/player/player-controller';
+ import { WeaponManager } from '@/gameplay/weapon/weapon-manager';
+@@ -200,8 +201,9 @@ export class BattleScene extends Phaser.Scene {
+     else if (this.panel === 'secret') this.resumeBattle();
+     else if (!this.levelComplete && this.playerAlive) this.togglePause();
+   };
++  private readonly keyboardEvents = new KeyboardEventGate();
+   private readonly onKeyboard = (event: KeyboardEvent): void => {
+-    if (event.repeat) return;
++    if (!this.keyboardEvents.accept(event)) return;
+     if (this.menus.container.visible) { this.menus.handleKey(event); return; }
+     if (event.code === 'Escape') this.onEscape(event);
+     else if (event.code === 'Enter') this.panels.confirm();
+diff --git a/src/scenes/campaign-map-lab-scene.ts b/src/scenes/campaign-map-lab-scene.ts
+new file mode 100644
+--- /dev/null
++++ b/src/scenes/campaign-map-lab-scene.ts
+@@ -0,0 +1,286 @@
++import Phaser from 'phaser';
++import { GAME_CONFIG } from '@/config/game-config';
++import { ANIMATION_CONFIG } from '@/config/animation-config';
++import { CHAPTER_ONE_GRAYBOX } from '@/config/chapter-one-graybox';
++import { directionRow } from '@/gameplay/animation/action-choreography';
++import { stepGrayboxActor, validateGrayboxSpec } from '@/gameplay/level/campaign-graybox';
++import { KeyboardEventGate } from '@/gameplay/input/keyboard-event-gate';
++import type { AABB, Vec2 } from '@/gameplay/collision/types';
++
++const PAPER = 0xe7dfcc, INK = 0x1b1712, PALE = 0x6e655a, OCHRE = 0x9e6b3c;
++const FONT = '"STKaiti", "KaiTi", "SimSun", serif';
++const INSPECT_DISTANCE = 180;
++const CONTROL_POINTS = {
++  up: { x: 152, y: 571 }, down: { x: 152, y: 679 },
++  left: { x: 64, y: 625 }, right: { x: 240, y: 625 },
++  reset: { x: 918, y: 650 }, overview: { x: 1060, y: 650 }, back: { x: 1190, y: 650 },
++  inspect: { x: 740, y: 650 },
++};
++const contains = (rect: AABB, point: Vec2): boolean => point.x >= rect.x && point.y >= rect.y
++  && point.x <= rect.x + rect.width && point.y <= rect.y + rect.height;
++
++/** 独立的故事空间灰盒；只验证游走和对白，不结算战斗、奖励或持久进度。 */
++export class CampaignMapLabScene extends Phaser.Scene {
++  private readonly spec = CHAPTER_ONE_GRAYBOX;
++  private position: Vec2 = { ...CHAPTER_ONE_GRAYBOX.playerStart };
++  private readonly keys = new Set<string>();
++  private readonly heldPointers = new Map<number, Vec2>();
++  private readonly visited = new Set<string>();
++  private readonly worldObjects: Phaser.GameObjects.GameObject[] = [];
++  private readonly uiObjects: Phaser.GameObjects.GameObject[] = [];
++  private readonly mapLabels: Phaser.GameObjects.Text[] = [];
++  private player!: Phaser.GameObjects.Sprite;
++  private playerMark!: Phaser.GameObjects.Arc;
++  private status!: Phaser.GameObjects.Text;
++  private detail!: Phaser.GameObjects.Text;
++  private dialoguePaper!: Phaser.GameObjects.Rectangle;
++  private dialogueText!: Phaser.GameObjects.Text;
++  private dialogue: string[] | null = null;
++  private mode: 'follow' | 'overview' = 'follow';
++  private ready = false;
++  private walkTime = 0;
++  private facing: Vec2 = { x: 0, y: -1 };
++
++  constructor() { super({ key: 'CampaignMapLabScene' }); }
++
++  /** 直接进入灰盒也会自行加载既有角色方向动作表。 */
++  preload(): void {
++    if (!this.textures.exists('fighter_directional')) {
++      this.load.spritesheet('fighter_directional', '/art/actors/player/sheet-transparent.png', {
++        frameWidth: ANIMATION_CONFIG.avatar.frameSizePx, frameHeight: ANIMATION_CONFIG.avatar.frameSizePx,
++      });
++    }
++  }
++
++  /** 创建原生世界几何、人物与不随世界相机缩放的操作层。 */
++  create(): void {
++    const issues = validateGrayboxSpec(this.spec);
++    if (issues.length) throw new Error(`故事灰盒配置无效：${issues.map(issue => issue.message).join('；')}`);
++    this.position = { ...this.spec.playerStart };
++    this.keys.clear(); this.heldPointers.clear(); this.visited.clear();
++    this.worldObjects.length = 0; this.uiObjects.length = 0; this.mapLabels.length = 0;
++    this.dialogue = null; this.mode = 'follow'; this.walkTime = 0;
++    this.cameras.main.setBackgroundColor(PAPER);
++    this.drawWorld();
++    const cfg = ANIMATION_CONFIG.avatar;
++    this.playerMark = this.add.circle(this.position.x, this.position.y, this.spec.chapter.map.actorRadius + 8)
++      .setStrokeStyle(3, OCHRE).setFillStyle(PAPER, 0.8).setDepth(8990);
++    this.player = this.add.sprite(this.position.x, this.position.y, 'fighter_directional', 12)
++      .setOrigin(0.5, cfg.feetYPx / cfg.frameSizePx).setScale(cfg.displayScale).setDepth(9000);
++    this.worldObjects.push(this.playerMark, this.player);
++    this.drawHud();
++    const uiCamera = this.cameras.add(0, 0, GAME_CONFIG.width, GAME_CONFIG.height);
++    this.cameras.main.ignore(this.uiObjects);
++    uiCamera.ignore(this.worldObjects);
++    this.setMode('follow');
++    this.bindInput();
++    this.ready = true;
++    this.observeLocation();
++    this.refreshHud();
++    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => { this.ready = false; this.keys.clear(); this.heldPointers.clear(); });
++  }
++
++  /** 仅由真实键盘和触控输入推进，碰撞与世界边界使用独立纯数据逻辑。 */
++  update(_time: number, deltaMs: number): void {
++    if (!this.ready || this.dialogue) return;
++    const input = { x: 0, y: 0 };
++    if (this.keys.has('ArrowLeft') || this.keys.has('KeyA')) input.x--;
++    if (this.keys.has('ArrowRight') || this.keys.has('KeyD')) input.x++;
++    if (this.keys.has('ArrowUp') || this.keys.has('KeyW')) input.y--;
++    if (this.keys.has('ArrowDown') || this.keys.has('KeyS')) input.y++;
++    for (const held of this.heldPointers.values()) { input.x += held.x; input.y += held.y; }
++    const next = stepGrayboxActor(this.spec, this.position, input, deltaMs);
++    const moving = next.x !== this.position.x || next.y !== this.position.y;
++    if (moving) { this.facing = { x: next.x - this.position.x, y: next.y - this.position.y }; this.walkTime += deltaMs; }
++    this.position = next;
++    this.player.setPosition(next.x, next.y).setFrame(directionRow(this.facing) * 4 + (moving ? Math.floor(this.walkTime / 160) % 2 : 0));
++    this.playerMark.setPosition(next.x, next.y);
++    this.observeLocation();
++    this.refreshHud();
++  }
++
++  /** 返回深复制的只读证据；不存在写入位置、完成战斗或跳过路线的测试入口。 */
++  inspectionSnapshot(): object {
++    const chapter = this.spec.chapter;
++    return JSON.parse(JSON.stringify({
++      scene: 'CampaignMapLabScene', ready: this.ready, mode: this.mode, mapId: chapter.map.id,
++      player: { position: this.position }, playerStart: this.spec.playerStart, moveSpeed: this.spec.moveSpeed,
++      worldBounds: chapter.map.worldBounds, actorRadius: chapter.map.actorRadius,
++      obstacles: chapter.map.collisions, hazards: chapter.map.hazards,
++      locations: chapter.locations, routes: chapter.routes, entryLocationId: chapter.entryLocationId,
++      exitLocationId: chapter.exitLocationId, exit: this.spec.exit, checkpoints: chapter.checkpoints,
++      encounters: chapter.encounters.map(encounter => ({ ...encounter, name: this.nameFor(encounter.id) })),
++      npcSpawns: this.spec.npcSpawns, labels: this.spec.labels,
++      visitedLocationIds: [...this.visited], nearbyEncounterId: this.nearbyEncounter()?.id ?? null,
++      nearbyNpcId: this.nearbyNpc()?.id ?? null, dialogue: this.dialogue, controls: CONTROL_POINTS,
++    }));
++  }
++
++  private drawWorld(): void {
++    const { chapter } = this.spec;
++    const gfx = this.add.graphics();
++    this.worldObjects.push(gfx);
++    const bounds = chapter.map.worldBounds;
++    gfx.lineStyle(10, PALE, 0.5).strokeRect(bounds.x, bounds.y, bounds.width, bounds.height);
++    for (const location of chapter.locations) {
++      const box = location.bounds;
++      gfx.fillStyle(PAPER, 1).fillRect(box.x, box.y, box.width, box.height);
++      gfx.lineStyle(3, PALE, 0.5).strokeRect(box.x, box.y, box.width, box.height);
++      this.worldLabel(box.x + box.width / 2, box.y + 70, this.nameFor(location.id));
++    }
++    for (const route of chapter.routes) {
++      gfx.lineStyle(chapter.map.actorRadius * 6, OCHRE, 0.12);
++      gfx.beginPath();
++      route.points.forEach((point, index) => index ? gfx.lineTo(point.x, point.y) : gfx.moveTo(point.x, point.y));
++      gfx.strokePath();
++    }
++    for (const box of chapter.map.collisions) {
++      gfx.fillStyle(INK, 0.7).fillRect(box.x, box.y, box.width, box.height);
++      gfx.lineStyle(4, INK, 0.9).strokeRect(box.x, box.y, box.width, box.height);
++    }
++    for (const encounter of chapter.encounters) {
++      const box = encounter.trigger;
++      gfx.lineStyle(3, OCHRE, 0.6).strokeRect(box.x, box.y, box.width, box.height);
++      gfx.lineStyle(4, INK).strokeCircle(encounter.spawn.x, encounter.spawn.y, 35);
++      this.worldLabel(encounter.spawn.x, encounter.spawn.y - 100, `${this.nameFor(encounter.id)} · ${encounter.role === 'boss' ? '决战' : '交手'}`);
++    }
++    for (const checkpoint of chapter.checkpoints) {
++      gfx.lineStyle(4, PALE).strokeCircle(checkpoint.position.x, checkpoint.position.y, 34);
++      this.worldLabel(checkpoint.position.x, checkpoint.position.y + 70, '歇脚处');
++    }
++    for (const npc of this.spec.npcSpawns) {
++      const available = npc.prerequisiteFacts.every(fact => chapter.initialFacts.includes(fact));
++      const sprite = this.add.sprite(npc.position.x, npc.position.y, 'fighter_directional', 0)
++        .setOrigin(0.5, ANIMATION_CONFIG.avatar.feetYPx / ANIMATION_CONFIG.avatar.frameSizePx)
++        .setAlpha(available ? 0.7 : 0.25).setDepth(npc.position.y);
++      this.worldObjects.push(sprite);
++      this.worldLabel(npc.position.x, npc.position.y + 90, `${npc.name}${available ? '' : ' · 待剧情'}`);
++    }
++    gfx.lineStyle(5, OCHRE).strokeCircle(this.spec.exit.x, this.spec.exit.y, 65);
++    this.worldLabel(this.spec.exit.x, this.spec.exit.y + 100, '离山出口');
++  }
++
++  private worldLabel(x: number, y: number, text: string): void {
++    const label = this.add.text(x, y, text, { fontFamily: FONT, fontSize: '28px', color: '#1B1712',
++      backgroundColor: '#E7DFCC', padding: { x: 7, y: 3 } }).setOrigin(0.5).setDepth(100);
++    this.worldObjects.push(label); this.mapLabels.push(label);
++  }
++
++  private drawHud(): void {
++    const paper = this.add.graphics().fillStyle(PAPER, 0.98).fillRect(0, 0, 1280, 110).fillRect(0, 535, 1280, 185);
++    paper.lineStyle(1, PALE, 0.6).lineBetween(24, 109, 1256, 109).lineBetween(24, 535, 1256, 535);
++    this.uiObjects.push(paper);
++    this.hudText(24, 13, '血夜 · 故事空间灰盒', 29);
++    this.hudText(24, 53, 'WASD / 方向键行走　F / E 看开场白　Enter 收起　R 归位　M 全图　Esc 返回', 19);
++    this.status = this.hudText(24, 82, '', 16);
++    this.detail = this.hudText(320, 564, '', 20);
++    this.hudText(320, 596, '墙体为实碰撞，门洞可通行；细框为剧情触发区。', 18);
++    this.hudText(320, 681, '本场景验证布局与对白；战斗、奖励和存档仍由后续样板接入。', 16);
++    this.touchButton('上', CONTROL_POINTS.up, { x: 0, y: -1 });
++    this.touchButton('下', CONTROL_POINTS.down, { x: 0, y: 1 });
++    this.touchButton('左', CONTROL_POINTS.left, { x: -1, y: 0 });
++    this.touchButton('右', CONTROL_POINTS.right, { x: 1, y: 0 });
++    this.touchButton('归位 R', CONTROL_POINTS.reset, () => this.resetActor());
++    this.touchButton('全图 M', CONTROL_POINTS.overview, () => this.setMode(this.mode === 'follow' ? 'overview' : 'follow'));
++    this.touchButton('返回', CONTROL_POINTS.back, () => this.scene.start('TitleScene'));
++    this.touchButton('对白 F', CONTROL_POINTS.inspect, () => this.inspectNearby());
++    this.dialoguePaper = this.add.rectangle(640, 327, 1010, 320, PAPER, 0.99).setStrokeStyle(1, PALE).setVisible(false);
++    this.dialogueText = this.hudText(180, 200, '', 26).setWordWrapWidth(920, true).setVisible(false);
++    this.uiObjects.push(this.dialoguePaper);
++  }
++
++  private hudText(x: number, y: number, text: string, fontSize: number): Phaser.GameObjects.Text {
++    const item = this.add.text(x, y, text, { fontFamily: FONT, fontSize: `${fontSize}px`, color: '#1B1712', lineSpacing: 8 });
++    this.uiObjects.push(item); return item;
++  }
++
++  private touchButton(label: string, point: Vec2, action: Vec2 | (() => void)): void {
++    const text = this.hudText(point.x, point.y, label, label.length > 2 ? 22 : 27).setOrigin(0.5);
++    const zone = this.add.zone(point.x, point.y, label.length > 2 ? 130 : 80, 60).setInteractive({ useHandCursor: true });
++    this.uiObjects.push(zone);
++    zone.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
++      if (typeof action === 'function') action();
++      else { this.heldPointers.set(pointer.id, action); text.setColor('#9E6B3C'); }
++    });
++    const release = (pointer: Phaser.Input.Pointer): void => { this.heldPointers.delete(pointer.id); text.setColor('#1B1712'); };
++    zone.on('pointerup', release).on('pointerout', release);
++  }
++
++  private bindInput(): void {
++    const keyboard = this.input.keyboard;
++    const keyboardEvents = new KeyboardEventGate();
++    const down = (event: KeyboardEvent): void => {
++      if (!keyboardEvents.accept(event)) return;
++      this.keys.add(event.code);
++      if (event.code === 'KeyR') this.resetActor();
++      else if (event.code === 'KeyM') this.setMode(this.mode === 'follow' ? 'overview' : 'follow');
++      else if (event.code === 'KeyF' || event.code === 'KeyE') this.inspectNearby();
++      else if (event.code === 'Enter') this.closeDialogue();
++      else if (event.code === 'Escape') this.scene.start('TitleScene');
++    };
++    const up = (event: KeyboardEvent): void => { this.keys.delete(event.code); };
++    const release = (pointer: Phaser.Input.Pointer): void => { this.heldPointers.delete(pointer.id); };
++    const blur = (): void => { this.keys.clear(); this.heldPointers.clear(); };
++    keyboard?.on('keydown', down).on('keyup', up);
++    this.input.on('pointerup', release); this.game.events.on(Phaser.Core.Events.BLUR, blur);
++    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
++      keyboard?.off('keydown', down).off('keyup', up);
++      this.input.off('pointerup', release); this.game.events.off(Phaser.Core.Events.BLUR, blur);
++    });
++  }
++
++  private setMode(mode: 'follow' | 'overview'): void {
++    this.mode = mode;
++    const world = this.spec.chapter.map.worldBounds;
++    const camera = this.cameras.main;
++    camera.setViewport(0, 110, GAME_CONFIG.width, 425).stopFollow();
++    const zoom = mode === 'overview' ? Math.min((GAME_CONFIG.width - 70) / world.width, 385 / world.height) : 0.85;
++    camera.setZoom(zoom);
++    if (mode === 'overview') camera.centerOn(world.x + world.width / 2, world.y + world.height / 2);
++    else camera.startFollow(this.player, false, 1, 1);
++    for (const label of this.mapLabels) label.setScale(mode === 'overview' ? 0.48 / zoom : 1);
++    this.playerMark.setRadius(mode === 'overview' ? 6 / zoom : this.spec.chapter.map.actorRadius + 8);
++  }
++
++  private resetActor(): void {
++    this.position = { ...this.spec.playerStart }; this.keys.clear(); this.heldPointers.clear();
++    this.player.setPosition(this.position.x, this.position.y); this.playerMark.setPosition(this.position.x, this.position.y);
++    this.closeDialogue(); this.observeLocation(); this.refreshHud();
++  }
++
++  private observeLocation(): void {
++    for (const location of this.spec.chapter.locations) if (contains(location.bounds, this.position)) this.visited.add(location.id);
++  }
++
++  private nearbyEncounter() {
++    return this.spec.chapter.encounters.find(encounter => contains(encounter.trigger, this.position));
++  }
++
++  private nearbyNpc() {
++    return this.spec.npcSpawns.find(npc => npc.prerequisiteFacts.every(fact => this.spec.chapter.initialFacts.includes(fact))
++      && Math.hypot(npc.position.x - this.position.x, npc.position.y - this.position.y) <= INSPECT_DISTANCE);
++  }
++
++  private inspectNearby(): void {
++    if (this.dialogue) { this.closeDialogue(); return; }
++    const encounter = this.nearbyEncounter(), npc = this.nearbyNpc();
++    const lines = encounter ? this.spec.chapter.dialogues.find(item => item.id === encounter.dialogueId)?.lines : npc?.lines;
++    if (!lines) return;
++    const title = encounter ? this.nameFor(encounter.id) : npc!.name;
++    this.dialogue = [...lines]; this.keys.clear(); this.heldPointers.clear();
++    this.dialoguePaper.setVisible(true);
++    this.dialogueText.setText(`${title}\n\n${lines.join('\n')}\n\nEnter / 点「对白」收起`).setVisible(true).setDepth(2001);
++    this.dialoguePaper.setDepth(2000);
++  }
++
++  private closeDialogue(): void { this.dialogue = null; this.dialoguePaper.setVisible(false); this.dialogueText.setVisible(false); }
++  private nameFor(id: string): string { return this.spec.labels[id] ?? id; }
++
++  private refreshHud(): void {
++    const place = this.spec.chapter.locations.find(location => contains(location.bounds, this.position));
++    this.status.setText(`${this.mode === 'follow' ? '随行' : '全图'} · ${place ? this.nameFor(place.id) : '院落间山路'} · 坐标 ${Math.round(this.position.x)}, ${Math.round(this.position.y)} · 已到 ${this.visited.size}/${this.spec.chapter.locations.length} 处`);
++    const encounter = this.nearbyEncounter(), npc = this.nearbyNpc();
++    this.detail.setText(encounter ? `临近 ${this.nameFor(encounter.id)} · 按 F 看开场白`
++      : npc ? `临近 ${npc.name} · 按 F 交谈` : '沿淡赭主路寻找山门、经阁、钟楼与正殿。');
++  }
++}
+diff --git a/src/gameplay/level/campaign-graybox.ts b/src/gameplay/level/campaign-graybox.ts
+new file mode 100644
+--- /dev/null
++++ b/src/gameplay/level/campaign-graybox.ts
+@@ -0,0 +1,151 @@
++import type { AABB, Vec2 } from '@/gameplay/collision/types';
++import { makeMoveResolver } from '@/gameplay/collision/move-resolver';
++import { normalizeMoveInput } from '@/gameplay/player/movement';
++import { validateCampaignChapter, type CampaignChapter, type CampaignValidationIssue } from './campaign-contract';
++
++/** 可独立游走、校验的故事灰盒；几何数据不代表已经贴合生成位图。 */
++export interface CampaignGrayboxSpec {
++  chapter: CampaignChapter;
++  playerStart: Vec2;
++  exit: Vec2;
++  moveSpeed: number;
++  labels: Record<string, string>;
++  npcSpawns: {
++    id: string;
++    name: string;
++    locationId: string;
++    position: Vec2;
++    prerequisiteFacts: string[];
++    lines: string[];
++  }[];
++}
++
++const MAX_DELTA_MS = 250;
++const MAX_STEP = 4;
++const finitePoint = (point: Vec2): boolean => Number.isFinite(point.x) && Number.isFinite(point.y);
++const contains = (box: AABB, point: Vec2, radius = 0): boolean => finitePoint(point)
++  && point.x - radius >= box.x && point.y - radius >= box.y
++  && point.x + radius <= box.x + box.width && point.y + radius <= box.y + box.height;
++
++/** 校验故事契约、可站立出生点，以及出生点至本地点路线的实际几何连通性。 */
++export function validateGrayboxSpec(spec: CampaignGrayboxSpec): CampaignValidationIssue[] {
++  const chapter = spec.chapter;
++  const issues = validateCampaignChapter(chapter);
++  const issue = (code: string, target: string, message: string): void => { issues.push({ code, target, message }); };
++  const { worldBounds, actorRadius } = chapter.map;
++  if (!Number.isFinite(spec.moveSpeed) || spec.moveSpeed <= 0) {
++    issue('INVALID_MOVE_SPEED', chapter.id, '灰盒移动速度必须为有限正数');
++  }
++  for (const location of chapter.locations) {
++    if (!spec.labels[location.id]?.trim()) issue('MISSING_LABEL', location.id, '故事地点须有中文显示名');
++  }
++  // 无效地图交由基础契约报告；避免把无效半径带入采样循环。
++  if (!Number.isFinite(actorRadius) || actorRadius <= 0
++    || ![worldBounds.x, worldBounds.y, worldBounds.width, worldBounds.height].every(Number.isFinite)
++    || worldBounds.width < actorRadius * 2 || worldBounds.height < actorRadius * 2) return issues;
++
++  const blocks = [...chapter.map.collisions, ...chapter.map.hazards];
++  const move = makeMoveResolver({ x: actorRadius, y: actorRadius }, blocks);
++  const standable = (point: Vec2): boolean => contains(worldBounds, point, actorRadius) && !blocks.some(box =>
++    point.x + actorRadius >= box.x && point.x - actorRadius <= box.x + box.width
++    && point.y + actorRadius >= box.y && point.y - actorRadius <= box.y + box.height);
++  const pathIsClear = (from: Vec2, target: Vec2): boolean => {
++    if (!standable(from) || !standable(target)) return false;
++    const distance = Math.hypot(target.x - from.x, target.y - from.y);
++    const steps = Math.max(1, Math.ceil(distance / Math.min(MAX_STEP, actorRadius)));
++    const delta = { x: (target.x - from.x) / steps, y: (target.y - from.y) / steps };
++    let current = { ...from };
++    for (let step = 0; step < steps; step++) {
++      const allowed = move(current, delta);
++      if (allowed.x !== delta.x || allowed.y !== delta.y) return false;
++      current = { x: current.x + allowed.x, y: current.y + allowed.y };
++      if (!standable(current)) return false;
++    }
++    return true;
++  };
++  // 节点图只证明地点 ID 相连；这里再证明相邻路线在地点内部确有几何接头。
++  for (const location of chapter.locations) {
++    const endpoints = chapter.routes.flatMap(route => [
++      ...(route.from === location.id && route.points.length ? [route.points[0]] : []),
++      ...(route.to === location.id && route.points.length ? [route.points[route.points.length - 1]] : []),
++    ]);
++    if (endpoints.length < 2) continue;
++    const points = chapter.routes.flatMap(route => route.points).filter(point => contains(location.bounds, point) && standable(point));
++    const seen: Vec2[] = [endpoints[0]];
++    for (let i = 0; i < seen.length; i++) {
++      for (const point of points) {
++        if (!seen.some(known => known.x === point.x && known.y === point.y) && pathIsClear(seen[i], point)) seen.push(point);
++      }
++    }
++    if (endpoints.some(endpoint => !seen.some(point => point.x === endpoint.x && point.y === endpoint.y))) {
++      issue('DISCONNECTED_ROUTE_HANDOFF', location.id, '地点进出路线的端点隔墙，须补充可走的本地连接点');
++    }
++  }
++  const canJoinRoute = (point: Vec2, locationId: string): boolean => {
++    const location = chapter.locations.find(item => item.id === locationId);
++    if (!location) return false;
++    const candidates = chapter.routes.flatMap(route => route.points).filter(target =>
++      contains(location.bounds, target) && standable(target));
++    return candidates.some(target => pathIsClear(point, target));
++  };
++  const checkPosition = (point: Vec2, locationId: string, target: string, invalidCode: string, unreachableCode: string): void => {
++    const location = chapter.locations.find(item => item.id === locationId);
++    if (!standable(point) || !location || !contains(location.bounds, point, actorRadius)) {
++      issue(invalidCode, target, '落点必须在自身地点可站立的安全区域');
++    } else if (!canJoinRoute(point, locationId)) {
++      issue(unreachableCode, target, '落点被几何阻挡，未接通本地点的故事路线');
++    }
++  };
++  checkPosition(spec.playerStart, chapter.entryLocationId, 'playerStart', 'INVALID_PLAYER_START', 'UNREACHABLE_PLAYER_START');
++  checkPosition(spec.exit, chapter.exitLocationId, 'exit', 'INVALID_EXIT', 'UNREACHABLE_EXIT');
++  for (const checkpoint of chapter.checkpoints) {
++    checkPosition(checkpoint.position, checkpoint.locationId, checkpoint.id, 'INVALID_CHECKPOINT', 'UNREACHABLE_CHECKPOINT');
++  }
++  const facts = new Set([...chapter.initialFacts, ...chapter.outcomes.flatMap(outcome => outcome.facts)]);
++  const npcIds = new Set<string>();
++  for (const npc of spec.npcSpawns) {
++    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(npc.id)) issue('INVALID_ID', npc.id, 'NPC 须使用稳定 ID');
++    if (npcIds.has(npc.id)) issue('DUPLICATE_NPC', npc.id, 'NPC ID 重复');
++    npcIds.add(npc.id);
++    if (!chapter.locations.some(location => location.id === npc.locationId)) {
++      issue('MISSING_REFERENCE', npc.id, `NPC 地点不存在：${npc.locationId}`);
++    }
++    if (!npc.name.trim() || !npc.lines.length || npc.lines.some(line => !line.trim())) {
++      issue('EMPTY_CONTENT', npc.id, 'NPC 姓名与对白不能为空');
++    }
++    for (const fact of npc.prerequisiteFacts) {
++      if (!facts.has(fact)) issue('MISSING_FACT', npc.id, `NPC 前置事实不存在：${fact}`);
++    }
++    checkPosition(npc.position, npc.locationId, npc.id, 'INVALID_NPC_SPAWN', 'UNREACHABLE_NPC');
++  }
++  return issues;
++}
++
++/**
++ * 按毫秒推进角色并返回绝对坐标；沿墙滑动、世界边界和薄墙均逐小步解算。
++ * 单次最多模拟 250ms，暂停后的首帧不会形成超长跳跃或无界采样循环。
++ */
++export function stepGrayboxActor(spec: CampaignGrayboxSpec, from: Vec2, input: Vec2, deltaMs: number): Vec2 {
++  if (!finitePoint(from)) return { ...spec.playerStart };
++  const { worldBounds: bounds, actorRadius: radius } = spec.chapter.map;
++  const clamp = (point: Vec2): Vec2 => ({
++    x: Math.max(bounds.x + radius, Math.min(bounds.x + bounds.width - radius, point.x)),
++    y: Math.max(bounds.y + radius, Math.min(bounds.y + bounds.height - radius, point.y)),
++  });
++  let current = clamp(from);
++  if (!Number.isFinite(deltaMs) || deltaMs <= 0 || !finitePoint(input)
++    || !Number.isFinite(spec.moveSpeed) || spec.moveSpeed <= 0) return current;
++  const direction = normalizeMoveInput(input);
++  const seconds = Math.min(deltaMs, MAX_DELTA_MS) / 1000;
++  const displacement = { x: direction.x * spec.moveSpeed * seconds, y: direction.y * spec.moveSpeed * seconds };
++  const steps = Math.max(1, Math.ceil(Math.hypot(displacement.x, displacement.y) / MAX_STEP));
++  const delta = { x: displacement.x / steps, y: displacement.y / steps };
++  const move = makeMoveResolver({ x: radius, y: radius }, spec.chapter.map.collisions);
++  for (let step = 0; step < steps; step++) {
++    // 先截断越界分量，避免验墙后再钳制坐标时凭空补上一段未经检测的横移。
++    const target = clamp({ x: current.x + delta.x, y: current.y + delta.y });
++    const allowed = move(current, { x: target.x - current.x, y: target.y - current.y });
++    current = { x: current.x + allowed.x, y: current.y + allowed.y };
++  }
++  return current;
++}
+diff --git a/src/config/chapter-one-graybox.ts b/src/config/chapter-one-graybox.ts
+new file mode 100644
+--- /dev/null
++++ b/src/config/chapter-one-graybox.ts
+@@ -0,0 +1,109 @@
++import type { CampaignGrayboxSpec } from '@/gameplay/level/campaign-graybox';
++
++/**
++ * 《血夜》独立创作的可游走灰盒。8192² 是暂定世界尺寸；建筑墙体与门洞
++ * 经过纯数据移动校验，尚未逐点贴合 AI 水墨地图，故采用独立 graybox 地图 ID。
++ */
++export const CHAPTER_ONE_GRAYBOX: CampaignGrayboxSpec = {
++  playerStart: { x: 4096, y: 7500 },
++  exit: { x: 6400, y: 7500 },
++  moveSpeed: 260,
++  labels: {
++    'south-entry': '南坡山道', 'south-gate': '染血山门', 'herb-garden': '避难药圃',
++    'scripture-archive': '藏经楼', 'bell-tower': '断钟楼', 'main-temple': '正殿',
++    'mountain-exit': '伤员下撤山道', 'luo-hui': '罗回', 'duan-su': '段素', 'a-que': '阿阙', 'shen-ji-ming': '沈既明',
++  },
++  npcSpawns: [
++    { id: 'a-he', name: '阿禾', locationId: 'south-entry', position: { x: 4096, y: 7200 }, prerequisiteFacts: [],
++      lines: ['胡婶的鞋。她没法走了，跟几个人躲在药圃。'] },
++    { id: 'hu-xing-niang', name: '胡杏娘', locationId: 'herb-garden', position: { x: 6400, y: 6000 }, prerequisiteFacts: ['drainage-open'],
++      lines: ['胡杏娘在药圃里等待下撤，阿禾举灯为伤者引路。'] },
++  ],
++  chapter: {
++    id: 'blood-night',
++    map: {
++      id: 'blood-night-graybox-v1', worldBounds: { x: 0, y: 0, width: 8192, height: 8192 }, actorRadius: 22,
++      collisions: [
++        // 山门横墙，中央保留 440px 门洞。
++        { x: 3000, y: 6500, width: 876, height: 60 }, { x: 4316, y: 6500, width: 984, height: 60 },
++        // 经阁四面墙，南面保留 340px 门洞。
++        { x: 1250, y: 3400, width: 1800, height: 60 }, { x: 1250, y: 3400, width: 60, height: 1450 },
++        { x: 2990, y: 3400, width: 60, height: 1450 }, { x: 1250, y: 4790, width: 780, height: 60 },
++        { x: 2370, y: 4790, width: 680, height: 60 },
++        // 钟楼南门朝向院落，墙后不可直接穿行。
++        { x: 5350, y: 2900, width: 1500, height: 60 }, { x: 5350, y: 2900, width: 60, height: 1450 },
++        { x: 6790, y: 2900, width: 60, height: 1450 }, { x: 5350, y: 4290, width: 580, height: 60 },
++        { x: 6270, y: 4290, width: 580, height: 60 },
++        // 正殿南北通门；战后由南门回接药圃疏散线，北门通外院。
++        { x: 3100, y: 700, width: 826, height: 60 }, { x: 4266, y: 700, width: 834, height: 60 },
++        { x: 3100, y: 700, width: 60, height: 1650 }, { x: 5040, y: 700, width: 60, height: 1650 },
++        { x: 3100, y: 2290, width: 826, height: 60 }, { x: 4266, y: 2290, width: 834, height: 60 },
++      ],
++      hazards: [],
++    },
++    entryLocationId: 'south-entry', exitLocationId: 'mountain-exit', initialFacts: ['night-assault'],
++    locations: [
++      { id: 'south-entry', bounds: { x: 3200, y: 7000, width: 1800, height: 1000 } },
++      { id: 'south-gate', bounds: { x: 3000, y: 5700, width: 2300, height: 1200 } },
++      { id: 'herb-garden', bounds: { x: 5700, y: 5100, width: 1500, height: 1800 } },
++      { id: 'scripture-archive', bounds: { x: 1100, y: 3300, width: 2200, height: 1800 } },
++      { id: 'bell-tower', bounds: { x: 5200, y: 2800, width: 1800, height: 1800 } },
++      { id: 'main-temple', bounds: { x: 3000, y: 600, width: 2200, height: 1900 } },
++      { id: 'mountain-exit', bounds: { x: 5900, y: 7100, width: 1200, height: 700 } },
++    ],
++    routes: [
++      { id: 'approach-gate', from: 'south-entry', to: 'south-gate', points: [{ x: 4096, y: 7500 }, { x: 4096, y: 6200 }] },
++      { id: 'approach-archive', from: 'south-gate', to: 'scripture-archive', points: [{ x: 4096, y: 6200 }, { x: 2200, y: 6200 }, { x: 2200, y: 5100 }, { x: 2200, y: 4000 }] },
++      { id: 'approach-bell', from: 'scripture-archive', to: 'bell-tower', points: [{ x: 2200, y: 4000 }, { x: 2200, y: 5100 }, { x: 6100, y: 5100 }, { x: 6100, y: 3500 }] },
++      { id: 'approach-temple', from: 'bell-tower', to: 'main-temple', points: [{ x: 6100, y: 3500 }, { x: 6100, y: 4600 }, { x: 4096, y: 4600 }, { x: 4096, y: 1500 }] },
++      { id: 'temple-to-evacuation', from: 'main-temple', to: 'herb-garden', points: [{ x: 4096, y: 1500 }, { x: 4096, y: 5100 }, { x: 6400, y: 5100 }, { x: 6400, y: 6200 }] },
++      { id: 'evacuation-to-exit', from: 'herb-garden', to: 'mountain-exit', points: [{ x: 6400, y: 6200 }, { x: 6400, y: 7500 }] },
++      { id: 'evacuation-out', from: 'south-gate', to: 'herb-garden', points: [{ x: 4096, y: 6200 }, { x: 5600, y: 6200 }, { x: 6400, y: 6200 }] },
++      { id: 'evacuation-return', from: 'herb-garden', to: 'south-gate', points: [{ x: 6400, y: 6200 }, { x: 5600, y: 6200 }, { x: 4096, y: 6200 }] },
++    ],
++    checkpoints: [
++      { id: 'gate-respite', locationId: 'south-gate', position: { x: 4096, y: 6750 } },
++      { id: 'archive-respite', locationId: 'scripture-archive', position: { x: 2200, y: 4870 } },
++      { id: 'bell-respite', locationId: 'bell-tower', position: { x: 6100, y: 4370 } },
++      { id: 'temple-respite', locationId: 'main-temple', position: { x: 4096, y: 2400 } },
++    ],
++    dialogues: [
++      { id: 'luo-hui-arrival', lines: ['沈师兄说再等一夜。', '门外的伤员等不得了。'] },
++      { id: 'duan-su-arrival', lines: ['你若带整本簿子下山，接应的人住哪座屋，谁家地下有能藏人的窖，都在里头。', '有人要问谁写的，叫他来问我。'] },
++      { id: 'a-que-arrival', lines: ['沈师兄让我守到天亮。', '第三声一响，山下的人会从东崖上来。东崖底下有军弩。'] },
++      { id: 'shen-ji-ming-arrival', lines: ['仔细门槛。', '把刀留下。鞘你带走。'] },
++    ],
++    moves: [
++      { id: 'gate-leaf-intercept', startupFrames: 40, activeFrames: 4, recoveryFrames: 60 },
++      { id: 'ash-covered-feint', startupFrames: 30, activeFrames: 12, recoveryFrames: 48 },
++      { id: 'three-swing-hammer', startupFrames: 54, activeFrames: 18, recoveryFrames: 36 },
++      { id: 'two-edge-turnback', startupFrames: 24, activeFrames: 8, recoveryFrames: 30 },
++    ],
++    rewards: [
++      { id: 'luo-hui-fixed-reward', cardId: 'hold-the-gate', title: '抵门' },
++      { id: 'duan-su-fixed-reward', cardId: 'page-after-ash', title: '灰后残页' },
++      { id: 'a-que-fixed-reward', cardId: 'bell-hammer-echo', title: '钟槌余响' },
++      { id: 'shen-ji-ming-fixed-reward', cardId: 'temple-returning-edge', title: '正殿回锋' },
++    ],
++    outcomes: [
++      { id: 'luo-hui-opens-drainage', facts: ['drainage-open', 'seal-fragment-collected'], text: '罗回打开排水沟，伤者开始下撤；缺角封条被留下。' },
++      { id: 'duan-su-keeps-testimony', facts: ['half-report-collected', 'duan-su-signed'], text: '段素留下半份急报并签名，指向钟楼尚未响起的第三声钟。' },
++      { id: 'a-que-rings-third-bell', facts: ['third-bell-rung', 'temple-side-key'], text: '第三声钟传向山下，阿阙交出通往正殿的钥匙。' },
++      { id: 'shen-ji-ming-yields-order', facts: ['mountain-order-collected', 'lone-city-lead'], text: '守刀人在鞘衬找到封山令与孤城回执编号，回到药圃疏散路线，同阿禾下山。' },
++    ],
++    encounters: [
++      { id: 'luo-hui', chapterId: 'blood-night', role: 'mini-boss', locationId: 'south-gate', spawn: { x: 4096, y: 6200 },
++        trigger: { x: 3500, y: 5900, width: 1200, height: 800 }, approachRouteId: 'approach-gate', prerequisiteFacts: ['night-assault'],
++        dialogueId: 'luo-hui-arrival', moveId: 'gate-leaf-intercept', outcomeId: 'luo-hui-opens-drainage', rewardId: 'luo-hui-fixed-reward', safeCheckpointId: 'gate-respite' },
++      { id: 'duan-su', chapterId: 'blood-night', role: 'mini-boss', locationId: 'scripture-archive', spawn: { x: 2200, y: 4000 },
++        trigger: { x: 1700, y: 3650, width: 1000, height: 850 }, approachRouteId: 'approach-archive', prerequisiteFacts: ['drainage-open'],
++        dialogueId: 'duan-su-arrival', moveId: 'ash-covered-feint', outcomeId: 'duan-su-keeps-testimony', rewardId: 'duan-su-fixed-reward', safeCheckpointId: 'archive-respite' },
++      { id: 'a-que', chapterId: 'blood-night', role: 'mini-boss', locationId: 'bell-tower', spawn: { x: 6100, y: 3500 },
++        trigger: { x: 5600, y: 3150, width: 1000, height: 850 }, approachRouteId: 'approach-bell', prerequisiteFacts: ['half-report-collected'],
++        dialogueId: 'a-que-arrival', moveId: 'three-swing-hammer', outcomeId: 'a-que-rings-third-bell', rewardId: 'a-que-fixed-reward', safeCheckpointId: 'bell-respite' },
++      { id: 'shen-ji-ming', chapterId: 'blood-night', role: 'boss', locationId: 'main-temple', spawn: { x: 4096, y: 1500 },
++        trigger: { x: 3500, y: 1100, width: 1200, height: 900 }, approachRouteId: 'approach-temple', prerequisiteFacts: ['temple-side-key'],
++        dialogueId: 'shen-ji-ming-arrival', moveId: 'two-edge-turnback', outcomeId: 'shen-ji-ming-yields-order', rewardId: 'shen-ji-ming-fixed-reward', safeCheckpointId: 'temple-respite' },
++    ],
++  },
++};
+diff --git a/tests/unit/level/campaign_graybox_test.ts b/tests/unit/level/campaign_graybox_test.ts
+new file mode 100644
+--- /dev/null
++++ b/tests/unit/level/campaign_graybox_test.ts
+@@ -0,0 +1,186 @@
++import { CHAPTER_ONE_GRAYBOX } from '@/config/chapter-one-graybox';
++import { stepGrayboxActor, validateGrayboxSpec, type CampaignGrayboxSpec } from '@/gameplay/level/campaign-graybox';
++import { validateCampaignChapter } from '@/gameplay/level/campaign-contract';
++
++const sample = (): CampaignGrayboxSpec => JSON.parse(JSON.stringify(CHAPTER_ONE_GRAYBOX));
++const codes = (spec: CampaignGrayboxSpec): string[] => validateGrayboxSpec(spec).map(issue => issue.code);
++
++function walk(spec: CampaignGrayboxSpec, start: { x: number; y: number }, targets: { x: number; y: number }[]) {
++  let position = { ...start };
++  for (const target of targets) {
++    for (let step = 0; step < 10000 && Math.hypot(target.x - position.x, target.y - position.y) > 0.01; step++) {
++      const dx = target.x - position.x, dy = target.y - position.y;
++      const divisor = Math.max(Math.hypot(dx, dy), spec.moveSpeed / 60);
++      position = stepGrayboxActor(spec, position, { x: dx / divisor, y: dy / divisor }, 1000 / 60);
++    }
++    expect(Math.hypot(target.x - position.x, target.y - position.y)).toBeLessThan(0.01);
++  }
++  return position;
++}
++
++describe('chapter-one independently authored graybox', () => {
++  test('完整四场剧情、入口出口、检查点与 NPC 通过契约和灰盒校验', () => {
++    expect(validateGrayboxSpec(sample())).toEqual([]);
++    const { chapter } = CHAPTER_ONE_GRAYBOX;
++    expect(chapter.map.id).toBe('blood-night-graybox-v1');
++    expect(chapter.encounters.map(e => [e.id, e.role])).toEqual([
++      ['luo-hui', 'mini-boss'], ['duan-su', 'mini-boss'], ['a-que', 'mini-boss'], ['shen-ji-ming', 'boss'],
++    ]);
++    expect(chapter.checkpoints).toHaveLength(4);
++    expect(chapter.map.collisions.length).toBeGreaterThan(10);
++    expect(CHAPTER_ONE_GRAYBOX.npcSpawns.map(npc => npc.name)).toEqual(expect.arrayContaining(['阿禾', '胡杏娘']));
++  });
++
++  test('真实移动解算器能逐段穿过门洞走完主路与回流支路', () => {
++    const spec = sample();
++    let distance = 0;
++    for (const route of spec.chapter.routes) {
++      walk(spec, route.points[0], route.points.slice(1));
++      for (let i = 1; i < route.points.length; i++) distance += Math.hypot(route.points[i].x - route.points[i - 1].x, route.points[i].y - route.points[i - 1].y);
++    }
++    expect(distance).toBeGreaterThan(16000);
++    expect(spec.chapter.routes.some(route => route.from === 'herb-garden')).toBe(true);
++  });
++
++  test('正殿结束后有实体路线回接药圃，再沿伤员疏散道下山', () => {
++    const { chapter } = sample();
++    const returnRoute = chapter.routes.find(route => route.id === 'temple-to-evacuation');
++    expect(returnRoute).toMatchObject({ from: 'main-temple', to: 'herb-garden' });
++    expect(chapter.routes.find(route => route.id === 'evacuation-to-exit')).toMatchObject({
++      from: 'herb-garden', to: chapter.exitLocationId,
++    });
++    expect(CHAPTER_ONE_GRAYBOX.exit.y).toBeGreaterThan(CHAPTER_ONE_GRAYBOX.playerStart.y - 100);
++  });
++
++  test('同一地点的进出路线端点不能隔墙只在节点图上相接', () => {
++    const spec = sample();
++    spec.chapter.routes.find(route => route.id === 'approach-archive')!.points[0] = { x: 3300, y: 6200 };
++    spec.chapter.map.collisions.push({ x: 3650, y: 5700, width: 30, height: 1200 });
++    expect(validateCampaignChapter(spec.chapter)).toEqual([]);
++    expect(codes(spec)).toContain('DISCONNECTED_ROUTE_HANDOFF');
++  });
++
++  test.each(['playerStart', 'exit'] as const)('%s 不能落在墙内、危险区或世界之外', key => {
++    const spec = sample(); spec[key] = { x: -100, y: 10 };
++    expect(codes(spec)).toContain(key === 'playerStart' ? 'INVALID_PLAYER_START' : 'INVALID_EXIT');
++    const blocked = sample(); blocked.chapter.map.hazards.push({ x: blocked[key].x - 40, y: blocked[key].y - 40, width: 80, height: 80 });
++    expect(codes(blocked)).toContain(key === 'playerStart' ? 'INVALID_PLAYER_START' : 'INVALID_EXIT');
++  });
++
++  test('NPC 的 ID、地点、出生位置、事实和文本引用须完整', () => {
++    const spec = sample(); spec.npcSpawns.push({ ...spec.npcSpawns[0] });
++    expect(codes(spec)).toContain('DUPLICATE_NPC');
++    const missing = sample(); missing.npcSpawns[0].locationId = 'missing';
++    expect(codes(missing)).toContain('MISSING_REFERENCE');
++    const fact = sample(); fact.npcSpawns[0].prerequisiteFacts = ['unwritten'];
++    expect(codes(fact)).toContain('MISSING_FACT');
++    const text = sample(); text.npcSpawns[0].lines = [];
++    expect(codes(text)).toContain('EMPTY_CONTENT');
++  });
++
++  test('NPC 出生点不能在墙或危险区域', () => {
++    for (const kind of ['collisions', 'hazards'] as const) {
++      const spec = sample(), npc = spec.npcSpawns[0];
++      spec.chapter.map[kind].push({ x: npc.position.x - 50, y: npc.position.y - 50, width: 100, height: 100 });
++      expect(codes(spec)).toContain('INVALID_NPC_SPAWN');
++    }
++  });
++
++  test('NPC 和玩家不能仅因地点可达，就被误判为围墙内出生点可达', () => {
++    const spec = sample(), npc = spec.npcSpawns[0];
++    const { x, y } = npc.position;
++    spec.chapter.map.collisions.push(
++      { x: x - 100, y: y - 100, width: 200, height: 10 },
++      { x: x - 100, y: y + 90, width: 200, height: 10 },
++      { x: x - 100, y: y - 100, width: 10, height: 200 },
++      { x: x + 90, y: y - 100, width: 10, height: 200 },
++    );
++    expect(codes(spec)).toContain('UNREACHABLE_NPC');
++  });
++
++  test('地图标签和移动速度都是可验证的数据', () => {
++    const spec = sample(); spec.moveSpeed = Number.NaN;
++    expect(codes(spec)).toContain('INVALID_MOVE_SPEED');
++    const labels = sample(); delete labels.labels['south-gate'];
++    expect(codes(labels)).toContain('MISSING_LABEL');
++  });
++});
++
++describe('stepGrayboxActor absolute movement', () => {
++  test('返回绝对新坐标、保留模拟摇杆幅度、不改变输入数据', () => {
++    const spec = sample(), from = { ...spec.playerStart };
++    const before = JSON.stringify(spec);
++    const moved = stepGrayboxActor(spec, from, { x: 0.5, y: 0 }, 100);
++    expect(moved.x).toBeCloseTo(from.x + spec.moveSpeed * 0.05, 8);
++    expect(moved.y).toBe(from.y);
++    expect(from).toEqual(spec.playerStart);
++    expect(JSON.stringify(spec)).toBe(before);
++  });
++
++  test('斜向输入不会更快', () => {
++    const spec = sample(), from = spec.playerStart;
++    const straight = stepGrayboxActor(spec, from, { x: 1, y: 0 }, 100);
++    const diagonal = stepGrayboxActor(spec, from, { x: 1, y: 1 }, 100);
++    expect(Math.hypot(diagonal.x - from.x, diagonal.y - from.y)).toBeCloseTo(Math.hypot(straight.x - from.x, straight.y - from.y), 7);
++  });
++
++  test('大 delta 分步检测不能越过 1 像素薄墙，且超大 delta 有工作量上限', () => {
++    const spec = sample(), from = { ...spec.playerStart };
++    spec.moveSpeed = 1000;
++    spec.chapter.map.collisions.push({ x: from.x + 60, y: from.y - 150, width: 1, height: 300 });
++    const moved = stepGrayboxActor(spec, from, { x: 1, y: 0 }, 1000000000);
++    expect(moved.x + spec.chapter.map.actorRadius).toBeLessThanOrEqual(from.x + 60);
++    expect(moved.x).toBeGreaterThan(from.x);
++    const open = sample(); open.moveSpeed = 1000;
++    const capped = stepGrayboxActor(open, from, { x: 1, y: 0 }, 1000000000);
++    expect(capped.x - from.x).toBeCloseTo(250, 6);
++  });
++
++  test('沿墙滑动保留未被阻挡方向', () => {
++    const spec = sample(), from = { ...spec.playerStart };
++    spec.chapter.map.collisions.push({ x: from.x + 23, y: from.y - 150, width: 10, height: 300 });
++    const moved = stepGrayboxActor(spec, from, { x: 1, y: -1 }, 100);
++    expect(moved.x).toBe(from.x);
++    expect(moved.y).toBeLessThan(from.y);
++  });
++
++  test('世界边界按角色碰撞半径钳制', () => {
++    const spec = sample();
++    const b = spec.chapter.map.worldBounds, r = spec.chapter.map.actorRadius;
++    expect(stepGrayboxActor(spec, { x: b.x + r, y: b.y + r }, { x: -1, y: -1 }, 100)).toEqual({ x: b.x + r, y: b.y + r });
++    expect(stepGrayboxActor(spec, { x: b.x + b.width - r, y: b.y + b.height - r }, { x: 1, y: 1 }, 100)).toEqual({ x: b.x + b.width - r, y: b.y + b.height - r });
++  });
++
++  test.each(['left', 'right', 'top', 'bottom'] as const)('%s 边界外向斜移不得在钳制后嵌入墙角，反向沿边仍可滑动', edge => {
++    const spec = sample();
++    const { width, height } = spec.chapter.map.worldBounds;
++    const cases = {
++      left: { from: { x: 22, y: 127 }, wall: { x: 43, y: 150, width: 20, height: 200 }, toward: { x: -1, y: 1 }, away: { x: -1, y: -1 } },
++      right: { from: { x: width - 22, y: 127 }, wall: { x: width - 63, y: 150, width: 20, height: 200 }, toward: { x: 1, y: 1 }, away: { x: 1, y: -1 } },
++      top: { from: { x: 127, y: 22 }, wall: { x: 150, y: 43, width: 200, height: 20 }, toward: { x: 1, y: -1 }, away: { x: -1, y: -1 } },
++      bottom: { from: { x: 127, y: height - 22 }, wall: { x: 150, y: height - 63, width: 200, height: 20 }, toward: { x: 1, y: 1 }, away: { x: -1, y: 1 } },
++    };
++    const { from, wall, toward, away } = cases[edge];
++    spec.chapter.map.collisions.push(wall);
++    expect(validateGrayboxSpec(spec)).toEqual([]);
++    expect(stepGrayboxActor(spec, from, toward, 16)).toEqual(from);
++    const sliding = stepGrayboxActor(spec, from, away, 16);
++    const distance = spec.moveSpeed * 0.016 / Math.SQRT2;
++    if (edge === 'left' || edge === 'right') {
++      expect(sliding.x).toBe(from.x);
++      expect(sliding.y).toBeCloseTo(from.y - distance, 8);
++    } else {
++      expect(sliding.y).toBe(from.y);
++      expect(sliding.x).toBeCloseTo(from.x - distance, 8);
++    }
++  });
++
++  test.each([0, -1, Number.NaN, Number.POSITIVE_INFINITY])('无效或非正 delta %s 不推进角色', delta => {
++    const spec = sample(); expect(stepGrayboxActor(spec, spec.playerStart, { x: 1, y: 0 }, delta)).toEqual(spec.playerStart);
++  });
++
++  test.each([{ x: Number.NaN, y: 0 }, { x: 0, y: Number.NEGATIVE_INFINITY }])('非有限输入 %j 不污染坐标', input => {
++    const spec = sample(); expect(stepGrayboxActor(spec, spec.playerStart, input, 16)).toEqual(spec.playerStart);
++    expect(stepGrayboxActor(spec, input, { x: 0, y: 0 }, 16)).toEqual(spec.playerStart);
++  });
++});
+diff --git a/src/gameplay/input/keyboard-event-gate.ts b/src/gameplay/input/keyboard-event-gate.ts
+new file mode 100644
+--- /dev/null
++++ b/src/gameplay/input/keyboard-event-gate.ts
+@@ -0,0 +1,11 @@
++/** 按原生事件对象去重；同一键的下一次真实按下不受时间或键名限制。 */
++export class KeyboardEventGate {
++  private readonly seen = new WeakSet<Pick<KeyboardEvent, 'repeat'>>();
++
++  /** 每个非长按事件只接受一次，不修改或强引用原生事件。 */
++  accept(event: Pick<KeyboardEvent, 'repeat'>): boolean {
++    if (this.seen.has(event)) return false;
++    this.seen.add(event);
++    return !event.repeat;
++  }
++}
+diff --git a/tests/unit/input/keyboard_event_gate_test.ts b/tests/unit/input/keyboard_event_gate_test.ts
+new file mode 100644
+--- /dev/null
++++ b/tests/unit/input/keyboard_event_gate_test.ts
+@@ -0,0 +1,38 @@
++import { KeyboardEventGate } from '@/gameplay/input/keyboard-event-gate';
++
++describe('keyboard event gate', () => {
++  test('rejects replay of the same native event after a different key interleaves', () => {
++    const gate = new KeyboardEventGate();
++    const enter = { code: 'Enter', repeat: false };
++    const otherKey = { code: 'KeyX', repeat: false };
++    expect(gate.accept(enter)).toBe(true);
++    expect(gate.accept(otherKey)).toBe(true);
++    expect(gate.accept(enter)).toBe(false);
++  });
++
++  test('accepts a new event object for the same key even with an equal timestamp', () => {
++    const gate = new KeyboardEventGate();
++    const first = { code: 'Enter', repeat: false, timeStamp: 42 };
++    const nextPhysicalPress = { ...first };
++    expect(gate.accept(first)).toBe(true);
++    expect(gate.accept(nextPhysicalPress)).toBe(true);
++  });
++
++  test('rejects auto-repeat without swallowing the next non-repeating event', () => {
++    const gate = new KeyboardEventGate();
++    const repeated = { repeat: true };
++    expect(gate.accept(repeated)).toBe(false);
++    expect(gate.accept(repeated)).toBe(false);
++    expect(gate.accept({ repeat: false })).toBe(true);
++  });
++
++  test('leaves frozen event objects unchanged', () => {
++    const gate = new KeyboardEventGate();
++    const event = Object.freeze({ code: 'KeyM', repeat: false, timeStamp: 123 });
++    const before = { ...event };
++    expect(gate.accept(event)).toBe(true);
++    expect(gate.accept(event)).toBe(false);
++    expect(event).toEqual(before);
++    expect(Object.isFrozen(event)).toBe(true);
++  });
++});
+diff --git a/tools/verify-campaign-graybox.mjs b/tools/verify-campaign-graybox.mjs
+new file mode 100644
+--- /dev/null
++++ b/tools/verify-campaign-graybox.mjs
+@@ -0,0 +1,180 @@
++import assert from 'node:assert/strict';
++import { mkdirSync, writeFileSync } from 'node:fs';
++import { join, resolve } from 'node:path';
++import { openBrowser, delay } from './lib/browser-cdp.mjs';
++
++// Inspection is read-only. Movement, reset, dialogue and navigation use real input.
++const origin = process.env.ACCEPTANCE_URL ?? 'http://127.0.0.1:4179/';
++const url = new URL(origin); url.searchParams.set('campaignLab', '1');
++const output = resolve(process.env.ACCEPTANCE_OUTPUT ?? 'tests/evidence/campaign-graybox');
++mkdirSync(output, { recursive: true });
++const report = { url: url.href, status: 'RUNNING', checks: [], diagnostics: [], screenshots: [] };
++const browsers = [];
++const check = (name, actual) => { report.checks.push({ name, result: 'PASS', actual }); console.log(`PASS ${name}`); };
++const capture = async (browser, name) => {
++  const path = join(output, `${name}.png`); await browser.capture(path); report.screenshots.push(path);
++};
++const labReady = browser => browser.waitFor(s => s?.scene === 'CampaignMapLabScene' && s.ready, 'graybox entry', 8000);
++const clickDesign = async (browser, point, touch = false) => {
++  const r = await browser.read('(()=>{const r=document.querySelector("canvas").getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}})()');
++  const x = r.x + point.x * r.width / 1280, y = r.y + point.y * r.height / 720;
++  if (touch) {
++    await browser.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y, id: 0 }] });
++    await delay(400);
++    await browser.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
++  } else await browser.click(x, y);
++};
++const walkTo = async (browser, target) => {
++  const end = Date.now() + 40000;
++  while (Date.now() < end) {
++    const { player } = await browser.snapshot();
++    const dx = target.x - player.position.x, dy = target.y - player.position.y;
++    if (Math.hypot(dx, dy) <= 20) return;
++    const code = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'ArrowRight' : 'ArrowLeft') : (dy > 0 ? 'ArrowDown' : 'ArrowUp');
++    const distance = Math.max(Math.abs(dx), Math.abs(dy));
++    const speed = (await browser.snapshot()).moveSpeed;
++    await browser.tap(code, Math.max(18, Math.min(150, distance / speed * 800)));
++  }
++  throw new Error(`Real-input walk stalled before ${JSON.stringify(target)}; state=${JSON.stringify(await browser.snapshot())}`);
++};
++const routePath = (routes, start, destination) => {
++  const queue = [{ node: start, steps: [] }], seen = new Set([start]);
++  while (queue.length) {
++    const item = queue.shift();
++    if (item.node === destination) return item.steps;
++    for (const route of routes) {
++      const reverse = route.to === item.node;
++      if (route.from !== item.node && !reverse) continue;
++      const next = reverse ? route.from : route.to;
++      if (seen.has(next)) continue;
++      seen.add(next); queue.push({ node: next, steps: [...item.steps, reverse ? [...route.points].reverse() : route.points] });
++    }
++  }
++  throw new Error(`No authored route from ${start} to ${destination}`);
++};
++const reset = async browser => { await browser.tap('KeyR'); await delay(80); };
++const goToLocation = async (browser, initial, locationId) => {
++  await reset(browser);
++  for (const points of routePath(initial.routes, initial.entryLocationId, locationId)) {
++    for (const point of points) await walkTo(browser, point);
++  }
++};
++
++try {
++  const browser = await openBrowser(url.href); browsers.push(browser);
++  const initial = await labReady(browser);
++  assert.equal(initial.encounters.length, 4);
++  assert.equal(initial.encounters.filter(e => e.role === 'mini-boss').length, 3);
++  assert.equal(initial.encounters.filter(e => e.role === 'boss').length, 1);
++  assert(initial.obstacles.length > 0 && initial.checkpoints.length >= 3);
++  check('development entry loads four-encounter spatial graybox', { worldBounds: initial.worldBounds, obstacles: initial.obstacles.length });
++  await capture(browser, '01-start');
++  await browser.tap('ArrowLeft', 350);
++  const moved = await browser.snapshot();
++  assert(moved.player.position.x < initial.player.position.x - 25);
++  await reset(browser);
++  assert.deepEqual((await browser.snapshot()).player.position, initial.playerStart);
++  check('keyboard moves the actor and resets through actual input', moved.player.position);
++
++  await browser.tap('KeyM');
++  assert.equal((await browser.snapshot()).mode, 'overview');
++  await capture(browser, '02-overview');
++  await browser.tap('KeyM');
++  assert.equal((await browser.snapshot()).mode, 'follow');
++  check('overview and follow modes preserve spatial state', true);
++
++  const wall = initial.obstacles[0];
++  const wallApproach = { x: wall.x + wall.width / 2, y: wall.y + wall.height + initial.actorRadius + 80 };
++  await walkTo(browser, { x: wallApproach.x, y: initial.playerStart.y });
++  await walkTo(browser, wallApproach);
++  await browser.tap('ArrowUp', 650);
++  const blocked = await browser.snapshot();
++  assert(blocked.player.position.y >= wall.y + wall.height + initial.actorRadius);
++  assert(blocked.player.position.y < wallApproach.y - 20);
++  check('a solid wall blocks actual movement with the actor radius', blocked.player.position);
++
++  await reset(browser);
++  const entryNpc = initial.npcSpawns.find(npc => npc.locationId === initial.entryLocationId && npc.prerequisiteFacts.length === 0);
++  assert(entryNpc);
++  await walkTo(browser, entryNpc.position);
++  assert.equal((await browser.snapshot()).nearbyNpcId, entryNpc.id);
++  await browser.tap('KeyF');
++  assert.deepEqual((await browser.snapshot()).dialogue, entryNpc.lines);
++  const conversationPosition = (await browser.snapshot()).player.position;
++  await browser.tap('ArrowRight', 180);
++  assert.deepEqual((await browser.snapshot()).player.position, conversationPosition);
++  await capture(browser, '03-entry-npc');
++  await browser.tap('Enter');
++  check('the entry NPC is reachable and dialogue pauses actor movement', entryNpc.id);
++
++  for (const encounter of initial.encounters) {
++    const approach = initial.routes.find(r => r.id === encounter.approachRouteId);
++    assert(approach);
++    await goToLocation(browser, initial, approach.from);
++    for (const point of approach.points) await walkTo(browser, point);
++    const reached = await browser.snapshot();
++    assert(reached.visitedLocationIds.includes(encounter.locationId));
++    assert.equal(reached.nearbyEncounterId, encounter.id);
++    await browser.tap('KeyF');
++    assert((await browser.snapshot()).dialogue?.length > 0);
++    await capture(browser, `03-${encounter.id}`);
++    await browser.tap('Enter');
++    check(`authored route reaches ${encounter.id} and shows its opening`, reached.player.position);
++    const checkpoint = initial.checkpoints.find(point => point.id === encounter.safeCheckpointId);
++    assert(checkpoint);
++    await walkTo(browser, checkpoint.position);
++    check(`safe checkpoint ${checkpoint.id} is reachable from its encounter`, (await browser.snapshot()).player.position);
++    await walkTo(browser, encounter.spawn);
++  }
++  const finalEncounter = initial.encounters.find(encounter => encounter.role === 'boss');
++  for (const points of routePath(initial.routes, finalEncounter.locationId, initial.exitLocationId)) {
++    for (const point of points) await walkTo(browser, point);
++  }
++  await walkTo(browser, initial.exit);
++  assert((await browser.snapshot()).visitedLocationIds.includes('herb-garden'));
++  check('the final arena returns through the herb garden to the evacuation exit', (await browser.snapshot()).player.position);
++
++  // Keep only one SwiftShader/Phaser renderer alive at a time; the long route
++  // above exercises two cameras and several large worlds before the entry check.
++  assert.deepEqual(browser.errors, []);
++  report.diagnostics.push(...browser.errors);
++  await browser.close();
++  browsers.splice(browsers.indexOf(browser), 1);
++
++  const normal = await openBrowser(origin); browsers.push(normal);
++  await normal.waitFor(s => s?.scene === 'TitleScene', 'unchanged default title');
++  check('default URL still opens the existing title scene', true);
++  assert.deepEqual(normal.errors, []);
++  report.diagnostics.push(...normal.errors);
++  await normal.close();
++  browsers.splice(browsers.indexOf(normal), 1);
++
++  const mobile = await openBrowser(url.href, { width: 960, height: 540, mobile: true }); browsers.push(mobile);
++  const touchStart = await labReady(mobile);
++  await mobile.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 3 });
++  await clickDesign(mobile, touchStart.controls.left, true);
++  const touchMoved = await mobile.snapshot();
++  assert(touchMoved.player.position.x < touchStart.player.position.x - 25);
++  await clickDesign(mobile, touchStart.controls.reset, true);
++  await delay(80);
++  assert.deepEqual((await mobile.snapshot()).player.position, touchStart.playerStart);
++  await clickDesign(mobile, touchStart.controls.overview, true);
++  assert.equal((await mobile.snapshot()).mode, 'overview');
++  await capture(mobile, '04-touch-overview');
++  await clickDesign(mobile, touchStart.controls.back, true);
++  await mobile.waitFor(s => s?.scene === 'TitleScene', 'return to existing title');
++  check('touch movement, reset, overview and return work in landscape', true);
++
++  report.diagnostics.push(...browsers.flatMap(b => b.errors));
++  assert.deepEqual(report.diagnostics, []);
++  check('console and network diagnostics are empty', true);
++  report.status = 'PASS';
++} catch (error) {
++  report.status = 'FAIL'; report.error = error.stack ?? String(error);
++  report.diagnostics = browsers.flatMap(b => b.errors);
++  console.error(report.error); process.exitCode = 1;
++} finally {
++  writeFileSync(join(output, 'browser-verification.json'), JSON.stringify(report, null, 2) + '\n');
++  for (const browser of browsers) await browser.close();
++}
++console.log(`${report.status}: ${report.checks.length} graybox browser checks`);
+diff --git a/tools/verify-menu-input.mjs b/tools/verify-menu-input.mjs
+new file mode 100644
+--- /dev/null
++++ b/tools/verify-menu-input.mjs
+@@ -0,0 +1,59 @@
++import assert from 'node:assert/strict';
++import { mkdirSync, writeFileSync } from 'node:fs';
++import { join, resolve } from 'node:path';
++import { openBrowser, delay } from './lib/browser-cdp.mjs';
++
++const url = process.env.ACCEPTANCE_URL ?? 'http://127.0.0.1:4179/';
++const output = resolve(process.env.ACCEPTANCE_OUTPUT ?? 'tests/evidence/menu-input');
++mkdirSync(output, { recursive: true });
++const report = { url, status: 'RUNNING', trace: [], diagnostics: [] };
++const browser = await openBrowser(url);
++const note = async label => {
++  const state = await browser.snapshot();
++  report.trace.push({ label, panel: state.panel, frame: state.frame, menus: state.menus, cards: state.cards, events: state.events });
++  return state;
++};
++const clickDesign = async (x, y) => {
++  const r = await browser.read('(()=>{const r=document.querySelector("canvas").getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}})()');
++  await browser.click(r.x + x * r.width / 1280, r.y + y * r.height / 720);
++};
++try {
++  await browser.waitFor(state => state?.scene === 'TitleScene', 'title', 30000);
++  await clickDesign(640, 472);
++  await browser.waitFor(state => state?.scene === 'ChapterSelectScene', 'chapter select');
++  await clickDesign(198, 350);
++  await browser.waitFor(state => state?.scene === 'PreloadScene', 'preload');
++  await delay(500); await browser.tap('Enter');
++  await browser.waitFor(state => state?.panel === 'intro', 'chapter intro');
++  await browser.tap('Enter');
++  await browser.waitFor(state => state?.panel === 'draft', 'initial draft');
++  await delay(400);
++  const before = await note('draft before physical confirmation');
++  await browser.send('Emulation.setCPUThrottlingRate', { rate: 6 });
++  // CDP messages are sent in this order in one Node turn, before awaiting their replies.
++  // These are real keyboard events; X has no menu action and no game state is injected.
++  await Promise.all([
++    browser.key('Enter', true), browser.key('KeyX', true),
++    browser.key('Enter', false), browser.key('KeyX', false),
++  ]);
++  await browser.send('Emulation.setCPUThrottlingRate', { rate: 1 });
++  await delay(150);
++  const after = await note('one Enter with an unrelated physical key');
++  assert.equal(after.cards.owned.length, before.cards.owned.length + 1);
++  assert.equal(after.panel, 'loadout', 'A single physical Enter must leave the newly opened loadout visible');
++  assert.equal(after.menus.view, 'loadout');
++  await browser.capture(join(output, 'loadout.png'));
++  await browser.tap('Enter');
++  await browser.waitFor(state => state?.panel === null, 'a second physical Enter resumes play');
++  assert.deepEqual(browser.errors, []);
++  report.status = 'PASS';
++  console.log('MENU INPUT PASS: one physical Enter selects once; a separate Enter resumes');
++} catch (error) {
++  report.status = 'FAIL'; report.error = error.stack ?? String(error);
++  console.error(report.error); process.exitCode = 1;
++} finally {
++  report.diagnostics = browser.errors;
++  report.requests = browser.requests;
++  writeFileSync(join(output, 'menu-input.json'), JSON.stringify(report, null, 2) + '\n');
++  await browser.close();
++}
+diff --git a/docs/architecture/adr-012-campaign-spatial-graybox.md b/docs/architecture/adr-012-campaign-spatial-graybox.md
+new file mode 100644
+--- /dev/null
++++ b/docs/architecture/adr-012-campaign-spatial-graybox.md
+@@ -0,0 +1,29 @@
++# ADR-012：十关重构的独立空间灰盒入口
++
++## Status
++Accepted — 用于 M01 的可玩空间验证；生产地图与四 Boss 实战继续按各自门槛验收。
++
++## Date
++2026-11-20
++
++## Context
++十关重构计划要求先确定主支路、建筑门洞、遭遇和安全落点，再批准地图母图及世界尺寸。现有水墨验证图为 1024²，图像标注里的 8192² 是暂定换算；旧首章和罗回契约夹具也不代表新图真实几何。图像服务暂时返回 429，空间验证仍可独立执行。
++
++## Decision
++- 新建 `CampaignGrayboxSpec`，复用 `CampaignChapter` 的地点、路线、遭遇、对白、战果和检查点引用。另存玩家起点、离山出口、中文名称和 NPC 出生前置。灰盒地图使用独立 ID `blood-night-graybox-v1`，不复用位图或旧夹具的地图 ID。
++- 墙体、门洞与角色碰撞半径共用结构化几何数据。移动复用现有轴分离解算，按不大于 4 世界单位的小步前进，单帧最多模拟 250ms；保留模拟摇杆幅度及滑墙。验证器独立检查安全落点和路线端点交接，不能只以地点图可达代替实体落点可达。
++- Phaser 灰盒场景只装配移动、相机、地图标识、触控方向和对白预览，不提交战果、发放卡牌或完成章节。尚未满足剧情事实的 NPC 标为待剧情，正式出场与机关状态留到 B 阶段。
++- 仅 `import.meta.env.DEV` 且 URL 含 `campaignLab=1` 时动态加载灰盒场景。普通开发 URL 和生产构建保持原标题入口；生产构建裁去灰盒导入。返回操作进入现有标题场景。
++- 开发只读观察器提供位置和结构的副本，浏览器验收必须通过真实键盘／触控输入移动及开关对白；不开放传送、改剧情事实或强制通关接口。
++
++## Consequences
++可以先实际检查四场地、门洞、安全点与下撤回流，再修改空间并用新布局约束母图生成。暂定世界尺寸、临时复用的旧角色、几何色块和对白预览不代表统一水墨人物完成，也不代表 M03/M04 或 B01–B05 完成。高清母图、正式遮挡像素与动态剧情机关仍需各自的运行证据。
++
++## ADR Dependencies
++ADR-003（动作状态）、ADR-005（世界/UI 相机）、ADR-007（旧章节进度）、ADR-011（原首章路线与心诀）。本记录不替换旧版行为。
++
++## Engine Compatibility
++Phaser 3.90.0；使用现有 Scene、Sprite、Graphics、Text、Camera 与输入事件 API。纯数据、移动和可达性测试不加载 Phaser，开发场景无新增依赖。
++
++## GDD Requirements Addressed
++`tasks/campaign-refactor/plan.md` 地图母图、切片与遮挡契约第 1、5 项，`todo.md` 的 M01 空间子项。
+diff --git a/docs/architecture/adr-013-native-keyboard-event-idempotency.md b/docs/architecture/adr-013-native-keyboard-event-idempotency.md
+new file mode 100644
+--- /dev/null
++++ b/docs/architecture/adr-013-native-keyboard-event-idempotency.md
+@@ -0,0 +1,27 @@
++# ADR-013：原生键盘事件按对象身份幂等处理
++
++## 状态
++Accepted — 已修复旧章菜单抽卡后同一 Enter 被重复解释的问题；实例 gate 已进入战斗菜单与隔离空间灰盒。
++
++## 日期
++2026-11-20
++
++## 背景
++Phaser 3.90 的键盘处理队列在同一帧可被多次处理。插入另一键事件后，旧按键对象可能再次抵达场景监听；原有 `event.repeat` 判断无法拒绝这种重放，因为对象的 `repeat` 仍为 `false`。当一条 Enter 从选牌视图重复处理到行囊视图时，会在同一次实体输入内先选牌、再关闭行囊。
++
++独立 RED 记录显示：原生监听只观察到一次 Enter down，但同一个原生事件对象在两个菜单状态下进入 `handleKey`。一次真实批处理输入 `Enter down → X down → Enter up → X up` 会令旧实现 `draft → loadout → null`。另一个全新的 Enter 对象则是用户有意继续，必须保留。
++
++## 决策
++- 新增无副作用的 `KeyboardEventGate`，使用实例级 `WeakSet` 按原生事件对象身份去重，再按原有逻辑拒绝 `repeat=true`。
++- 在 `BattleScene.onKeyboard` 的菜单／面板路由之前先询问 gate；同一事件无论视图是否已变更，都只能被场景解释一次。
++- 开发空间灰盒输入绑定也使用 gate，防止单个重放 down 在 keyup 后重新加回按住键、反复切换地图模式或对话状态。
++- 不使用时间窗、时间戳或全局单键抑制；相同按键的另一个对象应立即视作新的物理按键。
++- 事件对象只以弱引用保存，不修改原生事件；场景 shutdown/restart 后新实例使用新的 gate。
++
++## 验证
++- 单测覆盖异键插入后的相同对象重放、同键同时间戳但不同对象、长按和冻结对象不变。
++- RED 的实际浏览器短复现由同一对象轨迹确认；GREEN 在 CPU throttle 6 下用真实 CDP 按键按 down/up 顺序批处理，要求行囊保持打开、奖励只领取一次，之后单独新 Enter 才恢复战斗。
++- `tasks/campaign-refactor/evidence/2026-11-20/restart/` 保存 RED、GREEN、最终 Jest/typecheck/build 和回滚副本记录。
++
++## 后果与限制
++此 gate 保护注册了该 handler 的场景入口，不替代持续移动输入的按下／抬起状态管理。旧版完整 24 场回归在本轮另于第八场「竹影守卫」失败，现有数据不足以证明是 gate 引入，也不足以判明自动驾驶输入方向或战斗配置为唯一原因；该失败仍保留，需采集输入／相位 trace 后诊断，不降低游戏规则。
+diff --git a/tasks/campaign-refactor/plan.md b/tasks/campaign-refactor/plan.md
+--- a/tasks/campaign-refactor/plan.md
++++ b/tasks/campaign-refactor/plan.md
+@@ -1,6 +1,6 @@
+ # 《无归》小说改编与十关重构计划
+ 
+-**状态**　2026-11-20 按用户要求启动多智能体实施。十章小说初稿与关卡规格已形成；十张旧图定位为地图生成验证，因水墨风格不统一需要重制。当前工作包括统一风格重制验证、现版回归基线、首章最小数据契约及 4×4 切片／遮罩工具；实际结果见[执行记录](execution-2026-11-20.md)。十关剧情尚未接入运行场景。
++**状态**　2026-11-20 用户重新启动完整 A–G 多智能体实施 goal，当前为 active。十章小说初稿与关卡规格已形成；A01、A02 及原生图切片工具复用已验结果。M01《血夜》独立可游走空间灰盒子项已通过纯逻辑与串行真实输入浏览器验收，可检查碰撞、四场地／安全点、NPC 对话、药圃回流和出口；完整 M01 仍未完成。最新状态见[本轮执行记录](active-execution.md)，先前 blocked 的旧 goal 及原始证据保留在[历史记录](execution-2026-11-20.md)。灰盒开场白预览尚不包含四 Boss 实战、高清地图或十关正式入口。
+ 
+ [十关改编规格](../../design/gdd/campaign-ten-chapters.md) · [实施任务清单](todo.md) · [现版第一章样板记录](../plan.md)
+ 
+@@ -117,7 +117,7 @@ pnpm test:chapter-one
+ ## 7. 下一次实施说明
+ 
+ ```text
+-从 tasks/campaign-refactor/execution-2026-11-20.md 的真实状态继续，以计划与清单为准逐个处理尚未通过的验证项。十章图片属于地图生成验证，统一使用美术圣经的水墨角色与环境准则。A01、A02 及已验证的地图工具不重复编写；先复核新地图与角色风格，接着选定真实高清细化方案、完成首章正式遮罩和独立碰撞、在运行场景做角色前后穿行及主支路测试。技术样本的32张切片不得当作高清量产或M04已通过。门槛满足后继续 B01 山门竖切。
++从 tasks/campaign-refactor/active-execution.md 的真实状态继续，以计划与清单为准逐个处理尚未通过的验证项。完整 A–G goal 为 active，旧 blocked 记录只代表历史 goal。十章图片属于地图生成验证，统一使用美术圣经的水墨角色与环境准则。A01、A02 及已验证的地图工具不重复编写；M01 先用独立 graybox 地图 ID 验证可玩空间，DEV 的 ?campaignLab=1 提供真实移动与开场白预览，默认及生产入口保留旧样板。灰盒未定稿世界尺寸，不代替生成图的碰撞或水墨角色验收。继续补齐新地图、风格复核、真实高清细化、正式遮罩和实图前后穿行。技术样本32张切片与几何灰盒均不等于M04已通过。门槛满足后继续 B01 山门竖切。
+ 记录 2fb60c5 的旧样板与旧存档行为。用现有地图和武器做罗回靠近出场、门扇读招、开排水沟、歇脚点重试和固定心诀记录。
+ 让 CombatSystem 裁决交手，场景表现读取已提交的战果。跑相应 Jest、类型检查、构建和浏览器主路径，记录实际结果和改动入口。
+ ```
+diff --git a/tasks/campaign-refactor/todo.md b/tasks/campaign-refactor/todo.md
+--- a/tasks/campaign-refactor/todo.md
++++ b/tasks/campaign-refactor/todo.md
+@@ -2,7 +2,7 @@
+ 
+ [重构计划](plan.md) · [关卡、Boss 与心诀规格](../../design/gdd/campaign-ten-chapters.md)
+ 
+-2026-11-20 已按用户要求启动多智能体执行，工作分支为 `codex/story-campaign`。结果与证据见[执行记录](execution-2026-11-20.md)。同一生图 HTTP 429 已持续三个 goal 回合；2026-11-20 续跑审计后，goal 状态更新为 blocked，完整目标与未完成项保留。A01、A02 固定代码及数据基线后，先完成 M 地图样板关卡，再进入 B01 章节样板实现。任务中的未勾选项仍需实际验证；原生图技术切片不等同于高清生产样板。
++2026-11-20 用户重新启动完整 A–G 多智能体实施，工作分支为 `codex/story-campaign`，**当前 goal 为 active**。最新结果与证据见[本轮执行记录](active-execution.md)；[旧批次 blocked 记录](execution-2026-11-20.md)作为历史保留。生图复核仍返回 HTTP 429，单项失败与可独立推进的空间灰盒分开记录。复用 A01、A02 后，先完成 M 地图样板关卡，再进入 B01 章节实战。未勾选项仍需实际验证，原生技术切片和可走灰盒均不等同于高清生产样板。
+ 
+ ## A · 基线和最小数据契约
+ 
+@@ -15,6 +15,7 @@
+ 
+ - [ ] **M01 重制十章统一水墨验证地图并确定《血夜》玩法布局。** 依赖 A01。入口为[新批次地图验证](../../design/validation/ink-maps-2026-11-20/README.md)、[十关故事与 Boss 规格](../../design/gdd/campaign-ten-chapters.md)和[美术圣经](../../design/art/art-bible.md)。这十张图用于验证地图生成方案：要求一致的纸墨与俯视镜头、独立章节地形、无人物／文字／UI。旧批次以未通过状态归档。**验收**：十章均有实际新图并逐章复核，记录失败与修正；《血夜》有主支路、建筑、战场和检查点的结构化空间标注，并继续验证镜头、角色对比度、真实碰撞与节奏。**验证**：保留确切提示词、来源、图像尺寸／哈希及逐章审图；生成器添加箭头、伪文字、侧视物件或照搬首章布局时不得标为通过。
+   - [x] 重制图像实际保存 9 张，配套 9 张真实 PNG 的尺寸、SHA-256、逐章提示词和图像审读；《血夜》空间标注与候选遮罩单独记录。
++  - [x] M01 空间子项（限可游走几何灰盒，不代表整项 M01）：独立 `blood-night-graybox-v1` 的墙体、门洞、四场地／安全点、NPC 落点和正殿经药圃至下撤出口，纯逻辑测试及最终串行真实输入浏览器检查 **17/17** 通过；25 项灰盒逻辑测试通过。证据：[灰盒浏览器报告与截图](evidence/2026-11-20/restart/graybox-browser-final-serial/)及[完整 Jest](evidence/2026-11-20/restart/final-jest.txt)。`DEV && ?campaignLab=1` 仅提供移动与对白；8192² 仍是暂定尺寸，剧情机关、实战和正式美术另验。
+   - [ ] 补生成《无归》；修正《北荒》的旗／营地视角、《纸城》箭头及《裂关》重复院落；复核《孤城》《黑市》侧面物件。当前生成／定向编辑服务返回 HTTP 429，字面结果已归档。
+   - [ ] 十章图像通过复核后，用角色运行镜头、正式碰撞与首次玩家反馈确定世界尺寸和主支路，不将当前 8192×8192 暂定范围当作已验收地图。
+ - [ ] **M02 选定 4×4 高清母图导出和数据清单格式。** 依赖 M01。入口为 `tools/map-pipeline.mjs`、章地图配置和测试。规定章节世界范围、母图像素尺寸、4×4 切片顺序、确定性命名及坐标原点；指定真正执行高清放大的生产工具，不以普通插值冒充，并约定遮罩只存无损灰度图、碰撞和 NPC 出生锚另存结构数据。**验收**：清单能为每张图提供章节、地图 ID、瓦片行列和世界坐标边界；工具对数量、尺寸、格式、二值遮罩、缺片、重名及坐标越界产生明确的失败结果。**验证**：给脚本一组正常、缺瓦片、错配遮罩与中灰像素的固定样例运行测试；记录所需软件、版本、输出体积和操作命令。
+diff --git a/tasks/campaign-refactor/execution-2026-11-20.md b/tasks/campaign-refactor/execution-2026-11-20.md
+--- a/tasks/campaign-refactor/execution-2026-11-20.md
++++ b/tasks/campaign-refactor/execution-2026-11-20.md
+@@ -1,5 +1,7 @@
+ # 十关重构多智能体执行记录 · 2026-11-20
+ 
++> 历史批次记录：下文 blocked 状态属于已结束的旧 goal。用户于同日重新启动完整 A–G 实施，当前 goal 为 active；后续结果见[本轮执行记录](active-execution.md)。以下历史命令、结果和原始证据保留原样。
++
+ ## 当前状态
+ 
+ 用户要求十张图承担地图生成系统的验证，而不是仅当参考。主任务已建立 goal 并启动多智能体，目标为十章统一水墨重制、逐章审图、现版基线、首章最小数据契约及 4×4 地图／二值遮罩工具。**2026-11-20 续跑阻塞审计后，goal 状态已更新为 blocked：同一生图 HTTP 429 持续三个 goal 回合，地图未全数生成或过审；完整目标和全部未完成项保留。** 后续高清化和游戏内接线尚待完成。
+diff --git a/tasks/campaign-refactor/active-execution.md b/tasks/campaign-refactor/active-execution.md
+new file mode 100644
+--- /dev/null
++++ b/tasks/campaign-refactor/active-execution.md
+@@ -0,0 +1,62 @@
++# 《无归》十关重构 · 当前实施记录
++
++2026-11-20，分支 `codex/story-campaign`，代码基线 `2fb60c55df42fc3e6d4d7660210f422e7c9e9846`。
++
++## 目标与顺序
++
++用户重新启动的 goal 为 **active**，范围保留完整 A–G：先完成统一水墨地图验证与首章地图生产样板，再交付四 Boss 首章、五分钟体验／心诀组合／新版进度，依次实施后九章和终战。旧 goal 的 blocked 状态只属于[历史记录](execution-2026-11-20.md)。
++
++用户追加要求：实施保持在项目目录、CLI 与隔离无界面测试进程中，不使用 Computer Use 操作用户桌面或现有浏览器会话。测试沿用独立 Chrome profile，最终浏览器检查串行运行。
++
++已验 A01、A02 和地图工具直接复用，不重写。当前先落实 M01「先定可玩空间，再生成图」：独立灰盒可以继续实施；高清生产、逐像素遮罩、Boss 实战和五位真实新玩家时长仍分别保留验收门槛。
++
++## 当前增量：首章故事空间灰盒
++
++开发运行 `pnpm dev --host 127.0.0.1`，打开终端给出的本地地址并附 `?campaignLab=1`。普通 URL 仍进入旧标题，正式构建不开放该参数。
++
++WASD／方向键行走，F／E 看附近 NPC 或 Boss 开场白，Enter 收起，R 回起点，M 切全图／随行，Esc 返回。横屏下方提供相同的触控操作。
++
++`blood-night-graybox-v1` 使用独立几何坐标：南坡山道 → 染血山门 → 藏经楼 → 断钟楼 → 正殿，另设药圃往返支路和正殿回药圃、伤员下撤山道。四处 Boss 场地对应罗回、段素、阿阙与沈既明，四个歇脚点和阿禾／胡杏娘落点单独配置。8192² 仅是待玩测的世界尺寸，不与 1024² 位图或旧版首章混用。
++
++本增量有实墙、门洞、碰撞半径、镜头、触控和对白。它没有提交 Boss 战果、开排水沟、敲钟或持钥匙开门；胡杏娘标为待剧情。旧角色暂用于观察镜头，人物水墨统一仍待美术验证。
++
++| 智能体 | 本轮职责 |
++| --- | --- |
++| 主智能体 | DEV 入口、真实浏览器路线／触控／旧入口验收、中文记录与接线回滚 |
++| baseline_contract | 独立灰盒配置、移动、引用与实体可达校验、失败／通过测试 |
++| ink_maps_05_07 | 独立 Phaser 灰盒场景、世界/UI 相机、真实键盘与触控对白 |
++| quality_review | 只读独立审查、复现几何与输入问题 |
++| map_pipeline | M02 高清生产前的实际磁盘统计与内存预算 |
++| ink_maps_08_10 | 仅一次终章生图服务复核，保存 429 字面返回 |
++
++## 验证进度
++
++- 最终源码完整单测：`pnpm test --runInBand`，49 套／478 项通过，退出码 0，详见[最终 Jest](evidence/2026-11-20/restart/final-jest.txt)。`pnpm typecheck` 退出码 0；生产构建 85 modules、退出码 0，仍有既存的 500 kB chunk 提示。地图工具 27 项另有独立日志。
++- 旧菜单抽卡回归先以同一个原生 Enter 对象被重放为 RED，再接入实例 `WeakSet` gate。四项 gate 单测、独立浏览器同一轮 Enter/X 输入及另一个新 Enter 恢复行囊均通过；[短浏览器证据](evidence/2026-11-20/restart/menu-input-green.txt)。Gate 按原生对象去重，不按墙钟去抖。
++- 空间子项在最新串行浏览器验收 **17/17 通过**：四处遭遇开场白及安全点、真实键盘行走／归位、实墙碰撞、阿禾对话停步、正殿经药圃到下撤出口、默认旧标题、横屏触控及零诊断。最终日志和截图在[灰盒浏览器证据](evidence/2026-11-20/restart/graybox-browser-final-serial/)。早先一次全图运行于第 14 项遇到 CDP 超时，未覆盖此最终独立串行结果。
++- 新增的生产构建入口以独立 preview 和 headless Chrome 检查；可视截图在[生产标题](evidence/2026-11-20/restart/production-entry-verified.png)，报告无开发 inspector、零运行时诊断，画面熵为 4.6877；dist 的运行 JS 中 `CampaignMapLabScene`、`blood-night-graybox-v1`、`campaignLab` 均不存在。验证脚本首版在纹理上传前截出空白，保留该探测文件，最终改为等待纹理并检测截图非空后重跑。
++- 本轮旧首章 24 场长浏览器复测**未通过**：到第 8 场「竹影守卫」死亡，报告仅 7 项通过，命令退出码 1。它不是旧的抽卡挂起问题；独立审查认定已有终态快照不足以定位唯一原因，所需动作／状态追踪还未收集。[失败报告](evidence/2026-11-20/restart/legacy-browser-final/browser-verification.json) 保留；不可引用旧 A01 的 20 项基线通过记录替代这次结果，也不能将本次长回归写成通过。
++- 本地高清环境只读盘点未找到已安装的学习型超分工具／推理运行时；Intel UHD Graphics 驱动为 32.0.101.6733，真实可用显存和推理后端仍未测。没有下载、安装、推理或发起图像服务请求。沿用[已测磁盘与像素预算](map-production-budget.md)，M02 仍待选工具并做单章高分辨率试验。
++
++![生产构建仍进入既有标题界面](evidence/2026-11-20/restart/production-entry-verified.png)
++
++证据目录：[restart/](evidence/2026-11-20/restart/)。实现决策见 [ADR-012](../../docs/architecture/adr-012-campaign-spatial-graybox.md)。
++
++## 图像服务与生产门槛
++
++最新单次终章生图请求前后观察时间为 13:36:26–13:38:32（+08:00），服务仍返回 HTTP 429，提示 `2h46m48s`，没有 `10-no-return.png`。准确工具返回见[复核记录](../../design/validation/ink-maps-2026-11-20/restart-image-service.md)。未启动后台重试，未另用 CLI/API 生成，也未把旧图当新图。
++
++图像状态仍为 9 张实际文件：4 张图像初审通过、2 张待严格俯视复核、3 张未通过、终章缺图。原生 16+16 技术切片、候选遮罩和本次灰盒都不等于高清生产地图。M01 整项与 M02–M04 保持未完成；B–G 尚未开始实战接线。
++
++## 下一步
++
++先为旧首章第八场采集最小键盘／动作相位 trace，再判断是浏览器驱动还是游戏行为问题；不要为了跑通自动脚本而降低玩法判定。图像服务额度可用时补终章并修正失败／待复核项。对局部空间安排人工用户审阅；在真实高清化与正式遮罩尚无工具／样板前，不批量地图。待 M01–M04 门槛通过后再进入 B01 罗回山门实战。
++
++```text
++继续读取 tasks/campaign-refactor/active-execution.md、plan.md 和 todo.md。
++完整 A–G goal 保持 active，旧 blocked 属历史 goal。
++复用 A01/A02 与地图工具；保持旧标题和旧存档。
++DEV 的 ?campaignLab=1 是独立空间灰盒，只用真实键盘/触控验收。
++不要把灰盒、候选多边形或1024原生切片等同生产高清地图或M04通过。
++按证据完成M01–M04后再推进B–G，每章三小一大，地图与人物统一宣纸水墨。
++```
+diff --git a/tasks/campaign-refactor/map-production-budget.md b/tasks/campaign-refactor/map-production-budget.md
+new file mode 100644
+--- /dev/null
++++ b/tasks/campaign-refactor/map-production-budget.md
+@@ -0,0 +1,108 @@
++# 《无归》地图量产前资源预算
++
++核对日期：2026-11-20。任务对应 [M02／M04](todo.md) 与[地图母图、切片与遮挡契约](plan.md)。当前分支是 `codex/story-campaign`，HEAD 为 `2fb60c55df42fc3e6d4d7660210f422e7c9e9846`。本轮只分析资源，不改变地图工具或游戏代码。
++
++**结论：1024 原生图的 4×4 无损导出已通过；高清工具仍待选定并实际验证，整项 M02 尚未完成。** 单章 4096 与 8192 的内存数值是像素模型估算，不是高分辨率成品或浏览器／GPU 性能实测。下一步应先用一章验证高清细节、前景裁剪、逐章装卸和目标设备峰值，再决定量产分辨率。
++
++## 1. 当前真实切片的体积与解码量
++
++统计对象为 [首章原生 32 张切片](../../design/validation/ink-maps-2026-11-20/chapter-one-native-tiles/manifest.json)：1024×1024 母图均匀分为 4×4，每片 256×256；16 张色图、16 张二值遮罩。世界范围是暂定的 8192×8192 世界单位，**世界范围不是贴图分辨率**。清单明确标识 `not-upscaled`，本次没有执行高清化。
++
++| 实测对象 | PNG 数量 | 磁盘字节 | Sharp 默认 `.raw()` 返回字节 | 每像素按 RGBA8 计的字节 |
++| --- | ---: | ---: | ---: | ---: |
++| 色图 | 16 | 1,595,563 | 4,194,304（4 MiB，4 通道） | 4,194,304 |
++| 遮罩 | 16 | 4,103 | 3,145,728（3 MiB，3 通道） | 4,194,304 |
++| 32 张图片合计 | 32 | 1,599,666 | 7,340,032（7 MiB） | 8,388,608（8 MiB） |
++| `manifest.json` | — | 8,892 | — | — |
++| 图片与清单合计 | — | **1,608,558（约 1.534 MiB）** | — | — |
++
++这里的解码量是实际调用 Sharp 返回 Buffer 后求和，并非进程 RSS 或浏览器驻留量。遮罩 PNG 的编码元数据是单通道，但本次默认 `.raw()` 返回三通道；通过管线统一成单通道数组后，整章遮罩是 1,048,576 字节（1 MiB），因此“RGBA 色图＋单通道遮罩”的规范像素合计是 **5 MiB**。不能以灰度 PNG 的编码通道数推断浏览器或 Sharp 的所有解码输出。
++
++遮罩实测白像素为 **32,576 / 1,048,576，约 3.106689%**。这只是候选遮挡面积：整块 256×256 的前景纹理仍分配完整矩形，不会因透明像素多而自动缩小显存。按对象裁剪时也应统计裁剪矩形总面积，不能只统计白像素数。
++
++版本实测为 Node.js `v22.23.2`、Sharp `0.35.3`、libvips `8.18.3`、Phaser `3.90.0`。Sharp 本进程缓存配置返回 `memory.max=50`、`files.max=20`、`items.max=100`；[本地类型定义](../../node_modules/sharp/lib/index.d.ts)说明 memory 的单位为 MB。此缓存不是进程总内存上限。
++
++逐文件尺寸、磁盘字节、编码通道、实际解码通道、SHA-256、计算公式与命令结果保存在[机器可读预算记录](evidence/2026-11-20/restart/map-budget.json)。**4096／8192 的真实磁盘体积尚未测得**；PNG 压缩受细节和遮罩形状影响，不把当前压缩率按像素倍数外推为交付承诺。
++
++## 2. 明确采用的像素模型
++
++统一使用 `1 MiB = 1,048,576 bytes`。令母图宽高为 `N×N`，`P=N²`，色图总面积不因分成 16 块而减少。
++
++- 基础地图 RGBA8：`B = 4P` 字节。
++- 前景 RGBA8：`F = 4A = 4αP`，其中 `A` 是所有前景分组**实际分配矩形**面积总和，`α=A/P`。
++- 解码遮罩：紧凑灰度数组为 `P`，浏览器 Canvas／ImageData 的 RGBA 表示按 `4P` 预算。
++- 主表取 `α=1`：按一整套同尺寸前景切片分配。它是可比的设计场景，不是任意前景分组的数学上界。若重叠裁剪、边缘扩展或多组独占纹理使 `α>1`，必须将实测 `A` 代回公式重算。
++- CPU 紧凑模型保留色图、前景与单通道遮罩：`B+F+P`，当 `α=1` 时为 `9P`。
++- CPU Canvas 模型还保留前景 Canvas 的 ImageData 副本，且遮罩为 RGBA：`B+F+4P+F`，当 `α=1` 时为 `16P`。
++- GPU 的零级纹理保留基础色图与抽取前景：`B+F`，当 `α=1` 时为 `8P`；本表先不把遮罩上传为 GPU 纹理。
++
++这些是明确列出的**逻辑像素资源负载**。浏览器、GPU 驱动及统一内存设备可能共享、复制、压缩或延后回收资源；以下“上下沿”只约束上述模型，不是浏览器进程、整机物理内存或 GPU 分配的硬上限。人物、音频、深度／颜色缓冲、JS 对象、网络副本、驱动对齐、浏览器缓存及 GC 滞后均另计。
++
++## 3. 三档单章预算
++
++| 母图／单片 | 基础 RGBA | 一套完整前景 RGBA | 灰度遮罩／RGBA 遮罩 | CPU 模型上下沿 | GPU：零级／完整 mip 链 | CPU＋GPU 模型上下沿 |
++| --- | ---: | ---: | ---: | ---: | ---: | ---: |
++| 1024²／256² | 4 MiB | 4 MiB | 1／4 MiB | 9–16 MiB | 8／约 10.667 MiB | **17–约 26.667 MiB** |
++| 4096²／1024² | 64 MiB | 64 MiB | 16／64 MiB | 144–256 MiB | 128／约 170.667 MiB | **272–约 426.667 MiB** |
++| 8192²／2048² | 256 MiB | 256 MiB | 64／256 MiB | 576–1024 MiB | 512／约 682.667 MiB | **1088–约 1706.667 MiB** |
++
++表的下沿取紧凑 CPU＋GPU 零级纹理，上沿取 Canvas CPU＋GPU 完整 mip 链；并非同时采用最乐观的裁剪、最差的全图复制和某台设备的实测值。若某章根本没有前景，令 `α=0` 后可下降到 `9P` 的紧凑 CPU＋GPU 模型，而不是强行分配第二套完整纹理。
++
++如把 16 张遮罩也交给普通 Phaser 图片纹理入口，不能按 GPU 单通道计：现有[纹理创建源码](../../node_modules/phaser/src/renderer/webgl/WebGLRenderer.js)中普通图像使用 `gl.RGBA`。遮罩作为第三套 GPU RGBA 图并生成完整 mip 链时，三档还会分别增加约 **5.333／85.333／341.333 MiB**，主表上沿随之约为 **32／512／2048 MiB**。优先保持遮罩为离线／CPU 提取输入；是否需要 GPU 遮罩应以最终合成方案实测决定。
++
++### 本地 Phaser 代码揭示的额外开销
++
++1. [游戏配置](../../src/main.ts)采用 `Phaser.AUTO`、`antialias: true`，没有显式 mipmap 或下载并发设置。
++2. [WebGLRenderer](../../node_modules/phaser/src/renderer/webgl/WebGLRenderer.js)的注释说 mipmap 受配置控制，但该版本 [WebGLTextureWrapper](../../node_modules/phaser/src/renderer/webgl/wrappers/WebGLTextureWrapper.js)第 321–361 行在未压缩、宽高为 2 的幂时直接执行 `gl.generateMipmap`。三档切片均为 2 的幂，预算据此保留完整 mip 链开销；**实际浏览器 GL 调用和驱动驻留量仍待采样**，不能仅凭配置注释将它记为零。
++3. mip 链按每片从原尺寸到 1×1 的所有像素逐级求和；一套纹理接近零级的 `4/3`，JSON 保存了精确字节值，不只使用近似倍数。
++4. [CanvasTexture](../../node_modules/phaser/src/textures/CanvasTexture.js)第 118–164 行会取得 `getImageData`；`data`、`pixels` 和 `buffer` 正常共享该 ImageData 的 ArrayBuffer，**不能把三个 view 再各算一次**。Canvas 绘图表面与 ImageData 则按可同时存在的两份像素预算。
++5. [核心配置](../../node_modules/phaser/src/core/Config.js)的默认最大并发下载为 Android 6、其他环境 32；它是下载调度值，不是完整的解码／显存并发限制。`maxTextures` 也不是“只会常驻这么多张贴图”的开关。
++
++## 4. 峰值复制与切章成本
++
++在上一节 Canvas＋完整 mip 链的模型上沿上，再分别考虑两个有边界的生成策略。它们是估算场景，不是当前游戏已经实现的行为。
++
++| 场景 | 1024² | 4096² | 8192² |
++| --- | ---: | ---: | ---: |
++| 单章稳定模型上沿 | 约 26.667 MiB | 约 426.667 MiB | 约 1706.667 MiB |
++| 一次只处理一片，额外保留该片两个 RGBA 暂存面（`8P/16`） | 约 27.167 MiB | 约 434.667 MiB | 约 1738.667 MiB |
++| 同时保留完整母图 RGBA 与完整临时画布（另加 `8P`） | 约 34.667 MiB | 约 554.667 MiB | 约 2218.667 MiB |
++| 前后两章完整资源重叠驻留 | 约 53.333 MiB | 约 853.333 MiB | 约 3413.333 MiB |
++| 十章同时驻留 | 约 266.666 MiB | 约 4266.666 MiB | 约 17066.666 MiB |
++
++每块 2048² RGBA 的零级像素已是 **16 MiB**。切成 4×4 有利于限制上传粒度、视口加载与卸载，不会让同一章的总像素自动变少。正式运行入口不应同时加载母图和全部切片，也不应在切章时保留十章完整资源。
++
++离线 Sharp 工具也有复制：完整色图与规范遮罩为 `5P`；[导出工具](../../tools/map-pipeline.mjs)在保留它们时调用整图重建验证，再分配 `5P`，故重建阶段仅这些活跃数组就达到 **10／160／640 MiB**，还要加单片解码、编码源缓冲、libvips 缓存和 GC 滞后。这是源码推得的活跃数组量，不是测得的 Sharp 峰值 RSS。高清化模型本身的显存／内存不包含在其中。
++
++## 5. 逐章装卸要求
++
++[TextureManager](../../node_modules/phaser/src/textures/TextureManager.js)是每个 Game 共享的管理器；关闭 Scene 或销毁 Sprite 不等于把这些纹理从管理器卸载。[`remove`](../../node_modules/phaser/src/textures/TextureManager.js)会销毁 Texture 并沿 [TextureSource](../../node_modules/phaser/src/textures/TextureSource.js)释放 WebGL 纹理，`removeKey` 只移除索引，不能用作完整资源卸载。
++
++生产实现应做到：
++
++1. 每章以稳定前缀登记本章加载、派生前景、临时 Canvas 和遮罩资源；共享角色、UI、声音资源列在单独的所有权集合。
++2. 离章先停止本章异步加载与前景提取、解绑事件，再销毁仍引用贴图的对象；最后逐个对本章独占纹理使用 `textures.remove(key)`。不得误删仍被其他场景使用的共享资源。
++3. 清除本章 ImageData、灰度数组、分组对象和临时画布引用；如果未来使用 ImageBitmap，应按它的实际所有权处理关闭。浏览器和驱动可能延后回收，要观察多次切章后的平台期，而不是以“一次离章立即归零”判通过。
++4. 前景提取先限制到单片任务，下载并发值与解码任务并发分别记录；目标不是简单把 32 张图并行全部解码。
++5. 加载下一章前先释放上一章独占的像素资源。若剧情必须跨章转场，则先量出两章重叠峰值，再设计单张小转场图或分阶段加载，不把双章峰值藏入平均值。
++
++不在本预算文件中直接修改清理逻辑。当前测试场景正在由其他任务实现，不能将本段要求标成它已经通过的运行结论。
++
++## 6. 下一步可验证的关卡
++
++1. **高清方案验证。** 选择真正能够细化地图的工具，固定工具版本、设置、来源图与提示词；对同一首章生成候选高分辨率母图，比较路径位置、正交视角、笔墨细节和前景轮廓。记录实际耗时、磁盘体积和工具峰值。普通插值仅可作尺寸对照，不能作为已完成的高清细化。
++2. **先测 4096，再决定 8192。** 4096 是下一轮压力测试候选，不是已批准的目标设备预算。导出 16+16 后复跑工具验证，逐文件记录编码／解码体积；8192 应在逐片加载、分组裁剪和单章卸载有证据之后再比较，不能因世界范围是 8192 就直接选 8192 贴图。
++3. **量出前景面积系数。** 统计正式遮罩分组的矩形总面积 `A`、`α=A/P`、深度锚、跨瓦片复制和裁剪边缘扩展；分别记录像素数和分配矩形数。保留前后走位、两人层级和屋檐门洞测试，确认节省内存没有损失遮挡正确性。
++4. **浏览器和真机记录。** 至少采样一个桌面 WebGL 环境及计划支持的低内存移动设备，保存 renderer 类型、`MAX_TEXTURE_SIZE`、实际 `texImage2D`／`generateMipmap`、上传耗时、长帧、纹理 key 数和浏览器可用的内存指标。Canvas 回退另测。显存精确值若接口没有提供，就记录分配调用和逻辑字节估计，不填造出的显存实测值。
++5. **逐章卸载验收。** 在同一进程中反复“首章→后续章样板→首章”至少十轮，记录进入、稳定、离开和下一章加载峰值；本章独占纹理 key 应全部消失，公共纹理继续可用，稳定阶段不持续增长。测试 WebGL 上下文丢失／恢复和返回菜单后的再次进入。
++6. **关闭门槛。** 把真实高清工具结果、正式 32 图磁盘体积、选定设备下的内存／帧时目标和装卸证据一起审阅，再更新 M02；前后遮挡、碰撞／出生锚及主支路实测通过后才更新 M04。本预算分析本身不勾选这两项。
++
++## 7. 本次执行与结果
++
++实际执行 `node tools/map-pipeline.mjs verify --dir design/validation/ink-maps-2026-11-20/chapter-one-native-tiles`，返回：
++
++```text
++VERIFIED 16 colour + 16 mask PNG tiles: blood-night 1024x1024; exact reassembly, binary masks and world coordinates
++```
++
++退出码 **0**。统计脚本通过 PowerShell here-string 管道执行 `node -`，逐文件执行 Sharp `.metadata()` 与 `.raw().toBuffer({ resolveWithObject: true })`，将真实 Buffer 长度与文件长度写入 JSON；32 图计数、固定文件字节和 4096／8192 的关键公式均经 `node:assert/strict` 校验，返回 `calculationAssertions: passed`。机器记录内含每张图哈希和本地源码证据哈希，可在后续资产或引擎更换时重新核对。
+diff --git a/design/validation/ink-maps-2026-11-20/README.md b/design/validation/ink-maps-2026-11-20/README.md
+--- a/design/validation/ink-maps-2026-11-20/README.md
++++ b/design/validation/ink-maps-2026-11-20/README.md
+@@ -2,7 +2,7 @@
+ 
+ 这是地图生成系统的**实际验证**，不是将出图降格为“仅供参考”。本轮按[十关重构计划](../../../tasks/campaign-refactor/plan.md)和[美术圣经](../../art/art-bible.md)，由三个图像智能体与主智能体逐章重新生成。旧批次保留为[未通过的首轮记录](../../reference/map-previews-2026-11-19/README.md)。
+ 
+-**当前结果：9 张新生成文件，十章目标尚未全部完成。** 4 张通过图像初审、2 张需要严格俯视复核、3 张明确未通过、1 张没有生成产物。内置生图服务在定向修正与终章生成时返回 HTTP 429。同一阻塞持续三个 goal 回合后，主任务 goal 已更新为 blocked，完整目标保留；失败项不计为通过，未生成项不使用旧图或其它章节替代。2026-11-20 最新续跑返回 `4h3m4s` 的服务重置提示，没有新图或运行中的生成任务；字面结果见仓库 `tasks/campaign-refactor/evidence/2026-11-20/generation-retries.json`。
++**当前图像结果：9 张新生成文件，十章验证尚未全部完成。** 4 张通过图像初审、2 张需要严格俯视复核、3 张明确未通过、1 张没有生成产物。用户已重新启动完整 A–G goal，当前为 active，见[本轮执行记录](../../../tasks/campaign-refactor/active-execution.md)。2026-11-20 13:36–13:38 单次复核终章请求仍返回 HTTP 429，提示 `2h46m48s` 后重置且无新产物，确切工具返回与观察时间见[服务复核记录](restart-image-service.md)。此提示不证明额度已经恢复；没有运行中的生成任务。先前 blocked 及重试次数属于历史 goal，记录保留在 `tasks/campaign-refactor/evidence/2026-11-20/generation-retries.json`。失败项不计为通过，未生成项不使用旧图或其它章节替代。
+ 
+ ![十章地图生成验证及逐章状态](overview-10-chapters.png)
+ 
+diff --git a/tasks/campaign-refactor/evidence/2026-11-20/restart/integration/verify-entry.mjs b/tasks/campaign-refactor/evidence/2026-11-20/restart/integration/verify-entry.mjs
+new file mode 100644
+--- /dev/null
++++ b/tasks/campaign-refactor/evidence/2026-11-20/restart/integration/verify-entry.mjs
+@@ -0,0 +1,32 @@
++import assert from 'node:assert/strict';
++import { mkdirSync, writeFileSync } from 'node:fs';
++import { dirname, resolve } from 'node:path';
++import { openBrowser, delay } from '../../../../../../tools/lib/browser-cdp.mjs';
++import sharp from 'sharp';
++
++const [url, expected, destination] = process.argv.slice(2);
++if (!url || !expected || !destination) throw new Error('Usage: verify-entry.mjs URL EXPECTED_SCENE_OR_ProductionTitle OUTPUT_JSON');
++const output = resolve(destination);
++mkdirSync(dirname(output), { recursive: true });
++const browser = await openBrowser(url);
++try {
++  let state;
++  if (expected === 'ProductionTitle') {
++    await delay(5000);
++    assert.equal(await browser.read('typeof window.__NO_RETURN__'), 'undefined');
++    assert(await browser.read('!!document.querySelector("canvas")'));
++    state = { inspector: 'undefined', canvas: true };
++  } else {
++    state = await browser.waitFor(s => s?.scene === expected && (s.ready === undefined || s.ready), expected);
++  }
++  const screenshot = output.replace(/\.json$/, '.png');
++  await browser.capture(screenshot);
++  if (expected === 'ProductionTitle') {
++    const imageStats = await sharp(screenshot).stats();
++    assert(imageStats.entropy > 0.1, `Production capture is blank: entropy=${imageStats.entropy}`);
++    state.screenshotEntropy = imageStats.entropy;
++  }
++  assert.deepEqual(browser.errors, []);
++  writeFileSync(output, JSON.stringify({ url, expected, status: 'PASS', state, diagnostics: browser.errors }, null, 2) + '\n');
++  console.log(`ENTRY PASS: ${expected}; diagnostics=0`);
++} finally { await browser.close(); }

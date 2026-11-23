@@ -1,0 +1,4 @@
+COMMAND: bash.exe C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/ROLLBACK.sh C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/rollback-copy
+ROLLBACK PASS: 3 new files removed; 3 A02 hashes preserved
+RESTORED STATUS: graybox data/movement/test files absent; original A02 data contract and V1 fixtures intact
+EXIT_STATUS: 0

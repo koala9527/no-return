@@ -1,0 +1,84 @@
+COMMAND: pnpm test --runInBand tests/unit/level/campaign_graybox_test.ts
+$ jest "--runInBand" "tests/unit/level/campaign_graybox_test.ts"
+FAIL tests/unit/level/campaign_graybox_test.ts (16.493 s)
+  chapter-one independently authored graybox
+    √ 完整四场剧情、入口出口、检查点与 NPC 通过契约和灰盒校验 (100 ms)
+    √ 真实移动解算器能逐段穿过门洞走完主路与回流支路 (174 ms)
+    √ 正殿结束后有实体路线回接药圃，再沿伤员疏散道下山 (7 ms)
+    √ 同一地点的进出路线端点不能隔墙只在节点图上相接 (82 ms)
+    √ playerStart 不能落在墙内、危险区或世界之外 (102 ms)
+    √ exit 不能落在墙内、危险区或世界之外 (92 ms)
+    √ NPC 的 ID、地点、出生位置、事实和文本引用须完整 (152 ms)
+    √ NPC 出生点不能在墙或危险区域 (75 ms)
+    √ NPC 和玩家不能仅因地点可达，就被误判为围墙内出生点可达 (39 ms)
+    √ 地图标签和移动速度都是可验证的数据 (75 ms)
+  stepGrayboxActor absolute movement
+    √ 返回绝对新坐标、保留模拟摇杆幅度、不改变输入数据 (6 ms)
+    √ 斜向输入不会更快 (2 ms)
+    √ 大 delta 分步检测不能越过 1 像素薄墙，且超大 delta 有工作量上限 (5 ms)
+    √ 沿墙滑动保留未被阻挡方向 (2 ms)
+    √ 世界边界按角色碰撞半径钳制 (2 ms)
+    × left 边界外向斜移不得在钳制后嵌入墙角，反向沿边仍可滑动 (50 ms)
+    × right 边界外向斜移不得在钳制后嵌入墙角，反向沿边仍可滑动 (91 ms)
+    √ top 边界外向斜移不得在钳制后嵌入墙角，反向沿边仍可滑动 (50 ms)
+    √ bottom 边界外向斜移不得在钳制后嵌入墙角，反向沿边仍可滑动 (48 ms)
+    √ 无效或非正 delta 0 不推进角色 (4 ms)
+    √ 无效或非正 delta -1 不推进角色 (2 ms)
+    √ 无效或非正 delta NaN 不推进角色 (1 ms)
+    √ 无效或非正 delta Infinity 不推进角色 (2 ms)
+    √ 非有限输入 {"x":null,"y":0} 不污染坐标 (3 ms)
+    √ 非有限输入 {"x":0,"y":null} 不污染坐标 (3 ms)
+
+  ● stepGrayboxActor absolute movement › left 边界外向斜移不得在钳制后嵌入墙角，反向沿边仍可滑动
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "x": 22,
+    -   "y": 127,
+    +   "y": 129.94156420973604,
+      }
+
+      164 |     spec.chapter.map.collisions.push(wall);
+      165 |     expect(validateGrayboxSpec(spec)).toEqual([]);
+    > 166 |     expect(stepGrayboxActor(spec, from, toward, 16)).toEqual(from);
+          |                                                      ^
+      167 |     const sliding = stepGrayboxActor(spec, from, away, 16);
+      168 |     const distance = spec.moveSpeed * 0.016 / Math.SQRT2;
+      169 |     if (edge === 'left' || edge === 'right') {
+
+      at tests/unit/level/campaign_graybox_test.ts:166:54
+
+  ● stepGrayboxActor absolute movement › right 边界外向斜移不得在钳制后嵌入墙角，反向沿边仍可滑动
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "x": 8170,
+    -   "y": 127,
+    +   "y": 129.94156420973604,
+      }
+
+      164 |     spec.chapter.map.collisions.push(wall);
+      165 |     expect(validateGrayboxSpec(spec)).toEqual([]);
+    > 166 |     expect(stepGrayboxActor(spec, from, toward, 16)).toEqual(from);
+          |                                                      ^
+      167 |     const sliding = stepGrayboxActor(spec, from, away, 16);
+      168 |     const distance = spec.moveSpeed * 0.016 / Math.SQRT2;
+      169 |     if (edge === 'left' || edge === 'right') {
+
+      at tests/unit/level/campaign_graybox_test.ts:166:54
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 23 passed, 25 total
+Snapshots:   0 total
+Time:        18.014 s
+Ran all test suites matching /tests\\unit\\level\\campaign_graybox_test.ts/i.
+[ELIFECYCLE] Test failed. See above for more details.
+EXIT_STATUS: 1

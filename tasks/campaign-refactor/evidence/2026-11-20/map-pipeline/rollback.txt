@@ -1,0 +1,3 @@
+tools/map-pipeline.mjs: OK
+tests/tools/map-pipeline.test.mjs: OK
+ROLLBACK_OK: additive tool and test files restored to absent baseline

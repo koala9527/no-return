@@ -1,0 +1,15 @@
+basicsr 1.4.2 requires opencv-python, which is not installed.
+basicsr 1.4.2 requires tb-nightly, which is not installed.
+realesrgan 0.3.0 requires facexlib, which is not installed.
+realesrgan 0.3.0 requires gfpgan, which is not installed.
+realesrgan 0.3.0 requires opencv-python, which is not installed.
+requests 2.32.3 requires certifi, which is not installed.
+requests 2.32.3 requires charset-normalizer, which is not installed.
+requests 2.32.3 requires idna, which is not installed.
+requests 2.32.3 requires urllib3, which is not installed.
+scikit-image 0.25.2 requires imageio, which is not installed.
+scikit-image 0.25.2 requires lazy-loader, which is not installed.
+scikit-image 0.25.2 requires packaging, which is not installed.
+scikit-image 0.25.2 requires tifffile, which is not installed.
+tqdm 4.67.1 requires colorama, which is not installed.
+yapf 0.43.0 requires platformdirs, which is not installed.

@@ -1,0 +1,143 @@
+{
+  "url": "http://127.0.0.1:5173/?campaignLab=1",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "development entry loads four-encounter spatial graybox",
+      "result": "PASS",
+      "actual": {
+        "worldBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 8192,
+          "height": 8192
+        },
+        "obstacles": 18
+      }
+    },
+    {
+      "name": "keyboard moves the actor and resets through actual input",
+      "result": "PASS",
+      "actual": {
+        "x": 3973.9785333325603,
+        "y": 7500
+      }
+    },
+    {
+      "name": "overview and follow modes preserve spatial state",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "name": "a solid wall blocks actual movement with the actor radius",
+      "result": "PASS",
+      "actual": {
+        "x": 3443.641800000011,
+        "y": 6582.254599999995
+      }
+    },
+    {
+      "name": "the entry NPC is reachable and dialogue pauses actor movement",
+      "result": "PASS",
+      "actual": "a-he"
+    },
+    {
+      "name": "authored route reaches luo-hui and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 4096,
+        "y": 6213.044199999992
+      }
+    },
+    {
+      "name": "safe checkpoint gate-respite is reachable from its encounter",
+      "result": "PASS",
+      "actual": {
+        "x": 4096,
+        "y": 6730.901799999991
+      }
+    },
+    {
+      "name": "authored route reaches duan-su and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 2200.108599999995,
+        "y": 4011.9283999999193
+      }
+    },
+    {
+      "name": "safe checkpoint archive-respite is reachable from its encounter",
+      "result": "PASS",
+      "actual": {
+        "x": 2200.108599999995,
+        "y": 4865.601999999912
+      }
+    },
+    {
+      "name": "authored route reaches a-que and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 6097.469600000002,
+        "y": 3502.8094000000247
+      }
+    },
+    {
+      "name": "safe checkpoint bell-respite is reachable from its encounter",
+      "result": "PASS",
+      "actual": {
+        "x": 6097.469600000002,
+        "y": 4366.825800000033
+      }
+    },
+    {
+      "name": "authored route reaches shen-ji-ming and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 4099.395600000027,
+        "y": 1518.219000000016
+      }
+    },
+    {
+      "name": "safe checkpoint temple-respite is reachable from its encounter",
+      "result": "PASS",
+      "actual": {
+        "x": 4099.395600000027,
+        "y": 2397.8588000000177
+      }
+    },
+    {
+      "name": "the final arena returns through the herb garden to the evacuation exit",
+      "result": "PASS",
+      "actual": {
+        "x": 6398.481999999983,
+        "y": 7485.861199999974
+      }
+    },
+    {
+      "name": "default URL still opens the existing title scene",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "name": "touch movement, reset, overview and return work in landscape",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "name": "console and network diagnostics are empty",
+      "result": "PASS",
+      "actual": true
+    }
+  ],
+  "diagnostics": [],
+  "screenshots": [
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\graybox-route-smoke-settled\\01-start.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\graybox-route-smoke-settled\\02-overview.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\graybox-route-smoke-settled\\03-entry-npc.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\graybox-route-smoke-settled\\03-luo-hui.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\graybox-route-smoke-settled\\03-duan-su.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\graybox-route-smoke-settled\\03-a-que.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\graybox-route-smoke-settled\\03-shen-ji-ming.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\graybox-route-smoke-settled\\04-touch-overview.png"
+  ]
+}

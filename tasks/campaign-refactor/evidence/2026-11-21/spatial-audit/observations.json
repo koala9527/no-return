@@ -1,0 +1,709 @@
+{
+  "schemaVersion": 1,
+  "purpose": "read-only-spatial-registration-audit",
+  "registrationStatus": "different-layouts-no-identity-registration",
+  "gameplayCollisionVerified": false,
+  "userApproval": "pending",
+  "sourcePixels": {
+    "width": 1024,
+    "height": 1024
+  },
+  "scaleUsedForAuditOnly": 8,
+  "actorRadiusAtSourceScale": 2.75,
+  "moveSpeedAtSourceScale": 32.5,
+  "inputs": [
+    {
+      "path": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\chapter-one-layout.json",
+      "bytes": 4026,
+      "sha256": "275bd7e6da57de2813d99851f6e523de3fe01743e2253ea55303e86728bb1da2"
+    },
+    {
+      "path": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\01-blood-night.png",
+      "bytes": 1623144,
+      "sha256": "b12235d8dea8def2dcdbf00aac96cfd109be7b813211a6b019d21db8d55231f9"
+    },
+    {
+      "path": "C:\\Code\\GameProject\\no-return\\src\\config\\chapter-one-graybox.ts",
+      "bytes": 8910,
+      "sha256": "38876595a62b73fc0d5f1350d0c3640458c6b99536969a305aaf3bbe4bad620e"
+    },
+    {
+      "path": "C:\\Code\\GameProject\\no-return\\tests\\unit\\level\\campaign_graybox_test.ts",
+      "bytes": 10148,
+      "sha256": "ecc312bd341788961766c08c173acd10cb6a58d268b0f359330b06549e09a6dc"
+    },
+    {
+      "path": "C:\\Code\\GameProject\\no-return\\design\\narrative\\01-blood-night.md",
+      "bytes": 9919,
+      "sha256": "f96e7e38dca8dc3a0919c8e10e00570e898bc4691240ea4ca495e5d2a1f68c8c"
+    },
+    {
+      "path": "C:\\Code\\GameProject\\no-return\\design\\gdd\\campaign-ten-chapters.md",
+      "bytes": 30836,
+      "sha256": "29af27c5588cdab276b53252c7a24214cb38444ddcbf6b7147fa6d229222778e"
+    },
+    {
+      "path": "C:\\Code\\GameProject\\no-return\\src\\config\\animation-config.ts",
+      "bytes": 1404,
+      "sha256": "62e07333ad4b16042363119c1fbb4ad8052b654e697f8e328e9dd1ff76cd580d"
+    },
+    {
+      "path": "C:\\Code\\GameProject\\no-return\\public\\art\\actors\\player\\sheet-transparent.png",
+      "bytes": 187908,
+      "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e"
+    }
+  ],
+  "differences": [
+    {
+      "id": "luo-hui",
+      "grayboxWorld": {
+        "x": 4096,
+        "y": 6200
+      },
+      "grayboxAtSourceScale": {
+        "x": 512,
+        "y": 775
+      },
+      "nativeAnnotation": {
+        "x": 512,
+        "y": 800
+      },
+      "deltaPixels": {
+        "x": 0,
+        "y": -25
+      },
+      "distancePixels": 25,
+      "distanceWorld": 200
+    },
+    {
+      "id": "duan-su",
+      "grayboxWorld": {
+        "x": 2200,
+        "y": 4000
+      },
+      "grayboxAtSourceScale": {
+        "x": 275,
+        "y": 500
+      },
+      "nativeAnnotation": {
+        "x": 230,
+        "y": 487
+      },
+      "deltaPixels": {
+        "x": 45,
+        "y": 13
+      },
+      "distancePixels": 46.84015371452148,
+      "distanceWorld": 374.7212297161718
+    },
+    {
+      "id": "a-que",
+      "grayboxWorld": {
+        "x": 6100,
+        "y": 3500
+      },
+      "grayboxAtSourceScale": {
+        "x": 762.5,
+        "y": 437.5
+      },
+      "nativeAnnotation": {
+        "x": 786,
+        "y": 540
+      },
+      "deltaPixels": {
+        "x": -23.5,
+        "y": -102.5
+      },
+      "distancePixels": 105.1594028130628,
+      "distanceWorld": 841.2752225045024
+    },
+    {
+      "id": "shen-ji-ming",
+      "grayboxWorld": {
+        "x": 4096,
+        "y": 1500
+      },
+      "grayboxAtSourceScale": {
+        "x": 512,
+        "y": 187.5
+      },
+      "nativeAnnotation": {
+        "x": 517,
+        "y": 351
+      },
+      "deltaPixels": {
+        "x": -5,
+        "y": -163.5
+      },
+      "distancePixels": 163.57643473312407,
+      "distanceWorld": 1308.6114778649926
+    }
+  ],
+  "similarityWitness": [
+    {
+      "pair": [
+        "luo-hui",
+        "shen-ji-ming"
+      ],
+      "grayboxPixels": 587.5,
+      "sourcePixels": 449.0278387806262,
+      "requiredUniformScale": 0.7643027043074488
+    },
+    {
+      "pair": [
+        "duan-su",
+        "a-que"
+      ],
+      "grayboxPixels": 491.49008128343746,
+      "sourcePixels": 558.5203666832571,
+      "requiredUniformScale": 1.1363817662907503
+    }
+  ],
+  "occlusionFrontOverlap": {
+    "minOpaqueRow": 15,
+    "avatar": {
+      "frameSizePx": 128,
+      "feetYPx": 114,
+      "displayScale": 1.16,
+      "shadowWidthPx": 76,
+      "walkCyclePerFrame": 0.34,
+      "idleCyclePerFrame": 0.065,
+      "weaponLengthPx": 72,
+      "afterimageCount": 3,
+      "afterimageSpacingPx": 13,
+      "attack": {
+        "light": {
+          "windBackPx": 9,
+          "lungePx": 30,
+          "windDeg": 126,
+          "sweepDeg": 92,
+          "bodyWindDeg": 8,
+          "bodyFollowDeg": 13,
+          "trailPx": 30
+        },
+        "heavy": {
+          "windBackPx": 15,
+          "lungePx": 42,
+          "windDeg": 164,
+          "sweepDeg": 116,
+          "bodyWindDeg": 13,
+          "bodyFollowDeg": 19,
+          "trailPx": 42
+        },
+        "dash": {
+          "windBackPx": 5,
+          "lungePx": 58,
+          "windDeg": 105,
+          "sweepDeg": 78,
+          "bodyWindDeg": 6,
+          "bodyFollowDeg": 10,
+          "trailPx": 58
+        }
+      },
+      "dodge": {
+        "liftPx": 8,
+        "squashX": 1.16,
+        "squashY": 0.78,
+        "trailPx": 54,
+        "rollTurns": 1
+      },
+      "guard": {
+        "crouchPx": 4,
+        "weaponDeg": -88,
+        "weaponRadiusPx": 9
+      },
+      "death": {
+        "frames": 24,
+        "rotationDeg": 82,
+        "sinkPx": 14
+      }
+    },
+    "conservativeVisibleAboveFootPixels": 14.499999999999998,
+    "groups": [
+      {
+        "groupId": "main-hall-roof",
+        "maxMaskY": 239,
+        "depthAnchorY": 263,
+        "anchorGapPixels": 24,
+        "geometricallyPossibleFrontOverlap": false
+      },
+      {
+        "groupId": "west-archive-roof",
+        "maxMaskY": 543,
+        "depthAnchorY": 560,
+        "anchorGapPixels": 17,
+        "geometricallyPossibleFrontOverlap": false
+      },
+      {
+        "groupId": "bell-tower-roof",
+        "maxMaskY": 499,
+        "depthAnchorY": 517,
+        "anchorGapPixels": 18,
+        "geometricallyPossibleFrontOverlap": false
+      },
+      {
+        "groupId": "south-gate-front-roof",
+        "maxMaskY": 852,
+        "depthAnchorY": 871,
+        "anchorGapPixels": 19,
+        "geometricallyPossibleFrontOverlap": false
+      },
+      {
+        "groupId": "south-gate-back-roof",
+        "maxMaskY": 723,
+        "depthAnchorY": 735,
+        "anchorGapPixels": 12,
+        "geometricallyPossibleFrontOverlap": true
+      },
+      {
+        "groupId": "herb-shed-roof",
+        "maxMaskY": 812,
+        "depthAnchorY": 827,
+        "anchorGapPixels": 15,
+        "geometricallyPossibleFrontOverlap": false
+      },
+      {
+        "groupId": "main-court-west-roof",
+        "maxMaskY": 361,
+        "depthAnchorY": 378,
+        "anchorGapPixels": 17,
+        "geometricallyPossibleFrontOverlap": false
+      },
+      {
+        "groupId": "main-court-east-roof",
+        "maxMaskY": 365,
+        "depthAnchorY": 378,
+        "anchorGapPixels": 13,
+        "geometricallyPossibleFrontOverlap": true
+      }
+    ],
+    "status": "static-upper-bound-not-runtime-pixel-verification"
+  },
+  "playerStart": {
+    "grayboxAtSourceScale": {
+      "x": 512,
+      "y": 937.5
+    },
+    "nativeAnnotation": {
+      "x": 510,
+      "y": 976
+    }
+  },
+  "exit": {
+    "grayboxAtSourceScale": {
+      "x": 800,
+      "y": 937.5
+    },
+    "nativeAnnotation": {
+      "x": 525,
+      "y": 30
+    },
+    "narrativeRequirement": "正殿取令后返回药圃／山门，并沿南侧石阶下山；北边界出口不符这一结尾。"
+  },
+  "grayboxMainDistanceWorld": 26504,
+  "grayboxWalkOnlySecondsAtConstantSpeed": 101.93846153846154,
+  "grayboxWalkTimeIsNotFiveMinuteAcceptance": true,
+  "originalNativeMainRouteLengthPixels": 2470.234412383258,
+  "manuallyObservedWallWitnesses": [
+    {
+      "id": "gate-west-wall",
+      "box": {
+        "x": 405,
+        "y": 718,
+        "width": 15,
+        "height": 99
+      },
+      "routeId": "main-route",
+      "segment": [
+        [
+          513,
+          795
+        ],
+        [
+          384,
+          732
+        ]
+      ],
+      "reason": "原标注由罗回院内斜出山门西墙。原图西墙无开口；须先经山门北门屋中心再绕到左侧。",
+      "intersectsManuallyObservedStroke": true
+    },
+    {
+      "id": "archive-east-lower-wall",
+      "box": {
+        "x": 269,
+        "y": 501,
+        "width": 10,
+        "height": 73
+      },
+      "routeId": "main-route",
+      "segment": [
+        [
+          319,
+          546
+        ],
+        [
+          263,
+          535
+        ]
+      ],
+      "reason": "原标注由东南侧进入藏经楼，穿过东侧门洞下方实墙。可见门洞约在 x=276,y=462..498。",
+      "intersectsManuallyObservedStroke": true
+    },
+    {
+      "id": "temple-west-lower-wall",
+      "box": {
+        "x": 362,
+        "y": 369,
+        "width": 12,
+        "height": 60
+      },
+      "routeId": "main-route",
+      "segment": [
+        [
+          386,
+          418
+        ],
+        [
+          315,
+          405
+        ]
+      ],
+      "reason": "正殿战后原标注从西南角直接穿出西墙；可见出口在南墙中央 x=490..536,y=434。",
+      "intersectsManuallyObservedStroke": true
+    }
+  ],
+  "visualDoorwayCandidates": [
+    {
+      "id": "south-stair-bottom",
+      "center": {
+        "x": 512,
+        "y": 992
+      },
+      "use": "开场／下撤端，需单独稳定ID；本轮建议草案"
+    },
+    {
+      "id": "south-gate-front",
+      "center": {
+        "x": 513,
+        "y": 861
+      },
+      "use": "前门檐下通路；屋顶遮挡不能用作碰撞墙"
+    },
+    {
+      "id": "south-gate-rear",
+      "center": {
+        "x": 513,
+        "y": 708
+      },
+      "use": "山门北侧门屋下通路，需拆门扇与遮挡组"
+    },
+    {
+      "id": "archive-east-door",
+      "center": {
+        "x": 277,
+        "y": 481
+      },
+      "use": "东侧已有缺口；正交门宽须高倍复核"
+    },
+    {
+      "id": "archive-annex-east-door",
+      "center": {
+        "x": 154,
+        "y": 624
+      },
+      "use": "侧间可见缺口约 y=616..632，不是先前候选 y=648；原路线最后一段穿过这处门中线一带，须实测保留。"
+    },
+    {
+      "id": "bell-south-door",
+      "center": {
+        "x": 794,
+        "y": 540
+      },
+      "use": "下沿缺口约 x=788..799；旧出生(786,540)紧贴左侧墙笔，应与入口分离。"
+    },
+    {
+      "id": "temple-south-door",
+      "center": {
+        "x": 513,
+        "y": 440
+      },
+      "use": "当前唯一清楚的正殿院落对外门口"
+    }
+  ],
+  "proposedNativeCorrections": {
+    "gateToOuterPath": [
+      [
+        512,
+        799
+      ],
+      [
+        512,
+        756
+      ],
+      [
+        513,
+        708
+      ],
+      [
+        512,
+        655
+      ],
+      [
+        461,
+        636
+      ],
+      [
+        410,
+        622
+      ],
+      [
+        360,
+        628
+      ],
+      [
+        329,
+        617
+      ]
+    ],
+    "archiveApproach": [
+      [
+        321,
+        528
+      ],
+      [
+        310,
+        505
+      ],
+      [
+        295,
+        482
+      ],
+      [
+        277,
+        481
+      ],
+      [
+        250,
+        481
+      ],
+      [
+        230,
+        487
+      ]
+    ],
+    "archiveAnnexApproach": [
+      [
+        333,
+        642
+      ],
+      [
+        229,
+        641
+      ],
+      [
+        171,
+        624
+      ],
+      [
+        154,
+        624
+      ],
+      [
+        132,
+        624
+      ],
+      [
+        126,
+        627
+      ]
+    ],
+    "templeReturnToHerb": [
+      [
+        517,
+        351
+      ],
+      [
+        515,
+        406
+      ],
+      [
+        513,
+        440
+      ],
+      [
+        520,
+        485
+      ],
+      [
+        532,
+        572
+      ],
+      [
+        551,
+        591
+      ],
+      [
+        573,
+        618
+      ],
+      [
+        620,
+        650
+      ],
+      [
+        664,
+        685
+      ],
+      [
+        695,
+        721
+      ],
+      [
+        730,
+        735
+      ],
+      [
+        750,
+        762
+      ],
+      [
+        746,
+        815
+      ],
+      [
+        717,
+        848
+      ],
+      [
+        684,
+        838
+      ]
+    ],
+    "herbReturnThroughGateToSouth": [
+      [
+        684,
+        838
+      ],
+      [
+        717,
+        848
+      ],
+      [
+        746,
+        815
+      ],
+      [
+        750,
+        762
+      ],
+      [
+        730,
+        735
+      ],
+      [
+        695,
+        721
+      ],
+      [
+        664,
+        685
+      ],
+      [
+        620,
+        650
+      ],
+      [
+        582,
+        635
+      ],
+      [
+        554,
+        640
+      ],
+      [
+        532,
+        655
+      ],
+      [
+        513,
+        672
+      ],
+      [
+        513,
+        708
+      ],
+      [
+        512,
+        775
+      ],
+      [
+        513,
+        861
+      ],
+      [
+        512,
+        894
+      ],
+      [
+        512,
+        992
+      ]
+    ],
+    "draftNpcSpawns": [
+      {
+        "id": "a-he",
+        "point": [
+          532,
+          904
+        ],
+        "rationale": "石阶靠边，预留 2.75px 半径，不直接搬用灰盒 x512,y900 或旧标注 x568,y890 的崖边。"
+      },
+      {
+        "id": "hu-xing-niang",
+        "point": [
+          684,
+          838
+        ],
+        "rationale": "右药圃棚前空地；剧情条件使用 drainage-open 型事实。"
+      }
+    ],
+    "draftCheckpoints": [
+      {
+        "id": "gate-respite",
+        "point": [
+          512,
+          910
+        ]
+      },
+      {
+        "id": "archive-respite",
+        "point": [
+          318,
+          482
+        ]
+      },
+      {
+        "id": "bell-respite",
+        "point": [
+          794,
+          568
+        ]
+      },
+      {
+        "id": "temple-respite",
+        "point": [
+          565,
+          450
+        ]
+      }
+    ],
+    "allStatus": "visually-digitized-draft-not-approved-collision-or-reachability",
+    "requiredImageEdits": [
+      "正殿东墙约x=656,y=390需明确开出可见侧门，才能承载侧门钥匙的叙事／机关。不能只取消碰撞留下画面实墙。",
+      "山门至药圃需明确可容担架的连续排水沟及转角；原图只有模糊山路，不能据此宣称开沟剧情可见。",
+      "若保留原图，需分别画出藏经楼炭盆／案后、钟楼横木卡槽、正殿灯柱与药圃落点，动态物件不要烘焙。",
+      "右侧回路贴近南台阶，但石阶边为连续岩壁／线条，不可在无明确落点的 y≈950 位置从侧面直接切入阶梯。要么回接北门后按原轴线下山，要么修图补出独立走道与真实出口。"
+    ]
+  },
+  "unmodifiedInputs": true
+}

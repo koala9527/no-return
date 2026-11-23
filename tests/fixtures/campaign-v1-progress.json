@@ -1,0 +1,67 @@
+[
+  {
+    "name": "new",
+    "raw": null,
+    "expected": {
+      "continueLevelId": "blood-night",
+      "unlockedIds": [
+        "blood-night"
+      ],
+      "completedIds": [],
+      "persisted": true
+    }
+  },
+  {
+    "name": "partial",
+    "raw": "{\"version\":1,\"highestUnlocked\":3,\"completedLevelIds\":[\"blood-night\",\"lone-city\"]}",
+    "expected": {
+      "continueLevelId": "black-market",
+      "unlockedIds": [
+        "blood-night",
+        "lone-city",
+        "black-market"
+      ],
+      "completedIds": [
+        "blood-night",
+        "lone-city"
+      ],
+      "persisted": true
+    }
+  },
+  {
+    "name": "legacy-final",
+    "raw": "{\"version\":1,\"highestUnlocked\":6,\"completedLevelIds\":[\"blood-night\",\"lone-city\",\"black-market\",\"northern-wastes\",\"imperial-city\",\"no-return\"]}",
+    "expected": {
+      "continueLevelId": "no-return",
+      "unlockedIds": [
+        "blood-night",
+        "lone-city",
+        "black-market",
+        "northern-wastes",
+        "imperial-city",
+        "no-return"
+      ],
+      "completedIds": [
+        "blood-night",
+        "lone-city",
+        "black-market",
+        "northern-wastes",
+        "imperial-city",
+        "no-return"
+      ],
+      "persisted": true
+    }
+  },
+  {
+    "name": "corrupt",
+    "raw": "{broken",
+    "expected": {
+      "continueLevelId": "blood-night",
+      "unlockedIds": [
+        "blood-night"
+      ],
+      "completedIds": [],
+      "persisted": true
+    }
+  }
+]

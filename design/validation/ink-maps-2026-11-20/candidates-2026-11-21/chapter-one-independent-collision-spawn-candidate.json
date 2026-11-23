@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "worldBounds": {
+    "x": 0,
+    "width": 8192,
+    "height": 8192,
+    "y": 0
+  },
+  "caveats": [
+    "坐标为 1024 标注/8 的保守候选，不是灰盒坐标；必须在真实运行地图上逐路实测。",
+    "遮挡遮罩不参与碰撞、出生或导航推导。",
+    "用户/美术审阅、首次玩家路线与五分钟节奏仍待。"
+  ],
+  "spawns": [
+    {
+      "x": 4080,
+      "radius": 22,
+      "y": 7808,
+      "kind": "player",
+      "id": "player-start"
+    },
+    {
+      "x": 4096,
+      "radius": 22,
+      "y": 6400,
+      "kind": "boss",
+      "id": "luo-hui"
+    },
+    {
+      "x": 1840,
+      "radius": 22,
+      "y": 3896,
+      "kind": "boss",
+      "id": "duan-su"
+    },
+    {
+      "x": 6288,
+      "radius": 22,
+      "y": 4320,
+      "kind": "boss",
+      "id": "a-que"
+    },
+    {
+      "x": 4136,
+      "radius": 22,
+      "y": 2808,
+      "kind": "boss",
+      "id": "shen-ji-ming"
+    }
+  ],
+  "notDerivedFromMask": true,
+  "status": "candidate-awaiting-runtime-validation",
+  "routes": [
+    {
+      "points": [
+        {
+          "x": 4080,
+          "y": 7808
+        },
+        {
+          "x": 4104,
+          "y": 7200
+        },
+        {
+          "x": 4104,
+          "y": 6360
+        },
+        {
+          "x": 3100,
+          "y": 5600
+        },
+        {
+          "x": 1840,
+          "y": 3896
+        },
+        {
+          "x": 4300,
+          "y": 4560
+        },
+        {
+          "x": 6288,
+          "y": 4320
+        },
+        {
+          "x": 5120,
+          "y": 3820
+        },
+        {
+          "x": 4136,
+          "y": 2808
+        },
+        {
+          "x": 4200,
+          "y": 1700
+        },
+        {
+          "x": 4600,
+          "y": 900
+        },
+        {
+          "x": 4200,
+          "y": 240
+        }
+      ],
+      "kind": "main",
+      "id": "main-route"
+    }
+  ],
+  "chapterId": "blood-night",
+  "collisions": [
+    {
+      "x": 0,
+      "width": 8192,
+      "y": 0,
+      "height": 80,
+      "id": "north-boundary"
+    },
+    {
+      "x": 0,
+      "width": 8192,
+      "y": 8112,
+      "height": 80,
+      "id": "south-cliff"
+    },
+    {
+      "x": 0,
+      "width": 80,
+      "y": 0,
+      "height": 8192,
+      "id": "west-cliff"
+    },
+    {
+      "x": 8112,
+      "width": 80,
+      "y": 0,
+      "height": 8192,
+      "id": "east-cliff"
+    },
+    {
+      "x": 3480,
+      "width": 1232,
+      "y": 1224,
+      "height": 80,
+      "id": "main-hall-north"
+    },
+    {
+      "x": 3480,
+      "width": 80,
+      "y": 1224,
+      "height": 688,
+      "id": "main-hall-west"
+    },
+    {
+      "x": 4720,
+      "width": 80,
+      "y": 1224,
+      "height": 688,
+      "id": "main-hall-east"
+    },
+    {
+      "x": 3480,
+      "width": 496,
+      "y": 1812,
+      "height": 80,
+      "id": "main-hall-south-west"
+    },
+    {
+      "x": 4216,
+      "width": 496,
+      "y": 1812,
+      "height": 80,
+      "id": "main-hall-south-east"
+    },
+    {
+      "x": 944,
+      "width": 392,
+      "y": 3368,
+      "height": 976,
+      "id": "archive-west"
+    },
+    {
+      "x": 1336,
+      "width": 80,
+      "y": 3368,
+      "height": 976,
+      "id": "archive-east"
+    },
+    {
+      "x": 944,
+      "width": 1120,
+      "y": 4264,
+      "height": 80,
+      "id": "archive-south"
+    },
+    {
+      "x": 6040,
+      "width": 80,
+      "y": 3488,
+      "height": 512,
+      "id": "bell-east"
+    },
+    {
+      "x": 3592,
+      "width": 80,
+      "y": 6560,
+      "height": 272,
+      "id": "south-gate-west"
+    },
+    {
+      "x": 4800,
+      "width": 80,
+      "y": 6560,
+      "height": 272,
+      "id": "south-gate-east"
+    }
+  ],
+  "mapId": "blood-night-ink-production-candidate-x4",
+  "checkpoints": [
+    {
+      "x": 4096,
+      "y": 7280,
+      "id": "gate-respite"
+    },
+    {
+      "x": 2560,
+      "y": 3848,
+      "id": "archive-respite"
+    },
+    {
+      "x": 5600,
+      "y": 4544,
+      "id": "bell-respite"
+    },
+    {
+      "x": 4136,
+      "y": 3400,
+      "id": "temple-respite"
+    }
+  ],
+  "actorRadius": 22
+}

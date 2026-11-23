@@ -1,0 +1,89 @@
+M02 MAP PIPELINE VERIFICATION — 2026-11-20
+
+Changed branch/fields:
+Execution began on feat/mvp-implementation; the root agent created and switched
+to codex/story-campaign during the run. HEAD remained 2fb60c55df42fc3e6d4d7660210f422e7c9e9846;
+no commit or push.
+Added tools/map-pipeline.mjs and tests/tools/map-pipeline.test.mjs.
+New manifest fields: chapterId, mapId, worldBounds, anchors, rows/columns=4,
+inputResolution, processing.operation=lossless-crop-only, processing.resized=false,
+metadata, sources.{map,mask}.{sha256,pixelSha256,width,height},
+tiles[].{row,col,worldBounds,colour,mask}.
+Native input size is never changed by this tool. Occlusion masks do not define collision.
+
+Four artifacts (absolute paths):
+MODIFIED_FILE=C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/MODIFIED_FILE.mjs
+DIFF_FILE=C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/DIFF_FILE.patch
+VERIFICATION=C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/VERIFICATION.txt
+ROLLBACK=C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/ROLLBACK.sh
+Executable source=C:/Code/GameProject/no-return/tools/map-pipeline.mjs
+Original source/test state=absent (new additive files; no pre-existing file overwritten).
+Current source SHA256=4a081c661fb40d020b03428b22800ee9bb529bb71cec442d6747f9f8a83a09fa
+Current test SHA256=d0f5e7836eb88d73f55c01470e24be399b59637f219c18d1a55c0ecdaa9fc659
+
+BASELINE
+Command: node --test tests/tools/map-pipeline.test.mjs
+Input: first 23 behavior tests; source tools/map-pipeline.mjs absent.
+Literal output excerpts (full output in red.txt):
+  code: 'MODULE_NOT_FOUND',
+# tests 23
+# pass 0
+# fail 23
+# skipped 0
+Exit status: 1
+
+METADATA RED
+Command: node --test --test-name-pattern='records caller' tests/tools/map-pipeline.test.mjs
+Input: validation-purpose/native-pixel metadata test, before implementation of new fields.
+Literal output excerpts (full output in metadata-red.txt):
+  expected:
+    purpose: 'native-validation'
+    upscaleStatus: 'not-upscaled'
+# tests 1
+# pass 0
+# fail 1
+Exit status: 1
+
+MODIFIED
+Command: node --test tests/tools/map-pipeline.test.mjs
+Input: final 27 behavior tests, real sharp PNG/JPEG decode and CLI export/verify subprocesses.
+Literal output excerpts (full output in green.txt):
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+Exit status: 0
+
+REAL EXPORT
+Command: node tools/map-pipeline.mjs export --map tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/synthetic-map.png --mask tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/synthetic-mask.png --config tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/config.json --out tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/sample-native
+Input: retained 12x8 RGBA synthetic test map and 12x8 binary single-channel PNG, worldBounds x=40,y=80,width=1200,height=800.
+Literal output:
+EXPORTED 16 colour + 16 mask PNG tiles: blood-night 12x8
+VERIFIED exact reassembly, binary masks and world coordinates: C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\map-pipeline\sample-native
+Exit status: 0
+
+ROLLBACK
+Command (PowerShell): & 'C:\Program Files\Git\bin\bash.exe' 'C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/ROLLBACK.sh' 'C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/rollback-copy'
+Input: marked verification copy containing the two new files; rollback verifies both SHA256 values before removal.
+Literal output (also in rollback.txt):
+tools/map-pipeline.mjs: OK
+tests/tools/map-pipeline.test.mjs: OK
+ROLLBACK_OK: additive tool and test files restored to absent baseline
+Exit status: 0
+Restored status: verification copy no longer contains either new source or test file, matching absent baseline. Primary workspace files retained.
+
+POST-ROLLBACK PRIMARY CHECK
+Command: node tools/map-pipeline.mjs verify --dir tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/sample-native
+Input: primary workspace's 32 output PNGs and current manifest.
+Literal output:
+VERIFIED 16 colour + 16 mask PNG tiles: blood-night 12x8; exact reassembly, binary masks and world coordinates
+Exit status: 0
+
+Runtime: Node.js v22.23.2, existing sharp 0.35.3. No dependency updates.
+sample-tiles/ is the first historical export prior to explicit processing metadata.
+sample-native/ is the current schema's valid export. All fixture PNGs are technical test data.
+Remaining: real chapter assets, semantic art-mask validation, high-resolution generation/enhancement,
+in-game depth ordering and gameplay collision/reachability are separate tasks; this tool proves none of those.

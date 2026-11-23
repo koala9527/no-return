@@ -1,0 +1,97 @@
+{
+  "url": "http://127.0.0.1:4179/?campaignLab=1",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "development entry loads four-encounter spatial graybox",
+      "result": "PASS",
+      "actual": {
+        "worldBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 8192,
+          "height": 8192
+        },
+        "obstacles": 18
+      }
+    },
+    {
+      "name": "keyboard moves the actor and resets through actual input",
+      "result": "PASS",
+      "actual": {
+        "x": 4001.961466666663,
+        "y": 7500
+      }
+    },
+    {
+      "name": "overview and follow modes preserve spatial state",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "name": "authored route reaches luo-hui and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 4096,
+        "y": 6202.158000000145
+      }
+    },
+    {
+      "name": "authored route reaches duan-su and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 2204.5234000000537,
+        "y": 4007.3472000000934
+      }
+    },
+    {
+      "name": "authored route reaches a-que and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 6095.821199999964,
+        "y": 3504.738600000001
+      }
+    },
+    {
+      "name": "authored route reaches shen-ji-ming and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 4110.4221999999345,
+        "y": 1499.6992000001117
+      }
+    },
+    {
+      "name": "chapter exit is reachable through the authored route graph",
+      "result": "PASS",
+      "actual": {
+        "x": 6397.639600000005,
+        "y": 7498.138399999989
+      }
+    },
+    {
+      "name": "default URL still opens the existing title scene",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "name": "touch movement, reset, overview and return work in landscape",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "name": "console and network diagnostics are empty",
+      "result": "PASS",
+      "actual": true
+    }
+  ],
+  "diagnostics": [],
+  "screenshots": [
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser\\01-start.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser\\02-overview.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser\\03-luo-hui.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser\\03-duan-su.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser\\03-a-que.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser\\03-shen-ji-ming.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser\\04-touch-overview.png"
+  ]
+}

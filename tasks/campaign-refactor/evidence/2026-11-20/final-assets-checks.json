@@ -1,0 +1,12 @@
+[
+  {
+    "exitStatus": 0,
+    "output": "final-validation-build.txt",
+    "command": "node design/validation/ink-maps-2026-11-20/build-validation.mjs all"
+  },
+  {
+    "exitStatus": 0,
+    "output": "final-native-verify.txt",
+    "command": "node tools/map-pipeline.mjs verify --dir design/validation/ink-maps-2026-11-20/chapter-one-native-tiles"
+  }
+]

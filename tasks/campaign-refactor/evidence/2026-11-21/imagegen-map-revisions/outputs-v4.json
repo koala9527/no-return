@@ -1,0 +1,24 @@
+[
+  {
+    "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\revisions-2026-11-21\\02-lone-city-v4.png",
+    "source": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\imagegen-map-revisions\\02-lone-city-v4-source.png",
+    "sourceFormat": "jpeg",
+    "sourceSha256": "5c269d579513c0f54620dd08524d15fe96055f521bf7812d2e0d7cd51917c471",
+    "format": "png",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 1892829,
+    "sha256": "a38cd75938f0e5e8b1935f5455e6b935c0cd0d260ba4a177112b9a264e29571f"
+  },
+  {
+    "file": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\revisions-2026-11-21\\09-split-pass-v4.png",
+    "source": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\imagegen-map-revisions\\09-split-pass-v4-source.png",
+    "sourceFormat": "jpeg",
+    "sourceSha256": "44d3bc486e81e2340670ef1325deba463d695c3c6c65f19a33e0705105cc1ccb",
+    "format": "png",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 1411579,
+    "sha256": "a2cea6c7a185476c1c44c5c1285c869eb3eae884bafdc3e1f9fa9e4e0528bebf"
+  }
+]

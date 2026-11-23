@@ -1,0 +1,37 @@
+[
+  {
+    "file": "tasks/campaign-refactor/todo.md",
+    "beforeSha256": "eed103f4227d355e4994b4b4809ed55f9bc9e3b1e1b6175a24040a0f277f60f6",
+    "modifiedSha256": "1b6c2171110d0d0ea2078ca132e3c0e8b9695a56c5055b034e1cbb1dabee2eb6"
+  },
+  {
+    "file": "tasks/campaign-refactor/execution-2026-11-20.md",
+    "beforeSha256": "888badc65235b2fedfc1892463f8bab72b028d3271c48b3772724e1a1422eaee",
+    "modifiedSha256": "805acf42fc06eaf53057eece537a7540be56fa0f26d4abb9745887b973d46465"
+  },
+  {
+    "file": "design/validation/ink-maps-2026-11-20/README.md",
+    "beforeSha256": "7f8ee5e5b972260870479a53fe4f4a5f7f817596c14dcbc5c26801cd9c2f6953",
+    "modifiedSha256": "cd88f9eb4cdb0e2cd3b21f5d8a6e9c92d046d41480d1e4c14c933e8106aacdfb"
+  },
+  {
+    "file": "design/validation/ink-maps-2026-11-20/validation-results.json",
+    "beforeSha256": "06f530368c93f65de07d0278b5931d4afa4b51aaec404fd1d0dc6fe2783121b0",
+    "modifiedSha256": "371123581de4efbcdbf3f48e84581c48bd65eb10e71f7cfe0fb342f37f7e43b4"
+  },
+  {
+    "file": "tasks/campaign-refactor/evidence/2026-11-20/VERIFICATION.txt",
+    "beforeSha256": "92b654065b5389f368dfbba97a6d7aa97c9ece40adb7145193a76558c5b39ea1",
+    "modifiedSha256": "12fbd4763f65ebddef40fb48f949e17983c49accc8526252fddb825a1badcc3c"
+  },
+  {
+    "file": "tasks/campaign-refactor/evidence/2026-11-20/generation-retries.json",
+    "beforeSha256": "178dc6453c7ad7ac9e1bf7780d0dc497c36d3c29c61a26d19e320768975cbdc5",
+    "modifiedSha256": "d8bfdf90581a9808a45c115c970196c2ab3fb1c63940d34f526ddf5e58f57262"
+  },
+  {
+    "file": "tasks/campaign-refactor/evidence/2026-11-20/goal-blocked-audit.json",
+    "beforeSha256": null,
+    "modifiedSha256": "409816b6b39e51605e53533502178670da4050e89503074dec10ded4023c6b56"
+  }
+]

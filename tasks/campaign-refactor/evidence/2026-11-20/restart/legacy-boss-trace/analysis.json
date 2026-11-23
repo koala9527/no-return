@@ -1,0 +1,578 @@
+{
+  "source": "previous recorded failed full-24 browser verification",
+  "priorFailure": {
+    "status": "FAIL",
+    "checksPassed": 7,
+    "encounter": 8,
+    "defeated": 7,
+    "player": {
+      "alive": false,
+      "position": {
+        "x": 6644.690887950157,
+        "y": 3437.4288389250755
+      },
+      "facing": {
+        "x": 1,
+        "y": 0
+      },
+      "state": "Disabled",
+      "speed": 104
+    },
+    "enemy": {
+      "alive": true,
+      "position": {
+        "x": 6657.543305510647,
+        "y": 3479.141627934706
+      },
+      "guard": true,
+      "state": "Attack",
+      "action": "沉锋",
+      "phase": "active",
+      "framesInPhase": 16,
+      "phaseFrameCount": 4,
+      "facing": {
+        "x": -0.44773744306329183,
+        "y": -0.8941650754078607
+      }
+    },
+    "distance": 43.6479255418986,
+    "facingDot": 0.2944565497884314,
+    "activeHazards": 0
+  },
+  "isolatedRuns": [
+    {
+      "directory": ".",
+      "result": "DEFEATED",
+      "baseUrl": "http://127.0.0.1:4179/",
+      "preflight": {
+        "status": 200,
+        "redirectedUrl": "http://127.0.0.1:4179/",
+        "contentType": "text/html"
+      },
+      "profile": "C:\\Users\\lv\\AppData\\Local\\Temp\\no-return-slice-A1XJ8o",
+      "fightsBefore8": [
+        {
+          "target": 1,
+          "label": "山门游哨",
+          "result": "DEFEATED",
+          "defeated": 1,
+          "frame": 755,
+          "secret": [
+            "old-bell"
+          ]
+        },
+        {
+          "target": 2,
+          "label": "执刀门人",
+          "result": "DEFEATED",
+          "defeated": 2,
+          "frame": 2145
+        },
+        {
+          "target": 3,
+          "label": "石阶巡哨",
+          "result": "DEFEATED",
+          "defeated": 3,
+          "frame": 2708
+        },
+        {
+          "target": 4,
+          "label": "封门刀客",
+          "result": "DEFEATED",
+          "defeated": 4,
+          "frame": 3487,
+          "card": "sheathed-edge",
+          "hazardRetry": {
+            "checkpoint": "bamboo-path",
+            "deaths": 1,
+            "cardsRestored": true,
+            "secretsRestored": true
+          }
+        },
+        {
+          "target": 5,
+          "label": "听风哨",
+          "result": "DEFEATED",
+          "defeated": 5,
+          "frame": 531
+        },
+        {
+          "target": 6,
+          "label": "竹林枪客",
+          "result": "DEFEATED",
+          "defeated": 6,
+          "frame": 1089,
+          "secret": [
+            "old-bell",
+            "bamboo-cat"
+          ]
+        },
+        {
+          "target": 7,
+          "label": "断桥游哨",
+          "result": "DEFEATED",
+          "defeated": 7,
+          "frame": 2301
+        }
+      ],
+      "fightStart": {
+        "encounter": 8,
+        "defeated": 7,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "guard": true,
+          "state": "Idle",
+          "action": null,
+          "phase": null
+        },
+        "distance": 547.4940067193453,
+        "player": {
+          "x": 6350.608585793982,
+          "y": 3128.4844877436644
+        }
+      },
+      "sampleCount": 55,
+      "retainedFinalRounds": 30,
+      "phases": [
+        "null:null:guard=true",
+        "沉锋:startup:guard=true",
+        "沉锋:active:guard=true",
+        "沉锋:recovery:guard=false"
+      ],
+      "keyEventCount": 12,
+      "resolvedKeyEvents": 8,
+      "phaseTransitions": [
+        {
+          "round": 26,
+          "frame": 2948,
+          "guard": true,
+          "state": "Idle",
+          "action": null,
+          "phase": null,
+          "framesInPhase": 0,
+          "distance": 299.9431153598997,
+          "facingDot": 0.9849832756470817,
+          "keys": [
+            "KeyD",
+            "KeyS"
+          ],
+          "player": {
+            "state": "Moving",
+            "facing": {
+              "x": 0.7071067811865475,
+              "y": 0.7071067811865475
+            },
+            "speed": 199.99999999999997,
+            "position": {
+              "x": 6527.7107180004405,
+              "y": 3304.475508838979
+            }
+          },
+          "keyEvents": []
+        },
+        {
+          "round": 41,
+          "frame": 2996,
+          "guard": true,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "startup",
+          "framesInPhase": 2,
+          "distance": 89.35667952090668,
+          "facingDot": 0.9430592673824651,
+          "keys": [
+            "KeyD",
+            "KeyS",
+            "KeyL"
+          ],
+          "player": {
+            "state": "Blocking",
+            "facing": {
+              "x": 0.7071067811865475,
+              "y": 0.7071067811865475
+            },
+            "speed": 80,
+            "position": {
+              "x": 6618.848925353388,
+              "y": 3395.6137161919123
+            }
+          },
+          "keyEvents": []
+        },
+        {
+          "round": 53,
+          "frame": 3035,
+          "guard": true,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "active",
+          "framesInPhase": 0,
+          "distance": 70.76115672307778,
+          "facingDot": 0.9171627411143145,
+          "keys": [
+            "KeyL"
+          ],
+          "player": {
+            "state": "Blocking",
+            "facing": {
+              "x": 0,
+              "y": 1
+            },
+            "speed": 0,
+            "position": {
+              "x": 6629.2198248107925,
+              "y": 3411.3179489826507
+            }
+          },
+          "keyEvents": []
+        },
+        {
+          "round": 55,
+          "frame": 3040,
+          "guard": false,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "recovery",
+          "framesInPhase": 0,
+          "distance": 70.76115672307778,
+          "facingDot": 0.9171627411143145,
+          "keys": [
+            "KeyD",
+            "KeyS"
+          ],
+          "player": {
+            "state": "Blocking",
+            "facing": {
+              "x": 0,
+              "y": 1
+            },
+            "speed": 0,
+            "position": {
+              "x": 6629.2198248107925,
+              "y": 3411.3179489826507
+            }
+          },
+          "keyEvents": [
+            {
+              "seq": 354,
+              "atMs": 83207109,
+              "code": "KeyL",
+              "type": "keyUp",
+              "ack": {},
+              "ackStatus": "resolved"
+            },
+            {
+              "seq": 355,
+              "atMs": 83207121,
+              "code": "KeyD",
+              "type": "keyDown",
+              "ack": {},
+              "ackStatus": "resolved"
+            },
+            {
+              "seq": 356,
+              "atMs": 83207138,
+              "code": "KeyS",
+              "type": "keyDown",
+              "ack": {},
+              "ackStatus": "resolved"
+            },
+            {
+              "seq": 357,
+              "atMs": 83207154,
+              "code": "KeyJ",
+              "type": "keyDown",
+              "ack": {},
+              "ackStatus": "resolved"
+            },
+            {
+              "seq": 358,
+              "atMs": 83207188,
+              "code": "KeyJ",
+              "type": "keyUp",
+              "ack": {},
+              "ackStatus": "resolved"
+            }
+          ]
+        }
+      ],
+      "terminal": {
+        "frame": 3050,
+        "defeated": 8,
+        "playerAlive": true,
+        "enemyAlive": false
+      }
+    },
+    {
+      "directory": "bounded-repeat-1",
+      "result": "DEFEATED",
+      "baseUrl": "http://127.0.0.1:4179/",
+      "preflight": {
+        "status": 200,
+        "redirectedUrl": "http://127.0.0.1:4179/",
+        "contentType": "text/html"
+      },
+      "profile": "C:\\Users\\lv\\AppData\\Local\\Temp\\no-return-slice-qQLbVu",
+      "fightsBefore8": [
+        {
+          "target": 1,
+          "label": "山门游哨",
+          "result": "DEFEATED",
+          "defeated": 1,
+          "frame": 1182,
+          "secret": [
+            "old-bell"
+          ]
+        },
+        {
+          "target": 2,
+          "label": "执刀门人",
+          "result": "DEFEATED",
+          "defeated": 2,
+          "frame": 2492
+        },
+        {
+          "target": 3,
+          "label": "石阶巡哨",
+          "result": "DEFEATED",
+          "defeated": 3,
+          "frame": 3070
+        },
+        {
+          "target": 4,
+          "label": "封门刀客",
+          "result": "DEFEATED",
+          "defeated": 4,
+          "frame": 3909,
+          "card": "light-step",
+          "hazardRetry": {
+            "checkpoint": "bamboo-path",
+            "deaths": 1,
+            "cardsRestored": true,
+            "secretsRestored": true
+          }
+        },
+        {
+          "target": 5,
+          "label": "听风哨",
+          "result": "DEFEATED",
+          "defeated": 5,
+          "frame": 521
+        },
+        {
+          "target": 6,
+          "label": "竹林枪客",
+          "result": "DEFEATED",
+          "defeated": 6,
+          "frame": 1195,
+          "secret": [
+            "old-bell",
+            "bamboo-cat"
+          ]
+        },
+        {
+          "target": 7,
+          "label": "断桥游哨",
+          "result": "DEFEATED",
+          "defeated": 7,
+          "frame": 2331
+        }
+      ],
+      "fightStart": {
+        "encounter": 8,
+        "defeated": 7,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "guard": true,
+          "state": "Idle",
+          "action": null,
+          "phase": null
+        },
+        "distance": 548.9513266512686,
+        "player": {
+          "x": 6342.150661311738,
+          "y": 3133.717151647391
+        }
+      },
+      "sampleCount": 53,
+      "retainedFinalRounds": 30,
+      "phases": [
+        "null:null:guard=true",
+        "沉锋:startup:guard=true",
+        "沉锋:active:guard=true",
+        "沉锋:recovery:guard=false"
+      ],
+      "keyEventCount": 12,
+      "resolvedKeyEvents": 8,
+      "phaseTransitions": [
+        {
+          "round": 24,
+          "frame": 2947,
+          "guard": true,
+          "state": "Idle",
+          "action": null,
+          "phase": null,
+          "framesInPhase": 0,
+          "distance": 295.0868847723243,
+          "facingDot": 0.9888660228059338,
+          "keys": [
+            "KeyD",
+            "KeyS"
+          ],
+          "player": {
+            "state": "Moving",
+            "facing": {
+              "x": 0.7071067811865475,
+              "y": 0.7071067811865475
+            },
+            "speed": 220.00000000000003,
+            "position": {
+              "x": 6524.715343618632,
+              "y": 3312.6151672875862
+            }
+          },
+          "keyEvents": []
+        },
+        {
+          "round": 38,
+          "frame": 2989,
+          "guard": true,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "startup",
+          "framesInPhase": 0,
+          "distance": 90.7441437588727,
+          "facingDot": 0.9595012811616095,
+          "keys": [
+            "KeyD",
+            "KeyS",
+            "KeyL"
+          ],
+          "player": {
+            "state": "Blocking",
+            "facing": {
+              "x": 0.7071067811865475,
+              "y": 0.7071067811865475
+            },
+            "speed": 88.00000000000001,
+            "position": {
+              "x": 6612.522292357987,
+              "y": 3400.4221160269285
+            }
+          },
+          "keyEvents": []
+        },
+        {
+          "round": 51,
+          "frame": 3030,
+          "guard": true,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "active",
+          "framesInPhase": 0,
+          "distance": 65.8374655184335,
+          "facingDot": 0.9196245588554437,
+          "keys": [
+            "KeyL"
+          ],
+          "player": {
+            "state": "Blocking",
+            "facing": {
+              "x": 0,
+              "y": 1
+            },
+            "speed": 0,
+            "position": {
+              "x": 6630.152821435571,
+              "y": 3419.5193117711797
+            }
+          },
+          "keyEvents": []
+        },
+        {
+          "round": 53,
+          "frame": 3036,
+          "guard": false,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "recovery",
+          "framesInPhase": 1,
+          "distance": 65.8374655184335,
+          "facingDot": 0.9196245588554437,
+          "keys": [
+            "KeyD",
+            "KeyS"
+          ],
+          "player": {
+            "state": "Blocking",
+            "facing": {
+              "x": 0,
+              "y": 1
+            },
+            "speed": 0,
+            "position": {
+              "x": 6630.152821435571,
+              "y": 3419.5193117711797
+            }
+          },
+          "keyEvents": [
+            {
+              "seq": 464,
+              "atMs": 83906775,
+              "code": "KeyL",
+              "type": "keyUp",
+              "ack": {},
+              "ackStatus": "resolved"
+            },
+            {
+              "seq": 465,
+              "atMs": 83906788,
+              "code": "KeyD",
+              "type": "keyDown",
+              "ack": {},
+              "ackStatus": "resolved"
+            },
+            {
+              "seq": 466,
+              "atMs": 83906801,
+              "code": "KeyS",
+              "type": "keyDown",
+              "ack": {},
+              "ackStatus": "resolved"
+            },
+            {
+              "seq": 467,
+              "atMs": 83906815,
+              "code": "KeyJ",
+              "type": "keyDown",
+              "ack": {},
+              "ackStatus": "resolved"
+            },
+            {
+              "seq": 468,
+              "atMs": 83906856,
+              "code": "KeyJ",
+              "type": "keyUp",
+              "ack": {},
+              "ackStatus": "resolved"
+            }
+          ]
+        }
+      ],
+      "terminal": {
+        "frame": 3046,
+        "defeated": 8,
+        "playerAlive": true,
+        "enemyAlive": false
+      }
+    }
+  ],
+  "conclusion": {
+    "reproduced": false,
+    "repeatBudgetUsed": 1,
+    "staticBossFlag": "Both captured runs start with boss=true and enemy.guard=true, so they do not reproduce the hypothesized false-at-start branch. Within this fixed boss branch, each round re-reads the live enemy.guard; samples show guard=true through startup/active and guard=false only in recovery, then the driver selects movement/attack behavior.",
+    "observedStrategy": "In both captures, guard-mode approach presses direction and KeyL while closing; it blocks successfully through the enemy active phase, remains at close range (~66–71 px) and attacks at recovery. Both fights end with encounter 8 defeated and player alive.",
+    "legacyDeathComparison": "The prior failure snapshot differs materially: 43.65 px separation and facingDot 0.294 (approximately 72 degrees), player speed 104, while enemy attack is active. This outcome is consistent with a near-range facing/attack-phase risk but is not reproduced in these two successful traces.",
+    "rootCause": "Not isolated from the available evidence. Current runs falsify neither timing/state differences in the old long run nor the near-range strategy hypothesis. No production/validation changes are justified by this diagnostic alone."
+  }
+}

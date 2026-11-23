@@ -1,0 +1,11 @@
+COMMAND: pnpm test --runInBand tests/unit/level/campaign_contract_test.ts tests/unit/level/campaign_v1_fixtures_test.ts
+$ jest "--runInBand" "tests/unit/level/campaign_contract_test.ts" "tests/unit/level/campaign_v1_fixtures_test.ts"
+PASS tests/unit/level/campaign_contract_test.ts (5.102 s)
+PASS tests/unit/level/campaign_v1_fixtures_test.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       31 passed, 31 total
+Snapshots:   0 total
+Time:        5.646 s
+Ran all test suites matching /tests\\unit\\level\\campaign_contract_test.ts|tests\\unit\\level\\campaign_v1_fixtures_test.ts/i.
+EXIT_STATUS: 0

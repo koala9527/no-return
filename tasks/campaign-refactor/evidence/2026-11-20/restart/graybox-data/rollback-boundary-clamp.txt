@@ -1,0 +1,24 @@
+COMMAND: bash.exe C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/ROLLBACK.sh C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/rollback-copy
+[stdin]:18
+  if (hash(resolveFile(entry.file)) !== entry.sha256) throw new Error(`Hash drift; nothing removed: ${entry.file}`);
+                                                      ^
+
+Error: Hash drift; nothing removed: src/gameplay/level/campaign-graybox.ts
+    at [stdin]:18:61
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [stdin]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_stdin:53:5
+    at Socket.<anonymous> (node:internal/process/execution:201:5)
+    at Socket.emit (node:events:531:35)
+
+Node.js v22.23.2
+EXIT_STATUS: 1
+DIAGNOSIS: git apply canonicalized LF to CRLF; no files removed. Normalized equality checked in patch-eol-check-boundary-clamp.json. Recreated exact-byte modified copy; no hash checks weakened.
+CORRECTED_COMMAND: bash.exe C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/ROLLBACK.sh C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/rollback-copy
+ROLLBACK PASS: 3 new files removed; 3 A02 hashes preserved
+RESTORED STATUS: graybox data/movement/test files absent; original A02 data contract and V1 fixtures intact
+EXIT_STATUS: 0

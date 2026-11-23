@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-20",
+  "purpose": "map-generation-validation",
+  "overallStatus": "incomplete",
+  "requiredMaps": 10,
+  "existingMaps": 10,
+  "userApproval": "pending",
+  "runtimeVerified": false,
+  "serviceStatus": "built-in-imagegen-last-request-succeeded",
+  "serviceResetNote": "首次错误提示约4小时43至47分钟；2026-11-20两次续跑仍为HTTP429，分别提示4h6m50s和4h3m4s。这些均为请求时的相对时间，不代表已经恢复；最新字面结果在tasks/campaign-refactor/evidence/2026-11-20/generation-retries.json。 第十章于 2026-11-20T18:23:18.3714831+08:00 发起的一次内置生图请求成功，原生生成文件于 18:34:56 首次由终端核验；状态和初审见 design/validation/ink-maps-2026-11-20/review-10.md。",
+  "goalStatus": "active",
+  "chapters": [
+    {
+      "chapterId": "blood-night",
+      "imageExists": true,
+      "status": "visual-initial-pass",
+      "label": "图像初审通过",
+      "reason": "纸墨、屋顶俯视与四处故事地点可辨；正式碰撞、像素级遮挡及游戏内读招待测。"
+    },
+    {
+      "chapterId": "lone-city",
+      "imageExists": true,
+      "status": "requires-orthographic-review",
+      "label": "镜头待复核",
+      "reason": "已改为独立铁坊；局部棚顶支柱与侧边须继续修正严格顶视。"
+    },
+    {
+      "chapterId": "black-market",
+      "imageExists": true,
+      "status": "requires-orthographic-review",
+      "label": "镜头待复核",
+      "reason": "英文标签已由内置编辑清除；秤臂和帘布仍有侧面图示感，浓墨街巷需角色对比度验证。"
+    },
+    {
+      "chapterId": "northern-wastes",
+      "imageExists": true,
+      "status": "visual-failed",
+      "label": "镜头未通过",
+      "reason": "旗帜、帐篷和废车呈侧视／斜视；顶视修正请求返回429。"
+    },
+    {
+      "chapterId": "imperial-city",
+      "imageExists": true,
+      "status": "visual-initial-pass",
+      "label": "图像初审通过",
+      "reason": "独立宫城和俯视屋顶，宣纸墨阶一致；规整瓦线与角色表现仍需生产复核。"
+    },
+    {
+      "chapterId": "sunken-ferry",
+      "imageExists": true,
+      "status": "visual-initial-pass",
+      "label": "图像初审通过",
+      "reason": "水墨水面、渡口与高岸形成独立地形；三潮、船与网架仍需动态拆分和游戏内验证。"
+    },
+    {
+      "chapterId": "paper-city",
+      "imageExists": true,
+      "status": "visual-failed",
+      "label": "标注未通过",
+      "reason": "风格和街区成立，但有两枚粗黑方向箭头；去标注请求返回429。"
+    },
+    {
+      "chapterId": "red-salt",
+      "imageExists": true,
+      "status": "visual-initial-pass",
+      "label": "图像初审通过",
+      "reason": "大片红色已移除；盐井、秤仓可辨，英文标签经内置编辑清除。"
+    },
+    {
+      "chapterId": "split-pass",
+      "imageExists": true,
+      "status": "visual-failed",
+      "label": "布局未通过",
+      "reason": "过度复制首章院落，北部建筑露出侧壁；独立Y形驿路重制请求返回429。"
+    },
+    {
+      "chapterId": "no-return",
+      "imageExists": true,
+      "status": "requires-orthographic-review",
+      "label": "镜头待复核",
+      "reason": "本轮独立听证广场图已生成：宣纸墨色和不同于首章的广场空间可辨；屋檐与墙缘仍有可见侧面厚度，Boss落点和回流路线未经结构化或引擎验证。不得标为用户批准或M01完成。"
+    }
+  ],
+  "nextImageActions": [
+    "复核《无归》听证地图的正交俯视、三个小 Boss 落点、终战广场及两条故事回流路线；之后单独验证遮挡与游戏可达性。",
+    "重制裂关的Y形三路驿站与北荒的纯顶视旗场、营地。",
+    "对纸城执行去箭头和疑似字符的内置图像编辑。",
+    "复核孤城和黑市的侧面物件，使用只描述风格的独立布局提示，避免参考图导致构图照搬。",
+    "对所有章节在游戏镜头下复核与角色的墨阶和读招对比度。"
+  ]
+}

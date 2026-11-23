@@ -1,0 +1,33 @@
+COMMAND: pnpm test --runInBand tests/unit/level/campaign_contract_test.ts
+$ jest "--runInBand" "tests/unit/level/campaign_contract_test.ts"
+FAIL tests/unit/level/campaign_contract_test.ts
+  ● Test suite failed to run
+
+    tests/unit/level/campaign_contract_test.ts:1:38 - error TS2307: Cannot find module '@/config/chapter-one-campaign' or its corresponding type declarations.
+
+    1 import { CHAPTER_ONE_CAMPAIGN } from '@/config/chapter-one-campaign';
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    tests/unit/level/campaign_contract_test.ts:2:63 - error TS2307: Cannot find module '@/gameplay/level/campaign-contract' or its corresponding type declarations.
+
+    2 import { validateCampaignChapter, type CampaignChapter } from '@/gameplay/level/campaign-contract';
+                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    tests/unit/level/campaign_contract_test.ts:5:92 - error TS7006: Parameter 'issue' implicitly has an 'any' type.
+
+    5 const codes = (chapter: CampaignChapter): string[] => validateCampaignChapter(chapter).map(issue => issue.code);
+                                                                                                 ~~~~~
+    tests/unit/level/campaign_contract_test.ts:74:52 - error TS7006: Parameter 'route' implicitly has an 'any' type.
+
+    74     const c = sample(); c.routes = c.routes.filter(route => route.to !== 'respite');
+                                                          ~~~~~
+    tests/unit/level/campaign_contract_test.ts:76:52 - error TS7006: Parameter 'route' implicitly has an 'any' type.
+
+    76     const d = sample(); d.routes = d.routes.filter(route => route.from !== 'respite');
+                                                          ~~~~~
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        4.413 s
+Ran all test suites matching /tests\\unit\\level\\campaign_contract_test.ts/i.
+[ELIFECYCLE] Test failed. See above for more details.
+EXIT_STATUS: 1

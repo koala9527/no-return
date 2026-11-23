@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-23",
+  "scope": "Explicit campaign source/assets/evidence checkpoint; no new game implementation",
+  "branch": "codex/story-campaign",
+  "parent": "2fb60c55df42fc3e6d4d7660210f422e7c9e9846",
+  "stagedFiles": 747,
+  "stagedWorkingCopyBytes": 178075626,
+  "maxFile": {
+    "file": "design/validation/ink-maps-2026-11-20/candidates-2026-11-21/01-blood-night_x4-cpu.png",
+    "bytes": 18407389
+  },
+  "textFilesScanned": 409,
+  "strongSecretFindings": [],
+  "secretAssignmentReviewPaths": [],
+  "prohibitedPaths": [],
+  "sourceDocsWhitespaceExitStatus": 0,
+  "fullWhitespaceExitStatus": 2,
+  "rawEvidenceWhitespaceFiles": [
+    "tasks/campaign-refactor/evidence/2026-11-20/baseline-contract/baseline-build.log",
+    "tasks/campaign-refactor/evidence/2026-11-20/baseline-contract/baseline-build.txt",
+    "tasks/campaign-refactor/evidence/2026-11-20/baseline-contract/modified-build.log",
+    "tasks/campaign-refactor/evidence/2026-11-20/baseline-contract/modified-build.txt",
+    "tasks/campaign-refactor/evidence/2026-11-20/final-build.txt",
+    "tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/metadata-red.txt",
+    "tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/red.txt",
+    "tasks/campaign-refactor/evidence/2026-11-20/restart/build.txt",
+    "tasks/campaign-refactor/evidence/2026-11-20/restart/final-build.txt",
+    "tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/VERIFICATION.txt",
+    "tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/build-boundary-clamp.txt",
+    "tasks/campaign-refactor/evidence/2026-11-20/restart/integration/changes.patch",
+    "tasks/campaign-refactor/evidence/2026-11-20/restart/menu-input-fix/fix.patch",
+    "tasks/campaign-refactor/evidence/2026-11-21/build.stdout.txt",
+    "tasks/campaign-refactor/evidence/2026-11-23/pc-handoff/VERIFICATION.txt",
+    "tasks/campaign-refactor/evidence/2026-11-23/pc-handoff/build.stderr.txt",
+    "tasks/campaign-refactor/evidence/2026-11-23/pc-handoff/snapshot-baseline.stderr.txt",
+    "tasks/campaign-refactor/evidence/2026-11-23/pc-handoff/snapshot-rollback.stderr.txt"
+  ],
+  "whitespaceDecision": "Preserve literal stdout/stderr unchanged. Full check exit 2 is retained; strict source/docs check passes. No whitespace rule was weakened or evidence edited to hide this.",
+  "rejectedBuildAndRuntimeCaches": true,
+  "gameSourceModifiedThisTurn": false,
+  "rawEvidenceBytesPreservedByGitAttributes": true,
+  "scopeCaveat": "Raw captures retain whitespace: full diff --check exited 2; executable source and current documentation passed strict check with exit 0."
+}

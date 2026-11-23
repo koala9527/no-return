@@ -1,0 +1,1 @@
+A01 基线已启动：pnpm test --runInBand / pnpm typecheck / pnpm build，执行日志随后写入同目录。尚未修改生产代码。

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "blood-night",
+  "mapId": "blood-night-ink-validation-v1",
+  "purpose": "native-resolution-map-validation",
+  "status": "agent-annotated-not-playtested",
+  "source": "01-blood-night.png",
+  "sourcePixels": { "width": 1024, "height": 1024 },
+  "worldBounds": { "x": 0, "y": 0, "width": 8192, "height": 8192 },
+  "annotationCoordinates": "source-pixels-top-left-origin",
+  "worldMapping": "worldX = pixelX * 8; worldY = pixelY * 8; provisional-world-size",
+  "playerStart": { "x": 510, "y": 976 },
+  "exit": { "x": 525, "y": 30 },
+  "storyLocations": [
+    { "id": "south-gate", "name": "山门", "bossId": "luo-hui", "role": "minor", "spawn": { "x": 512, "y": 800 }, "checkpoint": { "x": 382, "y": 696 }, "storyOutcome": "开排水沟并引导伤员下撤" },
+    { "id": "scripture-archive", "name": "藏经楼", "bossId": "duan-su", "role": "minor", "spawn": { "x": 230, "y": 487 }, "checkpoint": { "x": 321, "y": 528 }, "storyOutcome": "取得半张丧报、提前日期与孤城回执" },
+    { "id": "bell-tower", "name": "钟楼", "bossId": "a-que", "role": "minor", "spawn": { "x": 786, "y": 540 }, "checkpoint": { "x": 699, "y": 552 }, "storyOutcome": "第三声钟与正殿侧钥" },
+    { "id": "main-temple", "name": "正殿", "bossId": "shen-ji-ming", "role": "major", "spawn": { "x": 517, "y": 351 }, "checkpoint": { "x": 514, "y": 475 }, "storyOutcome": "鞘衬封山令与孤城线索" }
+  ],
+  "npcSpawns": [
+    { "id": "a-he-opening", "position": { "x": 568, "y": 890 }, "requires": [], "reason": "门外台阶旁捡鞋，开场指向药圃" },
+    { "id": "wounded-at-herb-shed", "position": { "x": 714, "y": 850 }, "requires": ["gate-opened"], "reason": "药圃棚下接入排水沟疏散支路；实际碰撞须在运行场景复核" },
+    { "id": "luo-hui-after-gate", "position": { "x": 658, "y": 877 }, "requires": ["luo-hui-settled"], "reason": "战后离开山门交战区，给疏散队提灯" }
+  ],
+  "routes": [
+    { "id": "main-route", "kind": "main", "points": [[510,976],[515,909],[513,878],[513,795],[384,732],[333,642],[319,546],[263,535],[231,487],[263,535],[367,535],[498,572],[644,594],[786,540],[697,551],[655,487],[514,477],[517,351],[386,418],[315,405],[306,289],[252,263],[255,194],[392,117],[504,88],[525,30]] },
+    { "id": "evacuation-loop", "kind": "optional", "points": [[573,901],[657,884],[713,849],[758,768],[809,639],[867,560],[865,416],[887,352],[814,308],[706,316],[656,423]] },
+    { "id": "archive-side-room", "kind": "optional", "points": [[333,642],[229,641],[171,624],[108,617]] }
+  ],
+  "occlusionGroups": [
+    { "id": "main-hall-roof", "depthAnchorY": 263, "polygon": [[435,153],[591,153],[596,239],[433,239]] },
+    { "id": "west-archive-roof", "depthAnchorY": 560, "polygon": [[118,421],[167,421],[167,543],[118,543]] },
+    { "id": "bell-tower-roof", "depthAnchorY": 517, "polygon": [[755,436],[786,459],[818,436],[813,467],[818,499],[786,480],[755,499],[761,467]] },
+    { "id": "south-gate-front-roof", "depthAnchorY": 871, "polygon": [[454,820],[591,820],[599,852],[449,852]] },
+    { "id": "south-gate-back-roof", "depthAnchorY": 735, "polygon": [[479,697],[536,697],[540,723],[475,723]] },
+    { "id": "herb-shed-roof", "depthAnchorY": 827, "polygon": [[651,785],[720,785],[724,812],[648,812]] },
+    { "id": "main-court-west-roof", "depthAnchorY": 378, "polygon": [[346,298],[367,298],[367,361],[346,361]] },
+    { "id": "main-court-east-roof", "depthAnchorY": 378, "polygon": [[643,299],[660,299],[660,365],[643,365]] }
+  ],
+  "collision": {
+    "status": "pending-runtime-authored-collision",
+    "notDerivedFromMask": true,
+    "notes": "此文件的路线与出生点是按新生成图逐点标注的验证草案。现版碰撞不被覆盖；正式墙体、门洞、角色半径和机关状态由独立关卡数据实现后再实测。"
+  },
+  "occlusionReview": "保守多边形只验证二值遮罩与切片坐标管线，尚未逐像素贴合全部屋檐与竹叶，不能标为量产遮罩或通过M04。"
+}

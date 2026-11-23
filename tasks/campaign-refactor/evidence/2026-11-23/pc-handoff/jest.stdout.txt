@@ -1,0 +1,8 @@
+? Verifying lockfile against supply-chain policies (354 entries)...
+Lockfile is up to date, resolution step is skipped
+Already up to date
+[WARN] GET https://registry.npmjs.org/@img%2Fcolour error (ETIMEDOUT). Will retry in 10 seconds. 2 retries left.
+[WARN] Request took 31413ms: https://registry.npmjs.org/@img%2Fcolour
+✓ Lockfile passes supply-chain policies (354 entries in 31.5s)
+
+Done in 33.2s using pnpm v11.15.1

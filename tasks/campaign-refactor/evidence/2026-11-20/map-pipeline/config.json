@@ -1,0 +1,17 @@
+{
+  "chapterId": "blood-night",
+  "mapId": "pipeline-test",
+  "worldBounds": {
+    "x": 40,
+    "y": 80,
+    "width": 1200,
+    "height": 800
+  },
+  "anchors": [
+    {
+      "id": "start",
+      "x": 50,
+      "y": 90
+    }
+  ]
+}

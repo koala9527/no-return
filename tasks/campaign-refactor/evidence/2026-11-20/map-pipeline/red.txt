@@ -1,0 +1,1215 @@
+TAP version 13
+# Subtest: exports exactly 16 paired PNG tiles and maps independent world coordinates
+not ok 1 - exports exactly 16 paired PNG tiles and maps independent world coordinates
+  ---
+  duration_ms: 71.6119
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:47:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    Function._load (node:internal/modules/cjs/loader:1216:25)
+    wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    node:internal/main/run_main_module:36:49 {
+    exportFixture (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:36:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:49:16)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: reassembles every colour and mask pixel without resizing, loss, gaps or overlaps
+not ok 2 - reassembles every colour and mask pixel without resizing, loss, gaps or overlaps
+  ---
+  duration_ms: 63.1529
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:64:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    Function._load (node:internal/modules/cjs/loader:1216:25)
+    wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    node:internal/main/run_main_module:36:49 {
+    exportFixture (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:36:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:66:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rejects a 10px-wide mother image without 4-way divisibility
+not ok 3 - rejects a 10px-wide mother image without 4-way divisibility
+  ---
+  duration_ms: 64.1711
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:85:30'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /divisible by 4/. Input:
+    
+    'node:internal/modules/cjs/loader:1433\r\n' +
+      '  throw err;\r\n' +
+      '  ^\r\n' +
+      '\r\n' +
+      "Error: Cannot find module 'C:\\Code\\GameProject\\no-return\\tools\\map-pipeline.mjs'\r\n" +
+      '    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\r\n' +
+      '    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\r\n' +
+      '    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\r\n' +
+      '    at Function._load (node:internal/modules/cjs/loader:1216:25)\r\n' +
+      '    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\r\n' +
+      '    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n' +
+      '    at node:internal/main/run_main_module:36:49 {\r\n' +
+      "  code: 'MODULE_NOT_FOUND',\r\n" +
+      '  requireStack: []\r\n' +
+      '}\r\n' +
+      '\r\n' +
+      'Node.js v22.23.2\r\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+  operator: 'match'
+  stack: |-
+    rejected (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:44:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:87:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rejects a 1px-wide mother image without 4-way divisibility
+not ok 4 - rejects a 1px-wide mother image without 4-way divisibility
+  ---
+  duration_ms: 64.1504
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:85:30'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /divisible by 4/. Input:
+    
+    'node:internal/modules/cjs/loader:1433\r\n' +
+      '  throw err;\r\n' +
+      '  ^\r\n' +
+      '\r\n' +
+      "Error: Cannot find module 'C:\\Code\\GameProject\\no-return\\tools\\map-pipeline.mjs'\r\n" +
+      '    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\r\n' +
+      '    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\r\n' +
+      '    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\r\n' +
+      '    at Function._load (node:internal/modules/cjs/loader:1216:25)\r\n' +
+      '    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\r\n' +
+      '    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n' +
+      '    at node:internal/main/run_main_module:36:49 {\r\n' +
+      "  code: 'MODULE_NOT_FOUND',\r\n" +
+      '  requireStack: []\r\n' +
+      '}\r\n' +
+      '\r\n' +
+      'Node.js v22.23.2\r\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+  operator: 'match'
+  stack: |-
+    rejected (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:44:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:87:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rejects mismatched full-size mask before creating output
+not ok 5 - rejects mismatched full-size mask before creating output
+  ---
+  duration_ms: 65.5174
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:90:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /same dimensions/. Input:
+    
+    'node:internal/modules/cjs/loader:1433\r\n' +
+      '  throw err;\r\n' +
+      '  ^\r\n' +
+      '\r\n' +
+      "Error: Cannot find module 'C:\\Code\\GameProject\\no-return\\tools\\map-pipeline.mjs'\r\n" +
+      '    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\r\n' +
+      '    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\r\n' +
+      '    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\r\n' +
+      '    at Function._load (node:internal/modules/cjs/loader:1216:25)\r\n' +
+      '    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\r\n' +
+      '    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n' +
+      '    at node:internal/main/run_main_module:36:49 {\r\n' +
+      "  code: 'MODULE_NOT_FOUND',\r\n" +
+      '  requireStack: []\r\n' +
+      '}\r\n' +
+      '\r\n' +
+      'Node.js v22.23.2\r\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+  operator: 'match'
+  stack: |-
+    rejected (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:44:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:93:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rejects mid-gray mask pixels
+not ok 6 - rejects mid-gray mask pixels
+  ---
+  duration_ms: 69.9605
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:101:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /binary/. Input:
+    
+    'node:internal/modules/cjs/loader:1433\r\n' +
+      '  throw err;\r\n' +
+      '  ^\r\n' +
+      '\r\n' +
+      "Error: Cannot find module 'C:\\Code\\GameProject\\no-return\\tools\\map-pipeline.mjs'\r\n" +
+      '    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\r\n' +
+      '    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\r\n' +
+      '    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\r\n' +
+      '    at Function._load (node:internal/modules/cjs/loader:1216:25)\r\n' +
+      '    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\r\n' +
+      '    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n' +
+      '    at node:internal/main/run_main_module:36:49 {\r\n' +
+      "  code: 'MODULE_NOT_FOUND',\r\n" +
+      '  requireStack: []\r\n' +
+      '}\r\n' +
+      '\r\n' +
+      'Node.js v22.23.2\r\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+  operator: 'match'
+  stack: |-
+    rejected (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:44:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:104:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rejects coloured mask pixels
+not ok 7 - rejects coloured mask pixels
+  ---
+  duration_ms: 67.4107
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:101:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /neutral|binary/. Input:
+    
+    'node:internal/modules/cjs/loader:1433\r\n' +
+      '  throw err;\r\n' +
+      '  ^\r\n' +
+      '\r\n' +
+      "Error: Cannot find module 'C:\\Code\\GameProject\\no-return\\tools\\map-pipeline.mjs'\r\n" +
+      '    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\r\n' +
+      '    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\r\n' +
+      '    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\r\n' +
+      '    at Function._load (node:internal/modules/cjs/loader:1216:25)\r\n' +
+      '    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\r\n' +
+      '    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n' +
+      '    at node:internal/main/run_main_module:36:49 {\r\n' +
+      "  code: 'MODULE_NOT_FOUND',\r\n" +
+      '  requireStack: []\r\n' +
+      '}\r\n' +
+      '\r\n' +
+      'Node.js v22.23.2\r\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+  operator: 'match'
+  stack: |-
+    rejected (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:44:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:104:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rejects transparent mask pixels
+not ok 8 - rejects transparent mask pixels
+  ---
+  duration_ms: 76.9595
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:101:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /transparent|alpha/. Input:
+    
+    'node:internal/modules/cjs/loader:1433\r\n' +
+      '  throw err;\r\n' +
+      '  ^\r\n' +
+      '\r\n' +
+      "Error: Cannot find module 'C:\\Code\\GameProject\\no-return\\tools\\map-pipeline.mjs'\r\n" +
+      '    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\r\n' +
+      '    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\r\n' +
+      '    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\r\n' +
+      '    at Function._load (node:internal/modules/cjs/loader:1216:25)\r\n' +
+      '    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\r\n' +
+      '    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n' +
+      '    at node:internal/main/run_main_module:36:49 {\r\n' +
+      "  code: 'MODULE_NOT_FOUND',\r\n" +
+      '  requireStack: []\r\n' +
+      '}\r\n' +
+      '\r\n' +
+      'Node.js v22.23.2\r\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+  operator: 'match'
+  stack: |-
+    rejected (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:44:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:104:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rejects JPEG mask even when its filename ends with png
+not ok 9 - rejects JPEG mask even when its filename ends with png
+  ---
+  duration_ms: 69.5928
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:107:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /mask.*PNG/i. Input:
+    
+    'node:internal/modules/cjs/loader:1433\r\n' +
+      '  throw err;\r\n' +
+      '  ^\r\n' +
+      '\r\n' +
+      "Error: Cannot find module 'C:\\Code\\GameProject\\no-return\\tools\\map-pipeline.mjs'\r\n" +
+      '    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\r\n' +
+      '    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\r\n' +
+      '    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\r\n' +
+      '    at Function._load (node:internal/modules/cjs/loader:1216:25)\r\n' +
+      '    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\r\n' +
+      '    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n' +
+      '    at node:internal/main/run_main_module:36:49 {\r\n' +
+      "  code: 'MODULE_NOT_FOUND',\r\n" +
+      '  requireStack: []\r\n' +
+      '}\r\n' +
+      '\r\n' +
+      'Node.js v22.23.2\r\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+  operator: 'match'
+  stack: |-
+    rejected (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:44:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:110:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rejects fractional world bounds
+not ok 10 - rejects fractional world bounds
+  ---
+  duration_ms: 59.5578
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:117:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /integer/. Input:
+    
+    'node:internal/modules/cjs/loader:1433\r\n' +
+      '  throw err;\r\n' +
+      '  ^\r\n' +
+      '\r\n' +
+      "Error: Cannot find module 'C:\\Code\\GameProject\\no-return\\tools\\map-pipeline.mjs'\r\n" +
+      '    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\r\n' +
+      '    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\r\n' +
+      '    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\r\n' +
+      '    at Function._load (node:internal/modules/cjs/loader:1216:25)\r\n' +
+      '    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\r\n' +
+      '    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n' +
+      '    at node:internal/main/run_main_module:36:49 {\r\n' +
+      "  code: 'MODULE_NOT_FOUND',\r\n" +
+      '  requireStack: []\r\n' +
+      '}\r\n' +
+      '\r\n' +
+      'Node.js v22.23.2\r\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+  operator: 'match'
+  stack: |-
+    rejected (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:44:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:121:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rejects invalid chapter ID
+not ok 11 - rejects invalid chapter ID
+  ---
+  duration_ms: 72.2137
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:117:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /chapterId/. Input:
+    
+    'node:internal/modules/cjs/loader:1433\r\n' +
+      '  throw err;\r\n' +
+      '  ^\r\n' +
+      '\r\n' +
+      "Error: Cannot find module 'C:\\Code\\GameProject\\no-return\\tools\\map-pipeline.mjs'\r\n" +
+      '    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\r\n' +
+      '    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\r\n' +
+      '    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\r\n' +
+      '    at Function._load (node:internal/modules/cjs/loader:1216:25)\r\n' +
+      '    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\r\n' +
+      '    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n' +
+      '    at node:internal/main/run_main_module:36:49 {\r\n' +
+      "  code: 'MODULE_NOT_FOUND',\r\n" +
+      '  requireStack: []\r\n' +
+      '}\r\n' +
+      '\r\n' +
+      'Node.js v22.23.2\r\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+  operator: 'match'
+  stack: |-
+    rejected (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:44:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:121:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rejects out-of-bounds anchor
+not ok 12 - rejects out-of-bounds anchor
+  ---
+  duration_ms: 57.787
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:117:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /anchor.*bounds/i. Input:
+    
+    'node:internal/modules/cjs/loader:1433\r\n' +
+      '  throw err;\r\n' +
+      '  ^\r\n' +
+      '\r\n' +
+      "Error: Cannot find module 'C:\\Code\\GameProject\\no-return\\tools\\map-pipeline.mjs'\r\n" +
+      '    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\r\n' +
+      '    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\r\n' +
+      '    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\r\n' +
+      '    at Function._load (node:internal/modules/cjs/loader:1216:25)\r\n' +
+      '    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\r\n' +
+      '    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n' +
+      '    at node:internal/main/run_main_module:36:49 {\r\n' +
+      "  code: 'MODULE_NOT_FOUND',\r\n" +
+      '  requireStack: []\r\n' +
+      '}\r\n' +
+      '\r\n' +
+      'Node.js v22.23.2\r\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+  operator: 'match'
+  stack: |-
+    rejected (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:44:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:121:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: refuses to overwrite an existing output directory and leaves it intact
+not ok 13 - refuses to overwrite an existing output directory and leaves it intact
+  ---
+  duration_ms: 60.5973
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:124:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /already exists/. Input:
+    
+    'node:internal/modules/cjs/loader:1433\r\n' +
+      '  throw err;\r\n' +
+      '  ^\r\n' +
+      '\r\n' +
+      "Error: Cannot find module 'C:\\Code\\GameProject\\no-return\\tools\\map-pipeline.mjs'\r\n" +
+      '    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\r\n' +
+      '    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\r\n' +
+      '    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\r\n' +
+      '    at Function._load (node:internal/modules/cjs/loader:1216:25)\r\n' +
+      '    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\r\n' +
+      '    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n' +
+      '    at node:internal/main/run_main_module:36:49 {\r\n' +
+      "  code: 'MODULE_NOT_FOUND',\r\n" +
+      '  requireStack: []\r\n' +
+      '}\r\n' +
+      '\r\n' +
+      'Node.js v22.23.2\r\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+  operator: 'match'
+  stack: |-
+    rejected (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:44:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:128:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: verify rejects missing tile
+not ok 14 - verify rejects missing tile
+  ---
+  duration_ms: 69.8314
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:151:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    Function._load (node:internal/modules/cjs/loader:1216:25)
+    wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    node:internal/main/run_main_module:36:49 {
+    exportFixture (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:36:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:153:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: verify rejects extra tile
+not ok 15 - verify rejects extra tile
+  ---
+  duration_ms: 65.8429
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:151:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    Function._load (node:internal/modules/cjs/loader:1216:25)
+    wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    node:internal/main/run_main_module:36:49 {
+    exportFixture (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:36:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:153:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: verify rejects duplicate coordinates
+not ok 16 - verify rejects duplicate coordinates
+  ---
+  duration_ms: 60.4073
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:151:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    Function._load (node:internal/modules/cjs/loader:1216:25)
+    wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    node:internal/main/run_main_module:36:49 {
+    exportFixture (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:36:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:153:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: verify rejects duplicate filename
+not ok 17 - verify rejects duplicate filename
+  ---
+  duration_ms: 54.7859
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:151:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    Function._load (node:internal/modules/cjs/loader:1216:25)
+    wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    node:internal/main/run_main_module:36:49 {
+    exportFixture (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:36:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:153:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: verify rejects escaped file path
+not ok 18 - verify rejects escaped file path
+  ---
+  duration_ms: 60.3143
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:151:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    Function._load (node:internal/modules/cjs/loader:1216:25)
+    wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    node:internal/main/run_main_module:36:49 {
+    exportFixture (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:36:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:153:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: verify rejects misaligned world coordinate
+not ok 19 - verify rejects misaligned world coordinate
+  ---
+  duration_ms: 61.3837
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:151:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    Function._load (node:internal/modules/cjs/loader:1216:25)
+    wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    node:internal/main/run_main_module:36:49 {
+    exportFixture (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:36:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:153:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: verify rejects changed file hash
+not ok 20 - verify rejects changed file hash
+  ---
+  duration_ms: 58.9795
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:151:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    Function._load (node:internal/modules/cjs/loader:1216:25)
+    wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    node:internal/main/run_main_module:36:49 {
+    exportFixture (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:36:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:153:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: verify rejects wrong mask pixel with updated file hash
+not ok 21 - verify rejects wrong mask pixel with updated file hash
+  ---
+  duration_ms: 60.8106
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:151:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    Function._load (node:internal/modules/cjs/loader:1216:25)
+    wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    node:internal/main/run_main_module:36:49 {
+    exportFixture (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:36:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:153:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: verify rejects swapped mask content even when file hashes are updated
+not ok 22 - verify rejects swapped mask content even when file hashes are updated
+  ---
+  duration_ms: 58.6193
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:151:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    Function._load (node:internal/modules/cjs/loader:1216:25)
+    wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    node:internal/main/run_main_module:36:49 {
+    exportFixture (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:36:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:153:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rejects unknown command, unknown flags and missing values
+not ok 23 - rejects unknown command, unknown flags and missing values
+  ---
+  duration_ms: 62.0606
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:159:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Usage|command/. Input:
+    
+    'node:internal/modules/cjs/loader:1433\r\n' +
+      '  throw err;\r\n' +
+      '  ^\r\n' +
+      '\r\n' +
+      "Error: Cannot find module 'C:\\Code\\GameProject\\no-return\\tools\\map-pipeline.mjs'\r\n" +
+      '    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\r\n' +
+      '    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\r\n' +
+      '    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\r\n' +
+      '    at Function._load (node:internal/modules/cjs/loader:1216:25)\r\n' +
+      '    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\r\n' +
+      '    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n' +
+      '    at node:internal/main/run_main_module:36:49 {\r\n' +
+      "  code: 'MODULE_NOT_FOUND',\r\n" +
+      '  requireStack: []\r\n' +
+      '}\r\n' +
+      '\r\n' +
+      'Node.js v22.23.2\r\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    node:internal/modules/cjs/loader:1433
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Code\GameProject\no-return\tools\map-pipeline.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+        at Function._load (node:internal/modules/cjs/loader:1216:25)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.23.2
+    
+  operator: 'match'
+  stack: |-
+    rejected (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:44:10)
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:160:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 0
+# fail 23
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1894.327

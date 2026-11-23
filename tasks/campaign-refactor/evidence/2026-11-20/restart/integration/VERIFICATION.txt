@@ -1,0 +1,94 @@
+《无归》十关重构 · M01《血夜》可游走空间灰盒集成验证
+日期：2026-11-20（+08:00）
+工作区：C:\Code\GameProject\no-return
+分支：codex/story-campaign
+起点 HEAD：2fb60c55df42fc3e6d4d7660210f422e7c9e9846
+范围：隔离 DEV 入口、灰盒移动／碰撞／对话、同一原生键盘事件去重；没有接 Boss 战果、地图生产或新版章节入口。
+
+完成分支／字段
+1. DEV && URLSearchParams.get("campaignLab") === "1" 时，异步加载独立 CampaignMapLabScene；普通开发 URL 与生产仍用旧标题入口。
+2. 独立地图 ID blood-night-graybox-v1；8192×8192 暂定世界、半径 22、速度 260、18 面墙、门洞、四处遭遇和安全点、两位 NPC 落点及正殿—药圃—下撤出口回流。边界夹紧发生于碰撞前，避免碰撞后引入未检测位移。
+3. KeyboardEventGate 以 WeakSet 按原生事件对象身份去重，在 BattleScene 菜单路由前及灰盒按键副作用前调用。新对象代表新实体按键，不使用墙钟 debounce。
+4. 4 个事件 gate 单元测试。原 RED 是 Phaser 同一 Enter 对象重放，不是最后旧章长回归的第八场死亡；不要混称为同一故障。
+
+四个审阅工件
+MODIFIED_FILE：C:\Code\GameProject\no-return\src\main.ts（完整实际入口；单文件快照亦见 C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\integration\MODIFIED_FILE.ts）
+DIFF_FILE：C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\integration\changes.patch
+VERIFICATION.txt：C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\integration\VERIFICATION.txt
+可执行 ROLLBACK.sh：C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\integration\ROLLBACK.sh
+机器回滚清单：C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\integration\rollback-manifest.json
+
+BASELINE
+原始项目基线命令：pnpm test --runInBand
+输入：分支 HEAD 2fb60c5 的既有 Jest。
+字面结果：Test Suites: 45 passed, 45 total；Tests: 418 passed, 418 total；EXIT_STATUS: 0。
+原始类型／构建命令：pnpm typecheck；pnpm build。
+字面结果：$ tsc --noEmit；✓ built in 1.93s；两者 EXIT_STATUS: 0（保留当时已有的大 chunk 警告）。
+基线真实旧章命令：$env:ACCEPTANCE_URL='http://127.0.0.1:4179/'; $env:ACCEPTANCE_OUTPUT='tasks/campaign-refactor/evidence/2026-11-20/baseline-contract/browser'; pnpm test:chapter-one
+输入：原版首章，真实键盘／触控，探索线路与禁用存储线路。
+字面结果：PASS: 20 browser checks；探索线路 320.4 秒、24 战、1 死亡、3 彩蛋、6 卡；禁用存储线路 262.07 秒、24 战、0 死亡、6 卡；diagnostics=[]；EXIT_STATUS: 0。
+来源：C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\baseline-contract\VERIFICATION.txt。基线 20 项不是本次修改后的回归结果。
+
+MODIFIED — 最终源代码测试
+命令：pnpm test --runInBand
+输入：含独立灰盒、边界修复及键盘 gate 的完整 Jest 集合。
+字面结果：Test Suites: 49 passed, 49 total；Tests: 478 passed, 478 total；Time: 33.417 s；EXIT_STATUS: 0。
+证据：C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\final-jest.txt。
+
+命令：pnpm typecheck
+输入：同一最终源代码。
+字面结果：$ tsc --noEmit；EXIT_STATUS: 0。
+证据：C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\final-typecheck.txt。
+
+命令：pnpm build
+输入：同一最终源代码，Vite 8.1.5 生产构建。
+字面结果：✓ 85 modules transformed；dist/assets/index-DTw8jOy_.js 1,375.35 kB（gzip 376.64 kB），map 10,419.53 kB；✓ built in 4.56s；EXIT_STATUS: 0。原大于 500 kB 警告保留。
+证据：C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\final-build.txt。
+
+MODIFIED — 真实输入与菜单
+命令：node tools/verify-menu-input.mjs
+输入：独立 headless Chrome、CPU throttle 6；真实 CDP 在同一 Node turn 发送 Enter down → X down → Enter up → X up；再发送一枚独立新 Enter。
+字面输出：MENU INPUT PASS: one physical Enter selects once; a separate Enter resumes；EXIT_STATUS: 0。
+结果：首个 Enter 只选卡，行囊仍打开、只领取一次；另一个 Enter 才恢复。短日志：restart/menu-input-green.txt；浏览器报告：restart/menu-input-green/menu-input.json，diagnostics=[]。
+
+命令：$env:ACCEPTANCE_URL='http://127.0.0.1:4179/'; $env:ACCEPTANCE_OUTPUT='tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-browser-final-serial'; node tools/verify-campaign-graybox.mjs
+输入：独立 headless Chrome；只读 inspector，真实方向键／F、E、Enter、R、M、Esc 及横屏真实触控；测试执行器在旧章节和灰盒 renderer 之间串行关闭／重开。
+字面输出：17 条 PASS；最后为 `PASS: 17 graybox browser checks`；浏览器诊断 []；EXIT_STATUS: 0。
+覆盖四场开场白、安全点、墙体碰撞、NPC 对话暂停、主路回流与出口、旧标题、触控、镜头模式和归位。
+最终报告／截图：C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\graybox-browser-final-serial\browser-verification.json。
+
+MODIFIED — 旧首章回归（失败，保留）
+命令：$env:ACCEPTANCE_URL='http://127.0.0.1:4179/'; $env:ACCEPTANCE_OUTPUT='tasks/campaign-refactor/evidence/2026-11-20/restart/legacy-browser-final'; pnpm test:chapter-one
+输入：24 战旧样板流程，真实输入驱动；第 8 场「竹影守卫」期间角色死亡。
+字面结果：已通过 7 browser checks；`Lost playable state`；浏览器报告 `FAIL: 7 browser checks`；EXIT_STATUS: 1。
+归因：不与菜单 RED 混同。只凭失败状态不足以判断输入驱动标记、近身朝向或战斗回合是哪一项为唯一原因。独立复审建议采集第八场实际键盘与攻击相位 trace 后再决定是否改逻辑。本回归没有全部通过，不使用 A01 基线结果替代。
+报告：C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\legacy-browser-final\browser-verification.json；控制台／网络在已收集片段中未报告异常。
+
+MODIFIED — 生产入口检查
+命令：$env:BROWSER='none'; pnpm exec vite build；$env:BROWSER='none'; pnpm exec vite preview --host 127.0.0.1 --port 4180 --strictPort；node tasks/campaign-refactor/evidence/2026-11-20/restart/integration/verify-entry.mjs 'http://127.0.0.1:4180/' ProductionTitle tasks/campaign-refactor/evidence/2026-11-20/restart/production-entry-verified.json
+输入：production bundle 和独立 headless Chrome；CSS 预期 1280×720 横屏标题。
+字面输出：ENTRY PASS: ProductionTitle; diagnostics=0；inspector=undefined；canvas=true；screenshotEntropy=4.687669631493918；脚本 EXIT_STATUS: 0。检查 dist runtime JS：CampaignMapLabScene、blood-night-graybox-v1、campaignLab 均 `ABSENT_RUNTIME_STRING`；EXIT_STATUS: 0。
+视觉截图：C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\production-entry-verified.png。首次验证在 GPU 纹理上传前得到纯色图，记录保留于未纳入工件的临时探测中；最终等待渲染且判定截图非空后重跑，目视显示既有水墨标题。
+
+ROLLBACK — 隔离副本，不回滚用户工作区
+副本身份：`rollback-copy/.campaign-graybox-rollback-copy` 指向本工作区的标记文件；`node_modules`、`public`、`data` junction 均解析至本仓库原目标，ROLLBACK.sh 不删除这些 junction 目标。
+回滚前命令：node tasks/campaign-refactor/evidence/2026-11-20/restart/integration/verify-entry.mjs 'http://127.0.0.1:4181/?campaignLab=1' CampaignMapLabScene tasks/campaign-refactor/evidence/2026-11-20/restart/integration/rollback-before.json
+输入：被回滚的逐字节修改副本与隔离 Vite / Chrome。
+字面输出：ENTRY PASS: CampaignMapLabScene; diagnostics=0；EXIT_STATUS: 0。
+
+回滚命令：& 'C:\Program Files\Git\bin\bash.exe' -lc "'/c/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/restart/integration/ROLLBACK.sh' '/c/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/restart/integration/rollback-copy'"
+字面输出：ROLLBACK PASS: 6 original files restored; 13 new files removed; 10 baseline hashes preserved；RESTORED STATUS: original main entry and task documents restored; campaign graybox code and test absent; A02 contract and legacy source unchanged；EXIT_STATUS: 0。
+原入口 SHA-256 恢复：`src/main.ts` = `eaf14bf3a8ae790dadb98062cefcc9ea0e7a40d3b4addbfb149ebdb8caa18a76`；`src/scenes/battle-scene.ts` = `0f1e7d998b533ade723a74464b8da81f9547a63919941f3fe5369f060d577279`。副本的 A02 契约 31 项测试仍通过，退出码 0，见 integration/rollback-tests.txt。
+
+回滚后命令：node tasks/campaign-refactor/evidence/2026-11-20/restart/integration/verify-entry.mjs 'http://127.0.0.1:4181/?campaignLab=1' TitleScene tasks/campaign-refactor/evidence/2026-11-20/restart/integration/rollback-after-title.json
+输入：同一已回滚副本与同一 URL。旧源没有 inspector，所以使用页面真实标题场景结果。
+字面输出：ENTRY PASS: TitleScene; diagnostics=0；EXIT_STATUS: 0。该副本的 `?campaignLab=1` 回到原标题。
+探针注记：回滚后曾用 `ProductionTitle` 分支断言 `window.__NO_RETURN__` 不存在，得到 `actual: object`、`expected: undefined`、EXIT_STATUS 1；该断言错误，因为旧开发基线本来就带 DEV inspector。未据此声称入口回滚失败；改用旧应用实际存在的 `TitleScene` oracle 后通过，前一精确失败记录保留在 integration/rollback-after-title.txt。
+
+修改后真实工作区未回滚：工作区 main SHA-256 `a5f92f620bd8ede0dc3133c45845c5916169ef16fb4ffb086a4c64f7fb28e6c9`；battle-scene SHA-256 `1763a455ceb341d4a26c6426808f94ac9856ccbcb0af1654f177ca6abf90155d`。复制恢复状态只存在于受 marker 限制的 integration/rollback-copy。
+
+最终边界
+- M01 空间子项完成；完整 M01 仍因六张图像待复核／重制、首玩审阅／路线尺寸确定未完成。
+- M02–M04 和 B–G 尚未完成。32 张原生切片不等于学习型高清、正式遮罩或引擎内前后穿行验收。
+- 十章图像生成最新单次仍为 HTTP 429；高清工具环境盘点只读未找到已安装的学习型超分方案。
+- 用户确认需要自行浏览器／Computer Use 测试则尊重，本轮实际未操作其桌面／现有浏览器。没有 commit 或 push。完整 A–G goal 继续 active。

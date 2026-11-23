@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "blood-night",
+  "mapId": "pipeline-test",
+  "worldBounds": {
+    "x": 40,
+    "y": 80,
+    "width": 1200,
+    "height": 800
+  },
+  "anchors": [
+    {
+      "id": "start",
+      "x": 50,
+      "y": 90
+    }
+  ],
+  "columns": 4,
+  "rows": 4,
+  "width": 12,
+  "height": 8,
+  "tileWidth": 3,
+  "tileHeight": 2,
+  "maskMeaning": {
+    "black": "base-map",
+    "white": "depth-sorted-foreground-candidate"
+  },
+  "sources": {
+    "map": {
+      "sha256": "05479cc48c40806ae5ebcc7823ba81530265deecc1a6c7a87cfee8ca69a624cd",
+      "pixelSha256": "7e70be392f0e9d55ac880e75e34ef1ca6b997d167b46e5ebec37f2ded8782640",
+      "width": 12,
+      "height": 8
+    },
+    "mask": {
+      "sha256": "4bfd46eb8f60ec3039ea56bd2a5734550fb410f65c36aa92aae4536305cfa877",
+      "pixelSha256": "33dfd36fcfc949bf8a4026b900c5439a143d63930bdd04f36a2fbebb44db5282",
+      "width": 12,
+      "height": 8
+    }
+  },
+  "tiles": [
+    {
+      "row": 0,
+      "col": 0,
+      "worldBounds": {
+        "x": 40,
+        "y": 80,
+        "width": 300,
+        "height": 200
+      },
+      "colour": {
+        "file": "colour/r00-c00.png",
+        "sha256": "437839d15eb40be524f6311b3d090c08bdde17dd778fd4ded2f9ed2c9fb65fb1"
+      },
+      "mask": {
+        "file": "mask/r00-c00.png",
+        "sha256": "8068105e6a1006b94ac3f0b01c6f003740f5a9857cfbfc1c21fe5b443359b36a"
+      }
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "worldBounds": {
+        "x": 340,
+        "y": 80,
+        "width": 300,
+        "height": 200
+      },
+      "colour": {
+        "file": "colour/r00-c01.png",
+        "sha256": "7d31dd3c35eac717c15618ffca3531db2dca6fc5e5316fd934b43ffb26b799f4"
+      },
+      "mask": {
+        "file": "mask/r00-c01.png",
+        "sha256": "8068105e6a1006b94ac3f0b01c6f003740f5a9857cfbfc1c21fe5b443359b36a"
+      }
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "worldBounds": {
+        "x": 640,
+        "y": 80,
+        "width": 300,
+        "height": 200
+      },
+      "colour": {
+        "file": "colour/r00-c02.png",
+        "sha256": "e6cd9739d365e0149d7ceefcb0cce8ca7e2bccbdc3b422b411ce907c1f6c291c"
+      },
+      "mask": {
+        "file": "mask/r00-c02.png",
+        "sha256": "8068105e6a1006b94ac3f0b01c6f003740f5a9857cfbfc1c21fe5b443359b36a"
+      }
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "worldBounds": {
+        "x": 940,
+        "y": 80,
+        "width": 300,
+        "height": 200
+      },
+      "colour": {
+        "file": "colour/r00-c03.png",
+        "sha256": "f8fe611a235784b9949fc54eda2819a04395a7f11a80bf8588222d438e42244a"
+      },
+      "mask": {
+        "file": "mask/r00-c03.png",
+        "sha256": "8068105e6a1006b94ac3f0b01c6f003740f5a9857cfbfc1c21fe5b443359b36a"
+      }
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "worldBounds": {
+        "x": 40,
+        "y": 280,
+        "width": 300,
+        "height": 200
+      },
+      "colour": {
+        "file": "colour/r01-c00.png",
+        "sha256": "4fe64af3c62430257ae28244fa07fadddeffcdcb15b672efc769803d663fadee"
+      },
+      "mask": {
+        "file": "mask/r01-c00.png",
+        "sha256": "8068105e6a1006b94ac3f0b01c6f003740f5a9857cfbfc1c21fe5b443359b36a"
+      }
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "worldBounds": {
+        "x": 340,
+        "y": 280,
+        "width": 300,
+        "height": 200
+      },
+      "colour": {
+        "file": "colour/r01-c01.png",
+        "sha256": "dcbadb8d32edc6d81c015803a2ec73cf4010ad9489d043813f69fca6741bc46a"
+      },
+      "mask": {
+        "file": "mask/r01-c01.png",
+        "sha256": "8068105e6a1006b94ac3f0b01c6f003740f5a9857cfbfc1c21fe5b443359b36a"
+      }
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "worldBounds": {
+        "x": 640,
+        "y": 280,
+        "width": 300,
+        "height": 200
+      },
+      "colour": {
+        "file": "colour/r01-c02.png",
+        "sha256": "29a1b629759d214cd7e8b08908aed481139e67607e5b48122a6ca666712989af"
+      },
+      "mask": {
+        "file": "mask/r01-c02.png",
+        "sha256": "8068105e6a1006b94ac3f0b01c6f003740f5a9857cfbfc1c21fe5b443359b36a"
+      }
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "worldBounds": {
+        "x": 940,
+        "y": 280,
+        "width": 300,
+        "height": 200
+      },
+      "colour": {
+        "file": "colour/r01-c03.png",
+        "sha256": "9cdece325900af2055d526b9e8a1228dac088a07e5d10a0caae048f2f0f33ae1"
+      },
+      "mask": {
+        "file": "mask/r01-c03.png",
+        "sha256": "8068105e6a1006b94ac3f0b01c6f003740f5a9857cfbfc1c21fe5b443359b36a"
+      }
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "worldBounds": {
+        "x": 40,
+        "y": 480,
+        "width": 300,
+        "height": 200
+      },
+      "colour": {
+        "file": "colour/r02-c00.png",
+        "sha256": "7fdb4feddc524829657b9fdf5ce84020724df6042781410d09145b306f47bb2c"
+      },
+      "mask": {
+        "file": "mask/r02-c00.png",
+        "sha256": "8068105e6a1006b94ac3f0b01c6f003740f5a9857cfbfc1c21fe5b443359b36a"
+      }
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "worldBounds": {
+        "x": 340,
+        "y": 480,
+        "width": 300,
+        "height": 200
+      },
+      "colour": {
+        "file": "colour/r02-c01.png",
+        "sha256": "d6210815a6ad9e8166237a791a179de9ac8b8d7a46440aae76de28629d33c3c5"
+      },
+      "mask": {
+        "file": "mask/r02-c01.png",
+        "sha256": "8068105e6a1006b94ac3f0b01c6f003740f5a9857cfbfc1c21fe5b443359b36a"
+      }
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "worldBounds": {
+        "x": 640,
+        "y": 480,
+        "width": 300,
+        "height": 200
+      },
+      "colour": {
+        "file": "colour/r02-c02.png",
+        "sha256": "8cf6035a8ecd480da003115a86ef6a009c575b463599fd0c13b9bc913e333367"
+      },
+      "mask": {
+        "file": "mask/r02-c02.png",
+        "sha256": "8068105e6a1006b94ac3f0b01c6f003740f5a9857cfbfc1c21fe5b443359b36a"
+      }
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "worldBounds": {
+        "x": 940,
+        "y": 480,
+        "width": 300,
+        "height": 200
+      },
+      "colour": {
+        "file": "colour/r02-c03.png",
+        "sha256": "4d6e1823f1506b986a4bc59246f23eca65d55b96974ed8c0e71cf6e1ba4664b3"
+      },
+      "mask": {
+        "file": "mask/r02-c03.png",
+        "sha256": "8068105e6a1006b94ac3f0b01c6f003740f5a9857cfbfc1c21fe5b443359b36a"
+      }
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "worldBounds": {
+        "x": 40,
+        "y": 680,
+        "width": 300,
+        "height": 200
+      },
+      "colour": {
+        "file": "colour/r03-c00.png",
+        "sha256": "bf66db8947dd61db7e0b6ba689f1f29699e5b5102989cf243c99035f69bb94ea"
+      },
+      "mask": {
+        "file": "mask/r03-c00.png",
+        "sha256": "8068105e6a1006b94ac3f0b01c6f003740f5a9857cfbfc1c21fe5b443359b36a"
+      }
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "worldBounds": {
+        "x": 340,
+        "y": 680,
+        "width": 300,
+        "height": 200
+      },
+      "colour": {
+        "file": "colour/r03-c01.png",
+        "sha256": "5098db45bbfb504e7485fe95e26ee564837f492f2696e50f032a4abd8652f90e"
+      },
+      "mask": {
+        "file": "mask/r03-c01.png",
+        "sha256": "8068105e6a1006b94ac3f0b01c6f003740f5a9857cfbfc1c21fe5b443359b36a"
+      }
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "worldBounds": {
+        "x": 640,
+        "y": 680,
+        "width": 300,
+        "height": 200
+      },
+      "colour": {
+        "file": "colour/r03-c02.png",
+        "sha256": "1634782517ffc9a82de024a29475ec8f18222b38d15cb9f0bcfd8dbee894195b"
+      },
+      "mask": {
+        "file": "mask/r03-c02.png",
+        "sha256": "8068105e6a1006b94ac3f0b01c6f003740f5a9857cfbfc1c21fe5b443359b36a"
+      }
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "worldBounds": {
+        "x": 940,
+        "y": 680,
+        "width": 300,
+        "height": 200
+      },
+      "colour": {
+        "file": "colour/r03-c03.png",
+        "sha256": "988fd0827651c070c09ab564af20c9528681f4593e0ab65cbe175ca738f6075f"
+      },
+      "mask": {
+        "file": "mask/r03-c03.png",
+        "sha256": "8068105e6a1006b94ac3f0b01c6f003740f5a9857cfbfc1c21fe5b443359b36a"
+      }
+    }
+  ]
+}

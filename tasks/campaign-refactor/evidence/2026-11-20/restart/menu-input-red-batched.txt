@@ -1,0 +1,3 @@
+Error: Timed out: title; last=undefined
+    at Object.waitFor (file:///C:/Code/GameProject/no-return/tools/lib/browser-cdp.mjs:78:11)
+    at async file:///C:/Code/GameProject/no-return/tools/verify-menu-input.mjs:21:3

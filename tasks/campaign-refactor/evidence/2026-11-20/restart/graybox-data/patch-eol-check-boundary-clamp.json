@@ -1,0 +1,20 @@
+[
+  {
+    "file": "src/gameplay/level/campaign-graybox.ts",
+    "workspaceHash": "0ffa8888a0d85236d2fca6337a311dfa5decd1fdb7b33313c21569c54084457b",
+    "patchAppliedHash": "956ef99f84470985a9d0d2cad77a99a6e64a7b0b3ae733e7ca6c6016cb1027c1",
+    "normalizedEqual": true
+  },
+  {
+    "file": "src/config/chapter-one-graybox.ts",
+    "workspaceHash": "38876595a62b73fc0d5f1350d0c3640458c6b99536969a305aaf3bbe4bad620e",
+    "patchAppliedHash": "6ec381f6c69f953e759b362c4d5fa01432c36f0da6f7a753ad61daf9673d5a36",
+    "normalizedEqual": true
+  },
+  {
+    "file": "tests/unit/level/campaign_graybox_test.ts",
+    "workspaceHash": "ecc312bd341788961766c08c173acd10cb6a58d268b0f359330b06549e09a6dc",
+    "patchAppliedHash": "cc007a9df7b5db8ad07ef164773aa5c4d4980a9a22114abe6a2c07e470a907c1",
+    "normalizedEqual": true
+  }
+]

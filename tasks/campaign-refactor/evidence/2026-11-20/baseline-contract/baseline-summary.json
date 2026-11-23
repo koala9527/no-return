@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-11-20T11:24:01.1146028+08:00",
+  "head": "2fb60c55df42fc3e6d4d7660210f422e7c9e9846",
+  "branch": "feat/mvp-implementation",
+  "commands": [
+    {
+      "command": "pnpm test --runInBand",
+      "exitStatus": 0,
+      "log": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\baseline-jest.log"
+    },
+    {
+      "command": "pnpm typecheck",
+      "exitStatus": 0,
+      "log": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\baseline-typecheck.log"
+    },
+    {
+      "command": "pnpm build",
+      "exitStatus": 0,
+      "log": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\baseline-build.log"
+    }
+  ]
+}

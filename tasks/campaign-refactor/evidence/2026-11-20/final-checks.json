@@ -1,0 +1,22 @@
+[
+  {
+    "command": "pnpm test --runInBand",
+    "exitStatus": 0,
+    "output": "final-jest.txt"
+  },
+  {
+    "command": "pnpm typecheck",
+    "exitStatus": 0,
+    "output": "final-typecheck.txt"
+  },
+  {
+    "command": "pnpm build",
+    "exitStatus": 0,
+    "output": "final-build.txt"
+  },
+  {
+    "command": "node --test tests/tools/map-pipeline.test.mjs",
+    "exitStatus": 0,
+    "output": "final-map-pipeline.txt"
+  }
+]

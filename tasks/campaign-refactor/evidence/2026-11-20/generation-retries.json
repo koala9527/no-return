@@ -1,0 +1,40 @@
+[
+  {
+    "observedAt": "2026-11-20T12:19:45.3571303+08:00",
+    "chapterId": "no-return",
+    "tool": "built-in-imagegen",
+    "promptSource": "design/validation/ink-maps-2026-11-20/prompts-08-10.md#10《无归》首次生成请求（429，无产物）",
+    "transparentBackground": false,
+    "httpStatus": 429,
+    "errorType": "rate_limit_error",
+    "literalToolResult": "image generation failed: http 429 Too Many Requests: Some(\"{\\\"error\\\":{\\\"code\\\":null,\\\"message\\\":\\\"Antigravity: You have exhausted your capacity on this model. Your quota will reset after 4h6m50s. — this model still has 100% of its quota left, so this 429 is not the plan's quota running out, and Google AI credits would not change it\\\",\\\"param\\\":null,\\\"type\\\":\\\"rate_limit_error\\\"}}\\n\")",
+    "retryAfterAsReported": "4h6m50s",
+    "producedImage": false,
+    "liveGenerationHandle": null,
+    "existingMapCount": 9,
+    "expectedMapCount": 10,
+    "goalStatus": "active",
+    "priorTurnClassification": "progress",
+    "priorTurnEvidence": "final-deliverables-audit.json verified 15 documents, 88 links, real asset hashes and rollback artifacts",
+    "availableIndependentGoalDeliverables": "baseline, minimal chapter contract and 4x4 export validation already complete",
+    "remainingGoalRequirement": "generate and visually review all ten unified ink-wash orthographic maps"
+  },
+  {
+    "observedAt": "2026-11-20T12:24:40.2578757+08:00",
+    "chapterId": "no-return",
+    "tool": "built-in-imagegen",
+    "promptSource": "design/validation/ink-maps-2026-11-20/prompts-08-10.md#10《无归》首次生成请求（429，无产物）",
+    "transparentBackground": false,
+    "httpStatus": 429,
+    "errorType": "rate_limit_error",
+    "literalToolResult": "image generation failed: http 429 Too Many Requests: Some(\"{\\\"error\\\":{\\\"code\\\":null,\\\"message\\\":\\\"Antigravity: You have exhausted your capacity on this model. Your quota will reset after 4h3m4s. — this model still has 100% of its quota left, so this 429 is not the plan's quota running out, and Google AI credits would not change it\\\",\\\"param\\\":null,\\\"type\\\":\\\"rate_limit_error\\\"}}\\n\")",
+    "retryAfterAsReported": "4h3m4s",
+    "producedImage": false,
+    "liveGenerationHandle": null,
+    "existingMapCount": 9,
+    "expectedMapCount": 10,
+    "goalStatus": "blocked",
+    "priorTurnClassification": "no progress",
+    "priorTurnReason": "same rate limit revalidated; no new image or newly completed requirement"
+  }
+]

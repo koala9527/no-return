@@ -1,0 +1,38 @@
+{
+  "recordType": "chapter-image-provenance",
+  "recordedAt": "2026-11-20T19:02:58.336+08:00",
+  "chapterId": "no-return",
+  "title": "无归",
+  "generation": {
+    "tool": "built-in image_gen",
+    "transparentBackground": false,
+    "requestStartedAt": "2026-11-20T18:23:18.3714831+08:00",
+    "firstObservedInProjectAt": "2026-11-20T18:34:56+08:00",
+    "inputImages": [],
+    "exactPromptPath": "prompt-10.md",
+    "sourceGeneratedPath": "C:/Users/lv/.codex/generated_images/01a1f6fe-5cf6-76f1-a398-07c4b407df30/call_e8ac2e9877c045b18d7b72e32606da03.png",
+    "sourceActualFormat": "jpeg",
+    "sourceDimensions": "1024x1024"
+  },
+  "projectArchive": {
+    "path": "10-no-return.png",
+    "format": "png",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 1822734,
+    "sha256": "35007308b32b7b6db902c40e0c88615bb14aede4f56dee7c7c603f86d3070e81",
+    "conversion": "lossless PNG re-encode only; source resolution retained; no scaling"
+  },
+  "initialReview": {
+    "path": "review-10.md",
+    "status": "requires-orthographic-review",
+    "userApproved": false,
+    "m01Complete": false,
+    "runtimeVerified": false
+  },
+  "styleStatus": {
+    "styleAnchor": "01-blood-night.png",
+    "styleInputRole": "none; source image was generated without an input image",
+    "planCoordinatesWithArtBible": true
+  }
+}

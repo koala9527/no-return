@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "exitStatus": 0,
+  "liveModifiedFilesRetained": 7,
+  "restoredOriginalFiles": 6,
+  "removedNewFiles": 1,
+  "goalStatus": "blocked",
+  "artifacts": [
+    {
+      "path": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\blocked-audit\\MODIFIED_FILE.md",
+      "bytes": 8825,
+      "sha256": "805acf42fc06eaf53057eece537a7540be56fa0f26d4abb9745887b973d46465"
+    },
+    {
+      "path": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\blocked-audit\\DIFF_FILE.patch",
+      "bytes": 91171,
+      "sha256": "3a4a8d8b3f5624d3a72fd03b40f6a8bef24771fe610a355b5f6ddf703a5d481c"
+    },
+    {
+      "path": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\blocked-audit\\VERIFICATION.txt",
+      "bytes": 3576,
+      "sha256": "6bdbac738df859cce70cc444fadf3d9b55906011e5041a424b2ae0f0dad9dc6b"
+    },
+    {
+      "path": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\blocked-audit\\ROLLBACK.sh",
+      "bytes": 1977,
+      "sha256": "35caa9ac8c40b7161dae6aa20badb92d9e0f14244fe829d94203356bee8751b7"
+    }
+  ]
+}

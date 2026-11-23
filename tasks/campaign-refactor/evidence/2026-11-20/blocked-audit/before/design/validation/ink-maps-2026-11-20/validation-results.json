@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-20",
+  "purpose": "map-generation-validation",
+  "overallStatus": "incomplete",
+  "requiredMaps": 10,
+  "existingMaps": 9,
+  "userApproval": "pending",
+  "runtimeVerified": false,
+  "serviceStatus": "built-in-imagegen-http-429",
+  "serviceResetNote": "工具错误分别提示约4小时43至47分钟后重置；这是请求时的相对时间，不代表已经恢复。完整字面错误在逐章生成记录中。",
+  "chapters": [
+    { "chapterId": "blood-night", "imageExists": true, "status": "visual-initial-pass", "label": "图像初审通过", "reason": "纸墨、屋顶俯视与四处故事地点可辨；正式碰撞、像素级遮挡及游戏内读招待测。" },
+    { "chapterId": "lone-city", "imageExists": true, "status": "requires-orthographic-review", "label": "镜头待复核", "reason": "已改为独立铁坊；局部棚顶支柱与侧边须继续修正严格顶视。" },
+    { "chapterId": "black-market", "imageExists": true, "status": "requires-orthographic-review", "label": "镜头待复核", "reason": "英文标签已由内置编辑清除；秤臂和帘布仍有侧面图示感，浓墨街巷需角色对比度验证。" },
+    { "chapterId": "northern-wastes", "imageExists": true, "status": "visual-failed", "label": "镜头未通过", "reason": "旗帜、帐篷和废车呈侧视／斜视；顶视修正请求返回429。" },
+    { "chapterId": "imperial-city", "imageExists": true, "status": "visual-initial-pass", "label": "图像初审通过", "reason": "独立宫城和俯视屋顶，宣纸墨阶一致；规整瓦线与角色表现仍需生产复核。" },
+    { "chapterId": "sunken-ferry", "imageExists": true, "status": "visual-initial-pass", "label": "图像初审通过", "reason": "水墨水面、渡口与高岸形成独立地形；三潮、船与网架仍需动态拆分和游戏内验证。" },
+    { "chapterId": "paper-city", "imageExists": true, "status": "visual-failed", "label": "标注未通过", "reason": "风格和街区成立，但有两枚粗黑方向箭头；去标注请求返回429。" },
+    { "chapterId": "red-salt", "imageExists": true, "status": "visual-initial-pass", "label": "图像初审通过", "reason": "大片红色已移除；盐井、秤仓可辨，英文标签经内置编辑清除。" },
+    { "chapterId": "split-pass", "imageExists": true, "status": "visual-failed", "label": "布局未通过", "reason": "过度复制首章院落，北部建筑露出侧壁；独立Y形驿路重制请求返回429。" },
+    { "chapterId": "no-return", "imageExists": false, "status": "generation-pending-rate-limit", "label": "尚未生成", "reason": "独立听证广场提示词已提交，内置生图服务HTTP429，无图像产物。" }
+  ],
+  "nextImageActions": [
+    "为无归生成独立听证广场，保留原生输出与提示词。",
+    "重制裂关的Y形三路驿站与北荒的纯顶视旗场、营地。",
+    "对纸城执行去箭头和疑似字符的内置图像编辑。",
+    "复核孤城和黑市的侧面物件，使用只描述风格的独立布局提示，避免参考图导致构图照搬。",
+    "对所有章节在游戏镜头下复核与角色的墨阶和读招对比度。"
+  ]
+}

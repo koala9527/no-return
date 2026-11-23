@@ -145,3 +145,6 @@ $RECYCLE.BIN/
 *.msm
 *.msp
 *.lnk
+
+# Campaign acceptance logs are portable evidence, not runtime caches.
+!tasks/campaign-refactor/evidence/**/*.log

@@ -1,0 +1,152 @@
+{
+  "workspace": "C:\\Code\\GameProject\\no-return",
+  "copy": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\integration\\rollback-copy",
+  "branch": "codex/story-campaign",
+  "createdAt": "2026-11-20T08:54:59.448Z",
+  "changedBranch": "DEV && URLSearchParams.get(\"campaignLab\") === \"1\"; boundary-clipped movement; native keyboard event identity gate",
+  "files": [
+    {
+      "file": "src/main.ts",
+      "baselineSha256": "eaf14bf3a8ae790dadb98062cefcc9ea0e7a40d3b4addbfb149ebdb8caa18a76",
+      "modifiedSha256": "a5f92f620bd8ede0dc3133c45845c5916169ef16fb4ffb086a4c64f7fb28e6c9"
+    },
+    {
+      "file": "src/scenes/battle-scene.ts",
+      "baselineSha256": "0f1e7d998b533ade723a74464b8da81f9547a63919941f3fe5369f060d577279",
+      "modifiedSha256": "1763a455ceb341d4a26c6426808f94ac9856ccbcb0af1654f177ca6abf90155d"
+    },
+    {
+      "file": "src/scenes/campaign-map-lab-scene.ts",
+      "baselineSha256": null,
+      "modifiedSha256": "0b056f92b1c255196a64cdcc5322fbdb33be5cf74e0bfad879852fd705215191"
+    },
+    {
+      "file": "src/gameplay/level/campaign-graybox.ts",
+      "baselineSha256": null,
+      "modifiedSha256": "0ffa8888a0d85236d2fca6337a311dfa5decd1fdb7b33313c21569c54084457b"
+    },
+    {
+      "file": "src/config/chapter-one-graybox.ts",
+      "baselineSha256": null,
+      "modifiedSha256": "38876595a62b73fc0d5f1350d0c3640458c6b99536969a305aaf3bbe4bad620e"
+    },
+    {
+      "file": "tests/unit/level/campaign_graybox_test.ts",
+      "baselineSha256": null,
+      "modifiedSha256": "ecc312bd341788961766c08c173acd10cb6a58d268b0f359330b06549e09a6dc"
+    },
+    {
+      "file": "src/gameplay/input/keyboard-event-gate.ts",
+      "baselineSha256": null,
+      "modifiedSha256": "8848b0394d933db5116fa48e2c26edc58f882467186b466c5700fe09d3586f01"
+    },
+    {
+      "file": "tests/unit/input/keyboard_event_gate_test.ts",
+      "baselineSha256": null,
+      "modifiedSha256": "13793a4f6c4d4a04bc54439e19bf0dda5711e17175cd6909daba0990d3cf7130"
+    },
+    {
+      "file": "tools/verify-campaign-graybox.mjs",
+      "baselineSha256": null,
+      "modifiedSha256": "28fb59dbd9ba2716f6828265a6b5fcec8f66963cec3bb90f0036f4667e0cf040"
+    },
+    {
+      "file": "tools/verify-menu-input.mjs",
+      "baselineSha256": null,
+      "modifiedSha256": "b1a82a123f82c1b592fc451038e15e8c423cc496e90852e8b9ae761f11d35c2c"
+    },
+    {
+      "file": "docs/architecture/adr-012-campaign-spatial-graybox.md",
+      "baselineSha256": null,
+      "modifiedSha256": "1bd5c719ae539d31962b1bd72964023eb8392067723d3e9d932971ded708665b"
+    },
+    {
+      "file": "docs/architecture/adr-013-native-keyboard-event-idempotency.md",
+      "baselineSha256": null,
+      "modifiedSha256": "615aadd05292059bcc211fd9848022a81fed101d0a400c3f3663031486f9c81e"
+    },
+    {
+      "file": "tasks/campaign-refactor/plan.md",
+      "baselineSha256": "9f00885aa6024134aa1a99a341a44a17f4402c29ee330307e4195aa785061b85",
+      "modifiedSha256": "656de7b8bd6e0291ec808794d31389b5ef039fe332501656c09fea77c58636c1"
+    },
+    {
+      "file": "tasks/campaign-refactor/todo.md",
+      "baselineSha256": "1b6c2171110d0d0ea2078ca132e3c0e8b9695a56c5055b034e1cbb1dabee2eb6",
+      "modifiedSha256": "ebd1c60bcb9f6333661400e4e33546ea0f944339a3ecfb21c96736f4022e7ca4"
+    },
+    {
+      "file": "tasks/campaign-refactor/execution-2026-11-20.md",
+      "baselineSha256": "805acf42fc06eaf53057eece537a7540be56fa0f26d4abb9745887b973d46465",
+      "modifiedSha256": "001e80c061b8ee09c01a5cb065dcadfb4892254838c8d8f828fc3632a88653ec"
+    },
+    {
+      "file": "tasks/campaign-refactor/active-execution.md",
+      "baselineSha256": null,
+      "modifiedSha256": "1f5018920e42ec27518c8836619b4ebe62ad90a9df80062f5f9833c300df1600"
+    },
+    {
+      "file": "tasks/campaign-refactor/map-production-budget.md",
+      "baselineSha256": null,
+      "modifiedSha256": "b45bc16d1950829542d12580de9610b8a01f81e2ca0c7d705c65e24011a87074"
+    },
+    {
+      "file": "design/validation/ink-maps-2026-11-20/README.md",
+      "baselineSha256": "cd88f9eb4cdb0e2cd3b21f5d8a6e9c92d046d41480d1e4c14c933e8106aacdfb",
+      "modifiedSha256": "82b788cfe9c2ab5767bd10338e555f5c865670d49c85ee740483ee6a535ebd75"
+    },
+    {
+      "file": "tasks/campaign-refactor/evidence/2026-11-20/restart/integration/verify-entry.mjs",
+      "baselineSha256": null,
+      "modifiedSha256": "4412f3d406a877c7a28dd6da5539fca7d6f1f6a4a646ac575e3f3bbde14f8a10"
+    }
+  ],
+  "preservedFiles": [
+    {
+      "file": "src/gameplay/level/campaign-contract.ts",
+      "sha256": "e9356989b3c3bff0f5baac00d84e178fc9335b51899568354dc68600c197ccc1"
+    },
+    {
+      "file": "src/config/chapter-one-campaign.ts",
+      "sha256": "01030fff6dfb4fc229604b4e5f18bd61ccc4ffab40162d57594971c2266f74d9"
+    },
+    {
+      "file": "tests/unit/level/campaign_contract_test.ts",
+      "sha256": "d40c0822bdf5be37aa61b179357dc63673ce534435335809be33295084096353"
+    },
+    {
+      "file": "tests/unit/level/campaign_v1_fixtures_test.ts",
+      "sha256": "3917c64b2bcba4f8a44674ba6395d93b8b6ea523149eea1df3cabef41ef1b748"
+    },
+    {
+      "file": "tests/fixtures/campaign-v1-progress.json",
+      "sha256": "eb3ec7e8dfec3b5b0be1ae92f6276417112a246115c2a4af2c6d140c0814f3e5"
+    },
+    {
+      "file": "src/gameplay/level/level-progress.ts",
+      "sha256": "ba180e1152098161aacf2e08f9fba3ce4430db4579159c90b2209439094df1bf"
+    },
+    {
+      "file": "src/config/level-config.ts",
+      "sha256": "b92b6fe6780588bbeb212d22aeff2d99e6688137d1ceb0f1ac4b856a68f9e629"
+    },
+    {
+      "file": "src/scenes/components/chapter-menus.ts",
+      "sha256": "6e2df24b0f8104f67401e55d2f46dfda690f96b486137a74619c17d09ab538d0"
+    },
+    {
+      "file": "tools/lib/browser-cdp.mjs",
+      "sha256": "d166505a4875d0d4847dd60f89eb7f75d9438e78b3eeef1f271b0c6e9c4006dd"
+    },
+    {
+      "file": "package.json",
+      "sha256": "37e8cd359a28c730283f277027b9f9f33819ebac8f5b5720bf8605a936a39ee4"
+    }
+  ],
+  "artifacts": {
+    "MODIFIED_FILE": "C:\\Code\\GameProject\\no-return\\src\\main.ts",
+    "DIFF_FILE": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\integration\\changes.patch",
+    "VERIFICATION": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\integration\\VERIFICATION.txt",
+    "ROLLBACK": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\integration\\ROLLBACK.sh"
+  }
+}

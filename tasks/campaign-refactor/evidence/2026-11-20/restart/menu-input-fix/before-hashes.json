@@ -1,0 +1,10 @@
+[
+  {
+    "path": "src/scenes/battle-scene.ts",
+    "sha256": "0f1e7d998b533ade723a74464b8da81f9547a63919941f3fe5369f060d577279"
+  },
+  {
+    "path": "src/scenes/campaign-map-lab-scene.ts",
+    "sha256": "5600fea45c18f31e637b50dd9226eb7377d897373b41688a77e551116c0de2ee"
+  }
+]

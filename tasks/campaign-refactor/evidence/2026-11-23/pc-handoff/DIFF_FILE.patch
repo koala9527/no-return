@@ -1,0 +1,13 @@
+diff --git a/provenance.json b/provenance.json
+index 0d2d359..948fe48 100644
+--- a/provenance.json
++++ b/provenance.json
+@@ -17,7 +17,7 @@
+   "libvips": "8.18.3",
+   "width": 1024,
+   "height": 1024,
+-  "decodedRgbSha256": "d20b01f5d6a4078ab441694db221d4504ac2caed1f5",
++  "decodedRgbSha256": "d20b01f5d6a4078ab441694db221d4504ac2caed981a3e260e24ea3f1b917c6e",
+   "losslessProjectPngBytes": 1923190,
+   "losslessProjectPngSha256": "b8b931e3ea38016e50475214ac01578849c1c69b8506009e89e55e6560fa4978",
+   "approvalStatus": "pending",

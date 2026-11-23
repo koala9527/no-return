@@ -1,0 +1,107 @@
+{
+  "url": "http://127.0.0.1:5173/?campaignTileLab=1",
+  "classification": "candidate runtime evidence only; not M04 acceptance",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "dev route loads all 16 candidate colour/mask pairs in 8192² world space without production collision/spawn claims",
+      "result": "PASS",
+      "actual": {
+        "mapId": "blood-night-ink-production-candidate-x4",
+        "colourTiles": 16,
+        "maskTiles": 16,
+        "worldBounds": {
+          "x": 0,
+          "width": 8192,
+          "height": 8192,
+          "y": 0
+        },
+        "maskMethod": "nearest-neighbour from reviewed 1024 candidate; provisional",
+        "candidateOnly": true
+      }
+    },
+    {
+      "name": "real keyboard input moves the actor left/right/up/down with the configured feet anchor",
+      "result": "PASS",
+      "actual": {
+        "start": {
+          "x": 4080,
+          "y": 7808
+        },
+        "left": {
+          "x": 3997.621600001551,
+          "y": 7808
+        },
+        "right": {
+          "x": 4149.303000001549,
+          "y": 7808
+        },
+        "up": {
+          "x": 4149.303000001549,
+          "y": 7734.113200000002
+        },
+        "down": {
+          "x": 4149.303000001549,
+          "y": 7877.105400000002
+        },
+        "sprite": "fighter_directional",
+        "feetOriginY": 0.890625,
+        "silhouetteTint": "#1b1712"
+      }
+    },
+    {
+      "name": "actual Phaser display depths put the actor after the selected foreground group on its front side",
+      "result": "PASS",
+      "actual": {
+        "groupId": "south-gate-front-roof",
+        "anchorY": 6968,
+        "actorFeetY": 7037.289799999988,
+        "actorDepth": 14,
+        "foregroundDepths": [
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "name": "actual Phaser display depths reverse across the group anchor during real forward traversal",
+      "result": "PASS",
+      "actual": {
+        "groupId": "south-gate-front-roof",
+        "anchorY": 6968,
+        "actorFeetY": 6747.358599999991,
+        "actorDepth": 12,
+        "foregroundDepths": [
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "name": "reverse keyboard traversal restores the opposite side of the same candidate depth layer",
+      "result": "PASS",
+      "actual": {
+        "groupId": "south-gate-front-roof",
+        "actorFeetY": 7044.169399999993,
+        "actorDepth": 14,
+        "foregroundDepths": [
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "name": "headless isolated-browser diagnostics are clean",
+      "result": "PASS",
+      "actual": []
+    }
+  ],
+  "diagnostics": [],
+  "screenshots": [
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\map-tile-lab-ink-silhouette\\01-candidate-start.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\map-tile-lab-ink-silhouette\\02-south-gate-front-before-crossing.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\map-tile-lab-ink-silhouette\\03-south-gate-behind-after-crossing.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\map-tile-lab-ink-silhouette\\04-south-gate-return-crossing.png"
+  ],
+  "outputDirectory": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\map-tile-lab-ink-silhouette"
+}

@@ -1,0 +1,7 @@
+{
+  "url": "http://127.0.0.1:4179/",
+  "status": "FAIL",
+  "trace": [],
+  "diagnostics": [],
+  "error": "Error: Timed out: title; last=undefined\n    at Object.waitFor (file:///C:/Code/GameProject/no-return/tools/lib/browser-cdp.mjs:78:11)\n    at async file:///C:/Code/GameProject/no-return/tools/verify-menu-input.mjs:21:3"
+}

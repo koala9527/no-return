@@ -1,0 +1,17 @@
+COMMAND: pnpm build
+$ vite build
+vite v8.1.5 building client environment for production...
+[2K
+transforming...✓ 83 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                    2.06 kB │ gzip:   1.01 kB
+dist/assets/index-BOCt4Z69.js  1,375.16 kB │ gzip: 376.57 kB │ map: 10,418.06 kB
+
+✓ built in 1.36s
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+EXIT_STATUS: 0

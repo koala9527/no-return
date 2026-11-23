@@ -1,0 +1,73 @@
+{
+  "url": "http://127.0.0.1:4179/",
+  "status": "PASS",
+  "trace": [
+    {
+      "label": "draft before physical confirmation",
+      "panel": "draft",
+      "frame": 0,
+      "menus": {
+        "view": "draft",
+        "focus": 0,
+        "ids": [
+          "sheathed-edge",
+          "long-edge",
+          "snow-step"
+        ]
+      },
+      "cards": {
+        "version": 1,
+        "seed": 1126776940,
+        "owned": [],
+        "equipped": [],
+        "claimed": [],
+        "pending": {
+          "id": "south-gate",
+          "cards": [
+            "sheathed-edge",
+            "long-edge",
+            "snow-step"
+          ]
+        },
+        "rerolls": 0,
+        "rerollSources": []
+      },
+      "events": []
+    },
+    {
+      "label": "one Enter with an unrelated physical key",
+      "panel": "loadout",
+      "frame": 0,
+      "menus": {
+        "view": "loadout",
+        "focus": 0,
+        "ids": [
+          "sheathed-edge"
+        ]
+      },
+      "cards": {
+        "version": 1,
+        "seed": 1126776940,
+        "owned": [
+          "sheathed-edge"
+        ],
+        "equipped": [
+          "sheathed-edge"
+        ],
+        "claimed": [
+          "south-gate"
+        ],
+        "pending": null,
+        "rerolls": 0,
+        "rerollSources": []
+      },
+      "events": [
+        {
+          "frame": 0,
+          "name": "CARD_CHOSEN:sheathed-edge"
+        }
+      ]
+    }
+  ],
+  "diagnostics": []
+}

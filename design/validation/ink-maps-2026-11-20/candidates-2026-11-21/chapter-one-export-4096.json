@@ -1,0 +1,43 @@
+{
+  "anchors": [
+    {
+      "x": 4096,
+      "y": 6400,
+      "id": "luo-hui"
+    },
+    {
+      "x": 1840,
+      "y": 3896,
+      "id": "duan-su"
+    },
+    {
+      "x": 6288,
+      "y": 4320,
+      "id": "a-que"
+    },
+    {
+      "x": 4136,
+      "y": 2808,
+      "id": "shen-ji-ming"
+    }
+  ],
+  "mapId": "blood-night-ink-production-candidate-x4",
+  "worldBounds": {
+    "x": 0,
+    "width": 8192,
+    "height": 8192,
+    "y": 0
+  },
+  "metadata": {
+    "notFinal": true,
+    "maskMethod": "nearest-neighbour from reviewed 1024 candidate; provisional",
+    "userApproval": "pending",
+    "collisionStatus": "independent-candidate-awaiting-runtime-validation",
+    "upscaleMethod": "CPU tiled inference",
+    "upscaleTool": "Real-ESRGAN_x4plus",
+    "purpose": "high-resolution-production-candidate",
+    "sourceResolution": "4096x4096",
+    "spawnStatus": "independent-candidate-awaiting-runtime-validation"
+  },
+  "chapterId": "blood-night"
+}

@@ -1,0 +1,104 @@
+GRAYBOX DATA VERIFICATION — 2026-11-20
+
+Changed branch: codex/story-campaign
+HEAD: 2fb60c55df42fc3e6d4d7660210f422e7c9e9846
+Changed fields: CampaignGrayboxSpec (chapter geometry/routes, playerStart, exit, moveSpeed, labels, npcSpawns), validateGrayboxSpec, stepGrayboxActor.
+All three source/test files were originally absent (baseline.json). Original A02 source/fixture hashes are preserved.
+
+FOUR ARTIFACT PATHS
+MODIFIED_FILE: C:\Code\GameProject\no-return\src\gameplay\level\campaign-graybox.ts
+DIFF_FILE: C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\graybox-data\changes.patch
+VERIFICATION: C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\graybox-data\VERIFICATION.txt
+ROLLBACK: C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\graybox-data\ROLLBACK.sh
+Additional changed source/test: C:\Code\GameProject\no-return\src\config\chapter-one-graybox.ts; C:\Code\GameProject\no-return\tests\unit\level\campaign_graybox_test.ts
+
+BASELINE
+Input: original A02 data contract + real V1 Store fixtures; new graybox files absent.
+Cwd: C:\Code\GameProject\no-return
+COMMAND: pnpm test --runInBand tests/unit/level/campaign_contract_test.ts tests/unit/level/campaign_v1_fixtures_test.ts
+$ jest "--runInBand" "tests/unit/level/campaign_contract_test.ts" "tests/unit/level/campaign_v1_fixtures_test.ts"
+PASS tests/unit/level/campaign_contract_test.ts (9.507 s)
+PASS tests/unit/level/campaign_v1_fixtures_test.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       31 passed, 31 total
+Snapshots:   0 total
+Time:        12.959 s
+Ran all test suites matching /tests\\unit\\level\\campaign_contract_test.ts|tests\\unit\\level\\campaign_v1_fixtures_test.ts/i.
+EXIT_STATUS: 0
+
+MODIFIED
+Input: independently authored blood-night-graybox-v1, world8192x8192, 18 walls with doorways, seven story locations, eight authored routes, four pre-fight checkpoints, two NPCs, three mini-bosses and one boss.
+Player start (4096,7500); exit (6400,7500). Bosses: 罗回(4096,6200), 段素(2200,4000), 阿阙(6100,3500), 沈既明(4096,1500).
+Story ending: main-temple -> herb-garden -> mountain-exit. Optional evacuation branch returns to south-gate.
+COMMAND: pnpm test --runInBand tests/unit/level/campaign_graybox_test.ts tests/unit/level/campaign_contract_test.ts tests/unit/level/campaign_v1_fixtures_test.ts
+$ jest "--runInBand" "tests/unit/level/campaign_graybox_test.ts" "tests/unit/level/campaign_contract_test.ts" "tests/unit/level/campaign_v1_fixtures_test.ts"
+PASS tests/unit/level/campaign_graybox_test.ts (5.726 s)
+PASS tests/unit/level/campaign_contract_test.ts
+PASS tests/unit/level/campaign_v1_fixtures_test.ts
+
+Test Suites: 3 passed, 3 total
+Tests:       52 passed, 52 total
+Snapshots:   0 total
+Time:        6.698 s, estimated 10 s
+Ran all test suites matching /tests\\unit\\level\\campaign_graybox_test.ts|tests\\unit\\level\\campaign_contract_test.ts|tests\\unit\\level\\campaign_v1_fixtures_test.ts/i.
+EXIT_STATUS: 0
+
+TYPECHECK
+COMMAND: pnpm typecheck
+$ tsc --noEmit
+EXIT_STATUS: 0
+
+RED BEFORE IMPLEMENTATION
+red.txt: missing two production modules; Test Suites: 1 failed, 1 total; Tests: 0 total; EXIT_STATUS: 1.
+red-return-route.txt: missing temple-to-evacuation; Tests: 1 failed, 19 passed, 20 total; EXIT_STATUS: 1.
+red-route-handoff.txt: base validator returned [] but local geometry handoff was split by wall; Tests: 1 failed, 20 passed, 21 total; EXIT_STATUS: 1.
+Each complete literal test output is retained in the named text file.
+
+ROLLBACK (independent copy; actual workspace remains MODIFIED)
+Input: C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\graybox-data\rollback-copy
+The script validates all new and preserved SHA256 values before deleting only the three originally absent owned files; no recursive deletion.
+COMMAND: bash.exe C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/ROLLBACK.sh C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/rollback-copy
+ROLLBACK PASS: 3 new files removed; 3 A02 hashes preserved
+RESTORED STATUS: graybox data/movement/test files absent; original A02 data contract and V1 fixtures intact
+EXIT_STATUS: 0
+
+ROLLBACK BASELINE BEHAVIOR
+COMMAND (cwd=rollback-copy): pnpm test --runInBand tests/unit/level/campaign_contract_test.ts tests/unit/level/campaign_v1_fixtures_test.ts
+$ jest "--runInBand" "tests/unit/level/campaign_contract_test.ts" "tests/unit/level/campaign_v1_fixtures_test.ts"
+PASS tests/unit/level/campaign_contract_test.ts (17.984 s)
+PASS tests/unit/level/campaign_v1_fixtures_test.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       31 passed, 31 total
+Snapshots:   0 total
+Time:        21.345 s
+Ran all test suites matching /tests\\unit\\level\\campaign_contract_test.ts|tests\\unit\\level\\campaign_v1_fixtures_test.ts/i.
+EXIT_STATUS: 0
+
+Restored status: graybox data/movement/test files absent in independent copy, 31 original A02 tests pass, 3 original A02 SHA256 hashes unchanged.
+Actual workspace status: all three graybox source/test files remain present and match modified hashes.
+
+PATCH CHECK
+Command: git apply --check --directory=tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/rollback-copy tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/changes.patch
+Input: restored independent copy.
+Literal output: (empty)
+EXIT_STATUS: 0
+Two earlier command-shape failures are retained in patch-check.txt; neither wrote data.
+
+SOURCE HASHES
+e08817c513599be4849156c13c975e9988a9dd55f1bae1c6b17a29ba37d29429  src/gameplay/level/campaign-graybox.ts
+38876595a62b73fc0d5f1350d0c3640458c6b99536969a305aaf3bbe4bad620e  src/config/chapter-one-graybox.ts
+e1363dd181e0ab7730e3e9bb9249be9f56599e4eb2aeb986ea9c5bf2e700ff4d  tests/unit/level/campaign_graybox_test.ts
+e9356989b3c3bff0f5baac00d84e178fc9335b51899568354dc68600c197ccc1  src/gameplay/level/campaign-contract.ts
+01030fff6dfb4fc229604b4e5f18bd61ccc4ffab40162d57594971c2266f74d9  src/config/chapter-one-campaign.ts
+eb3ec7e8dfec3b5b0be1ae92f6276417112a246115c2a4af2c6d140c0814f3e5  tests/fixtures/campaign-v1-progress.json
+
+VERIFIED BEHAVIOR
+- Every authored route is walked using the real stepGrayboxActor/makeMoveResolver path.
+- NPC/checkpoint/player/exit safety checks sample actual geometric connections, not location IDs alone.
+- DISCONNECTED_ROUTE_HANDOFF catches individually clear routes with disconnected local endpoints.
+- 1px walls stop large-delta motion, along-wall sliding remains available, diagonal speed is normalized, analog magnitude is preserved, edges clamp by actor radius, nonfinite inputs/delta cannot contaminate coordinates.
+
+PENDING (M01 is not complete)
+Dynamic gate closure, drainage opening and key-driven collision changes are not implemented in this slice. Boss skills have distinct data IDs/timing only; actual execution is a separate task. This graybox is independently authored geometry, not approved collision fitted to generated ink-wash imagery. Parent owns scene/browser acceptance and architecture documentation.

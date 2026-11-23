@@ -1,0 +1,11 @@
+# 第 10 章《无归》地图生成提示
+
+- 工具：内置 `image_gen`；`transparent_background: false`。
+- 本次生成未传输入图，布局独立于《血夜》锚图。
+- 工具返回的原始文件：`C:\Users\lv\.codex\generated_images\01a1f6fe-5cf6-76f1-a398-07c4b407df30\call_e8ac2e9877c045b18d7b72e32606da03.png`。
+- 原始文件实际编码为 JPEG，1024×1024。项目归档文件通过 PNG 无损编码保留原生像素，未缩放：`10-no-return.png`。
+- 项目 PNG SHA-256：`35007308b32b7b6db902c40e0c88615bb14aede4f56dee7c7c603f86d3070e81`。
+
+```text
+Use case: stylized-concept. Generate ONE new square detailed map for 《无归》 chapter 10 final public hearing at Tianyue's ruined alliance terrace. Exact 90-degree orthographic overhead roof-plan camera, no isometric angle or wall side surfaces. Warm ivory rice paper #E7DFCC and sparse expressive Chinese shui-mo burnt-black ink #1B1712 with light gray #6E655A wash only; pale weathered ochre almost imperceptible, no red or other color. At least 60% pale paper negative space. NEW distinct layout: a broad uncovered elongated terraced hearing plaza runs horizontally through the middle; three small roofed public entry pavilions on southern arms lead to separated outer witness benches, a naming dais, and a document-verification table courtyard; a large circular open final-duel area with a small single stone seal table at the north end. Keep seats empty, all papers blank, tables unmarked. A narrow mountain-road exit leaves toward upper left; two optional side return paths along stone walls connect all entry and witness zones. Sparse dead trees, broken old gate remains, low weathered boundary walls, paving hinted by broken brush strokes. No large dominant temple roof or monastery layout: mostly open civic hearing space with small architectural islands. Continuous clear main paths, obvious door openings, three smaller encounter courtyards and one larger final arena. All objects static. Zero people, NPC, humans, animals or figures. ABSOLUTELY NO TEXT, lettering, labels, numbers, calligraphy, stamps, pseudo-writing, legend, title, watermark, grid, UI, border, compass or inset. Full-canvas single coherent map environment, no collage or framing, no 3D perspective and no saturated digital-painting colors. This is a clean ink-wash GAME MAP VALIDATION image with future dark character readability.
+```

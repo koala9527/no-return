@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "purpose": "ten-chapter-map-generation-validation",
+  "generatedWith": "built-in-imagegen",
+  "expectedMaps": 10,
+  "existingMaps": 10,
+  "complete": false,
+  "styleAnchor": "01-blood-night.png",
+  "upscaled": false,
+  "userVisualApproval": "pending",
+  "runtimeValidated": false,
+  "automatedChecks": [
+    "true-png-for-existing-images",
+    "dimensions-divisible-by-four",
+    "sha256-recorded"
+  ],
+  "colourMetricNote": "Chroma count is diagnostic, not a style or character/text detector.",
+  "images": [
+    {
+      "chapterId": "blood-night",
+      "title": "血夜",
+      "file": "01-blood-night.png",
+      "status": "visual-initial-pass",
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1623144,
+      "sha256": "b12235d8dea8def2dcdbf00aac96cfd109be7b813211a6b019d21db8d55231f9",
+      "highChromaPixelFraction": 0
+    },
+    {
+      "chapterId": "lone-city",
+      "title": "孤城",
+      "file": "02-lone-city.png",
+      "status": "requires-orthographic-review",
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2237843,
+      "sha256": "0b27880c90aeea26d0a999be0b93a8b5bf160e5a987cf7f06ed26015604aecc9",
+      "highChromaPixelFraction": 0.0018129348754882812
+    },
+    {
+      "chapterId": "black-market",
+      "title": "黑市",
+      "file": "03-black-market.png",
+      "status": "requires-orthographic-review",
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2422913,
+      "sha256": "c68941b1c74b6131dc791783af6c07543d659afcda6a2deaceb7913252d7da75",
+      "highChromaPixelFraction": 0
+    },
+    {
+      "chapterId": "northern-wastes",
+      "title": "北荒",
+      "file": "04-northern-wastes.png",
+      "status": "visual-failed",
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1461443,
+      "sha256": "deac0791ba704ef61ef0dc7dc18eb5bd6ba74dea54938c3111b94a571dfb2d82",
+      "highChromaPixelFraction": 0
+    },
+    {
+      "chapterId": "imperial-city",
+      "title": "皇城",
+      "file": "05-imperial-city.png",
+      "status": "visual-initial-pass",
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2029498,
+      "sha256": "67b654116463136044ff6a3bbc985ea9ff0348cc77cdb2c468b8a7281f189041",
+      "highChromaPixelFraction": 0
+    },
+    {
+      "chapterId": "sunken-ferry",
+      "title": "沉渡",
+      "file": "06-sunken-ferry.png",
+      "status": "visual-initial-pass",
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1471897,
+      "sha256": "625c956a1d15db6c86ffa070eaf5c65114ecf1c59c70b7e620db56d73cc10b83",
+      "highChromaPixelFraction": 0
+    },
+    {
+      "chapterId": "paper-city",
+      "title": "纸城",
+      "file": "07-paper-city.png",
+      "status": "visual-failed",
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1660865,
+      "sha256": "f0f0f76a7e91575d4295c2996ea0a74809ba2f7cefa2be157bd29d7f4fcb7d80",
+      "highChromaPixelFraction": 0
+    },
+    {
+      "chapterId": "red-salt",
+      "title": "赤盐",
+      "file": "08-red-salt.png",
+      "status": "visual-initial-pass",
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1748758,
+      "sha256": "e31d186533cd24474e3636102aefdabefd9c08885fc2e93e0d00553f6cd4b46c",
+      "highChromaPixelFraction": 0
+    },
+    {
+      "chapterId": "split-pass",
+      "title": "裂关",
+      "file": "09-split-pass.png",
+      "status": "visual-failed",
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1613975,
+      "sha256": "d1e83eb0fbf1109705b20adfab89213f98b49a55ca4ff30a1972255635695617",
+      "highChromaPixelFraction": 0
+    },
+    {
+      "chapterId": "no-return",
+      "title": "无归",
+      "file": "10-no-return.png",
+      "bytes": 1822734,
+      "status": "requires-orthographic-review",
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "35007308b32b7b6db902c40e0c88615bb14aede4f56dee7c7c603f86d3070e81",
+      "highChromaPixelFraction": 0
+    }
+  ]
+}

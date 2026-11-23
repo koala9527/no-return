@@ -1,0 +1,143 @@
+COMMAND: pnpm test --runInBand tests/unit/level/campaign_contract_test.ts
+$ jest "--runInBand" "tests/unit/level/campaign_contract_test.ts"
+FAIL tests/unit/level/campaign_contract_test.ts
+  campaign encounter contract
+    √ 罗回契约的地图世界坐标、出场和战果引用完整，独立于旧版关卡 (12 ms)
+    √ 拒绝重复的遭遇 ID (2 ms)
+    √ 拒绝缺失资源或引用 dialogueId (2 ms)
+    √ 拒绝缺失资源或引用 moveId (3 ms)
+    √ 拒绝缺失资源或引用 outcomeId (4 ms)
+    √ 拒绝缺失资源或引用 rewardId (2 ms)
+    √ 拒绝缺失资源或引用 safeCheckpointId (4 ms)
+    √ 拒绝缺失资源或引用 locationId (4 ms)
+    × 拒绝缺失资源或引用 approachRouteId (4 ms)
+    √ 拒绝跨章错误登记 (1 ms)
+    √ 拒绝越界、碰撞或非有限出生坐标 {"x":10000,"y":6400} (1 ms)
+    √ 拒绝越界、碰撞或非有限出生坐标 {"x":810,"y":810} (2 ms)
+    √ 拒绝越界、碰撞或非有限出生坐标 {"x":10,"y":100} (4 ms)
+    √ 拒绝越界、碰撞或非有限出生坐标 {"x":null,"y":6400} (2 ms)
+    √ 出生点不得落在危险机关区域 (1 ms)
+    √ 触发区须位于同一地图内 (2 ms)
+    × 触发区须属于遭遇地点并包含交手落点，远程错误触发不能通过 (2 ms)
+    × 四面围住出生点而路线仅经过地点边缘时不能声称可接近交手 (3 ms)
+    × 接近路线必须以该遭遇的真实出生点为终点 (3 ms)
+    × 接近路线必须声明到达该遭遇的地点 (3 ms)
+    × 被碰撞阻挡的接近路线即使终点仍是出生点也不能通过 (6 ms)
+    √ 安全落点须可站立 (3 ms)
+    √ 前置事实必须为初始事实或一个已声明战果 (3 ms)
+    √ 只声明但未接入任何遭遇的战果不能提供前置事实 (2 ms)
+    √ 拒绝自引用和相互依赖的战果循环 (5 ms)
+    √ 拒绝无法从入口到达或无法回归主路的故事地点 (2 ms)
+    √ 主路连线必须避开实际碰撞，不只验证连线 ID (1 ms)
+    √ 路线几何端点必须实际位于声明的故事地点 (2 ms)
+    √ 空对白、没有事实的战果和重复事实来源不能过关 (6 ms)
+
+  ● campaign encounter contract › 拒绝缺失资源或引用 approachRouteId
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "MISSING_REFERENCE"
+    Received array: []
+
+      25 |     '拒绝缺失资源或引用 %s', field => {
+      26 |       const c = sample(); Object.assign(c.encounters[0], { [field]: 'missing-resource' });
+    > 27 |       expect(codes(c)).toContain('MISSING_REFERENCE');
+         |                        ^
+      28 |     },
+      29 |   );
+      30 |
+
+      at tests/unit/level/campaign_contract_test.ts:27:24
+
+  ● campaign encounter contract › 触发区须属于遭遇地点并包含交手落点，远程错误触发不能通过
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "INVALID_TRIGGER"
+    Received array: []
+
+      53 |   test('触发区须属于遭遇地点并包含交手落点，远程错误触发不能通过', () => {
+      54 |     const c = sample(); c.encounters[0].trigger = { x: 100, y: 100, width: 30, height: 30 };
+    > 55 |     expect(codes(c)).toContain('INVALID_TRIGGER');
+         |                      ^
+      56 |   });
+      57 |
+      58 |   test('四面围住出生点而路线仅经过地点边缘时不能声称可接近交手', () => {
+
+      at Object.<anonymous> (tests/unit/level/campaign_contract_test.ts:55:22)
+
+  ● campaign encounter contract › 四面围住出生点而路线仅经过地点边缘时不能声称可接近交手
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "INVALID_APPROACH"
+    Received array: []
+
+      66 |     c.routes[0].points = [{ x: 4096, y: 7360 }, { x: 3300, y: 6800 }];
+      67 |     c.routes[1].points = [{ x: 3300, y: 6800 }, { x: 5376, y: 6800 }, { x: 5376, y: 5248 }];
+    > 68 |     expect(codes(c)).toContain('INVALID_APPROACH');
+         |                      ^
+      69 |   });
+      70 |
+      71 |   test('接近路线必须以该遭遇的真实出生点为终点', () => {
+
+      at Object.<anonymous> (tests/unit/level/campaign_contract_test.ts:68:22)
+
+  ● campaign encounter contract › 接近路线必须以该遭遇的真实出生点为终点
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "INVALID_APPROACH"
+    Received array: []
+
+      71 |   test('接近路线必须以该遭遇的真实出生点为终点', () => {
+      72 |     const c = sample(); c.routes[0].points[1] = { x: 3300, y: 6800 };
+    > 73 |     expect(codes(c)).toContain('INVALID_APPROACH');
+         |                      ^
+      74 |   });
+      75 |
+      76 |   test('接近路线必须声明到达该遭遇的地点', () => {
+
+      at Object.<anonymous> (tests/unit/level/campaign_contract_test.ts:73:22)
+
+  ● campaign encounter contract › 接近路线必须声明到达该遭遇的地点
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "INVALID_APPROACH"
+    Received array: []
+
+      76 |   test('接近路线必须声明到达该遭遇的地点', () => {
+      77 |     const c = sample(); Object.assign(c.encounters[0], { approachRouteId: 'respite-to-drainage' });
+    > 78 |     expect(codes(c)).toContain('INVALID_APPROACH');
+         |                      ^
+      79 |   });
+      80 |
+      81 |   test('被碰撞阻挡的接近路线即使终点仍是出生点也不能通过', () => {
+
+      at Object.<anonymous> (tests/unit/level/campaign_contract_test.ts:78:22)
+
+  ● campaign encounter contract › 被碰撞阻挡的接近路线即使终点仍是出生点也不能通过
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "INVALID_APPROACH"
+    Received array: ["BLOCKED_ROUTE", "NO_EXIT_ROUTE", "UNREACHABLE_LOCATION", "UNREACHABLE_LOCATION", "UNREACHABLE_LOCATION"]
+
+      82 |     const c = sample(); c.map.collisions.push({ x: 4000, y: 6656, width: 192, height: 192 });
+      83 |     expect(codes(c)).toContain('BLOCKED_ROUTE');
+    > 84 |     expect(codes(c)).toContain('INVALID_APPROACH');
+         |                      ^
+      85 |   });
+      86 |
+      87 |   test('安全落点须可站立', () => {
+
+      at Object.<anonymous> (tests/unit/level/campaign_contract_test.ts:84:22)
+
+Test Suites: 1 failed, 1 total
+Tests:       6 failed, 23 passed, 29 total
+Snapshots:   0 total
+Time:        3.335 s
+Ran all test suites matching /tests\\unit\\level\\campaign_contract_test.ts/i.
+[ELIFECYCLE] Test failed. See above for more details.
+EXIT_STATUS: 1

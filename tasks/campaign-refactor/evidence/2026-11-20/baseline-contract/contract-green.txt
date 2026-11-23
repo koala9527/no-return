@@ -1,0 +1,33 @@
+COMMAND: pnpm test --runInBand tests/unit/level/campaign_contract_test.ts
+$ jest "--runInBand" "tests/unit/level/campaign_contract_test.ts"
+PASS tests/unit/level/campaign_contract_test.ts (11.678 s)
+  campaign encounter contract
+    √ 罗回契约的地图世界坐标、出场和战果引用完整，独立于旧版关卡 (25 ms)
+    √ 拒绝重复的遭遇 ID (7 ms)
+    √ 拒绝缺失资源或引用 dialogueId (9 ms)
+    √ 拒绝缺失资源或引用 moveId (4 ms)
+    √ 拒绝缺失资源或引用 outcomeId (4 ms)
+    √ 拒绝缺失资源或引用 rewardId (4 ms)
+    √ 拒绝缺失资源或引用 safeCheckpointId (4 ms)
+    √ 拒绝缺失资源或引用 locationId (6 ms)
+    √ 拒绝跨章错误登记 (8 ms)
+    √ 拒绝越界、碰撞或非有限出生坐标 {"x":10000,"y":6400} (5 ms)
+    √ 拒绝越界、碰撞或非有限出生坐标 {"x":810,"y":810} (3 ms)
+    √ 拒绝越界、碰撞或非有限出生坐标 {"x":10,"y":100} (3 ms)
+    √ 拒绝越界、碰撞或非有限出生坐标 {"x":null,"y":6400} (6 ms)
+    √ 出生点不得落在危险机关区域 (2 ms)
+    √ 触发区须位于同一地图内 (6 ms)
+    √ 安全落点须可站立 (8 ms)
+    √ 前置事实必须为初始事实或一个已声明战果 (9 ms)
+    √ 拒绝自引用和相互依赖的战果循环 (7 ms)
+    √ 拒绝无法从入口到达或无法回归主路的故事地点 (5 ms)
+    √ 主路连线必须避开实际碰撞，不只验证连线 ID (5 ms)
+    √ 路线几何端点必须实际位于声明的故事地点 (4 ms)
+    √ 空对白、没有事实的战果和重复事实来源不能过关 (15 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       22 passed, 22 total
+Snapshots:   0 total
+Time:        12.278 s
+Ran all test suites matching /tests\\unit\\level\\campaign_contract_test.ts/i.
+EXIT_STATUS: 0

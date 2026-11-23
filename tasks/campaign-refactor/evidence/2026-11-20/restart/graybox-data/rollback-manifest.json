@@ -1,0 +1,34 @@
+{
+  "workspace": "C:\\Code\\GameProject\\no-return",
+  "createdFiles": [
+    {
+      "file": "src/gameplay/level/campaign-graybox.ts",
+      "original": "absent",
+      "sha256": "0ffa8888a0d85236d2fca6337a311dfa5decd1fdb7b33313c21569c54084457b"
+    },
+    {
+      "file": "src/config/chapter-one-graybox.ts",
+      "original": "absent",
+      "sha256": "38876595a62b73fc0d5f1350d0c3640458c6b99536969a305aaf3bbe4bad620e"
+    },
+    {
+      "file": "tests/unit/level/campaign_graybox_test.ts",
+      "original": "absent",
+      "sha256": "ecc312bd341788961766c08c173acd10cb6a58d268b0f359330b06549e09a6dc"
+    }
+  ],
+  "unchangedFiles": [
+    {
+      "file": "src/gameplay/level/campaign-contract.ts",
+      "sha256": "e9356989b3c3bff0f5baac00d84e178fc9335b51899568354dc68600c197ccc1"
+    },
+    {
+      "file": "src/config/chapter-one-campaign.ts",
+      "sha256": "01030fff6dfb4fc229604b4e5f18bd61ccc4ffab40162d57594971c2266f74d9"
+    },
+    {
+      "file": "tests/fixtures/campaign-v1-progress.json",
+      "sha256": "eb3ec7e8dfec3b5b0be1ae92f6276417112a246115c2a4af2c6d140c0814f3e5"
+    }
+  ]
+}

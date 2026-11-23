@@ -1,0 +1,51 @@
+COMMAND: pnpm test --runInBand tests/unit/level/campaign_graybox_test.ts
+$ jest "--runInBand" "tests/unit/level/campaign_graybox_test.ts"
+FAIL tests/unit/level/campaign_graybox_test.ts (9.763 s)
+  chapter-one independently authored graybox
+    √ 完整四场剧情、入口出口、检查点与 NPC 通过契约和灰盒校验 (82 ms)
+    √ 真实移动解算器能逐段穿过门洞走完主路与回流支路 (193 ms)
+    √ 正殿结束后有实体路线回接药圃，再沿伤员疏散道下山 (3 ms)
+    × 同一地点的进出路线端点不能隔墙只在节点图上相接 (65 ms)
+    √ playerStart 不能落在墙内、危险区或世界之外 (69 ms)
+    √ exit 不能落在墙内、危险区或世界之外 (63 ms)
+    √ NPC 的 ID、地点、出生位置、事实和文本引用须完整 (132 ms)
+    √ NPC 出生点不能在墙或危险区域 (68 ms)
+    √ NPC 和玩家不能仅因地点可达，就被误判为围墙内出生点可达 (46 ms)
+    √ 地图标签和移动速度都是可验证的数据 (64 ms)
+  stepGrayboxActor absolute movement
+    √ 返回绝对新坐标、保留模拟摇杆幅度、不改变输入数据 (3 ms)
+    √ 斜向输入不会更快 (1 ms)
+    √ 大 delta 分步检测不能越过 1 像素薄墙，且超大 delta 有工作量上限 (2 ms)
+    √ 沿墙滑动保留未被阻挡方向 (3 ms)
+    √ 世界边界按角色碰撞半径钳制 (2 ms)
+    √ 无效或非正 delta 0 不推进角色 (1 ms)
+    √ 无效或非正 delta -1 不推进角色 (2 ms)
+    √ 无效或非正 delta NaN 不推进角色 (1 ms)
+    √ 无效或非正 delta Infinity 不推进角色 (1 ms)
+    √ 非有限输入 {"x":null,"y":0} 不污染坐标 (1 ms)
+    √ 非有限输入 {"x":0,"y":null} 不污染坐标 (1 ms)
+
+  ● chapter-one independently authored graybox › 同一地点的进出路线端点不能隔墙只在节点图上相接
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "DISCONNECTED_ROUTE_HANDOFF"
+    Received array: []
+
+      58 |     spec.chapter.map.collisions.push({ x: 3650, y: 5700, width: 30, height: 1200 });
+      59 |     expect(validateCampaignChapter(spec.chapter)).toEqual([]);
+    > 60 |     expect(codes(spec)).toContain('DISCONNECTED_ROUTE_HANDOFF');
+         |                         ^
+      61 |   });
+      62 |
+      63 |   test.each(['playerStart', 'exit'] as const)('%s 不能落在墙内、危险区或世界之外', key => {
+
+      at Object.<anonymous> (tests/unit/level/campaign_graybox_test.ts:60:25)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 20 passed, 21 total
+Snapshots:   0 total
+Time:        10.573 s
+Ran all test suites matching /tests\\unit\\level\\campaign_graybox_test.ts/i.
+[ELIFECYCLE] Test failed. See above for more details.
+EXIT_STATUS: 1

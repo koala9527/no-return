@@ -1,0 +1,13 @@
+{
+  "source": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\01-blood-night.png",
+  "source_sha256": "b12235d8dea8def2dcdbf00aac96cfd109be7b813211a6b019d21db8d55231f9",
+  "recovered_input": "C:\\Users\\lv\\AppData\\Local\\Temp\\no-return-esrgan-cpu-trial-20261120\\blood-night-roof-crop-256.png",
+  "crop_sha256": "016bfcf6dc90525808fe6c81bb62fb237c7fcfc40aa3977a4296755b77652835",
+  "crop_rect": {
+    "left": 370,
+    "top": 110,
+    "width": 256,
+    "height": 256
+  },
+  "pixels_compared": "RGB8, no resizing"
+}

@@ -1,0 +1,39 @@
+{
+  "chapterId": "blood-night",
+  "mapId": "blood-night-ink-validation-v1",
+  "worldBounds": {
+    "x": 0,
+    "y": 0,
+    "width": 8192,
+    "height": 8192
+  },
+  "anchors": [
+    {
+      "id": "luo-hui",
+      "x": 4096,
+      "y": 6400
+    },
+    {
+      "id": "duan-su",
+      "x": 1840,
+      "y": 3896
+    },
+    {
+      "id": "a-que",
+      "x": 6288,
+      "y": 4320
+    },
+    {
+      "id": "shen-ji-ming",
+      "x": 4136,
+      "y": 2808
+    }
+  ],
+  "metadata": {
+    "purpose": "native-resolution-map-validation",
+    "upscaleStatus": "not-upscaled",
+    "maskStatus": "conservative-agent-polygons-not-production",
+    "collisionStatus": "independent-pending-runtime-validation",
+    "layout": "chapter-one-layout.json"
+  }
+}

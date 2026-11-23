@@ -1,0 +1,26 @@
+{
+  "changedField": "decodedRgbSha256",
+  "baselineSha256": "fc22bfa107cf6897d2f59a5ef81f8a88d97232ac094f291d5f7121891a53a0f8",
+  "modifiedSha256": "5f6c4906f0b4e926b9c9d86327bcafcd0223834ffd285c95e63a79abee1a283a",
+  "rollbackSha256": "fc22bfa107cf6897d2f59a5ef81f8a88d97232ac094f291d5f7121891a53a0f8",
+  "patchGenerationExitStatus": 1,
+  "patchGenerationStatusMeaning": "1 is expected for a non-empty diff",
+  "patchApplyExitStatus": 0,
+  "rollbackCommand": [
+    "C:/Program Files/Git/bin/bash.exe",
+    "C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-23/pc-handoff/ROLLBACK.sh",
+    "C:/Users/lv/AppData/Local/Temp/no-return-pc-handoff-agEK2S/rollback-proof/provenance.json"
+  ],
+  "rollbackExitStatus": 0,
+  "verificationCommand": [
+    "C:\\Users\\lv\\AppData\\Local\\fnm_multishells\\21760_1795398490988\\node.exe",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-23\\pc-handoff\\verify-snapshot.mjs",
+    "C:\\Users\\lv\\AppData\\Local\\Temp\\no-return-pc-handoff-agEK2S\\rollback-proof\\provenance.json"
+  ],
+  "verificationExitStatus": 1,
+  "baselineBehavior": "SNAPSHOT: 11 passed; 1 failed",
+  "modifiedBehavior": "SNAPSHOT: 12 passed; 0 failed",
+  "rollbackBehavior": "SNAPSHOT: 11 passed; 1 failed",
+  "goalReappliedToModifiedFile": true,
+  "gameSourceChangedThisTurn": false
+}

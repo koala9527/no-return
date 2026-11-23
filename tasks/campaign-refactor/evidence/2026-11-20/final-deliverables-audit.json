@@ -1,0 +1,45 @@
+{
+  "command": "node tasks/campaign-refactor/evidence/2026-11-20/check-deliverables.mjs",
+  "result": "PASS",
+  "exitStatus": 0,
+  "documentsChecked": 15,
+  "localLinksChecked": 88,
+  "preservedBaselineWhitespaceLines": 8,
+  "existingMaps": 9,
+  "expectedMaps": 10,
+  "mapBytes": 16270336,
+  "states": {
+    "visual-initial-pass": 4,
+    "requires-orthographic-review": 2,
+    "visual-failed": 3,
+    "generation-pending-rate-limit": 1
+  },
+  "nativeColourTiles": 16,
+  "nativeMaskTiles": 16,
+  "originalDocumentSnapshotsChecked": 4,
+  "liveContractFileHashesChecked": 8,
+  "rollbackCopiesMatchAbsentBaseline": true,
+  "liveModifiedFilesRetained": true,
+  "reopenedArtifacts": [
+    {
+      "path": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\map-pipeline\\MODIFIED_FILE.mjs",
+      "bytes": 13586,
+      "sha256": "4a081c661fb40d020b03428b22800ee9bb529bb71cec442d6747f9f8a83a09fa"
+    },
+    {
+      "path": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\map-pipeline\\DIFF_FILE.patch",
+      "bytes": 24615,
+      "sha256": "5c75987501173db54467d3b70219f6945110a8ef3fa3517307fe4c6a05b554a3"
+    },
+    {
+      "path": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\VERIFICATION.txt",
+      "bytes": 10365,
+      "sha256": "12fbd4763f65ebddef40fb48f949e17983c49accc8526252fddb825a1badcc3c"
+    },
+    {
+      "path": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\map-pipeline\\ROLLBACK.sh",
+      "bytes": 755,
+      "sha256": "db0f9f7894350c8999cfd601f7132401fa1ebb487c60b36b9b3f110c514b7f7e"
+    }
+  ]
+}

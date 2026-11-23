@@ -1,0 +1,12 @@
+PASS development entry loads four-encounter spatial graybox
+PASS keyboard moves the actor and resets through actual input
+PASS overview and follow modes preserve spatial state
+PASS authored route reaches luo-hui and shows its opening
+PASS authored route reaches duan-su and shows its opening
+PASS authored route reaches a-que and shows its opening
+PASS authored route reaches shen-ji-ming and shows its opening
+PASS chapter exit is reachable through the authored route graph
+PASS default URL still opens the existing title scene
+PASS touch movement, reset, overview and return work in landscape
+PASS console and network diagnostics are empty
+PASS: 11 graybox browser checks

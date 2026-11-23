@@ -1,0 +1,46 @@
+{
+  "url": "http://127.0.0.1:4181/?campaignLab=1",
+  "expected": "TitleScene",
+  "status": "PASS",
+  "state": {
+    "scene": "TitleScene",
+    "menus": {
+      "view": null,
+      "focus": 0,
+      "ids": []
+    },
+    "progress": [
+      {
+        "id": "blood-night",
+        "unlocked": true,
+        "completed": false
+      },
+      {
+        "id": "lone-city",
+        "unlocked": false,
+        "completed": false
+      },
+      {
+        "id": "black-market",
+        "unlocked": false,
+        "completed": false
+      },
+      {
+        "id": "northern-wastes",
+        "unlocked": false,
+        "completed": false
+      },
+      {
+        "id": "imperial-city",
+        "unlocked": false,
+        "completed": false
+      },
+      {
+        "id": "no-return",
+        "unlocked": false,
+        "completed": false
+      }
+    ]
+  },
+  "diagnostics": []
+}

@@ -1,0 +1,25 @@
+READY_FOR_SCENE_REVIEW: FINAL_GEOMETRY
+COMMAND: pnpm test --runInBand tests/unit/level/campaign_graybox_test.ts tests/unit/level/campaign_contract_test.ts tests/unit/level/campaign_v1_fixtures_test.ts
+RESULT: 3 suites passed / 52 tests passed / exit 0.
+COMMAND: pnpm typecheck
+RESULT: tsc --noEmit / exit 0.
+Final interface: CHAPTER_ONE_GRAYBOX; stepGrayboxActor(spec, from, input, deltaMs) returns absolute position; validateGrayboxSpec(spec).
+Final map ID blood-night-graybox-v1; world8192x8192; actorRadius22; moveSpeed260; playerStart(4096,7500); exit(6400,7500).
+Boss route order: approach-gate => approach-archive => approach-bell => approach-temple.
+Ending: temple-to-evacuation (main-temple -> herb-garden), then evacuation-to-exit (herb-garden -> mountain-exit).
+Optional: evacuation-out / evacuation-return rejoin south-gate.
+NPC: a-he(4096,7200), hu-xing-niang(6400,6000) prerequisite drainage-open.
+Independent geometric checks include NPC wall enclosure and DISCONNECTED_ROUTE_HANDOFF even when base node graph validator returns [].
+Pending outside this slice: dynamic gate closure/open-drainage/key collision changes; true move execution; ink-map collision fitting. Do not mark whole M01 done.
+A02 original source/fixture hashes preserved. Evidence packaging and independent-copy rollback are being finalized; source geometry is stable.
+
+FINAL_DATA_READY: 3 suites / 52 tests PASS, typecheck PASS, independent rollback restored A02 31/31, source geometry frozen.
+P2_RED_CONFIRMED: left/right receive y129.94156420973604 instead of127; 2 failed / 23 passed /25 total /exit1. Root green light received; production fix follows.
+
+P2_FIXED_AND_FROZEN: four-edge regression RED (left/right failures), then 3 suites /56 tests GREEN; typecheck PASS.
+0ffa8888a0d85236d2fca6337a311dfa5decd1fdb7b33313c21569c54084457b  src/gameplay/level/campaign-graybox.ts
+38876595a62b73fc0d5f1350d0c3640458c6b99536969a305aaf3bbe4bad620e  src/config/chapter-one-graybox.ts
+ecc312bd341788961766c08c173acd10cb6a58d268b0f359330b06549e09a6dc  tests/unit/level/campaign_graybox_test.ts
+Root cause: collision-first, clamp-after injected untested displacement. Each requested substep is now bounded BEFORE collision; speed, walls, routes and assertions preserved.
+
+P2_FINAL_VERIFIED: focused3suites56tests; full48suites474tests; typecheck0; build0; independent rollback0 and A0231testsPASS. Main config frozen; no further source writes planned.

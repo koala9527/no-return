@@ -1,0 +1,30 @@
+{
+  "threads": {
+    "OPENBLAS_NUM_THREADS": 2,
+    "OMP_NUM_THREADS": 2,
+    "MKL_NUM_THREADS": 2
+  },
+  "weights": "C:\\Users\\lv\\AppData\\Local\\Temp\\no-return-esrgan-cpu-trial-20261120\\RealESRGAN_x4plus.pth",
+  "sourceMetadata": {
+    "format": "png",
+    "width": 1024,
+    "height": 1024,
+    "channels": 3
+  },
+  "runner": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\esrgan-cpu-trial\\run-inference-cpu.py",
+  "startedAt": "2026-11-21T11:53:45.8093598+08:00",
+  "priority": "BelowNormal",
+  "parameters": {
+    "tile": 128,
+    "model": "RealESRGAN_x4plus",
+    "tile_pad": 10,
+    "outscale": 4,
+    "pre_pad": 0,
+    "format": "png",
+    "fp32": true
+  },
+  "source": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\01-blood-night.png",
+  "python": "C:\\Users\\lv\\AppData\\Local\\Temp\\no-return-esrgan-cpu-trial-20261120\\venv\\Scripts\\python.exe",
+  "officialInference": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\esrgan-cpu-trial\\upstream-inference-fa4c8a0.py",
+  "sourceSha256": "b12235d8dea8def2dcdbf00aac96cfd109be7b813211a6b019d21db8d55231f9"
+}

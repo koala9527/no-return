@@ -1,0 +1,143 @@
+{
+  "url": "http://127.0.0.1:4179/?campaignLab=1",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "development entry loads four-encounter spatial graybox",
+      "result": "PASS",
+      "actual": {
+        "worldBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 8192,
+          "height": 8192
+        },
+        "obstacles": 18
+      }
+    },
+    {
+      "name": "keyboard moves the actor and resets through actual input",
+      "result": "PASS",
+      "actual": {
+        "x": 4008.6339333333326,
+        "y": 7500
+      }
+    },
+    {
+      "name": "overview and follow modes preserve spatial state",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "name": "a solid wall blocks actual movement with the actor radius",
+      "result": "PASS",
+      "actual": {
+        "x": 3435.186599999999,
+        "y": 6584.446399999989
+      }
+    },
+    {
+      "name": "the entry NPC is reachable and dialogue pauses actor movement",
+      "result": "PASS",
+      "actual": "a-he"
+    },
+    {
+      "name": "authored route reaches luo-hui and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 4096,
+        "y": 6211.478999999992
+      }
+    },
+    {
+      "name": "safe checkpoint gate-respite is reachable from its encounter",
+      "result": "PASS",
+      "actual": {
+        "x": 4096,
+        "y": 6753.329399999991
+      }
+    },
+    {
+      "name": "authored route reaches duan-su and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 2203.283200000004,
+        "y": 4004.6562000000085
+      }
+    },
+    {
+      "name": "safe checkpoint archive-respite is reachable from its encounter",
+      "result": "PASS",
+      "actual": {
+        "x": 2203.283200000004,
+        "y": 4863.979600000001
+      }
+    },
+    {
+      "name": "authored route reaches a-que and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 6092.992399999994,
+        "y": 3511.633800000004
+      }
+    },
+    {
+      "name": "safe checkpoint bell-respite is reachable from its encounter",
+      "result": "PASS",
+      "actual": {
+        "x": 6092.992399999994,
+        "y": 4359.454800000003
+      }
+    },
+    {
+      "name": "authored route reaches shen-ji-ming and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 4098.586999999977,
+        "y": 1513.640400000055
+      }
+    },
+    {
+      "name": "safe checkpoint temple-respite is reachable from its encounter",
+      "result": "PASS",
+      "actual": {
+        "x": 4098.586999999977,
+        "y": 2396.7746000000584
+      }
+    },
+    {
+      "name": "the final arena returns through the herb garden to the evacuation exit",
+      "result": "PASS",
+      "actual": {
+        "x": 6391.942999999943,
+        "y": 7503.528200000003
+      }
+    },
+    {
+      "name": "default URL still opens the existing title scene",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "name": "touch movement, reset, overview and return work in landscape",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "name": "console and network diagnostics are empty",
+      "result": "PASS",
+      "actual": true
+    }
+  ],
+  "diagnostics": [],
+  "screenshots": [
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser-full\\01-start.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser-full\\02-overview.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser-full\\03-entry-npc.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser-full\\03-luo-hui.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser-full\\03-duan-su.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser-full\\03-a-que.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser-full\\03-shen-ji-ming.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser-full\\04-touch-overview.png"
+  ]
+}

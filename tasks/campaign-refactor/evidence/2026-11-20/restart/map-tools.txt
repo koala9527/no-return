@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: exports exactly 16 paired PNG tiles and maps independent world coordinates
+ok 1 - exports exactly 16 paired PNG tiles and maps independent world coordinates
+  ---
+  duration_ms: 3116.556
+  type: 'test'
+  ...
+# Subtest: reassembles every colour and mask pixel without resizing, loss, gaps or overlaps
+ok 2 - reassembles every colour and mask pixel without resizing, loss, gaps or overlaps
+  ---
+  duration_ms: 3613.8716
+  type: 'test'
+  ...
+# Subtest: records caller validation purpose while reporting native pixels and crop-only processing
+ok 3 - records caller validation purpose while reporting native pixels and crop-only processing
+  ---
+  duration_ms: 2850.0278
+  type: 'test'
+  ...
+# Subtest: rejects a 10px-wide mother image without 4-way divisibility
+ok 4 - rejects a 10px-wide mother image without 4-way divisibility
+  ---
+  duration_ms: 861.3444
+  type: 'test'
+  ...
+# Subtest: rejects a 1px-wide mother image without 4-way divisibility
+ok 5 - rejects a 1px-wide mother image without 4-way divisibility
+  ---
+  duration_ms: 899.6079
+  type: 'test'
+  ...
+# Subtest: rejects mismatched full-size mask before creating output
+ok 6 - rejects mismatched full-size mask before creating output
+  ---
+  duration_ms: 1974.5209
+  type: 'test'
+  ...
+# Subtest: rejects mid-gray mask pixels
+ok 7 - rejects mid-gray mask pixels
+  ---
+  duration_ms: 2191.3757
+  type: 'test'
+  ...
+# Subtest: rejects coloured mask pixels
+ok 8 - rejects coloured mask pixels
+  ---
+  duration_ms: 816.4311
+  type: 'test'
+  ...
+# Subtest: rejects transparent mask pixels
+ok 9 - rejects transparent mask pixels
+  ---
+  duration_ms: 2530.8187
+  type: 'test'
+  ...
+# Subtest: rejects JPEG mask even when its filename ends with png
+ok 10 - rejects JPEG mask even when its filename ends with png
+  ---
+  duration_ms: 3155.0073
+  type: 'test'
+  ...
+# Subtest: rejects fractional world bounds
+ok 11 - rejects fractional world bounds
+  ---
+  duration_ms: 1534.4876
+  type: 'test'
+  ...
+# Subtest: rejects invalid chapter ID
+ok 12 - rejects invalid chapter ID
+  ---
+  duration_ms: 1564.6418
+  type: 'test'
+  ...
+# Subtest: rejects out-of-bounds anchor
+ok 13 - rejects out-of-bounds anchor
+  ---
+  duration_ms: 1226.2917
+  type: 'test'
+  ...
+# Subtest: refuses to overwrite an existing output directory and leaves it intact
+ok 14 - refuses to overwrite an existing output directory and leaves it intact
+  ---
+  duration_ms: 1166.264
+  type: 'test'
+  ...
+# Subtest: verify rejects missing tile
+ok 15 - verify rejects missing tile
+  ---
+  duration_ms: 2775.3262
+  type: 'test'
+  ...
+# Subtest: verify rejects extra tile
+ok 16 - verify rejects extra tile
+  ---
+  duration_ms: 1942.2001
+  type: 'test'
+  ...
+# Subtest: verify rejects extra root image
+ok 17 - verify rejects extra root image
+  ---
+  duration_ms: 2487.642
+  type: 'test'
+  ...
+# Subtest: verify rejects duplicate coordinates
+ok 18 - verify rejects duplicate coordinates
+  ---
+  duration_ms: 2086.3866
+  type: 'test'
+  ...
+# Subtest: verify rejects duplicate filename
+ok 19 - verify rejects duplicate filename
+  ---
+  duration_ms: 2038.1534
+  type: 'test'
+  ...
+# Subtest: verify rejects escaped file path
+ok 20 - verify rejects escaped file path
+  ---
+  duration_ms: 1651.7042
+  type: 'test'
+  ...
+# Subtest: verify rejects misaligned world coordinate
+ok 21 - verify rejects misaligned world coordinate
+  ---
+  duration_ms: 1588.8818
+  type: 'test'
+  ...
+# Subtest: verify rejects changed file hash
+ok 22 - verify rejects changed file hash
+  ---
+  duration_ms: 1541.5314
+  type: 'test'
+  ...
+# Subtest: verify rejects wrong PNG encoding with updated hash
+ok 23 - verify rejects wrong PNG encoding with updated hash
+  ---
+  duration_ms: 1541.9235
+  type: 'test'
+  ...
+# Subtest: verify rejects wrong tile dimensions with updated hash
+ok 24 - verify rejects wrong tile dimensions with updated hash
+  ---
+  duration_ms: 1428.2002
+  type: 'test'
+  ...
+# Subtest: verify rejects wrong mask pixel with updated file hash
+ok 25 - verify rejects wrong mask pixel with updated file hash
+  ---
+  duration_ms: 1272.2006
+  type: 'test'
+  ...
+# Subtest: verify rejects swapped mask content even when file hashes are updated
+ok 26 - verify rejects swapped mask content even when file hashes are updated
+  ---
+  duration_ms: 1840.3207
+  type: 'test'
+  ...
+# Subtest: rejects unknown command, unknown flags and missing values
+ok 27 - rejects unknown command, unknown flags and missing values
+  ---
+  duration_ms: 1333.1515
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 53801.6023

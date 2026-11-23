@@ -1,0 +1,38 @@
+{
+  "exe": "C:\\Users\\lv\\AppData\\Local\\Temp\\no-return-esrgan-cpu-trial-20261120\\venv\\Scripts\\python.exe",
+  "args": [
+    "-u",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\esrgan-cpu-trial\\run-inference-cpu.py",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\esrgan-cpu-trial\\upstream-inference-fa4c8a0.py",
+    "-i",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\esrgan-cpu-trial\\blood-night-roof-crop-256.png",
+    "-o",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\esrgan-cpu-trial",
+    "-n",
+    "RealESRGAN_x4plus",
+    "--model_path",
+    "C:\\Users\\lv\\AppData\\Local\\Temp\\no-return-esrgan-cpu-trial-20261120\\RealESRGAN_x4plus.pth",
+    "--fp32",
+    "--outscale",
+    "4",
+    "--tile",
+    "128",
+    "--tile_pad",
+    "10",
+    "--pre_pad",
+    "0",
+    "--suffix",
+    "x4-cpu",
+    "--ext",
+    "png"
+  ],
+  "cwd": "C:\\Code\\GameProject\\no-return",
+  "start": "2026-11-21T10:58:08.9798001+08:00",
+  "env": {
+    "OMP_NUM_THREADS": 2,
+    "MKL_NUM_THREADS": 2,
+    "OPENBLAS_NUM_THREADS": 2,
+    "PYTHONDONTWRITEBYTECODE": 1,
+    "TORCH_FORCE_WEIGHTS_ONLY_LOAD": 1
+  }
+}

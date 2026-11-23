@@ -1,0 +1,153 @@
+《无归》十章重构启动 · 汇总验证记录
+日期：2026-11-20
+工作目录：C:/Code/GameProject/no-return
+状态：goal active；十章图像及生产地图门槛未全部通过。
+
+分支与变更
+BASELINE 分支：feat/mvp-implementation。
+当前整合分支：codex/story-campaign。
+两者 HEAD 均为 2fb60c55df42fc3e6d4d7660210f422e7c9e9846；本轮未 commit/push。
+新增 campaign 契约与罗回最小配置；approachRouteId 为必填字段，触发区须属于地点并包含出生点，接近路线须可走且终点等于出生点。
+新增地图导出工具；manifest 记录 chapterId、mapId、worldBounds、anchors、4×4 行列、inputResolution、processing.resized=false、源文件／像素哈希和每片坐标／哈希。
+地图统一为暖宣纸与近单色水墨，章节布局独立。图像定位已在 plan、todo、规格、两批 README 中纠正为地图生成方案验证。
+原始文档副本及 SHA256：transaction/before/ 和 transaction/before-hashes.json。
+旧版 LevelProgressStore、chapter-one-config、BattleScene 哈希保留，详见 baseline-contract/rollback-manifest.json。
+
+四个可审阅工件（地图工具事务）
+MODIFIED_FILE=C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/MODIFIED_FILE.mjs
+DIFF_FILE=C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/DIFF_FILE.patch
+VERIFICATION=C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/VERIFICATION.txt
+ROLLBACK=C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/ROLLBACK.sh
+实际执行源码=C:/Code/GameProject/no-return/tools/map-pipeline.mjs
+新增源码原始状态=不存在；最终 SHA256=4a081c661fb40d020b03428b22800ee9bb529bb71cec442d6747f9f8a83a09fa。
+契约事务的四个工件与独立回滚见 baseline-contract/VERIFICATION.txt。
+
+BASELINE
+命令：pnpm test --runInBand
+输入：改动前的现有 Jest 测试。
+字面输出：
+Test Suites: 45 passed, 45 total
+Tests:       418 passed, 418 total
+退出状态：0。
+来源：baseline-contract/baseline-jest.txt。
+
+命令：pnpm typecheck
+输入：旧版 TypeScript 项目。
+字面输出：$ tsc --noEmit
+退出状态：0。来源：baseline-contract/baseline-typecheck.txt。
+命令：pnpm build
+输入：旧版项目。
+字面输出：✓ built in 1.93s
+退出状态：0。来源：baseline-contract/baseline-build.txt。
+
+命令（PowerShell）：$env:ACCEPTANCE_URL='http://127.0.0.1:4179/'; $env:ACCEPTANCE_OUTPUT='tasks/campaign-refactor/evidence/2026-11-20/baseline-contract/browser'; pnpm test:chapter-one
+输入：旧版首章，独立浏览器中的真实键盘和触控输入。
+字面输出：PASS: 20 browser checks; C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\baseline-contract\browser\browser-verification.json
+退出状态：0。
+结果：20/20 通过，diagnostics=[]；包括探索、建筑／彩蛋、死亡重试、菜单、组合、刷新存档与受限存储。
+来源：baseline-contract/baseline-browser.txt、baseline-contract/browser/browser-verification.json。
+
+工具 BASELINE / RED
+命令：node --test tests/tools/map-pipeline.test.mjs
+输入：首批 23 项行为测试，tools/map-pipeline.mjs 尚不存在。
+字面输出摘录：
+  code: 'MODULE_NOT_FOUND',
+# tests 23
+# pass 0
+# fail 23
+# skipped 0
+退出状态：1；来源：map-pipeline/red.txt。
+后续新增元数据失败测试和契约 Review RED 均保留在各子目录，最终套件未跳过测试。
+
+MODIFIED
+命令：pnpm test --runInBand
+输入：当前整合源码；含 Review 修复后的 29 项契约测试与 2 项 V1 夹具测试。
+字面输出：
+Test Suites: 47 passed, 47 total
+Tests:       449 passed, 449 total
+退出状态：0；来源：final-jest.txt、final-checks.json。
+
+命令：pnpm typecheck
+输入：当前整合项目。
+字面输出：$ tsc --noEmit
+退出状态：0；来源：final-typecheck.txt、final-checks.json。
+命令：pnpm build
+输入：当前整合项目；未改依赖或锁文件。
+字面输出：✓ built in 1.23s
+退出状态：0；来源：final-build.txt、final-checks.json。
+构建仍报告既有超过 500 kB 的分块提示。
+
+命令：node --test tests/tools/map-pipeline.test.mjs
+输入：27 项真实图片解码、导出和 CLI 验证测试。
+字面输出摘录：
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+退出状态：0；来源：final-map-pipeline.txt、final-checks.json。
+
+首章真实新图技术验证
+首次导出命令：node tools/map-pipeline.mjs export --map design/validation/ink-maps-2026-11-20/01-blood-night.png --mask design/validation/ink-maps-2026-11-20/chapter-one-occlusion-candidate.png --config design/validation/ink-maps-2026-11-20/chapter-one-export.json --out design/validation/ink-maps-2026-11-20/chapter-one-native-tiles
+输入：原生 1024×1024 新生成地图、同尺寸候选二值遮罩、8192×8192 暂定世界坐标。
+字面输出：EXPORTED 16 colour + 16 mask PNG tiles: blood-night 1024x1024
+退出状态：0。目录已存在，不重复 export；使用下方 verify 复验。
+
+命令：node design/validation/ink-maps-2026-11-20/build-validation.mjs all
+输入：9 张新地图、逐章真实状态和首章结构标注。
+字面输出：
+{"mask":"chapter-one-occlusion-candidate.png","whitePixels":32576,"totalPixels":1048576,"groups":8,"upscaled":false}
+{"overview":"overview-10-chapters.png","width":2080,"height":1040,"chapterSlots":10,"existingMaps":9,"complete":false}
+{"inventory":"inventory.json","expectedMaps":10,"existingMaps":9,"complete":false,"totalBytes":16270336}
+退出状态：0；来源：final-validation-build.txt、final-assets-checks.json。
+
+命令：node tools/map-pipeline.mjs verify --dir design/validation/ink-maps-2026-11-20/chapter-one-native-tiles
+输入：首章 32 张原生切片与 manifest.json，每片 256×256。
+字面输出：VERIFIED 16 colour + 16 mask PNG tiles: blood-night 1024x1024; exact reassembly, binary masks and world coordinates
+退出状态：0；来源：final-native-verify.txt、final-assets-checks.json。
+结果：16 彩片+16 遮罩；逐像素无损重建、文件／像素哈希、二值、配对和世界坐标通过。
+当前遮罩来自 8 组保守屋顶多边形，只用于管线验证；不是正式像素精修、碰撞或游戏内遮挡验收。
+
+ROLLBACK（两个独立副本，主工作区保留修改）
+命令（PowerShell）：& 'C:\Program Files\Git\bin\bash.exe' 'C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/ROLLBACK.sh' 'C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/rollback-copy'
+输入：带身份标记的副本，包含工具与测试两个新增文件，执行前核对 SHA256。
+字面输出：
+tools/map-pipeline.mjs: OK
+tests/tools/map-pipeline.test.mjs: OK
+ROLLBACK_OK: additive tool and test files restored to absent baseline
+退出状态：0；来源：map-pipeline/rollback.txt、map-pipeline/VERIFICATION.txt。
+恢复状态：副本两个新增文件恢复为不存在；主工作区工具、测试及 MODIFIED_FILE.mjs 保留。
+
+命令：bash tasks/campaign-refactor/evidence/2026-11-20/baseline-contract/ROLLBACK.sh C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/baseline-contract/rollback-copy
+输入：带身份标记的副本，含五个契约／配置／测试／夹具新增文件及三个旧版源码。
+字面输出：ROLLBACK PASS: 5 new files removed; 3 baseline source hashes preserved
+退出状态：0；来源：baseline-contract/rollback-result.json、baseline-contract/VERIFICATION.txt。
+恢复状态：副本五个新增文件恢复为不存在，三个旧文件 SHA256 不变；主工作区最终文件保留并与清单核对。
+
+十章图像真实结果
+实际 9 张原生 1024×1024 PNG，总 16,270,336 字节，未执行高清放大。
+图像初审通过 4：血夜、皇城、沉渡、赤盐。
+严格俯视待复核 2：孤城、黑市。
+明确失败 3：北荒（斜视物件）、纸城（方向箭头）、裂关（重复首章布局及侧壁）。
+未生成 1：无归。
+定向修正与第十章生成遇到内置 ImageGen HTTP 429；请求时提示约 4h43m–4h47m 后重置，不代表服务已恢复。
+完整请求与字面错误：design/validation/ink-maps-2026-11-20/prompts-02-04.md、prompts-05-07.md、prompts-08-10.md。
+状态依据：同目录 validation-results.json、inventory.json、README.md。
+
+交付物审计
+复现命令：node tasks/campaign-refactor/evidence/2026-11-20/check-deliverables.mjs
+输入：15 份新增或涉及本轮的文档、实际图像清单、原始快照、源码哈希与回滚副本。
+结果：PASS；15 份文档和 88 处本地相对链接通过，9 张新图真实 PNG／尺寸／哈希匹配；4 份文档快照和 8 个源码／夹具哈希匹配，两个独立副本保持回滚后的基线状态。
+退出状态：0；完整 JSON 字面输出和四个工件重开后的 SHA256 见 final-deliverables-audit.json。
+旧索引有 8 处与 HEAD 相同的 Markdown 行尾空格，审计按原文保留；新增文档另行检查尾空白，不依赖仅覆盖已跟踪文件的 git diff。
+Git 空白检查命令：git diff --check；字面输出为空；退出状态：0。
+回滚脚本可执行检查（Git Bash）：test -x tasks/campaign-refactor/evidence/2026-11-20/map-pipeline/ROLLBACK.sh && test -x tasks/campaign-refactor/evidence/2026-11-20/baseline-contract/ROLLBACK.sh；字面输出为空；退出状态：0。
+
+仍需完成
+M01：补齐第十章，修正三张失败图，复核两张镜头；角色墨阶与玩家镜头验证。
+M02：真正的高清细化工具验证及资源预算，未用插值冒充。
+M03：正式精修遮罩、独立碰撞与每组前景深度锚。
+M04：实际场景中的前后遮挡、出生、门洞、动态机关和路线验收。
+之后按 todo.md 推进 B01 及首章四场 Boss；本轮 A02 仅为罗回最小契约夹具。

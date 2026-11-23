@@ -1,0 +1,419 @@
+diff --git a/tools/map-pipeline.mjs b/tools/map-pipeline.mjs
+new file mode 100644
+--- /dev/null
++++ b/tools/map-pipeline.mjs
+@@ -0,0 +1,224 @@
++import { createHash } from 'node:crypto';
++import { access, mkdir, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
++import { isAbsolute, join, relative, resolve, sep } from 'node:path';
++import { fileURLToPath } from 'node:url';
++import sharp from 'sharp';
++
++const GRID = 4;
++const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
++const check = (condition, message) => { if (!condition) throw new Error(message); };
++const usage = 'Usage: node tools/map-pipeline.mjs export --map IMAGE --mask MASK.png --config CONFIG.json --out NEW_DIRECTORY\n       node tools/map-pipeline.mjs verify --dir DIRECTORY';
++
++function validateBounds(bounds, label) {
++  check(bounds && ['x', 'y', 'width', 'height'].every(k => Number.isSafeInteger(bounds[k])), `${label} must contain safe integer x, y, width, height`);
++  check(bounds.width > 0 && bounds.height > 0, `${label} size must be positive`);
++  check(Number.isSafeInteger(bounds.x + bounds.width) && Number.isSafeInteger(bounds.y + bounds.height), `${label} exceeds safe integer bounds`);
++}
++
++function validateConfig(config) {
++  for (const key of ['chapterId', 'mapId']) check(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(config[key] ?? ''), `${key} must be a lowercase stable ID`);
++  validateBounds(config.worldBounds, 'worldBounds');
++  check(config.metadata === undefined || (config.metadata !== null && typeof config.metadata === 'object' && !Array.isArray(config.metadata)), 'metadata must be an object');
++  const ids = new Set();
++  check(config.anchors === undefined || Array.isArray(config.anchors), 'anchors must be an array');
++  for (const anchor of config.anchors ?? []) {
++    check(typeof anchor?.id === 'string' && anchor.id.length > 0 && !ids.has(anchor.id), 'anchor ID is missing or duplicate');
++    ids.add(anchor.id);
++    const b = config.worldBounds;
++    check(Number.isSafeInteger(anchor.x) && Number.isSafeInteger(anchor.y), `anchor ${anchor.id} must use integer world coordinates`);
++    check(anchor.x >= b.x && anchor.x < b.x + b.width && anchor.y >= b.y && anchor.y < b.y + b.height, `anchor ${anchor.id} is outside world bounds`);
++  }
++}
++
++function dimensions(width, height) {
++  check(Number.isSafeInteger(width) && Number.isSafeInteger(height) && width > 0 && height > 0 && width % GRID === 0 && height % GRID === 0, 'Mother image width and height must be positive integers divisible by 4');
++}
++
++async function readColour(file, requirePng = false) {
++  const bytes = await readFile(file);
++  const meta = await sharp(bytes).metadata();
++  check(!requirePng || meta.format === 'png', 'colour tile must be PNG');
++  check((meta.pages ?? 1) === 1, 'Animated or multipage map is not supported');
++  const { data, info } = await sharp(bytes).toColourspace('srgb').ensureAlpha().raw().toBuffer({ resolveWithObject: true });
++  return { bytes, pixels: data, width: info.width, height: info.height, channels: 4, format: meta.format };
++}
++
++async function readMask(file) {
++  const bytes = await readFile(file);
++  const meta = await sharp(bytes).metadata();
++  check(meta.format === 'png', 'mask must be PNG (file encoding, not only filename)');
++  check((meta.pages ?? 1) === 1, 'Animated or multipage mask is not supported');
++  const { data, info } = await sharp(bytes).raw().toBuffer({ resolveWithObject: true });
++  const { width, height, channels } = info;
++  check([1, 2, 3, 4].includes(channels), 'mask must use neutral grayscale channels');
++  const pixels = Buffer.alloc(width * height);
++  const colourChannels = channels <= 2 ? 1 : 3;
++  for (let i = 0; i < pixels.length; i++) {
++    const p = i * channels;
++    if (channels === 2 || channels === 4) check(data[p + channels - 1] === 255, `mask contains a transparent alpha pixel at ${i}`);
++    const value = data[p];
++    check(value === 0 || value === 255, `mask must be binary 0/255; pixel ${i} is ${value}`);
++    for (let c = 1; c < colourChannels; c++) check(data[p + c] === value, `mask must contain neutral binary pixels; pixel ${i} is coloured`);
++    pixels[i] = value;
++  }
++  return { bytes, pixels, width, height, channels: 1 };
++}
++
++function tileWorld(bounds, row, col) {
++  return { x: bounds.x + col * bounds.width / GRID, y: bounds.y + row * bounds.height / GRID, width: bounds.width / GRID, height: bounds.height / GRID };
++}
++
++function tileName(row, col) { return `r${String(row).padStart(2, '0')}-c${String(col).padStart(2, '0')}.png`; }
++
++function sourceInfo(image) {
++  return { sha256: hash(image.bytes), pixelSha256: hash(image.pixels), width: image.width, height: image.height };
++}
++
++async function exists(file) {
++  try { await access(file); return true; } catch (error) { if (error.code === 'ENOENT') return false; throw error; }
++}
++
++export async function exportMap({ map, mask, config: configFile, out }) {
++  out = resolve(out);
++  check(!(await exists(out)), `Output directory already exists: ${out}`);
++  const config = JSON.parse(await readFile(configFile, 'utf8'));
++  validateConfig(config);
++  const colour = await readColour(map);
++  dimensions(colour.width, colour.height);
++  const binary = await readMask(mask);
++  check(colour.width === binary.width && colour.height === binary.height, 'Map and mask must have the same dimensions');
++  const manifest = {
++    schemaVersion: 1, chapterId: config.chapterId, mapId: config.mapId,
++    worldBounds: config.worldBounds, anchors: config.anchors ?? [],
++    columns: GRID, rows: GRID, width: colour.width, height: colour.height,
++    tileWidth: colour.width / GRID, tileHeight: colour.height / GRID,
++    inputResolution: { width: colour.width, height: colour.height },
++    processing: { operation: 'lossless-crop-only', resized: false },
++    metadata: config.metadata ?? { purpose: 'native-validation', upscaleStatus: 'not-upscaled-by-this-tool' },
++    maskMeaning: { black: 'base-map', white: 'depth-sorted-foreground-candidate' },
++    sources: { map: sourceInfo(colour), mask: sourceInfo(binary) }, tiles: [],
++  };
++  // Create exclusively after all input validation. Cleanup only this call's newly created directory.
++  await mkdir(out);
++  try {
++    await mkdir(join(out, 'colour'));
++    await mkdir(join(out, 'mask'));
++    for (let row = 0; row < GRID; row++) for (let col = 0; col < GRID; col++) {
++      const tile = { row, col, worldBounds: tileWorld(config.worldBounds, row, col) };
++      const region = { left: col * manifest.tileWidth, top: row * manifest.tileHeight, width: manifest.tileWidth, height: manifest.tileHeight };
++      for (const [kind, source] of [['colour', colour], ['mask', binary]]) {
++        const file = `${kind}/${tileName(row, col)}`;
++        let image = sharp(source.pixels, { raw: { width: source.width, height: source.height, channels: source.channels } }).extract(region);
++        if (kind === 'mask') image = image.toColourspace('b-w');
++        const encoded = await image.png().toBuffer();
++        await writeFile(join(out, file), encoded, { flag: 'wx' });
++        tile[kind] = { file, sha256: hash(encoded) };
++      }
++      manifest.tiles.push(tile);
++    }
++    await writeFile(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', { flag: 'wx' });
++    await verifyMap(out);
++    return manifest;
++  } catch (error) {
++    await rm(out, { recursive: true, force: true });
++    throw error;
++  }
++}
++
++async function containedFile(root, file) {
++  check(typeof file === 'string' && !file.includes('\\') && !isAbsolute(file) && !file.split('/').includes('..'), 'Unsafe tile file path');
++  const absolute = await realpath(join(root, file));
++  const rel = relative(root, absolute);
++  check(rel !== '..' && !rel.startsWith('..' + sep) && !isAbsolute(rel), 'Tile path escapes export directory');
++  return absolute;
++}
++
++function copyTile(pixels, destination, channels, width, tileWidth, tileHeight, row, col) {
++  for (let y = 0; y < tileHeight; y++) {
++    const from = y * tileWidth * channels;
++    const to = ((row * tileHeight + y) * width + col * tileWidth) * channels;
++    pixels.copy(destination, to, from, from + tileWidth * channels);
++  }
++}
++
++export async function verifyMap(directory) {
++  const root = await realpath(resolve(directory));
++  const manifest = JSON.parse(await readFile(join(root, 'manifest.json'), 'utf8'));
++  validateConfig(manifest);
++  const rootEntries = await readdir(root);
++  check(rootEntries.length === 3 && ['manifest.json', 'colour', 'mask'].every(name => rootEntries.includes(name)), 'Export directory must contain exactly manifest.json, colour and mask; unexpected output file');
++  check(manifest.schemaVersion === 1, 'Unsupported manifest schemaVersion');
++  dimensions(manifest.width, manifest.height);
++  check(manifest.inputResolution?.width === manifest.width && manifest.inputResolution?.height === manifest.height, 'Native inputResolution does not match manifest');
++  check(manifest.processing?.operation === 'lossless-crop-only' && manifest.processing?.resized === false, 'Invalid crop-only processing metadata');
++  check(manifest.rows === GRID && manifest.columns === GRID && manifest.tileWidth === manifest.width / GRID && manifest.tileHeight === manifest.height / GRID, 'Grid must be exactly 4x4 with matching tile dimensions');
++  check(Array.isArray(manifest.tiles) && manifest.tiles.length === GRID * GRID, 'Manifest must contain exactly 16 tile pairs');
++  check(Object.keys(manifest.maskMeaning ?? {}).length === 2 && manifest.maskMeaning.black === 'base-map' && manifest.maskMeaning.white === 'depth-sorted-foreground-candidate', 'Invalid maskMeaning');
++  for (const kind of ['map', 'mask']) {
++    const source = manifest.sources?.[kind];
++    check(source && /^[0-9a-f]{64}$/.test(source.sha256) && /^[0-9a-f]{64}$/.test(source.pixelSha256), `Missing or invalid ${kind} source hash`);
++    check(source.width === manifest.width && source.height === manifest.height, `${kind} source dimensions do not match manifest`);
++  }
++  for (const kind of ['colour', 'mask']) {
++    const entries = await readdir(join(root, kind), { withFileTypes: true });
++    const expected = new Set(Array.from({ length: 16 }, (_, i) => tileName(Math.floor(i / GRID), i % GRID)));
++    check(entries.length === 16 && entries.every(e => e.isFile() && expected.has(e.name)), `${kind} directory must contain exactly 16 expected PNG files; unexpected or missing tile`);
++  }
++  const seen = new Set();
++  const files = new Set();
++  const reconstructed = { colour: Buffer.alloc(manifest.width * manifest.height * 4), mask: Buffer.alloc(manifest.width * manifest.height) };
++  for (const tile of manifest.tiles) {
++    check(Number.isInteger(tile.row) && tile.row >= 0 && tile.row < GRID && Number.isInteger(tile.col) && tile.col >= 0 && tile.col < GRID, 'Invalid tile coordinate');
++    const coordinate = `${tile.row},${tile.col}`;
++    check(!seen.has(coordinate), `Duplicate tile coordinate ${coordinate}`);
++    seen.add(coordinate);
++    const bounds = tileWorld(manifest.worldBounds, tile.row, tile.col);
++    check(tile.worldBounds && ['x', 'y', 'width', 'height'].every(k => tile.worldBounds[k] === bounds[k]), `Invalid tile world bounds for ${coordinate}`);
++    for (const kind of ['colour', 'mask']) {
++      const item = tile[kind];
++      check(item && !files.has(item.file), 'Duplicate or missing tile filename');
++      files.add(item.file);
++      check(item.file === `${kind}/${tileName(tile.row, tile.col)}`, `Invalid tile filename/path for ${coordinate}`);
++      const file = await containedFile(root, item.file);
++      const image = kind === 'colour' ? await readColour(file, true) : await readMask(file);
++      check(hash(image.bytes) === item.sha256, `File hash mismatch: ${item.file}`);
++      check(image.width === manifest.tileWidth && image.height === manifest.tileHeight, `Wrong tile dimensions: ${item.file}`);
++      copyTile(image.pixels, reconstructed[kind], image.channels, manifest.width, manifest.tileWidth, manifest.tileHeight, tile.row, tile.col);
++    }
++  }
++  check(hash(reconstructed.colour) === manifest.sources.map.pixelSha256, 'Colour reassembly pixel hash mismatch');
++  check(hash(reconstructed.mask) === manifest.sources.mask.pixelSha256, 'Mask reassembly pixel hash mismatch');
++  return { chapterId: manifest.chapterId, width: manifest.width, height: manifest.height, tiles: 32 };
++}
++
++function parseArgs(args) {
++  const command = args.shift();
++  check(command === 'export' || command === 'verify', usage);
++  const expected = command === 'export' ? ['map', 'mask', 'config', 'out'] : ['dir'];
++  const values = {};
++  for (let i = 0; i < args.length; i += 2) {
++    const key = args[i].startsWith('--') ? args[i].slice(2) : '';
++    check(expected.includes(key) && values[key] === undefined, `Unknown or duplicate argument: ${args[i]}`);
++    check(args[i + 1] && !args[i + 1].startsWith('--'), `Missing value for ${args[i]}`);
++    values[key] = args[i + 1];
++  }
++  check(expected.every(key => values[key]), usage);
++  return { command, values };
++}
++
++if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
++  try {
++    const { command, values } = parseArgs(process.argv.slice(2));
++    if (command === 'export') {
++      const manifest = await exportMap(values);
++      console.log(`EXPORTED 16 colour + 16 mask PNG tiles: ${manifest.chapterId} ${manifest.width}x${manifest.height}`);
++      console.log(`VERIFIED exact reassembly, binary masks and world coordinates: ${resolve(values.out)}`);
++    } else {
++      const result = await verifyMap(values.dir);
++      console.log(`VERIFIED 16 colour + 16 mask PNG tiles: ${result.chapterId} ${result.width}x${result.height}; exact reassembly, binary masks and world coordinates`);
++    }
++  } catch (error) {
++    console.error(`ERROR: ${error.message}`);
++    process.exitCode = 1;
++  }
++}
+diff --git a/tests/tools/map-pipeline.test.mjs b/tests/tools/map-pipeline.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/tests/tools/map-pipeline.test.mjs
+@@ -0,0 +1,185 @@
++import assert from 'node:assert/strict';
++import { spawnSync } from 'node:child_process';
++import { createHash } from 'node:crypto';
++import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
++import { tmpdir } from 'node:os';
++import { dirname, join, resolve } from 'node:path';
++import test from 'node:test';
++import sharp from 'sharp';
++
++const cli = resolve('tools/map-pipeline.mjs');
++const hash = (data) => createHash('sha256').update(data).digest('hex');
++const run = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
++
++async function fixture(t, { width = 12, height = 8 } = {}) {
++  const root = await mkdtemp(join(tmpdir(), 'no-return-map-test-'));
++  t.after(() => rm(root, { recursive: true, force: true }));
++  const map = join(root, 'map.png');
++  const mask = join(root, 'mask.png');
++  const config = join(root, 'config.json');
++  const out = join(root, 'tiles');
++  const pixels = Buffer.alloc(width * height * 4);
++  const maskPixels = Buffer.alloc(width * height);
++  for (let i = 0; i < width * height; i++) {
++    pixels.set([i % 256, (i * 3) % 256, (i * 7) % 256, 255], i * 4);
++    maskPixels[i] = i % 3 === 0 ? 255 : 0;
++  }
++  await sharp(pixels, { raw: { width, height, channels: 4 } }).png().toFile(map);
++  await sharp(maskPixels, { raw: { width, height, channels: 1 } }).toColourspace('b-w').png().toFile(mask);
++  const settings = { chapterId: 'blood-night', mapId: 'tianyue-mountain', worldBounds: { x: 40, y: 80, width: 1200, height: 800 }, anchors: [{ id: 'start', x: 50, y: 90 }] };
++  await writeFile(config, JSON.stringify(settings));
++  return { root, map, mask, config, out, pixels, maskPixels, settings, width, height };
++}
++
++function exportFixture(f) {
++  const result = run('export', '--map', f.map, '--mask', f.mask, '--config', f.config, '--out', f.out);
++  assert.equal(result.status, 0, result.stderr || result.stdout);
++  return result;
++}
++
++async function manifest(f) { return JSON.parse(await readFile(join(f.out, 'manifest.json'), 'utf8')); }
++async function saveManifest(f, m) { await writeFile(join(f.out, 'manifest.json'), JSON.stringify(m)); }
++function rejected(result, pattern) {
++  assert.equal(result.status, 1, result.stderr || result.stdout);
++  assert.match(result.stderr, pattern);
++}
++
++test('exports exactly 16 paired PNG tiles and maps independent world coordinates', async (t) => {
++  const f = await fixture(t);
++  assert.match(exportFixture(f).stdout, /EXPORTED 16 colour \+ 16 mask/);
++  const m = await manifest(f);
++  assert.equal(m.schemaVersion, 1);
++  assert.equal(m.chapterId, f.settings.chapterId);
++  assert.equal(m.mapId, f.settings.mapId);
++  assert.deepEqual(m.worldBounds, f.settings.worldBounds);
++  assert.equal(m.tiles.length, 16);
++  assert.deepEqual(m.tiles[0].worldBounds, { x: 40, y: 80, width: 300, height: 200 });
++  assert.deepEqual(m.tiles.at(-1).worldBounds, { x: 940, y: 680, width: 300, height: 200 });
++  assert.equal(m.sources.map.sha256, hash(await readFile(f.map)));
++  assert.equal((await readdir(join(f.out, 'colour'))).length, 16);
++  assert.equal((await readdir(join(f.out, 'mask'))).length, 16);
++  assert.equal(run('verify', '--dir', f.out).status, 0);
++});
++
++test('reassembles every colour and mask pixel without resizing, loss, gaps or overlaps', async (t) => {
++  const f = await fixture(t);
++  exportFixture(f);
++  const m = await manifest(f);
++  const colour = Buffer.alloc(f.pixels.length);
++  const mask = Buffer.alloc(f.maskPixels.length);
++  for (const tile of m.tiles) {
++    const a = await sharp(join(f.out, tile.colour.file)).ensureAlpha().raw().toBuffer();
++    const b = await sharp(join(f.out, tile.mask.file)).toColourspace('b-w').raw().toBuffer();
++    for (let y = 0; y < m.tileHeight; y++) {
++      const global = (tile.row * m.tileHeight + y) * f.width + tile.col * m.tileWidth;
++      a.copy(colour, global * 4, y * m.tileWidth * 4, (y + 1) * m.tileWidth * 4);
++      b.copy(mask, global, y * m.tileWidth, (y + 1) * m.tileWidth);
++    }
++  }
++  assert.deepEqual(colour, f.pixels);
++  assert.deepEqual(mask, f.maskPixels);
++  assert.equal(m.sources.map.pixelSha256, hash(colour));
++  assert.equal(m.sources.mask.pixelSha256, hash(mask));
++});
++
++test('records caller validation purpose while reporting native pixels and crop-only processing', async (t) => {
++  const f = await fixture(t);
++  f.settings.metadata = { purpose: 'native-validation', upscaleStatus: 'not-upscaled' };
++  await writeFile(f.config, JSON.stringify(f.settings));
++  exportFixture(f);
++  const m = await manifest(f);
++  assert.deepEqual(m.metadata, f.settings.metadata);
++  assert.deepEqual(m.inputResolution, { width: 12, height: 8 });
++  assert.deepEqual(m.processing, { operation: 'lossless-crop-only', resized: false });
++});
++
++for (const width of [10, 1]) test(`rejects a ${width}px-wide mother image without 4-way divisibility`, async (t) => {
++  const f = await fixture(t, { width });
++  rejected(run('export', '--map', f.map, '--mask', f.mask, '--config', f.config, '--out', f.out), /divisible by 4/);
++});
++
++test('rejects mismatched full-size mask before creating output', async (t) => {
++  const f = await fixture(t);
++  await sharp({ create: { width: 16, height: 8, channels: 3, background: 'black' } }).png().toFile(f.mask);
++  rejected(run('export', '--map', f.map, '--mask', f.mask, '--config', f.config, '--out', f.out), /same dimensions/);
++  await assert.rejects(readFile(join(f.out, 'manifest.json')), { code: 'ENOENT' });
++});
++
++for (const [name, background, pattern] of [
++  ['mid-gray', { r: 128, g: 128, b: 128 }, /binary/],
++  ['coloured', { r: 255, g: 0, b: 0 }, /neutral|binary/],
++  ['transparent', { r: 0, g: 0, b: 0, alpha: 0 }, /transparent|alpha/],
++]) test(`rejects ${name} mask pixels`, async (t) => {
++  const f = await fixture(t);
++  await sharp({ create: { width: f.width, height: f.height, channels: 4, background } }).png().toFile(f.mask);
++  rejected(run('export', '--map', f.map, '--mask', f.mask, '--config', f.config, '--out', f.out), pattern);
++});
++
++test('rejects JPEG mask even when its filename ends with png', async (t) => {
++  const f = await fixture(t);
++  await sharp({ create: { width: f.width, height: f.height, channels: 3, background: 'black' } }).jpeg().toFile(f.mask);
++  rejected(run('export', '--map', f.map, '--mask', f.mask, '--config', f.config, '--out', f.out), /mask.*PNG/i);
++});
++
++for (const [name, mutate, pattern] of [
++  ['fractional world bounds', s => { s.worldBounds.width = 1200.5; }, /integer/],
++  ['invalid chapter ID', s => { s.chapterId = '../chapter'; }, /chapterId/],
++  ['out-of-bounds anchor', s => { s.anchors[0].x = 1241; }, /anchor.*bounds/i],
++]) test(`rejects ${name}`, async (t) => {
++  const f = await fixture(t);
++  mutate(f.settings);
++  await writeFile(f.config, JSON.stringify(f.settings));
++  rejected(run('export', '--map', f.map, '--mask', f.mask, '--config', f.config, '--out', f.out), pattern);
++});
++
++test('refuses to overwrite an existing output directory and leaves it intact', async (t) => {
++  const f = await fixture(t);
++  await mkdir(f.out);
++  await writeFile(join(f.out, 'keep.txt'), 'do not replace');
++  rejected(run('export', '--map', f.map, '--mask', f.mask, '--config', f.config, '--out', f.out), /already exists/);
++  assert.equal(await readFile(join(f.out, 'keep.txt'), 'utf8'), 'do not replace');
++});
++
++for (const [name, mutate, pattern] of [
++  ['missing tile', async (f, m) => { await rm(join(f.out, m.tiles[0].colour.file)); }, /missing|ENOENT/],
++  ['extra tile', async (f) => { await writeFile(join(f.out, 'colour', 'extra.png'), 'bad'); }, /exactly|unexpected|count/],
++  ['extra root image', async (f) => { await writeFile(join(f.out, 'extra.png'), 'bad'); }, /exactly|unexpected|count/],
++  ['duplicate coordinates', async (f, m) => { m.tiles[1].row = m.tiles[0].row; m.tiles[1].col = m.tiles[0].col; await saveManifest(f, m); }, /duplicate|coordinate/],
++  ['duplicate filename', async (f, m) => { m.tiles[1].colour.file = m.tiles[0].colour.file; await saveManifest(f, m); }, /filename|file name|duplicate/],
++  ['escaped file path', async (f, m) => { m.tiles[0].colour.file = '../map.png'; await saveManifest(f, m); }, /path|filename|file name/],
++  ['misaligned world coordinate', async (f, m) => { m.tiles[0].worldBounds.x++; await saveManifest(f, m); }, /world.*coordinate|world.*bounds/i],
++  ['changed file hash', async (f, m) => { m.tiles[0].colour.sha256 = '0'.repeat(64); await saveManifest(f, m); }, /hash/],
++  ['wrong PNG encoding with updated hash', async (f, m) => {
++    const p = join(f.out, m.tiles[0].colour.file);
++    await sharp({ create: { width: m.tileWidth, height: m.tileHeight, channels: 3, background: 'black' } }).jpeg().toFile(p);
++    m.tiles[0].colour.sha256 = hash(await readFile(p)); await saveManifest(f, m);
++  }, /PNG/],
++  ['wrong tile dimensions with updated hash', async (f, m) => {
++    const p = join(f.out, m.tiles[0].colour.file);
++    await sharp({ create: { width: m.tileWidth + 1, height: m.tileHeight, channels: 3, background: 'black' } }).png().toFile(p);
++    m.tiles[0].colour.sha256 = hash(await readFile(p)); await saveManifest(f, m);
++  }, /dimensions/],
++  ['wrong mask pixel with updated file hash', async (f, m) => {
++    const p = join(f.out, m.tiles[0].mask.file);
++    await sharp({ create: { width: m.tileWidth, height: m.tileHeight, channels: 3, background: { r: 127, g: 127, b: 127 } } }).png().toFile(p);
++    m.tiles[0].mask.sha256 = hash(await readFile(p)); await saveManifest(f, m);
++  }, /binary/],
++  ['swapped mask content even when file hashes are updated', async (f, m) => {
++    const p = join(f.out, m.tiles[0].mask.file);
++    const old = await sharp(p).toColourspace('b-w').raw().toBuffer();
++    await sharp(old.map(v => 255 - v), { raw: { width: m.tileWidth, height: m.tileHeight, channels: 1 } }).toColourspace('b-w').png().toFile(p);
++    m.tiles[0].mask.sha256 = hash(await readFile(p)); await saveManifest(f, m);
++  }, /reassembl|pixel.*hash/i],
++]) test(`verify rejects ${name}`, async (t) => {
++  const f = await fixture(t);
++  exportFixture(f);
++  const m = await manifest(f);
++  await mutate(f, m);
++  rejected(run('verify', '--dir', f.out), pattern);
++});
++
++test('rejects unknown command, unknown flags and missing values', () => {
++  rejected(run('generate'), /Usage|command/);
++  rejected(run('verify', '--dir'), /value|Usage/);
++  rejected(run('verify', '--dir', '.', '--unsafe'), /Unknown|unknown/);
++});

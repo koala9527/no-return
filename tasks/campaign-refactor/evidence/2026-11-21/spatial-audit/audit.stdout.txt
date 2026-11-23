@@ -1,0 +1,11 @@
+AUDIT PASS: 4 encounter offsets; 3 manually-observed route/wall intersections; inputsUnmodified=true
+luo-hui: source delta=0.00,-25.00; distance=25.000px
+duan-su: source delta=45.00,13.00; distance=46.840px
+a-que: source delta=-23.50,-102.50; distance=105.159px
+shen-ji-ming: source delta=-5.00,-163.50; distance=163.576px
+uniform similarity scales for two anchor pairs: 0.764303, 1.136382
+current avatar front overlap upper bound: 14.500px; candidate groups with possible front intersection: 2/8
+graybox matched main-route walk only: 26504 world units / 260 = 101.938 seconds
+C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-21\spatial-audit\observations.json
+C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-21\spatial-audit\registration-overlay.svg
+C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-21\spatial-audit\registration-overlay.png

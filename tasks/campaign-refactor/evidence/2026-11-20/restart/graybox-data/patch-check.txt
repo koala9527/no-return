@@ -1,0 +1,10 @@
+COMMAND: git --work-tree=rollback-copy --git-dir=workspace/.git apply --check changes.patch
+git: 'C:\Code\GameProject\no-return\.git' is not a git command. See 'git --help'.
+EXIT_STATUS: 1
+CORRECTED_COMMAND: git --work-tree=ABSOLUTE_ROLLBACK_COPY --git-dir=ABSOLUTE_WORKSPACE/.git apply --check ABSOLUTE_changes.patch
+error: src/gameplay/level/campaign-graybox.ts: already exists in working directory
+error: src/config/chapter-one-graybox.ts: already exists in working directory
+error: tests/unit/level/campaign_graybox_test.ts: already exists in working directory
+EXIT_STATUS: 1
+FINAL_COMMAND: git apply --check --directory=tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/rollback-copy tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/changes.patch
+EXIT_STATUS: 0

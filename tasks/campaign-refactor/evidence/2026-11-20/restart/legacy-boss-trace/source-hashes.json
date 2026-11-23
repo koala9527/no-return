@@ -1,0 +1,25 @@
+{
+  "originals": [
+    "tools/lib/browser-cdp.mjs",
+    "tools/lib/chapter-driver.mjs",
+    "tools/verify-chapter-one.mjs"
+  ],
+  "scripts": [
+    {
+      "file": "browser-cdp.isolated-copy.mjs",
+      "sha256": "d166505a4875d0d4847dd60f89eb7f75d9438e78b3eeef1f271b0c6e9c4006dd"
+    },
+    {
+      "file": "chapter-driver.source-copy.mjs",
+      "sha256": "e0a45d6bbc9b761166a214490593f060f8d93ee7cfddac22c31c8ca63f0b8619"
+    },
+    {
+      "file": "chapter-driver.mjs",
+      "sha256": "3808a1f1ea1b64c3d07e2812c0524d8eb999d6e25e2bf24b988dbbb485a49787"
+    },
+    {
+      "file": "trace-encounter-8.mjs",
+      "sha256": "16a2f54c1a4a62b4053a5900d16db25e344542d7528777101ecb828bf5601a64"
+    }
+  ]
+}

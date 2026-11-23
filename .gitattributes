@@ -1,0 +1,8 @@
+# Keep portable rollback scripts and their byte-exact fixtures usable on Windows/Linux.
+# Raw acceptance captures/snapshots retain original bytes; do not normalize their logs.
+tasks/campaign-refactor/evidence/** -text
+tasks/campaign-refactor/**/ROLLBACK.sh text eol=lf
+tasks/campaign-refactor/**/*.patch text eol=lf
+tasks/campaign-refactor/evidence/2026-11-23/pc-handoff/baseline-provenance.json text eol=lf
+tasks/campaign-refactor/evidence/2026-11-23/pc-handoff/MODIFIED_FILE.json text eol=lf
+design/validation/ink-maps-2026-11-20/revisions-2026-11-21/provenance-05-imperial-city-v2-candidate.json text eol=lf

@@ -1,0 +1,458 @@
+{
+  "date": "2026-11-23",
+  "purpose": "save-only-source-immutability",
+  "files": [
+    {
+      "file": "src/config/chapter-one-campaign.ts",
+      "sha256": "01030fff6dfb4fc229604b4e5f18bd61ccc4ffab40162d57594971c2266f74d9"
+    },
+    {
+      "file": "src/config/chapter-one-graybox.ts",
+      "sha256": "38876595a62b73fc0d5f1350d0c3640458c6b99536969a305aaf3bbe4bad620e"
+    },
+    {
+      "file": "src/gameplay/input/keyboard-event-gate.ts",
+      "sha256": "8848b0394d933db5116fa48e2c26edc58f882467186b466c5700fe09d3586f01"
+    },
+    {
+      "file": "src/gameplay/level/campaign-contract.ts",
+      "sha256": "e9356989b3c3bff0f5baac00d84e178fc9335b51899568354dc68600c197ccc1"
+    },
+    {
+      "file": "src/gameplay/level/campaign-graybox.ts",
+      "sha256": "0ffa8888a0d85236d2fca6337a311dfa5decd1fdb7b33313c21569c54084457b"
+    },
+    {
+      "file": "src/gameplay/level/campaign-occlusion.ts",
+      "sha256": "f9f95d40c9aa2b3d7d67298b263e6cea783beb67d99ff1334893afd3452b6da9"
+    },
+    {
+      "file": "src/gameplay/level/campaign-raster-registration.ts",
+      "sha256": "54ba9fd969d04feebc1cbf601826326803b753fccd23db5209b72fcce2fde072"
+    },
+    {
+      "file": "src/scenes/campaign-map-lab-scene.ts",
+      "sha256": "0b056f92b1c255196a64cdcc5322fbdb33be5cf74e0bfad879852fd705215191"
+    },
+    {
+      "file": "src/scenes/campaign-map-tile-lab-scene.ts",
+      "sha256": "935392ef9b4625077109082cdda3db515b76ad42e559040b9be24f1f1e9a4ade"
+    },
+    {
+      "file": "src/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/CLAUDE.md",
+      "sha256": "63e83097b33629607422d93d2e9a0074885330b51f56e0b6ded6332ffb5cec55"
+    },
+    {
+      "file": "src/config/animation-config.ts",
+      "sha256": "62e07333ad4b16042363119c1fbb4ad8052b654e697f8e328e9dd1ff76cd580d"
+    },
+    {
+      "file": "src/config/audio-config.ts",
+      "sha256": "71d9cecd912356b966fde6d012ea9e5c5d6f61b5334a079c0ce077fb08a8cbf6"
+    },
+    {
+      "file": "src/config/camera-config.ts",
+      "sha256": "5a034ed6ef2ae3a3f8c3a1025ba24edd38c5b10d56e7f153869edb6f043bf241"
+    },
+    {
+      "file": "src/config/card-config.ts",
+      "sha256": "0cf3414913a39e154d0e1ef6481dff6fde40adfefe7f1b8911f6c246c1db249c"
+    },
+    {
+      "file": "src/config/chapter-one-config.ts",
+      "sha256": "6d0b3560ca402f0d478b6e3dde09189c1b0d1ff1678fc612cd0032a220e83ba6"
+    },
+    {
+      "file": "src/config/chapter-secret-config.ts",
+      "sha256": "62ff23304183e898b9185604b324b3535d2d4bb55d6abb485f456b207db32e26"
+    },
+    {
+      "file": "src/config/enemy-config.ts",
+      "sha256": "e99a94153c937a70138a9f4a9a2b40ce7cfc3141f4a4db69d26cc8da0a4a6a7a"
+    },
+    {
+      "file": "src/config/environment-config.ts",
+      "sha256": "69d01ddeb3020d7abf993c2fe99d9268d1e258122626b2a15c55968b5c9fa432"
+    },
+    {
+      "file": "src/config/feel-config.ts",
+      "sha256": "6c52e12a1b1f2fd28a142eb8a0df073515f3bc09337f70f50239b025967e09f4"
+    },
+    {
+      "file": "src/config/game-config.ts",
+      "sha256": "e2b55de88e3ce699011f2837f7696651907e5f4291288d6b16780b3bf2b10fde"
+    },
+    {
+      "file": "src/config/hud-config.ts",
+      "sha256": "549bcdb1d0a5b79da1565fd0ffbdc485803c27eef3a4117bfc60c9054d191985"
+    },
+    {
+      "file": "src/config/input-bindings.ts",
+      "sha256": "b5e0af0b5aeb982d00d424cb3bd1ce2d8ef9500a9070091c73588f075a752f51"
+    },
+    {
+      "file": "src/config/input-config.ts",
+      "sha256": "1b389703dd8b2e3daf2a06d35804249965aa9d893e9378b90523ac6f4834fd3f"
+    },
+    {
+      "file": "src/config/level-config.ts",
+      "sha256": "b92b6fe6780588bbeb212d22aeff2d99e6688137d1ceb0f1ac4b856a68f9e629"
+    },
+    {
+      "file": "src/config/player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488"
+    },
+    {
+      "file": "src/config/rig-config.ts",
+      "sha256": "af4f3638d04daca1c3fd61d4998c549a68754ece0c5f75467ab8245db2b50241"
+    },
+    {
+      "file": "src/config/scene-config.ts",
+      "sha256": "83f22a4e4c18bb2f5686fcbb0b17fce31ae98df4e2975f65fa8e5e0d7cceae32"
+    },
+    {
+      "file": "src/config/touch-config.ts",
+      "sha256": "a977196952b069eb5f69f1ea72c100ec2bcb0f4f3117cd3f3db88f716ef7f428"
+    },
+    {
+      "file": "src/config/weapon-config.ts",
+      "sha256": "d257b6dfa7c704b61ae416414bf3bf83ec0a8ccc2d7a4f0a96821e39dd152b2b"
+    },
+    {
+      "file": "src/core/event-bus.ts",
+      "sha256": "2e5ba08c01e1cd9839a3943136c4b42ee9301c2229d8543e663130afcae8ad68"
+    },
+    {
+      "file": "src/core/frame-clock.ts",
+      "sha256": "1aeb09e3b6c0a16b042d6780c5a03660690a8035c7cbf22d8422be4f6e284eed"
+    },
+    {
+      "file": "src/data/adapters.ts",
+      "sha256": "586454416e6ea4daa5b2d2307dfba91bfd48511a97d879966d1c4698eccb58af"
+    },
+    {
+      "file": "src/data/assets.md",
+      "sha256": "3c9e7bb37c53f2cbc38db70bd767229730391a90fd0002ecb30148758e79459c"
+    },
+    {
+      "file": "src/data/char_boss_traitor_armed.json",
+      "sha256": "7f3b89879e845f7ad7203761cfb7a8e6abc6278c483a43e836568fe775f18519"
+    },
+    {
+      "file": "src/data/char_elite_armed.json",
+      "sha256": "e8568c2eef3a73a0362c948ed9e7f08a56a8e8184b94a6f8846554db983cc695"
+    },
+    {
+      "file": "src/data/char_grunt_armed.json",
+      "sha256": "5ac8d2bb6fa030daf9acb829cbe0159a9a0064814bafde7cfc1c465fd78262b9"
+    },
+    {
+      "file": "src/data/char_wugui_armed.json",
+      "sha256": "b8788394a0f5c7599e065821efa993744916d68c768b11fb8b2d4ebc7abbe030"
+    },
+    {
+      "file": "src/data/common.json",
+      "sha256": "cde2c0e35581e7ad92e8cc1fd7cffa25b12bcfcab328681878d20b2414747ccd"
+    },
+    {
+      "file": "src/data/common.ts",
+      "sha256": "c28cf689c3b114049b5887a3a1dc2336ee93b68a9b36e2ee324c87dc756d1b24"
+    },
+    {
+      "file": "src/data/index.ts",
+      "sha256": "50285877b78b044d94d9551417d5ad273a502b5c8742d43825102bb866ed9a99"
+    },
+    {
+      "file": "src/data/map_huanlan_shrine_ink.json",
+      "sha256": "935d3fc43bf7a0b46f09b3de4abae79ac0167aeaae6b8308053bfca9f4723fa0"
+    },
+    {
+      "file": "src/data/map_tianyue_gate.json",
+      "sha256": "fb7b5bb134bfb0e09c4614d8fd885c91ea978298ccebfbc7e8ca9b55c7dd76a6"
+    },
+    {
+      "file": "src/data/props.ts",
+      "sha256": "a254889739828a606c99f428a9f025aeb7321e1b99c64f95e835902be792f5e7"
+    },
+    {
+      "file": "src/gameplay/ai/attack-token.ts",
+      "sha256": "70ba6cc71dd5ece5cbd62215ceaa68ff3f9f159343f2c3d69eed52938d500833"
+    },
+    {
+      "file": "src/gameplay/ai/enemy-ai.ts",
+      "sha256": "651c24f6a85de6040a63552a920723488c6042335beccca31fd6871ac80b5649"
+    },
+    {
+      "file": "src/gameplay/ai/perception.ts",
+      "sha256": "6936f56d9442455e5545c8ba79f600a23dce7b23dd84d88de93f996bd38a59c4"
+    },
+    {
+      "file": "src/gameplay/ai/types.ts",
+      "sha256": "7d293b5602c323bc4ebc97608aea37f02f3d1c06ef4c889fbeb0669eb6872c67"
+    },
+    {
+      "file": "src/gameplay/animation/action-choreography.ts",
+      "sha256": "deba79c8cd169b49f913c928b051dbdbef7d8e5cddf5201a4801b7a2e460c21b"
+    },
+    {
+      "file": "src/gameplay/animation/animation-selector.ts",
+      "sha256": "84a821b9e760fb79e682932ea264f8b8ebf35e81391234118e9ff812f99f0d22"
+    },
+    {
+      "file": "src/gameplay/animation/character-rig.ts",
+      "sha256": "8b82f79669b9ab2c5a647b4f5d7eb1acfee68867f61b02d7b1825e519f237213"
+    },
+    {
+      "file": "src/gameplay/animation/death-sequence.ts",
+      "sha256": "8b7efcbd0e90ea48fe3ad99a3393c0da9a9a49cfb875d1abc1922847e3fded9e"
+    },
+    {
+      "file": "src/gameplay/animation/fighter-avatar.ts",
+      "sha256": "4d8b4f741f39b3de070b66d23395b177785eb272187ded9a8c3ca995fb30d480"
+    },
+    {
+      "file": "src/gameplay/animation/pose-solver.ts",
+      "sha256": "23a8ceb3c3345e8003f3adab0f3385b438d97891a9dcbb0708c0a1982cad0e98"
+    },
+    {
+      "file": "src/gameplay/camera/camera-controller.ts",
+      "sha256": "6c5c4f1b86b6fad45277a171b274e0c12474adfff716ef4e1a4084ac3ab6de18"
+    },
+    {
+      "file": "src/gameplay/camera/camera-math.ts",
+      "sha256": "bafb6f317a85434afc6929a48c3e5bacce06d3b30477846794e8b33715eab556"
+    },
+    {
+      "file": "src/gameplay/cards/card-run.ts",
+      "sha256": "fac5a3d91dec1407b31e923042306d9f7e42f13af36fe2f30f24ec01f935c568"
+    },
+    {
+      "file": "src/gameplay/collision/attack-sector.ts",
+      "sha256": "65b5bfcb89d004ad491ddf5dd8dc1b46272c38c07d83f148c8d05ccbb3bf6e05"
+    },
+    {
+      "file": "src/gameplay/collision/collision-groups.ts",
+      "sha256": "65acf00474fe4c153be32f919923a7b116ea5b48b9176239c59fb7c002212021"
+    },
+    {
+      "file": "src/gameplay/collision/hit-ledger.ts",
+      "sha256": "fad9420a20fd364ab172a02a923446bc6654aeca81b9812af0e4a4ff558f60b6"
+    },
+    {
+      "file": "src/gameplay/collision/line-of-sight.ts",
+      "sha256": "7553d676e5e71d016f4202f1ffc2b96ed5982e0e52f0b68c65b508c8eb4e8660"
+    },
+    {
+      "file": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "file": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "file": "src/gameplay/collision/pickup-target.ts",
+      "sha256": "f0af09f23c42ea148e0bf561f9b2dc04ba849143516789c24145b0078a04b5f1"
+    },
+    {
+      "file": "src/gameplay/collision/size-guard.ts",
+      "sha256": "3e0d30bd016e3bfad94a441aaaa02e32a2dcdde2be9a98ab9b6887f1bccea56b"
+    },
+    {
+      "file": "src/gameplay/collision/target-selection.ts",
+      "sha256": "ea579ccc672fdcb1f14ba5a49f9ef24d3573b4111b9a5301f281dd4940cca9eb"
+    },
+    {
+      "file": "src/gameplay/collision/types.ts",
+      "sha256": "ac54b1d122cdf3fbc1fe9a310814f5117ae7717dab94678b49461807c50a0a15"
+    },
+    {
+      "file": "src/gameplay/combat/combat-system.ts",
+      "sha256": "dca62d74098cc4b3a5e6600f36a1d2685e7bc02f614ab6acf2d9e8ee4e3641ae"
+    },
+    {
+      "file": "src/gameplay/combat/types.ts",
+      "sha256": "5de02195aeaafd45ad482eb779b27850355428a599ebf77e15a841840bb016fe"
+    },
+    {
+      "file": "src/gameplay/environment/hazard-field.ts",
+      "sha256": "07fa572cfac26b67c375b22f7261cdb677a5b4da12d3bb0d20fafc288bf058fc"
+    },
+    {
+      "file": "src/gameplay/feel/ground-shadow.ts",
+      "sha256": "94ada5bff7f6b8d1d6eab18c70aefd057498a377c956b1abe99cc29a881b3ace"
+    },
+    {
+      "file": "src/gameplay/feel/impact-feel.ts",
+      "sha256": "1f3155929321846d7a227953b0cff7e5e17c209233e40fff59e48382129866c5"
+    },
+    {
+      "file": "src/gameplay/feel/skill-effects.ts",
+      "sha256": "f7d5d7e172397312a4ccbd4a8d2b018cc534badb13de9263082712e02c1816bf"
+    },
+    {
+      "file": "src/gameplay/feel/telegraph-decals.ts",
+      "sha256": "3710617be5ee02602d2335c2c241448ff3b44f9de565536b6a2924d8d6a83740"
+    },
+    {
+      "file": "src/gameplay/feel/types.ts",
+      "sha256": "49221193c26f34991c393cfc6183049859c4b6880a75e2d4f89defe8be7919aa"
+    },
+    {
+      "file": "src/gameplay/hud/durability-hud.ts",
+      "sha256": "5e5aa7c0c60fc46da975f5aa87c75ad9afab00d2c3cee92807898aec349ddba7"
+    },
+    {
+      "file": "src/gameplay/hud/enemy-intent.ts",
+      "sha256": "942db96e2324e575e924e663e0159308f0b5ee58a00fb60859487d16124fad09"
+    },
+    {
+      "file": "src/gameplay/hud/offscreen-indicator.ts",
+      "sha256": "4aa76b62982c4f1438825af0eb015a55d48e1e69bd687fb55973ac4135ef99c4"
+    },
+    {
+      "file": "src/gameplay/input/deadzone.ts",
+      "sha256": "28811803a26b1e481970778b6ca9c21ea4e4a2cd86d3989af68cdda98e184aef"
+    },
+    {
+      "file": "src/gameplay/input/input-buffer.ts",
+      "sha256": "dc1dd06bf282fd60d70fe119290a90ec14390e9e2fceed235f68668812ae671d"
+    },
+    {
+      "file": "src/gameplay/input/input-device.ts",
+      "sha256": "39c7cc726a292ecd308147f035d4f1db1a6f5ee537f1685a990a193c037ef3ae"
+    },
+    {
+      "file": "src/gameplay/input/keyboard-input.ts",
+      "sha256": "b3d871a07a79fa92c15d2edd09fee6199294785058bfe0aeff108f9f91771afb"
+    },
+    {
+      "file": "src/gameplay/input/touch-button.ts",
+      "sha256": "127132ba10efeb831e30266a814bbd216e427000fb67ec663dc519774f6891da"
+    },
+    {
+      "file": "src/gameplay/input/touch-controls.ts",
+      "sha256": "74a3620c59e84c7e8db68bee5ac608b18d815d5ff5c1cf345d67167f80b30d4e"
+    },
+    {
+      "file": "src/gameplay/input/virtual-joystick.ts",
+      "sha256": "91c3dc0061bd01069ae1fd6cc92c8d7deec20c75bf812fa5d7f74644998c9415"
+    },
+    {
+      "file": "src/gameplay/level/chapter-journey.ts",
+      "sha256": "b3f375bf7dbd5b794b79eee3e49ef0fc9b6b606c837308cb674fdfe3316ec7fa"
+    },
+    {
+      "file": "src/gameplay/level/game-session.ts",
+      "sha256": "b910386cb0d8fdb75e3ced3f4a98a36c85d4b303d636975c6902bc1f2443e113"
+    },
+    {
+      "file": "src/gameplay/level/level-progress.ts",
+      "sha256": "ba180e1152098161aacf2e08f9fba3ce4430db4579159c90b2209439094df1bf"
+    },
+    {
+      "file": "src/gameplay/level/secret-journal.ts",
+      "sha256": "24b11648c7529db21d642d83e253433fed9574107920d68e7db34375d58aab44"
+    },
+    {
+      "file": "src/gameplay/level/types.ts",
+      "sha256": "138f15a6687937918cf244ea4756bfd1186f59874c1061010e5d0c760661e081"
+    },
+    {
+      "file": "src/gameplay/player/movement.ts",
+      "sha256": "20e1120f303d4b6007fca6e0bc9863f3f8207112691bf8a0f213f724bb7972fd"
+    },
+    {
+      "file": "src/gameplay/player/player-controller.ts",
+      "sha256": "f9ab2bf85564c928c5fe7a56d3a84b9d9bd68d2ff71babb4b106249b3a2327fd"
+    },
+    {
+      "file": "src/gameplay/player/types.ts",
+      "sha256": "366d14c1435e6dae17d4024252617bf692f52c8d6ff5ed1d4022d222ce9677a7"
+    },
+    {
+      "file": "src/gameplay/scene/preload-state.ts",
+      "sha256": "0f89c912bd1ab7dfe9c00812e5eff9533af54d7d7cdc4014732845116a26139c"
+    },
+    {
+      "file": "src/gameplay/scene/scene-flow.ts",
+      "sha256": "284cee09b2104af49b85a5a425bb27e176bd09a1796c1e5de56978ecef79f089"
+    },
+    {
+      "file": "src/gameplay/scene/scene-stack.ts",
+      "sha256": "22354b1afaebb35b3a814a5955eec44bb59ef5c2c0fa2e3b4e43e9ac2cf8867b"
+    },
+    {
+      "file": "src/gameplay/scene/types.ts",
+      "sha256": "9ac5ccf65dfa832be573616eec98ea92eb681cbf1b32c48ee687f982e88c0f1b"
+    },
+    {
+      "file": "src/gameplay/weapon/durability.ts",
+      "sha256": "0d8ce3ccbbe76aaea2bf4f2e893ff8d8904c9ce994a54376554f4291d6595f05"
+    },
+    {
+      "file": "src/gameplay/weapon/types.ts",
+      "sha256": "cf6125c32af37bc637e338865e5c12a77a58d96242d2cd9f45d11a028ece9dd1"
+    },
+    {
+      "file": "src/gameplay/weapon/weapon-manager.ts",
+      "sha256": "86fd128ab4147e41de1716572e4aa4670043ff147d5b6927fdb749a6a6a59474"
+    },
+    {
+      "file": "src/gameplay/weapon/weapon-pickup-field.ts",
+      "sha256": "a5b767c193386b12fb39f2b84040215f4c39de24b8235c20331ea803f341c02b"
+    },
+    {
+      "file": "src/gameplay/weapon/weapon-swap.ts",
+      "sha256": "31eb06550b50a40cf3347410c895cc135b2943822b58b10ddbe5925ae2e5c1b4"
+    },
+    {
+      "file": "src/main.ts",
+      "sha256": "43433c1ec353a1ce98e3f60fe42f913435c8814d2701d44dabd5e2f6a2e96e3b"
+    },
+    {
+      "file": "src/scenes/battle-scene.ts",
+      "sha256": "1763a455ceb341d4a26c6426808f94ac9856ccbcb0af1654f177ca6abf90155d"
+    },
+    {
+      "file": "src/scenes/boot-scene.ts",
+      "sha256": "2ce985c7584e571ec17d0e7f751999752ec47d3244b87eea01fc77cfa0725d7d"
+    },
+    {
+      "file": "src/scenes/chapter-select-scene.ts",
+      "sha256": "57efc3f2fd01b28e9de1261c338dae0a01838ef91fc7b364136ebe8e6af89806"
+    },
+    {
+      "file": "src/scenes/components/battle-audio.ts",
+      "sha256": "20c89c5371ba670a25019a07b2f0cc2fc35668f8655f0e7986a09a70391799ce"
+    },
+    {
+      "file": "src/scenes/components/battle-panels.ts",
+      "sha256": "001fea0d0a0292436886ff906a79595fd64b932f15c8e20c119cc8801c266312"
+    },
+    {
+      "file": "src/scenes/components/chapter-menus.ts",
+      "sha256": "6e2df24b0f8104f67401e55d2f46dfda690f96b486137a74619c17d09ab538d0"
+    },
+    {
+      "file": "src/scenes/components/chapter-stage.ts",
+      "sha256": "5fcb831dbe859741b88f5baa8a6c39a6270912aa28c8ec0396ee9bf29b03fad7"
+    },
+    {
+      "file": "src/scenes/preload-scene.ts",
+      "sha256": "0d65e76f06a43008efaa428d06135b7456593016176c614a1f31322df62f1ce5"
+    },
+    {
+      "file": "src/scenes/title-scene.ts",
+      "sha256": "9771b2c88cb18fa8cd0fd8de128fe036c43ae792404b6785e90a96061e9e888d"
+    },
+    {
+      "file": "src/vite-env.d.ts",
+      "sha256": "424faf9241dd699dda995b367ed36665732da1e6ec1f33b2fd40394488ecac92"
+    }
+  ]
+}

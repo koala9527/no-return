@@ -1,0 +1,13 @@
+PASS: provenance-02-v7.json
+PASS: provenance-03-v3.json
+PASS: provenance-05-imperial-city-v2-candidate.json
+PASS: provenance-07-v3.json
+PASS: provenance-09-v5.json
+PASS: provenance-09-v6.json
+PASS: ten pending candidates, not production approvals
+PASS: preserved runtime report: 2026-11-21/map-tile-lab-ink-silhouette/browser-verification.json
+PASS: preserved runtime report: 2026-11-21/graybox-route-smoke/browser-verification.json
+PASS: preserved runtime report: 2026-11-21/graybox-route-smoke-settled/browser-verification.json
+PASS: preserved runtime report: 2026-11-20/restart/legacy-browser-final/browser-verification.json
+PASS: source bytes unchanged by this save-only turn
+SNAPSHOT: 12 passed; 0 failed

@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-23",
+  "timezone": "Asia/Shanghai",
+  "threadId": "01a1fcd2-1cf0-73f2-9c0b-833a26815804",
+  "userRequest": "保存进度，终止goal。commit push。我要在其他PC继续开发",
+  "observedBefore": "blocked",
+  "action": "update_goal",
+  "requestedStatus": "paused",
+  "observedAfter": "paused",
+  "automaticGoalExecutionStopped": true,
+  "objectiveComplete": false,
+  "scope": "完整 A–G 保留；未完成项不勾选；需要用户在另一PC明确启动后续工作",
+  "note": "管理工具没有 cancelled/terminated 状态；使用 paused 停止自动推进，不冒充十关项目完成。"
+}

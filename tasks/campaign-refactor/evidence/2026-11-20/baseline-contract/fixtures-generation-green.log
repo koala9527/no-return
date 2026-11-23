@@ -1,0 +1,11 @@
+COMMAND: UPDATE_CAMPAIGN_FIXTURES=1 pnpm test --runInBand tests/unit/level/campaign_contract_test.ts tests/unit/level/campaign_v1_fixtures_test.ts
+$ jest "--runInBand" "tests/unit/level/campaign_contract_test.ts" "tests/unit/level/campaign_v1_fixtures_test.ts"
+PASS tests/unit/level/campaign_v1_fixtures_test.ts
+PASS tests/unit/level/campaign_contract_test.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       25 passed, 25 total
+Snapshots:   0 total
+Time:        5.72 s
+Ran all test suites matching /tests\\unit\\level\\campaign_contract_test.ts|tests\\unit\\level\\campaign_v1_fixtures_test.ts/i.
+EXIT_STATUS: 0

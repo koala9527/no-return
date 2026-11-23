@@ -1,0 +1,24 @@
+MODIFIED_FILE: C:\Code\GameProject\no-return\src\scenes\campaign-map-lab-scene.ts
+DIFF_FILE: C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\graybox-scene\scene.patch
+SHA256: 0b056f92b1c255196a64cdcc5322fbdb33be5cf74e0bfad879852fd705215191
+BEFORE: source file absent
+BASELINE / RED: root independently ran tools/verify-campaign-graybox.mjs before scene creation; campaignLab=1 stayed TitleScene and timed out (exit 1). See ../browser-red.txt and ../graybox-browser-red/browser-verification.json.
+MODIFIED command: pnpm typecheck
+input: current workspace, no stdin
+literal stdout: $ tsc --noEmit
+exit status: 0
+Browser GREEN and screenshot QA: root will run after its main.ts wiring. This record makes no claim of runtime PASS.
+ROLLBACK command: "C:/Program Files/Git/bin/bash.exe" "C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-scene/ROLLBACK.sh" "C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-scene/rollback-copy"
+input: isolated copy of the changed scene; original scene remains changed
+literal stdout: ROLLBACK PASS: additive scene is absent
+exit status: 0
+restored behavior/status: new scene file absent in the isolated copy, exactly as before this additive change; current workspace scene retained.
+
+Final read-only snapshot addition: actorRadius mirrors chapter.map.actorRadius.
+Parent reported first browser run: PASS: 11 graybox browser checks; final expanded browser run pending at this checkpoint.
+Updated rollback exact stdout: ROLLBACK PASS: additive scene is absent
+Updated rollback exit status: 0
+
+Menu replay fix: scene keyboard ingress now uses KeyboardEventGate; exact updated source hash 0b056f92b1c255196a64cdcc5322fbdb33be5cf74e0bfad879852fd705215191.
+Updated independent rollback stdout: ROLLBACK PASS: additive scene is absent; exit 0.
+See ../menu-input-fix/VERIFICATION.txt for focused RED/GREEN and typecheck.

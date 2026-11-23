@@ -1,0 +1,8 @@
+{
+  "output": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\overview-candidates-2026-11-21-current.png",
+  "width": 1996,
+  "height": 944,
+  "bytes": 2734888,
+  "sha256": "3405f7a9faf8be12352b85a560deb79f19e9bf605282af2c95e3932961d7e4c2",
+  "candidates": 10
+}

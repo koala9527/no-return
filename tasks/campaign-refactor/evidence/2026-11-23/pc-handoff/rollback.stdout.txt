@@ -1,0 +1,2 @@
+ROLLBACK PASS: decodedRgbSha256 restored to pristine recorded bytes
+RESTORED_SHA256: fc22bfa107cf6897d2f59a5ef81f8a88d97232ac094f291d5f7121891a53a0f8

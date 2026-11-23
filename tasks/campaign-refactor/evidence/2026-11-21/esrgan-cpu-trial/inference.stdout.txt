@@ -1,0 +1,7 @@
+RUNTIME {"python": "3.12.14 (main, Sep  1 2026, 14:17:39) [MSC v.1944 64 bit (AMD64)]", "torch": "2.6.0+cpu", "cuda": null, "intra_threads": 2, "inter_threads": 1, "opencv_threads": 1, "priority": "BelowNormal"}
+Testing 0 blood-night-roof-crop-256
+	Tile 1/4
+	Tile 2/4
+	Tile 3/4
+	Tile 4/4
+METRICS {"official_cli_seconds": 55.7636754999985, "wrapper_with_imports_seconds": 63.39080490000197, "peak_working_set_bytes": 823107584, "peak_pagefile_bytes": 877051904}

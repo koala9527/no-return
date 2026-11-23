@@ -1,0 +1,35 @@
+Collecting wheel==0.45.1
+  Downloading wheel-0.45.1-py3-none-any.whl.metadata (2.3 kB)
+Collecting certifi==2026.2.25
+  Downloading certifi-2026.2.25-py3-none-any.whl.metadata (2.5 kB)
+Collecting charset-normalizer==3.4.4
+  Downloading charset_normalizer-3.4.4-cp312-cp312-win_amd64.whl.metadata (38 kB)
+Collecting idna==3.11
+  Downloading idna-3.11-py3-none-any.whl.metadata (8.4 kB)
+Collecting urllib3==2.6.3
+  Downloading urllib3-2.6.3-py3-none-any.whl.metadata (6.9 kB)
+Collecting packaging==25.0
+  Downloading packaging-25.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting platformdirs==4.5.1
+  Downloading platformdirs-4.5.1-py3-none-any.whl.metadata (12 kB)
+Collecting colorama==0.4.6
+  Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting imageio==2.37.2
+  Downloading imageio-2.37.2-py3-none-any.whl.metadata (9.7 kB)
+Collecting lazy-loader==0.4
+  Downloading lazy_loader-0.4-py3-none-any.whl.metadata (7.6 kB)
+Collecting tifffile==2025.12.12
+  Downloading tifffile-2025.12.12-py3-none-any.whl.metadata (31 kB)
+Downloading wheel-0.45.1-py3-none-any.whl (72 kB)
+Downloading certifi-2026.2.25-py3-none-any.whl (153 kB)
+Downloading charset_normalizer-3.4.4-cp312-cp312-win_amd64.whl (107 kB)
+Downloading idna-3.11-py3-none-any.whl (71 kB)
+Downloading urllib3-2.6.3-py3-none-any.whl (131 kB)
+Downloading packaging-25.0-py3-none-any.whl (66 kB)
+Downloading platformdirs-4.5.1-py3-none-any.whl (18 kB)
+Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Downloading imageio-2.37.2-py3-none-any.whl (317 kB)
+Downloading lazy_loader-0.4-py3-none-any.whl (12 kB)
+Downloading tifffile-2025.12.12-py3-none-any.whl (232 kB)
+Installing collected packages: wheel, urllib3, tifffile, platformdirs, packaging, lazy-loader, imageio, idna, colorama, charset-normalizer, certifi
+Successfully installed certifi-2026.2.25 charset-normalizer-3.4.4 colorama-0.4.6 idna-3.11 imageio-2.37.2 lazy-loader-0.4 packaging-25.0 platformdirs-4.5.1 tifffile-2025.12.12 urllib3-2.6.3 wheel-0.45.1

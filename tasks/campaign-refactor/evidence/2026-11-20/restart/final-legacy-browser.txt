@@ -1,0 +1,23 @@
+$ node tools/verify-chapter-one.mjs
+PASS title card catalog lists all three schools with keyboard navigation
+PASS intro freezes simulation and discards combat input
+PASS draft offers three unique cards; pausing and reopening never rerolls or grants extras
+PASS loadout, keyboard actions, pause input isolation and volume controls work
+FIGHT 1/24 山门游哨 weapon=long_saber wear=100
+PASS three separate bell taps discover one secret and grant exactly one reroll
+FIGHT 2/24 执刀门人 weapon=long_saber wear=90
+FIGHT 3/24 石阶巡哨 weapon=long_saber wear=80
+FIGHT 4/24 封门刀客 weapon=long_saber wear=70
+PASS reroll spends one token; hazard death restores checkpoint, cards and secrets without duplicate rewards
+FIGHT 5/24 听风哨 weapon=long_saber wear=100
+FIGHT 6/24 竹林枪客 weapon=long_saber wear=90
+PASS optional bamboo-cat exploration grants a second unique secret
+FIGHT 7/24 断桥游哨 weapon=long_saber wear=80
+FIGHT 8/24 竹影守卫 weapon=long_saber wear=70
+Error: Lost playable state: {"scene":"BattleScene","frame":3784,"player":{"alive":false,"position":{"x":6644.690887950157,"y":3437.4288389250755},"state":"Disabled","action":null,"phase":null,"framesInPhase":0,"phaseFrameCount":0,"facing":{"x":1,"y":0},"invincible":false,"speed":104,"parrying":false,"dodgeCooldown":0},"enemy":{"alive":true,"position":{"x":6657.543305510647,"y":3479.141627934706},"guard":true,"state":"Attack","action":"沉锋","phase":"active","framesInPhase":6,"phaseFrameCount":4,"facing":{"x":-0.44773744306329183,"y":-0.8941650754078607},"invincible":false},"defeated":7,"weapon":"long_saber"}
+    at alive (file:///C:/Code/GameProject/no-return/tools/lib/chapter-driver.mjs:17:69)
+    at Object.fight (file:///C:/Code/GameProject/no-return/tools/lib/chapter-driver.mjs:83:49)
+    at async file:///C:/Code/GameProject/no-return/tools/verify-chapter-one.mjs:189:20
+FAIL: 7 browser checks; C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\legacy-browser-final\browser-verification.json
+[ELIFECYCLE] Command failed with exit code 1.
+EXIT_STATUS: 1

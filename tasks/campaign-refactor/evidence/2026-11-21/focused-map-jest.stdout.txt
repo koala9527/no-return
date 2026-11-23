@@ -1,0 +1,9 @@
+PASS tests/unit/level/campaign_occlusion_test.ts
+PASS tests/unit/level/campaign_graybox_test.ts
+PASS tests/unit/level/campaign_contract_test.ts
+
+Test Suites: 3 passed, 3 total
+Tests:       68 passed, 68 total
+Snapshots:   0 total
+Time:        4.641 s, estimated 13 s
+Ran all test suites matching /tests\\unit\\level\\campaign_occlusion_test.ts|tests\\unit\\level\\campaign_graybox_test.ts|tests\\unit\\level\\campaign_contract_test.ts/i.

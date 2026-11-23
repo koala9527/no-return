@@ -1,0 +1,29 @@
+MODIFIED_FILE: C:\Code\GameProject\no-return\src\gameplay\input\keyboard-event-gate.ts
+DIFF_FILE: C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\menu-input-fix\fix.patch
+ROLLBACK_FILE: C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\restart\menu-input-fix\ROLLBACK.sh
+BASELINE command: pnpm test --runInBand tests/unit/input/keyboard_event_gate_test.ts
+input: new focused tests, gate module absent
+literal result: Test Suites: 1 failed, 1 total; Tests: 0 total; TS2307 Cannot find module '@/gameplay/input/keyboard-event-gate'
+exit status: 1
+full literal output: unit-red.txt
+
+MODIFIED command: pnpm test --runInBand tests/unit/input/keyboard_event_gate_test.ts
+input: same four tests and implemented event-object gate
+literal result: Test Suites: 1 passed, 1 total; Tests: 4 passed, 4 total
+exit status: 0
+full literal output: unit-green.txt
+
+MODIFIED command: pnpm typecheck
+input: workspace with both scene ingress points patched
+literal output: $ tsc --noEmit
+exit status: 0
+full literal output: typecheck.txt
+
+ROLLBACK command: "C:/Program Files/Git/bin/bash.exe" "C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/restart/menu-input-fix/ROLLBACK.sh" "C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/restart/menu-input-fix/rollback-copy"
+input: isolated copy of two changed scenes and new gate/test files
+literal output: ROLLBACK PASS: menu and graybox event handlers restored; new gate and test absent
+exit status: 0
+restored status: both scene byte hashes match before-hashes.json; gate and test absent; workspace remains modified
+
+Runtime baseline cause: review.md records same native event ID1 replayed after KeyX; scene draft to loadout then null from a single native Enter. No time debounce used.
+Final headless runtime, full Jest and build are parent-owned verification.

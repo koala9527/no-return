@@ -1,0 +1,15 @@
+Processing c:\users\lv\appdata\local\temp\no-return-esrgan-cpu-trial-20261120\sources\basicsr
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Building wheels for collected packages: basicsr
+  Building wheel for basicsr (setup.py): started
+  Building wheel for basicsr (setup.py): finished with status 'done'
+  Created wheel for basicsr: filename=basicsr-1.4.2-py3-none-any.whl size=221861 sha256=cc6cdeb111c5f119104121f3737d1cc44fab383a347a82ff4b36a1d83fd7b582
+  Stored in directory: C:\Users\lv\AppData\Local\Temp\pip-ephem-wheel-cache-8z7p5d4z\wheels\a6\85\d2\75dd46db22019057a84ea3243f1bf8ceaa279b8f328da1c665
+Successfully built basicsr
+Installing collected packages: basicsr
+  Attempting uninstall: basicsr
+    Found existing installation: basicsr 1.4.2
+    Uninstalling basicsr-1.4.2:
+      Successfully uninstalled basicsr-1.4.2
+Successfully installed basicsr-1.4.2

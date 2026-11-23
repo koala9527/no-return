@@ -1,0 +1,3 @@
+{"sourceCommit":"8d56e3a045f9fb3e1d8872f92ee4a4f07f886b0a","file":"data\\degradations.py","sha256":"a476959be62d69e16640e3888ce07d00a8cd8d46c396290c88ea56ad61cfcc8a","matchesInstalled":true}
+{"sourceCommit":"8d56e3a045f9fb3e1d8872f92ee4a4f07f886b0a","file":"archs\\rrdbnet_arch.py","sha256":"7cba9436174a99ddbcdb0130d2dffa1661d51e61509a5cd243efe8fb590d778a","matchesInstalled":true}
+{"sourceCommit":"8d56e3a045f9fb3e1d8872f92ee4a4f07f886b0a","file":"archs\\arch_util.py","sha256":"54a9a58a0430073a64c3c8b8b36f20d2d7a9cc650f49d94b9904354cf6dab9c8","matchesInstalled":true}

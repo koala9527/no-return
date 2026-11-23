@@ -1,0 +1,20 @@
+[
+  {
+    "stdout": "jest.stdout.txt",
+    "command": "pnpm test --runInBand",
+    "stderr": "jest.stderr.txt",
+    "exitStatus": 0
+  },
+  {
+    "stdout": "typecheck.stdout.txt",
+    "command": "pnpm typecheck",
+    "stderr": "typecheck.stderr.txt",
+    "exitStatus": 0
+  },
+  {
+    "stdout": "build.stdout.txt",
+    "command": "pnpm build",
+    "stderr": "build.stderr.txt",
+    "exitStatus": 0
+  }
+]

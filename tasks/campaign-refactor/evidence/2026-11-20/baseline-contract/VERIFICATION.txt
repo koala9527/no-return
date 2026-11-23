@@ -1,0 +1,80 @@
+《无归》A01 基线与 A02 罗回最小数据契约验证
+日期：2026-11-20
+工作目录：C:\Code\GameProject\no-return
+基线 HEAD：2fb60c55df42fc3e6d4d7660210f422e7c9e9846
+开始测试时分支：feat/mvp-implementation；整合分支：codex/story-campaign；未 commit/push。
+
+本轮新增能力
+1. 独立于 Phaser 的 CampaignChapter / CampaignEncounter 类型与 validateCampaignChapter。
+2. 罗回首场稳定 ID、地图世界矩形、地点、出生点、本地触发区、接近路线、对白、招式、前置事实、战果、奖励和安全落点引用。
+3. 拦截重复 ID、缺引用、非法出生点／检查点／触发区、无效招式、无前置事实来源、循环依赖、不可达／不能返回出口的地点和穿墙路线。
+4. Review 后增加 approachRouteId：必须引用已验证可走且 to 为遭遇地点、终点精确等于 spawn 的路线。trigger 必须完整位于该地点内并包含 spawn。围墙包住落点但路线只擦过地点边缘时报告 INVALID_APPROACH。
+5. V1 四组夹具由生产 LevelProgressStore 写入并由新实例恢复：新建、部分完成、旧终章全部完成、损坏数据。测试另覆盖写入受限的会话恢复。
+
+范围与剩余门槛
+A02 只完成罗回的最小数据契约；不表示四位 Boss、真实地图碰撞、动态可达性、战斗接线或新版存档迁移已落地。
+mapId = blood-night-contract-fixture，worldBounds = {x:0,y:0,width:8192,height:8192}，luo-hui.spawn = {x:4096,y:6400}。
+该地图 ID 为独立契约夹具，碰撞和路线用于测试，不是生成图 blood-night-ink-validation-v1 的正式导航数据。不得复用本夹具声称 M04 已通过。
+旧版首章 21600×4400 和旧战斗流程未修改。LevelProgressStore、chapter-one-config 和 BattleScene 的 Git blob 与 HEAD 相同，实际文件 SHA256 记录在 rollback-manifest.json。
+
+四个可审阅工件
+MODIFIED_FILE：C:\Code\GameProject\no-return\src\gameplay\level\campaign-contract.ts
+DIFF_FILE：C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\baseline-contract\changes.patch
+VERIFICATION：C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\baseline-contract\VERIFICATION.txt
+ROLLBACK：C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\baseline-contract\ROLLBACK.sh
+其余变更：src/config/chapter-one-campaign.ts、tests/unit/level/campaign_contract_test.ts、tests/unit/level/campaign_v1_fixtures_test.ts、tests/fixtures/campaign-v1-progress.json。
+
+BASELINE
+命令：pnpm test --runInBand
+输入：改动前的现有 Jest 套件。
+字面输出：Test Suites: 45 passed, 45 total / Tests: 418 passed, 418 total
+退出码：0。原始输出 baseline-jest.txt。
+命令：pnpm typecheck
+字面输出：$ tsc --noEmit
+退出码：0。原始输出 baseline-typecheck.txt。
+命令：pnpm build
+字面输出：✓ built in 1.93s
+退出码：0。原始输出 baseline-build.txt。既有大于 500 kB 的 chunk 警告保留。
+
+实际浏览器基线
+启动命令：pnpm dev --host 127.0.0.1 --port 4179 --strictPort
+执行命令：$env:ACCEPTANCE_URL='http://127.0.0.1:4179/'; $env:ACCEPTANCE_OUTPUT='tasks/campaign-refactor/evidence/2026-11-20/baseline-contract/browser'; pnpm test:chapter-one
+输入：独立无账号 Chrome，真实键盘与触屏输入。未注入卡牌、种子或场景胜负。
+字面输出：PASS: 20 browser checks; C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\baseline-contract\browser\browser-verification.json
+退出码：0。browser/browser-verification.json、截图和 baseline-browser.txt 已保存。
+探索线路：24 战、1 次机关死亡、3 个彩蛋、6 张卡；wallSeconds 320.4，activeSeconds 312.25。
+纯主线及禁用存储线路：24 战、0 死亡、0 彩蛋、6 张卡；wallSeconds 262.07，activeSeconds 260.02。
+包含首次开局、菜单、五位旧版剧情小 Boss、建筑遗闻、组合效果、刷新存档、横屏双触、旋转暂停、近战与机关重试、无存储会话进度和本地资源检查。diagnostics = []。
+这两条是脚本真实输入测量，不是五位首次上手玩家的时长验收。
+
+RED / GREEN
+命令：pnpm test --runInBand tests/unit/level/campaign_contract_test.ts
+初始输入：尚未存在的新契约模块。
+初始字面结果：Test Suites: 1 failed, 1 total；TS2307 Cannot find module；退出码 1。见 contract-red.txt。
+孤立事实回归 RED：2 failed, 23 passed, 25 total；退出码 1。见 contract-orphan-fact-red.txt。
+夹具生成命令：$env:UPDATE_CAMPAIGN_FIXTURES='1'; pnpm test --runInBand tests/unit/level/campaign_contract_test.ts tests/unit/level/campaign_v1_fixtures_test.ts
+结果：2 passed, 25 passed；退出码 0。见 fixtures-generation-green.txt。
+Review RED 命令：pnpm test --runInBand tests/unit/level/campaign_contract_test.ts
+Review 输入：远程触发区、四面围墙但路线仅擦过地点、缺接近路线引用、接近终点不匹配、地点不匹配、接近路线被阻挡。
+Review 字面结果：Tests: 6 failed, 23 passed, 29 total；退出码 1。见 review-approach-red.txt。
+
+MODIFIED（本代理最后修改后的聚焦验证）
+命令：pnpm test --runInBand tests/unit/level/campaign_contract_test.ts tests/unit/level/campaign_v1_fixtures_test.ts
+输入：修复 Review 的实际最终代码与生产存档夹具，无更新夹具环境变量。
+字面输出：Test Suites: 2 passed, 2 total / Tests: 31 passed, 31 total
+退出码：0。原始输出 review-approach-green.txt。
+命令：pnpm typecheck
+字面输出：$ tsc --noEmit
+退出码：0。原始输出 review-typecheck.txt。
+Review 前曾运行全量 Jest 47 suites / 443 tests、typecheck 和 build，全部退出 0；见 modified-*.txt。Review 修复又增加 6 个测试，最终全量整合回归由主代理执行，应以根证据为准，不将旧 443 数误称最新全套结果。
+
+ROLLBACK
+命令：bash tasks/campaign-refactor/evidence/2026-11-20/baseline-contract/ROLLBACK.sh C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/baseline-contract/rollback-copy
+输入：标记的独立副本，包含本次五个新功能文件以及三个原有运行版源文件。
+字面输出：ROLLBACK PASS: 5 new files removed; 3 baseline source hashes preserved
+退出码：0。
+恢复状态：独立副本中五个功能文件均回到基线“不存在”状态，三个原版源文件 SHA256 不变。实际工作区的五个功能文件保留，并与回滚清单 SHA256 再次核对相同。详见 rollback-result.json。
+ROLLBACK.sh 使用显式目标路径、目标身份检查与先验 SHA256 校验，只删除记录的五个新增文件，不递归删除目录，不覆盖修改过的文件。执行 chmod +x 并实际运行已通过。
+
+下一步
+主代理合并最终全量测试。M01–M04 根据正式水墨图逐点标注碰撞／门洞／机关和角色尺度；随后将罗回的稳定契约接入真实遭遇状态机，继续段素、阿阙、沈既明；在生产地图中实测出生、接近、开路及安全重试。

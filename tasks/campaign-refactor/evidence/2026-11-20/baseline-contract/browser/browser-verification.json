@@ -1,0 +1,382 @@
+{
+  "url": "http://127.0.0.1:4179/",
+  "startedAt": "2026-11-20T03:27:55.198Z",
+  "checks": [
+    {
+      "name": "title card catalog lists all three schools with keyboard navigation",
+      "result": "PASS",
+      "actual": {
+        "schools": 3,
+        "cards": 9
+      }
+    },
+    {
+      "name": "intro freezes simulation and discards combat input",
+      "result": "PASS",
+      "actual": {
+        "frame": 0
+      }
+    },
+    {
+      "name": "draft offers three unique cards; pausing and reopening never rerolls or grants extras",
+      "result": "PASS",
+      "actual": {
+        "offer": {
+          "id": "south-gate",
+          "cards": [
+            "iron-stance",
+            "focus",
+            "light-step"
+          ]
+        }
+      }
+    },
+    {
+      "name": "loadout, keyboard actions, pause input isolation and volume controls work",
+      "result": "PASS",
+      "actual": {
+        "equipped": [
+          "iron-stance"
+        ]
+      }
+    },
+    {
+      "name": "three separate bell taps discover one secret and grant exactly one reroll",
+      "result": "PASS",
+      "actual": {
+        "steps": {
+          "old-bell": 3,
+          "bamboo-cat": 0,
+          "old-letter": 0
+        },
+        "rerolls": 1
+      }
+    },
+    {
+      "name": "reroll spends one token; hazard death restores checkpoint, cards and secrets without duplicate rewards",
+      "result": "PASS",
+      "actual": {
+        "checkpoint": "bamboo-path",
+        "cards": {
+          "version": 1,
+          "seed": 2038254706,
+          "owned": [
+            "iron-stance",
+            "swift-hand"
+          ],
+          "equipped": [
+            "iron-stance",
+            "swift-hand"
+          ],
+          "claimed": [
+            "south-gate",
+            "bamboo-path"
+          ],
+          "pending": null,
+          "rerolls": 0,
+          "rerollSources": [
+            "old-bell"
+          ]
+        },
+        "deaths": 1
+      }
+    },
+    {
+      "name": "optional bamboo-cat exploration grants a second unique secret",
+      "result": "PASS",
+      "actual": {
+        "discovered": [
+          "old-bell",
+          "bamboo-cat"
+        ]
+      }
+    },
+    {
+      "name": "the last secret is available before the final draft, so its reroll can actually be spent",
+      "result": "PASS",
+      "actual": {
+        "before": 2,
+        "after": 1
+      }
+    },
+    {
+      "name": "equipped combination changes a real dodge, heavy slash or guarded movement",
+      "result": "PASS",
+      "actual": {
+        "school": "blade",
+        "equipped": [
+          "swift-hand",
+          "break-army",
+          "long-edge"
+        ],
+        "effects": {
+          "moveMultiplier": 1,
+          "dodgeSpeedMultiplier": 1,
+          "dodgeCooldownReduction": 0,
+          "dodgeIframeBonus": 0,
+          "dashMultiplier": 1,
+          "reachBonus": 10,
+          "arcBonus": 20,
+          "attackRecoveryReduction": 2,
+          "heavyStartupReduction": 3,
+          "heavyRecoveryReduction": 6,
+          "parryWindowBonus": 0,
+          "blockMoveBonus": 0,
+          "wearMultiplier": 1,
+          "combos": [
+            "断水",
+            "惊鸿"
+          ]
+        }
+      }
+    },
+    {
+      "name": "five nearby story mini-bosses pause combat, and three enterable buildings reveal their lore",
+      "result": "PASS",
+      "actual": {
+        "bosses": [
+          {
+            "encounter": 4,
+            "title": "门闩朝外",
+            "distance": 617.6360914565234
+          },
+          {
+            "encounter": 8,
+            "title": "旧誓难守",
+            "distance": 619.9718372229205
+          },
+          {
+            "encounter": 12,
+            "title": "最后一课",
+            "distance": 619.9978583055474
+          },
+          {
+            "encounter": 16,
+            "title": "被带走的刀谱",
+            "distance": 618.6646636251006
+          },
+          {
+            "encounter": 20,
+            "title": "警钟无声",
+            "distance": 619.6236819690362
+          }
+        ],
+        "buildings": [
+          "district-1-building-1",
+          "district-2-building-3",
+          "district-5-building-2"
+        ]
+      }
+    },
+    {
+      "name": "six sections, 24 encounters, six card choices and three secrets reach the optional ending",
+      "result": "PASS",
+      "actual": {
+        "mode": "complete exploration with one intentional hazard retry",
+        "wallSeconds": 320.4,
+        "activeSeconds": 312.25,
+        "defeated": 24,
+        "deaths": 1,
+        "secrets": 3,
+        "cards": 6
+      }
+    },
+    {
+      "name": "boss keeps first-swing guard, opens after second, and resolves exactly one victory",
+      "result": "PASS",
+      "actual": {
+        "trace": [
+          "null:null:true",
+          "横断 · 一:startup:true",
+          "横断 · 一:active:true",
+          "横断 · 一:recovery:true",
+          "回锋 · 二:startup:true",
+          "回锋 · 二:active:true",
+          "回锋 · 二:recovery:false"
+        ],
+        "persisted": true
+      }
+    },
+    {
+      "name": "chapter completion survives refresh",
+      "result": "PASS",
+      "actual": [
+        {
+          "id": "blood-night",
+          "unlocked": true,
+          "completed": true
+        },
+        {
+          "id": "lone-city",
+          "unlocked": true,
+          "completed": false
+        },
+        {
+          "id": "black-market",
+          "unlocked": false,
+          "completed": false
+        }
+      ]
+    },
+    {
+      "name": "fresh chapter resets local cards and secrets without clearing saved chapter completion",
+      "result": "PASS",
+      "actual": {
+        "owned": [],
+        "discovered": []
+      }
+    },
+    {
+      "name": "mobile landscape selects cards and supports simultaneous joystick plus attack",
+      "result": "PASS",
+      "actual": {
+        "viewport": [
+          896,
+          414
+        ]
+      }
+    },
+    {
+      "name": "rotation pauses and requires explicit resume",
+      "result": "PASS",
+      "actual": {
+        "panel": "pause"
+      }
+    },
+    {
+      "name": "melee death and warm retry retain the current card without granting another",
+      "result": "PASS",
+      "actual": {
+        "deaths": 1,
+        "owned": [
+          "light-step"
+        ]
+      }
+    },
+    {
+      "name": "cached chapter and card menu work with browser networking disabled",
+      "result": "PASS",
+      "actual": {
+        "scene": "BattleScene"
+      }
+    },
+    {
+      "name": "secrets are optional; no-storage run completes and reports in-memory-only progress",
+      "result": "PASS",
+      "actual": {
+        "mode": "clean route, immediate card choices, no secrets, storage disabled",
+        "wallSeconds": 262.07,
+        "activeSeconds": 260.02,
+        "defeated": 24,
+        "deaths": 0,
+        "secrets": 0,
+        "cards": 6
+      }
+    },
+    {
+      "name": "all runtime assets are local and both sessions have no console or network errors",
+      "result": "PASS",
+      "actual": {
+        "sessions": 2,
+        "errors": 0
+      }
+    }
+  ],
+  "screenshots": [
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\01-title.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\02-catalog.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\03-intro.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\04-draft.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\05-pause.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\06-old-bell.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\06-old-bell-building.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\06-old-bell-lore.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\story-boss-4.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\07-rerolled.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\08-hazard-death.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\09-bamboo-cat.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\09-bamboo-cat-building.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\09-bamboo-cat-lore.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\story-boss-8.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\story-boss-12.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\story-boss-16.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\12-old-letter.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\12-old-letter-building.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\12-old-letter-lore.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\story-boss-20.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\10-combination.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\11-duel-guide.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\13-complete-journal.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\14-victory.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\15-chapters.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\16-mobile-cards.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\17-mobile-battle.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\18-mobile-pause.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\19-portrait.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\baseline-contract\\browser\\20-unsaved-victory.png"
+  ],
+  "runs": [
+    {
+      "mode": "complete exploration with one intentional hazard retry",
+      "wallSeconds": 320.4,
+      "activeSeconds": 312.25,
+      "defeated": 24,
+      "deaths": 1,
+      "secrets": 3,
+      "cards": 6
+    },
+    {
+      "mode": "clean route, immediate card choices, no secrets, storage disabled",
+      "wallSeconds": 262.07,
+      "activeSeconds": 260.02,
+      "defeated": 24,
+      "deaths": 0,
+      "secrets": 0,
+      "cards": 6
+    }
+  ],
+  "diagnostics": [],
+  "bossTrace": [
+    "null:null:true",
+    "横断 · 一:startup:true",
+    "横断 · 一:active:true",
+    "横断 · 一:recovery:true",
+    "回锋 · 二:startup:true",
+    "回锋 · 二:active:true",
+    "回锋 · 二:recovery:false"
+  ],
+  "storyBosses": [
+    {
+      "encounter": 4,
+      "title": "门闩朝外",
+      "distance": 617.6360914565234
+    },
+    {
+      "encounter": 8,
+      "title": "旧誓难守",
+      "distance": 619.9718372229205
+    },
+    {
+      "encounter": 12,
+      "title": "最后一课",
+      "distance": 619.9978583055474
+    },
+    {
+      "encounter": 16,
+      "title": "被带走的刀谱",
+      "distance": 618.6646636251006
+    },
+    {
+      "encounter": 20,
+      "title": "警钟无声",
+      "distance": 619.6236819690362
+    }
+  ],
+  "buildingsVisited": [
+    "district-1-building-1",
+    "district-2-building-3",
+    "district-5-building-2"
+  ],
+  "status": "PASS",
+  "completedAt": "2026-11-20T03:38:24.603Z"
+}

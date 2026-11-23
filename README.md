@@ -4,11 +4,13 @@
 
 使用 **Phaser 3 + TypeScript + Vite** 开发的俯视角武侠动作游戏。核心是“一击必杀、武器会损坏、断刀后夺刀再战”。当前程序以**手机横屏 H5** 为主要交互形态，同时支持桌面浏览器键盘操作。
 
+**2026-11-23 跨 PC 检查点：** 十关重构工作保存于 `codex/story-campaign`；用户要求停止自动 goal，工具状态为 `paused`，不是工程完成。继续开发先读[交接记录](tasks/campaign-refactor/handoff-2026-11-23.md)和[当前执行记录](tasks/campaign-refactor/active-execution.md)。A01/A02 复用已验结果，M01–M04 与 B–G 仍未验收；候选图、灰盒和 4K 技术试片不是生产交付。
+
 ## 现在开发到哪了？
 
 **截至 2026-11-13：第一章《血夜》已扩展为六段、24 场的可通关切片，并接入心诀组合与可选彩蛋；第二至六章仍是原型，还不是六章内容齐备的完整游戏。**
 
-本地未提交改动：**南山门 → 竹影道 → 演武坪 → 藏经阁 → 问心阶 → 正殿**，地图 21600×4400、面积扩大 3.6 倍；18 栋建筑可进入阅读遗闻，五位小 Boss 有靠近出场对白。保留 24 场顺序遭遇、六次免费三选一、九张心诀与三系组合、三处可选彩蛋。先读[第一章体验说明](docs/CHAPTER_ONE_PLAYTEST.md)，再看[项目现状](docs/PROJECT_STATUS.md)、[继续开发指南](docs/DEVELOPMENT_GUIDE.md)及[院落探索规格](design/gdd/chapter-one-exploration.md)。
+既有扩图样板：**南山门 → 竹影道 → 演武坪 → 藏经阁 → 问心阶 → 正殿**，地图 21600×4400、面积扩大 3.6 倍；18 栋建筑可进入阅读遗闻，五位小 Boss 有靠近出场对白。保留 24 场顺序遭遇、六次免费三选一、九张心诀与三系组合、三处可选彩蛋。先读[第一章体验说明](docs/CHAPTER_ONE_PLAYTEST.md)，再看[项目现状](docs/PROJECT_STATUS.md)、[继续开发指南](docs/DEVELOPMENT_GUIDE.md)及[院落探索规格](design/gdd/chapter-one-exploration.md)。
 
 | 已有功能 | 当前边界 |
 | --- | --- |

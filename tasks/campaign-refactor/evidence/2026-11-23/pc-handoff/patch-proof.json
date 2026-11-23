@@ -1,0 +1,17 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "core.autocrlf=false",
+    "apply",
+    "--no-index",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-23\\pc-handoff\\DIFF_FILE.patch"
+  ],
+  "cwd": "C:\\Users\\lv\\AppData\\Local\\Temp\\no-return-pc-handoff-agEK2S\\patch-proof",
+  "stdout": "",
+  "stderr": "",
+  "exitStatus": 0,
+  "baselineSha256": "fc22bfa107cf6897d2f59a5ef81f8a88d97232ac094f291d5f7121891a53a0f8",
+  "modifiedSha256": "5f6c4906f0b4e926b9c9d86327bcafcd0223834ffd285c95e63a79abee1a283a",
+  "reconstructedSha256": "5f6c4906f0b4e926b9c9d86327bcafcd0223834ffd285c95e63a79abee1a283a"
+}

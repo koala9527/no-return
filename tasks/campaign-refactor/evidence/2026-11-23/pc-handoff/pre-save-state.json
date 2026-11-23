@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-23",
+  "root": "C:\\Code\\GameProject\\no-return",
+  "head": "2fb60c55df42fc3e6d4d7660210f422e7c9e9846",
+  "branch": "codex/story-campaign",
+  "priorGoalObserved": "blocked",
+  "files": [
+    {
+      "file": ".gitignore",
+      "sha256": "73380d66e084dbf8c3b29813e077c270f3a14d883f52682213526722b04f9aec"
+    },
+    {
+      "file": "README.md",
+      "sha256": "d6058a38b5999eb607aff60c97901ea678a29fe0fa83ec96e6e21726dcc9f89c"
+    },
+    {
+      "file": "tasks/campaign-refactor/active-execution.md",
+      "sha256": "7f88195bfa8a261d0a4092d7513c9c6c178a4e28be07785f561d9f90ac82037d"
+    },
+    {
+      "file": "tasks/campaign-refactor/plan.md",
+      "sha256": "656de7b8bd6e0291ec808794d31389b5ef039fe332501656c09fea77c58636c1"
+    },
+    {
+      "file": "tasks/campaign-refactor/todo.md",
+      "sha256": "50279b2730f704685ac14fc20f826750cfe7e10aa93d81fad8215b8659b1da56"
+    },
+    {
+      "file": "design/validation/ink-maps-2026-11-20/README.md",
+      "sha256": "ba9b92dbbffbdf210e5fbce3ec70966adae0c209c2ca08de9129a5123626dd85"
+    },
+    {
+      "file": "tasks/campaign-refactor/evidence/2026-11-21/map-candidate-review-2026-11-21.json",
+      "sha256": "23010e1f848e39725c6ab92f7f65d3475fe988884be6bbf704a56634a29183c2"
+    },
+    {
+      "file": "design/validation/ink-maps-2026-11-20/revisions-2026-11-21/provenance-05-imperial-city-v2-candidate.json",
+      "sha256": "fc22bfa107cf6897d2f59a5ef81f8a88d97232ac094f291d5f7121891a53a0f8"
+    }
+  ]
+}

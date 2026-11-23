@@ -1,0 +1,440 @@
+《无归》停工保存／跨 PC 交接验证
+日期：2026-11-23（Asia/Shanghai）
+TARGET：C:\Code\GameProject\no-return
+分支：codex/story-campaign
+起点 HEAD：2fb60c55df42fc3e6d4d7660210f422e7c9e9846
+操作：停止自动 goal、保存现有源码／资产／成功与失败证据、commit/push。未继续开发。
+实际 goal：blocked → update_goal(status=paused) → paused；不标 complete。
+游戏源码：保存前冻结 113 个文件；此轮未改变字节。
+字段：provenance-05-imperial-city-v2-candidate.json.decodedRgbSha256
+原值：d20b01f5d6a4078ab441694db221d4504ac2caed1f5
+修改值：d20b01f5d6a4078ab441694db221d4504ac2caed981a3e260e24ea3f1b917c6e
+输入：同一已保存 JPEG 原件／PNG，raw RGB 相等；不修改图片。
+BASELINE SHA256：fc22bfa107cf6897d2f59a5ef81f8a88d97232ac094f291d5f7121891a53a0f8
+MODIFIED SHA256：5f6c4906f0b4e926b9c9d86327bcafcd0223834ffd285c95e63a79abee1a283a
+ROLLBACK SHA256：fc22bfa107cf6897d2f59a5ef81f8a88d97232ac094f291d5f7121891a53a0f8
+
+四角色绝对路径（本次补充，不替代历史游戏事务）：
+C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-23\pc-handoff\MODIFIED_FILE.json
+C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-23\pc-handoff\DIFF_FILE.patch
+C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-23\pc-handoff\VERIFICATION.txt
+C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-23\pc-handoff\ROLLBACK.sh
+
+=== BASELINE ===
+COMMAND: node tasks/campaign-refactor/evidence/2026-11-23/pc-handoff/verify-snapshot.mjs
+EXIT_STATUS: 1
+LITERAL STDOUT:
+PASS: provenance-02-v7.json
+PASS: provenance-03-v3.json
+PASS: provenance-07-v3.json
+PASS: provenance-09-v5.json
+PASS: provenance-09-v6.json
+PASS: ten pending candidates, not production approvals
+PASS: preserved runtime report: 2026-11-21/map-tile-lab-ink-silhouette/browser-verification.json
+PASS: preserved runtime report: 2026-11-21/graybox-route-smoke/browser-verification.json
+PASS: preserved runtime report: 2026-11-21/graybox-route-smoke-settled/browser-verification.json
+PASS: preserved runtime report: 2026-11-20/restart/legacy-browser-final/browser-verification.json
+PASS: source bytes unchanged by this save-only turn
+SNAPSHOT: 11 passed; 1 failed
+
+LITERAL STDERR:
+FAIL: provenance-05-imperial-city-v2-candidate.json: Expected values to be strictly equal:
++ actual - expected
+
++ 'd20b01f5d6a4078ab441694db221d4504ac2caed981a3e260e24ea3f1b917c6e'
+- 'd20b01f5d6a4078ab441694db221d4504ac2caed1f5'
+
+
+
+=== MODIFIED ===
+COMMAND: node tasks/campaign-refactor/evidence/2026-11-23/pc-handoff/verify-snapshot.mjs
+EXIT_STATUS: 0
+LITERAL STDOUT:
+PASS: provenance-02-v7.json
+PASS: provenance-03-v3.json
+PASS: provenance-05-imperial-city-v2-candidate.json
+PASS: provenance-07-v3.json
+PASS: provenance-09-v5.json
+PASS: provenance-09-v6.json
+PASS: ten pending candidates, not production approvals
+PASS: preserved runtime report: 2026-11-21/map-tile-lab-ink-silhouette/browser-verification.json
+PASS: preserved runtime report: 2026-11-21/graybox-route-smoke/browser-verification.json
+PASS: preserved runtime report: 2026-11-21/graybox-route-smoke-settled/browser-verification.json
+PASS: preserved runtime report: 2026-11-20/restart/legacy-browser-final/browser-verification.json
+PASS: source bytes unchanged by this save-only turn
+SNAPSHOT: 12 passed; 0 failed
+
+LITERAL STDERR:
+
+
+=== ROLLBACK EXECUTION ===
+COMMAND: ["C:/Program Files/Git/bin/bash.exe","C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-23/pc-handoff/ROLLBACK.sh","C:/Users/lv/AppData/Local/Temp/no-return-pc-handoff-agEK2S/rollback-proof/provenance.json"]
+EXIT_STATUS: 0
+LITERAL STDOUT:
+ROLLBACK PASS: decodedRgbSha256 restored to pristine recorded bytes
+RESTORED_SHA256: fc22bfa107cf6897d2f59a5ef81f8a88d97232ac094f291d5f7121891a53a0f8
+
+LITERAL STDERR:
+
+
+=== ROLLBACK SAME INPUT / RESTORED RECORD ===
+COMMAND: ["C:\\Users\\lv\\AppData\\Local\\fnm_multishells\\21760_1795398490988\\node.exe","C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-23\\pc-handoff\\verify-snapshot.mjs","C:\\Users\\lv\\AppData\\Local\\Temp\\no-return-pc-handoff-agEK2S\\rollback-proof\\provenance.json"]
+EXIT_STATUS: 1
+LITERAL STDOUT:
+PASS: provenance-02-v7.json
+PASS: provenance-03-v3.json
+PASS: provenance-07-v3.json
+PASS: provenance-09-v5.json
+PASS: provenance-09-v6.json
+PASS: ten pending candidates, not production approvals
+PASS: preserved runtime report: 2026-11-21/map-tile-lab-ink-silhouette/browser-verification.json
+PASS: preserved runtime report: 2026-11-21/graybox-route-smoke/browser-verification.json
+PASS: preserved runtime report: 2026-11-21/graybox-route-smoke-settled/browser-verification.json
+PASS: preserved runtime report: 2026-11-20/restart/legacy-browser-final/browser-verification.json
+PASS: source bytes unchanged by this save-only turn
+SNAPSHOT: 11 passed; 1 failed
+
+LITERAL STDERR:
+FAIL: provenance-05-imperial-city-v2-candidate.json: Expected values to be strictly equal:
++ actual - expected
+
++ 'd20b01f5d6a4078ab441694db221d4504ac2caed981a3e260e24ea3f1b917c6e'
+- 'd20b01f5d6a4078ab441694db221d4504ac2caed1f5'
+
+
+
+补丁证明：DIFF_FILE.patch 在独立副本重建 MODIFIED_FILE SHA；git apply EXIT_STATUS=0。非空 git diff 的 EXIT_STATUS=1 是预期差异。
+修正字段在 MODIFIED_FILE.json 与项目记录保持应用；ROLLBACK 只操作另一个副本。
+
+=== CURRENT CHECK ===
+COMMAND: pnpm test --runInBand
+EXIT_STATUS: 0
+LITERAL STDOUT:
+? Verifying lockfile against supply-chain policies (354 entries)...
+Lockfile is up to date, resolution step is skipped
+Already up to date
+[WARN] GET https://registry.npmjs.org/@img%2Fcolour error (ETIMEDOUT). Will retry in 10 seconds. 2 retries left.
+[WARN] Request took 31413ms: https://registry.npmjs.org/@img%2Fcolour
+✓ Lockfile passes supply-chain policies (354 entries in 31.5s)
+
+Done in 33.2s using pnpm v11.15.1
+
+LITERAL STDERR:
+$ jest "--runInBand"
+PASS tests/unit/combat/combat_test.ts (18.102 s)
+PASS tests/unit/ai/enemy_ai_test.ts
+PASS tests/unit/player/player_controller_test.ts
+PASS tests/unit/level/campaign_graybox_test.ts
+PASS tests/unit/animation/pose_solver_test.ts
+PASS tests/unit/level/campaign_occlusion_test.ts
+PASS tests/unit/core/frame_clock_test.ts
+PASS tests/unit/feel/impact_feel_test.ts
+PASS tests/unit/cards/card_run_test.ts
+PASS tests/unit/level/chapter_route_test.ts
+PASS tests/unit/level/campaign_contract_test.ts
+PASS tests/unit/feel/telegraph_shadow_test.ts
+PASS tests/unit/weapon/weapon_test.ts
+PASS tests/unit/level/level_progress_test.ts
+PASS tests/unit/camera/camera_test.ts
+PASS tests/unit/hud/hud_test.ts
+PASS tests/unit/scene/scene_test.ts
+PASS tests/unit/level/campaign_raster_registration_test.ts
+PASS tests/unit/cards/card_combat_test.ts
+PASS tests/unit/input/touch_button_test.ts
+PASS tests/unit/animation/animation_test.ts
+PASS tests/unit/input/virtual_joystick_test.ts
+PASS tests/unit/input/input_buffer_test.ts
+PASS tests/unit/environment/hazard_field_test.ts
+PASS tests/unit/level/campaign_v1_fixtures_test.ts
+PASS tests/unit/level/chapter_secrets_test.ts
+PASS tests/unit/input/input_device_test.ts
+PASS tests/unit/animation/death_sequence_test.ts
+PASS tests/unit/weapon/weapon_pickup_test.ts
+PASS tests/unit/collision/collision_overlap_test.ts
+PASS tests/unit/collision/collision_attack_hit_test.ts
+PASS tests/unit/level/chapter_journey_test.ts
+PASS tests/unit/input/input_deadzone_test.ts
+PASS tests/unit/animation/action_choreography_test.ts
+PASS tests/unit/scene/battle_audio_test.ts
+PASS tests/unit/player/movement_test.ts
+PASS tests/unit/example/example_test.ts
+PASS tests/unit/collision/collision_pickup_test.ts
+PASS tests/unit/collision/collision_los_clamp_test.ts
+PASS tests/unit/input/keyboard_input_test.ts
+PASS tests/unit/collision/collision_groups_test.ts
+PASS tests/unit/collision/move_resolver_test.ts
+PASS tests/unit/weapon/weapon_swap_test.ts
+PASS tests/unit/input/keyboard_event_gate_test.ts
+PASS tests/unit/core/event_bus_test.ts
+PASS tests/unit/feel/skill_effects_test.ts
+PASS tests/unit/hud/enemy_intent_test.ts
+PASS tests/unit/hud/offscreen_indicator_test.ts
+PASS tests/unit/assets/runtime_assets_test.ts
+PASS tests/unit/collision/attack_sector_test.ts
+PASS tests/unit/level/game_session_test.ts
+
+Test Suites: 51 passed, 51 total
+Tests:       499 passed, 499 total
+Snapshots:   0 total
+Time:        35.873 s
+Ran all test suites.
+
+
+=== CURRENT CHECK ===
+COMMAND: pnpm typecheck
+EXIT_STATUS: 0
+LITERAL STDOUT:
+
+LITERAL STDERR:
+$ tsc --noEmit
+
+
+=== CURRENT CHECK ===
+COMMAND: pnpm build
+EXIT_STATUS: 0
+LITERAL STDOUT:
+vite v8.1.5 building client environment for production...
+[2K
+transforming...✓ 85 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                    2.06 kB │ gzip:   1.01 kB
+dist/assets/index-BQImayIR.js  1,375.39 kB │ gzip: 376.67 kB │ map: 10,419.80 kB
+
+✓ built in 2.49s
+
+LITERAL STDERR:
+$ vite build
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+
+=== CURRENT CHECK ===
+COMMAND: node --test tests/tools/map-pipeline.test.mjs
+EXIT_STATUS: 0
+LITERAL STDOUT:
+TAP version 13
+# Subtest: exports exactly 16 paired PNG tiles and maps independent world coordinates
+ok 1 - exports exactly 16 paired PNG tiles and maps independent world coordinates
+  ---
+  duration_ms: 1503.7309
+  type: 'test'
+  ...
+# Subtest: reassembles every colour and mask pixel without resizing, loss, gaps or overlaps
+ok 2 - reassembles every colour and mask pixel without resizing, loss, gaps or overlaps
+  ---
+  duration_ms: 872.9915
+  type: 'test'
+  ...
+# Subtest: records caller validation purpose while reporting native pixels and crop-only processing
+ok 3 - records caller validation purpose while reporting native pixels and crop-only processing
+  ---
+  duration_ms: 680.417
+  type: 'test'
+  ...
+# Subtest: rejects a 10px-wide mother image without 4-way divisibility
+ok 4 - rejects a 10px-wide mother image without 4-way divisibility
+  ---
+  duration_ms: 367.8325
+  type: 'test'
+  ...
+# Subtest: rejects a 1px-wide mother image without 4-way divisibility
+ok 5 - rejects a 1px-wide mother image without 4-way divisibility
+  ---
+  duration_ms: 469.6417
+  type: 'test'
+  ...
+# Subtest: rejects mismatched full-size mask before creating output
+ok 6 - rejects mismatched full-size mask before creating output
+  ---
+  duration_ms: 640.5954
+  type: 'test'
+  ...
+# Subtest: rejects mid-gray mask pixels
+ok 7 - rejects mid-gray mask pixels
+  ---
+  duration_ms: 409.6298
+  type: 'test'
+  ...
+# Subtest: rejects coloured mask pixels
+ok 8 - rejects coloured mask pixels
+  ---
+  duration_ms: 402.6765
+  type: 'test'
+  ...
+# Subtest: rejects transparent mask pixels
+ok 9 - rejects transparent mask pixels
+  ---
+  duration_ms: 377.2934
+  type: 'test'
+  ...
+# Subtest: rejects JPEG mask even when its filename ends with png
+ok 10 - rejects JPEG mask even when its filename ends with png
+  ---
+  duration_ms: 356.8313
+  type: 'test'
+  ...
+# Subtest: rejects fractional world bounds
+ok 11 - rejects fractional world bounds
+  ---
+  duration_ms: 333.4591
+  type: 'test'
+  ...
+# Subtest: rejects invalid chapter ID
+ok 12 - rejects invalid chapter ID
+  ---
+  duration_ms: 270.6921
+  type: 'test'
+  ...
+# Subtest: rejects out-of-bounds anchor
+ok 13 - rejects out-of-bounds anchor
+  ---
+  duration_ms: 265.4235
+  type: 'test'
+  ...
+# Subtest: refuses to overwrite an existing output directory and leaves it intact
+ok 14 - refuses to overwrite an existing output directory and leaves it intact
+  ---
+  duration_ms: 332.7966
+  type: 'test'
+  ...
+# Subtest: verify rejects missing tile
+ok 15 - verify rejects missing tile
+  ---
+  duration_ms: 984.4162
+  type: 'test'
+  ...
+# Subtest: verify rejects extra tile
+ok 16 - verify rejects extra tile
+  ---
+  duration_ms: 1015.0694
+  type: 'test'
+  ...
+# Subtest: verify rejects extra root image
+ok 17 - verify rejects extra root image
+  ---
+  duration_ms: 986.4019
+  type: 'test'
+  ...
+# Subtest: verify rejects duplicate coordinates
+ok 18 - verify rejects duplicate coordinates
+  ---
+  duration_ms: 1057.7911
+  type: 'test'
+  ...
+# Subtest: verify rejects duplicate filename
+ok 19 - verify rejects duplicate filename
+  ---
+  duration_ms: 985.134
+  type: 'test'
+  ...
+# Subtest: verify rejects escaped file path
+ok 20 - verify rejects escaped file path
+  ---
+  duration_ms: 1017.0653
+  type: 'test'
+  ...
+# Subtest: verify rejects misaligned world coordinate
+ok 21 - verify rejects misaligned world coordinate
+  ---
+  duration_ms: 972.3042
+  type: 'test'
+  ...
+# Subtest: verify rejects changed file hash
+ok 22 - verify rejects changed file hash
+  ---
+  duration_ms: 1204.2321
+  type: 'test'
+  ...
+# Subtest: verify rejects wrong PNG encoding with updated hash
+ok 23 - verify rejects wrong PNG encoding with updated hash
+  ---
+  duration_ms: 1136.3806
+  type: 'test'
+  ...
+# Subtest: verify rejects wrong tile dimensions with updated hash
+ok 24 - verify rejects wrong tile dimensions with updated hash
+  ---
+  duration_ms: 1050.1409
+  type: 'test'
+  ...
+# Subtest: verify rejects wrong mask pixel with updated file hash
+ok 25 - verify rejects wrong mask pixel with updated file hash
+  ---
+  duration_ms: 1063.3242
+  type: 'test'
+  ...
+# Subtest: verify rejects swapped mask content even when file hashes are updated
+ok 26 - verify rejects swapped mask content even when file hashes are updated
+  ---
+  duration_ms: 1123.5198
+  type: 'test'
+  ...
+# Subtest: rejects unknown command, unknown flags and missing values
+ok 27 - rejects unknown command, unknown flags and missing values
+  ---
+  duration_ms: 931.6615
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21285.6672
+
+LITERAL STDERR:
+
+
+=== CURRENT CHECK ===
+COMMAND: node tools/map-pipeline.mjs verify --dir design/validation/ink-maps-2026-11-20/chapter-one-native-tiles
+EXIT_STATUS: 0
+LITERAL STDOUT:
+VERIFIED 16 colour + 16 mask PNG tiles: blood-night 1024x1024; exact reassembly, binary masks and world coordinates
+
+LITERAL STDERR:
+
+
+=== CURRENT CHECK ===
+COMMAND: node tools/map-pipeline.mjs verify --dir design/validation/ink-maps-2026-11-20/candidates-2026-11-21/chapter-one-4096-tiles
+EXIT_STATUS: 0
+LITERAL STDOUT:
+VERIFIED 16 colour + 16 mask PNG tiles: blood-night 4096x4096; exact reassembly, binary masks and world coordinates
+
+LITERAL STDERR:
+
+
+=== CURRENT CHECK ===
+COMMAND: node tools/build-campaign-map-candidate-overview.mjs
+EXIT_STATUS: 0
+LITERAL STDOUT:
+{
+  "output": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\overview-candidates-2026-11-21-current.png",
+  "width": 1996,
+  "height": 944,
+  "bytes": 2734888,
+  "sha256": "3405f7a9faf8be12352b85a560deb79f19e9bf605282af2c95e3932961d7e4c2",
+  "candidates": 10
+}
+
+LITERAL STDERR:
+
+
+保存时重新打开已存运行 JSON：候选图层 PASS 6/6；原灰盒 FAIL 11 项；后续 settled 灰盒 PASS 17/17；旧长回归 FAIL 7 项。没有本轮浏览器运行、生产批准或真实玩家验收。
+M01–M04 未验收，B–G 未交付；五名真实首次玩家门槛保留。
+初始检查工具错误：Get-Content 请求不存在的 03-black-market-v3.review.md，命令退出码 1；已改为读取实际 review-03-black-market-v3.md，退出码 0。没有因错误创建替代审阅结论。
+Git暂存／敏感信息／空白检查结果另见同目录 pre-commit-audit.json；远端同步只以实际 push 返回和 ls-remote SHA 核对为准。
+
+=== PRE-COMMIT AUDIT ===
+Full git diff --cached --check EXIT_STATUS: 2; 18 raw evidence files contain captured trailing whitespace. Literal captures were preserved, not trimmed or hidden.
+COMMAND: git diff --cached --check -- . :!tasks/campaign-refactor/evidence/**
+SOURCE/DOCUMENTATION EXIT_STATUS: 0; no stdout/stderr.
+Sensitive-pattern scan: 409 staged text files; no strong secrets, no secret-assignment review hits, no node_modules/dist/venv/private-key/model-cache paths.
+Largest staged asset: 18407389 bytes (4K candidate); no file reaches GitHub 100MB limit.
+Raw evidence byte preservation and portable LF rollback attributes are included; no runtime/test quality rule was weakened.

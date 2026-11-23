@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "tool": "built-in image_gen",
+  "sourceDirectory": "C:/Users/lv/.codex/generated_images/01a1aa99-eeca-7ea3-83ab-9ea8e1c059b8",
+  "requests": [
+    {
+      "chapterId": "split-pass",
+      "source": "call_76e7be183c0a41a5b7eb33590f58eb9b.png",
+      "archive": "09-split-pass-v2.png",
+      "input": null,
+      "prompt": "Create one square full-frame top-down game map for the mountain courier-pass chapter of Chinese wuxia game 《无归》. Exact 90-degree overhead, no perspective or visible wall sides. Hand-painted Chinese shui-mo on warm ivory rice paper: restrained charcoal and light gray ink, fine dry-brush edges, muted paper fibers, nearly monochrome. Make a distinct expansive asymmetrical Y-shaped mountain relay network: broad pale stone spine begins at bottom center and branches to upper left, upper right, and a northern central gate; three small separate open handoff courts on the arms; one large oval open duel court beside the northern gate; small roof-plan relay shelters and a saddle-changing yard; thin footbridges and one clear return loop connect safe pale paths. Terrain should read as a pass, not a monastery or enclosed courtyard. Keep most of the image light and navigable, with clear paths and uncluttered open arenas. All roofs shown only as overhead plans. Static environment, no characters, no animals, no writing or pseudo-writing, no labels or signs, no arrows, no numbers, no stamps, no UI, no grid, no frame, no inset, no saturated colors. Fill the canvas with one coherent level environment. This is a validation map, not a decorative poster."
+    },
+    {
+      "chapterId": "paper-city",
+      "source": "call_2f8bc526c81e4c75ada272ec85bc9922.png",
+      "archive": "07-paper-city-edit.png",
+      "input": "07-paper-city.png",
+      "prompt": "Edit this existing map only to clean up annotation and present the buildings as strict vertical top-down architectural footprints. Remove both bold black arrows completely and reconstruct the underlying pale rice paper / path seamlessly. Reduce any visible side-facing wall shading to roof-plan outlines and flat overhead forms; preserve the chapter's paper-city street arrangement, detached paper yards and all useful paths. Retain restrained warm ivory paper with quiet charcoal Chinese ink-wash strokes, subtle diluted gray, no saturated colors. Do not add anything. No writing, pseudo-writing, arrows, signs, labels, symbols, UI, grids, frame, people, or creatures. Maintain the original square composition and native resolution as closely as possible. This revised image is a candidate for review, not a production-ready map."
+    },
+    {
+      "chapterId": "paper-city",
+      "source": "call_546e319471fa4adbae924bd288ffba5e.png",
+      "archive": "07-paper-city-v2.png",
+      "input": null,
+      "prompt": "One square top-down Chinese ink-wash GAME MAP for Chapter 07 paper city, a dense neighborhood of blank paper-making workshops and tangled alleys. Exact straight 90-degree overhead plan view: flat orthographic footprints only; all buildings are seen as simple roof-plan rectangles with flat roof surfaces and thin outlines, absolutely no visible wall facades, no cast side faces, no perspective. Build a distinctive irregular street maze around a central long blank paper-drying yard, with three small separate open courtyards and one larger empty records-office courtyard; broad light alleys connect all spaces into a continuous loop. Include top-view drying racks, stacked paper sheets as unmarked rectangles, tiny workshop roof plans, narrow canal crossing and paper storage sheds. Keep at least half the canvas pale traversable space. Unified hand-painted Chinese shui-mo on warm ivory fibrous rice paper, sparse charcoal brushwork and delicate diluted gray ink, subdued near-monochrome. No people or creatures, no text, pseudo-writing, calligraphy, stamps, numbers, signs, arrows, directional symbols, UI, grid, frame, map legend or inset. Full canvas, one coherent level environment."
+    },
+    {
+      "chapterId": "northern-wastes",
+      "source": "call_68dce053b2a54e53836a78b129e52c44.png",
+      "archive": "04-northern-wastes-v2.png",
+      "input": null,
+      "prompt": "Create one square, full-canvas, 90-degree orthographic overhead map for a Chinese wuxia game chapter set in the northern wastes. Unmistakably top-down: show only flat roof plans, tent cloth roofs viewed from above, caravan wagons as overhead rectangles, never side walls or an oblique view. A distinctive expansive snowless highland steppe in restrained Chinese shui-mo ink wash on warm pale ivory rice paper, charcoal outlines, very light diluted gray wash, muted almost monochrome; same paper and ink language as a unified hand-painted game world. Terrain: broad pale open traversable ground, wind-carved shallow ridges seen only as contour lines, a central three-way flag field represented by sparse tiny top-down pole-base/flagcloth marks without symbols, scattered overhead felt camp roofs, a wagon ring to the west, low windbreak walls, and a clear looping main path connecting three separated small open encounter courts to one large northern gate-duel clearing. Include a visible lee-side safe path behind a ridge as an exploration loop. Keep structures small and mostly top surfaces. No blizzard effects, no perspective, no horizon, no visible cliff faces. At least 60 percent of the image stays pale and uncluttered so dark characters remain readable. No people, silhouettes, animals, lettering, pseudo-writing, calligraphy, labels, flags with emblems, arrow marks, numbers, stamp, UI, grid, frame, title, inset, or saturated color. One coherent playable environment map, not a poster."
+    },
+    {
+      "chapterId": "lone-city",
+      "source": "call_b8512e5dbd574f2c917e9abfd3515482.png",
+      "archive": "02-lone-city-edit.png",
+      "input": "02-lone-city.png",
+      "prompt": "Revise this Chinese shui-mo industrial game map. Keep its existing distinctive railway, furnace-yard, four encounter spaces and connected pale streets. Correct camera to exact vertical 90-degree overhead orthographic: buildings and sheds must show their roof top planes only, with no visible wall facades, pillars sticking down, or side-view furniture. Replace the few sideways carts and cranes with tiny true overhead footprints. Preserve dry brush and flying-white texture with warm rice paper, restrained gray wash and very sparse charcoal outlines. Keep navigable surfaces pale. Do not add arrows, text, letters, marks, labels, grid, UI, people, animals, or decorative border. No extra buildings. One complete square map with all routes preserved; this is a new review candidate."
+    },
+    {
+      "chapterId": "lone-city",
+      "source": "call_41b84715128b4255bfbb3602bbb308b3.png",
+      "archive": "02-lone-city-v2.png",
+      "input": null,
+      "prompt": "Draw a single square full-chapter map asset for Lonely City, a ruined Chinese ironworks in the wuxia game No Return. CAMERA: a flat straight-down 90-degree overhead plan; an overhead roof is identical on both sides of its ridge, every small object is a silhouette footprint from above. Absolutely no facades, hanging legs, elevation, side views, tilted machinery, vanishing points, directional cast shadows or roof overhang extrusion. COMPOSITION: asymmetric compound around an unmistakable bending pair of thin short iron rails with a central switch that connects separate northern and western open yards. Isolated pale anvil yard at southwest, sidings shed along the west, two round furnace openings in one court at upper left, ingot store at east, a wide open pale mold-yard arena at northeast with an open lateral exit. Pale roads connect the four spaces and loop through both sides of the rail network. Keep all movable carts, cranes and fire out of the image; empty parallel rail tracks and a few overhead silhouettes of stacked ingots are enough. ART: hand-painted Chinese ink wash on warm ivory fibrous rice paper, gently irregular expressive charcoal brush marks, soft cool gray and slight weathered ochre wash, plenty of pale paper, subtle dry-brush grain, no red or saturated color. Same visual language as a quiet traditional Chinese ink painting, not vector lines, glossy 3D, or a CAD blueprint. No people, animals, writing, signs, pseudo-text, calligraphy, arrows, labels, numbers, map grid, UI, legend, frame or inset. One coherent static exploration map, edge to edge."
+    },
+    {
+      "chapterId": "black-market",
+      "source": "call_ad30cef2850e497aa16fabdb673e9044.png",
+      "archive": "03-black-market-v2.png",
+      "input": null,
+      "prompt": "Paint one overhead exploration map for the Black Market chapter of a Chinese wuxia game. It must use the same restrained Chinese ink-on-rice-paper aesthetic as an entire monochrome ink-wash campaign: warm pale fibrous ivory paper, irregular dry-brush charcoal strokes, delicate soft gray ink, generous light open ground, no heavy dark vignette. Strict 90-degree top-down, no perspective: overhead roof plans, small simple forms, no facade or side-view object, no hanging vertical curtains or side-facing balance scale. A distinctive twisting market neighborhood around four separated open courts, connected by a broad light S-shaped alley and two return loops. At west a small empty weighing courtyard with a circular platform and only a simple top-view balance beam footprint; at south a paper-blank cloth workshop with overhead rolled fabric bundles and two narrow threshold slits where dynamic curtains will be placed by the game, no curtain fabric painted into those gaps; at east a narrow footbridge over a pale canal with overhead support footings; at north a larger open trade-yard duel court and a north exit. Small irregular roof islands flank the alleys; plenty of pale empty combat space. Roofs and plants use sparse Chinese brush texture, never precise CAD blocks. Empty static environment; no people, animals, figures, letters, pseudo-writing, calligraphy, signs, arrows, labels, grid, icons, UI, frame, legend, compass or inset. No saturated color. Single connected level filling a square canvas."
+    },
+    {
+      "chapterId": "no-return",
+      "source": "call_cdea8c926353434d96052ca75d61e688.png",
+      "archive": "10-no-return-v2.png",
+      "input": null,
+      "prompt": "Paint one square full-canvas strict 90-degree OVERHEAD game map: 《无归》 final chapter, old alliance terrace converted to a public hearing ground. Warm ivory fibrous rice paper, delicate sparse expressive Chinese shui-mo charcoal brushwork, diluted gray ink, slight worn earth wash, generous blank paper. Not a temple courtyard composition. Pale open wide stone terrace spanning the map horizontally, with three visually separate small outdoor witness clearings linked by walkable openings, each easily recognizable from above: west curved witness benches represented by flat narrow blocks; southeast rectilinear naming area with two blank low platforms; east document-verification yard with one overhead plain table footprint, empty surfaces. Large northern circular stone arena connected by broad pale gaps, one small flat seal table footprint. Broken low perimeter walls are single top edges. A visible northwestern mountain road exits the arena; two side paths visibly loop back to the public plaza. Use a few roof-plan shelters, drawn as symmetrical roof surfaces seen straight down. No facade, no standing column or side view, no oblique depth, no cast side-facing shadows, no mountains with horizon. No people, figures, NPCs, animals. No lettering, pseudo-writing, signs, marks, stamps, arrows, labels, grid, UI, frame, inset, watermark or saturated colors. Static, coherent open civic terrain with four distinct playable spaces, consistent brushwork rather than a technical plan."
+    }
+  ]
+}

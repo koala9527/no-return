@@ -1,0 +1,15 @@
+$ jest "--runInBand" "tests/unit/input/keyboard_event_gate_test.ts"
+FAIL tests/unit/input/keyboard_event_gate_test.ts
+  ● Test suite failed to run
+
+    tests/unit/input/keyboard_event_gate_test.ts:1:35 - error TS2307: Cannot find module '@/gameplay/input/keyboard-event-gate' or its corresponding type declarations.
+
+    1 import { KeyboardEventGate } from '@/gameplay/input/keyboard-event-gate';
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        15.317 s
+Ran all test suites matching /tests\\unit\\input\\keyboard_event_gate_test.ts/i.
+[ELIFECYCLE] Test failed. See above for more details.

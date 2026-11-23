@@ -1,0 +1,18 @@
+[
+  {
+    "path": "tasks/campaign-refactor/plan.md",
+    "sha256": "271f25447f26262a755e42c556bccb828ee4afb310f8d8ed4cac1df740aad4bb"
+  },
+  {
+    "path": "tasks/campaign-refactor/todo.md",
+    "sha256": "9fef43f1316a3dbdcab574a0a5fb285235144e0d359f40ef81ece42c811453ed"
+  },
+  {
+    "path": "design/gdd/campaign-ten-chapters.md",
+    "sha256": "503852f9935a32b12bbf8538146252cbae7df295fda7edb6945f5eece3a732b5"
+  },
+  {
+    "path": "design/reference/map-previews-2026-11-19/README.md",
+    "sha256": "26b4b71c2d31920fb241ed32e459d872b38d4df8f5d34b63916f76110ea7750b"
+  }
+]

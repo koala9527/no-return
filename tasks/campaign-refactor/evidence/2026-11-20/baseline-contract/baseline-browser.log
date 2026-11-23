@@ -1,0 +1,72 @@
+COMMAND: ACCEPTANCE_URL=http://127.0.0.1:4179/ ACCEPTANCE_OUTPUT=tasks/campaign-refactor/evidence/2026-11-20/baseline-contract/browser pnpm test:chapter-one
+$ node tools/verify-chapter-one.mjs
+PASS title card catalog lists all three schools with keyboard navigation
+PASS intro freezes simulation and discards combat input
+PASS draft offers three unique cards; pausing and reopening never rerolls or grants extras
+PASS loadout, keyboard actions, pause input isolation and volume controls work
+FIGHT 1/24 山门游哨 weapon=long_saber wear=100
+PASS three separate bell taps discover one secret and grant exactly one reroll
+FIGHT 2/24 执刀门人 weapon=long_saber wear=90
+FIGHT 3/24 石阶巡哨 weapon=long_saber wear=80
+FIGHT 4/24 封门刀客 weapon=long_saber wear=70
+PASS reroll spends one token; hazard death restores checkpoint, cards and secrets without duplicate rewards
+FIGHT 5/24 听风哨 weapon=long_saber wear=100
+FIGHT 6/24 竹林枪客 weapon=long_saber wear=90
+PASS optional bamboo-cat exploration grants a second unique secret
+FIGHT 7/24 断桥游哨 weapon=long_saber wear=80
+FIGHT 8/24 竹影守卫 weapon=long_saber wear=70
+FIGHT 9/24 演武弟子 weapon=long_saber wear=100
+FIGHT 10/24 试锋枪客 weapon=long_saber wear=90
+FIGHT 11/24 双刀陪练 weapon=long_saber wear=80
+FIGHT 12/24 掌坪执事 weapon=heavy_saber wear=150
+FIGHT 13/24 焚书刀客 weapon=long_saber wear=100
+FIGHT 14/24 藏经守卫 weapon=long_saber wear=90
+FIGHT 15/24 回廊枪客 weapon=long_saber wear=100
+FIGHT 16/24 执卷人 weapon=long_saber wear=90
+FIGHT 17/24 登阶哨 weapon=long_saber wear=100
+FIGHT 18/24 追影客 weapon=long_saber wear=90
+FIGHT 19/24 问心双刃 weapon=long_saber wear=80
+FIGHT 20/24 敲钟人 weapon=long_saber wear=30
+PASS the last secret is available before the final draft, so its reroll can actually be spent
+PASS equipped combination changes a real dodge, heavy slash or guarded movement
+FIGHT 21/24 正殿门卫 weapon=long_saber wear=100
+FIGHT 22/24 檐下刀影 weapon=long_saber wear=70
+FIGHT 23/24 掌灯执事 weapon=long_saber wear=100
+FIGHT 24/24 叛门师兄 weapon=long_saber wear=100
+PASS five nearby story mini-bosses pause combat, and three enterable buildings reveal their lore
+PASS six sections, 24 encounters, six card choices and three secrets reach the optional ending
+PASS boss keeps first-swing guard, opens after second, and resolves exactly one victory
+PASS chapter completion survives refresh
+PASS fresh chapter resets local cards and secrets without clearing saved chapter completion
+PASS mobile landscape selects cards and supports simultaneous joystick plus attack
+PASS rotation pauses and requires explicit resume
+PASS melee death and warm retry retain the current card without granting another
+PASS cached chapter and card menu work with browser networking disabled
+FIGHT 1/24 山门游哨 weapon=long_saber wear=100
+FIGHT 2/24 执刀门人 weapon=long_saber wear=90
+FIGHT 3/24 石阶巡哨 weapon=long_saber wear=80
+FIGHT 4/24 封门刀客 weapon=long_saber wear=70
+FIGHT 5/24 听风哨 weapon=long_saber wear=100
+FIGHT 6/24 竹林枪客 weapon=long_saber wear=90
+FIGHT 7/24 断桥游哨 weapon=long_saber wear=80
+FIGHT 8/24 竹影守卫 weapon=long_saber wear=70
+FIGHT 9/24 演武弟子 weapon=long_saber wear=100
+FIGHT 10/24 试锋枪客 weapon=long_saber wear=90
+FIGHT 11/24 双刀陪练 weapon=long_saber wear=80
+FIGHT 12/24 掌坪执事 weapon=heavy_saber wear=150
+FIGHT 13/24 焚书刀客 weapon=long_saber wear=100
+FIGHT 14/24 藏经守卫 weapon=long_saber wear=90
+FIGHT 15/24 回廊枪客 weapon=long_saber wear=100
+FIGHT 16/24 执卷人 weapon=long_saber wear=90
+FIGHT 17/24 登阶哨 weapon=long_saber wear=100
+FIGHT 18/24 追影客 weapon=long_saber wear=90
+FIGHT 19/24 问心双刃 weapon=long_saber wear=80
+FIGHT 20/24 敲钟人 weapon=heavy_saber wear=150
+FIGHT 21/24 正殿门卫 weapon=long_saber wear=100
+FIGHT 22/24 檐下刀影 weapon=long_saber wear=70
+FIGHT 23/24 掌灯执事 weapon=long_saber wear=100
+FIGHT 24/24 叛门师兄 weapon=long_saber wear=100
+PASS secrets are optional; no-storage run completes and reports in-memory-only progress
+PASS all runtime assets are local and both sessions have no console or network errors
+PASS: 20 browser checks; C:\Code\GameProject\no-return\tasks\campaign-refactor\evidence\2026-11-20\baseline-contract\browser\browser-verification.json
+EXIT_STATUS: 0

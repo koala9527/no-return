@@ -1,0 +1,79 @@
+{
+  "native": {
+    "file": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\esrgan-cpu-trial\\blood-night-roof-crop-256.png",
+    "format": "PNG",
+    "width": 256,
+    "height": 256,
+    "channels": "RGB",
+    "bytes": 117122,
+    "sha256": "016bfcf6dc90525808fe6c81bb62fb237c7fcfc40aa3977a4296755b77652835",
+    "raw_rgb_sha256": "771c0ea2c35028f0f8532d0481731a29f97e72e4b7114c0de4292cad5689cfe0"
+  },
+  "real_esrgan_x4": {
+    "file": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\esrgan-cpu-trial\\blood-night-roof-crop-256_x4-cpu.png",
+    "format": "PNG",
+    "width": 1024,
+    "height": 1024,
+    "channels": "RGB",
+    "bytes": 1258000,
+    "sha256": "0771b524ea95438847807aeca6f99a67f3be07f4714b590ec15665d780600324",
+    "raw_rgb_sha256": "f6cedd96e78689d3e55c8f1e059535cc4f6d0f9339f2e5e38f98994fa1167443"
+  },
+  "mean_abs_rgb_difference_from_bicubic_0_255": 7.938026746114095,
+  "x4_seams": {
+    "vertical_by_left_column_transition": {
+      "509": 1.1025390625,
+      "510": 1.0279947916666667,
+      "511": 1.0029296875,
+      "512": 1.4807942708333333,
+      "513": 1.193359375,
+      "514": 1.1354166666666667,
+      "515": 1.2991536458333333
+    },
+    "horizontal_by_upper_row_transition": {
+      "509": 5.191080729166667,
+      "510": 3.3170572916666665,
+      "511": 3.9446614583333335,
+      "512": 5.88671875,
+      "513": 4.601888020833333,
+      "514": 4.5400390625,
+      "515": 4.909830729166667
+    }
+  },
+  "bicubic_diagnostic_seams": {
+    "vertical_by_left_column_transition": {
+      "509": 0.9345703125,
+      "510": 0.427734375,
+      "511": 0.8831380208333334,
+      "512": 0.8951822916666666,
+      "513": 0.8131510416666666,
+      "514": 0.4303385416666667,
+      "515": 1.2864583333333333
+    },
+    "horizontal_by_upper_row_transition": {
+      "509": 3.4768880208333335,
+      "510": 2.2783203125,
+      "511": 2.9970703125,
+      "512": 3.5504557291666665,
+      "513": 3.2021484375,
+      "514": 2.6575520833333335,
+      "515": 3.4466145833333335
+    }
+  },
+  "paper_region_x4_xywh": [
+    280,
+    756,
+    400,
+    184
+  ],
+  "paper_real_esrgan": {
+    "mean_intensity_0_255": 231.36375427246094,
+    "stdev_intensity_0_255": 0.5497028827667236,
+    "mean_neighbour_difference_0_255": 0.42162859439849854
+  },
+  "paper_bicubic_diagnostic": {
+    "mean_intensity_0_255": 229.8374481201172,
+    "stdev_intensity_0_255": 1.077060341835022,
+    "mean_neighbour_difference_0_255": 0.3113778233528137
+  }
+}

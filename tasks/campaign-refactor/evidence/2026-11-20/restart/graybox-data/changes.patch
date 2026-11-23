@@ -1,0 +1,464 @@
+diff --git a/src/gameplay/level/campaign-graybox.ts b/src/gameplay/level/campaign-graybox.ts
+new file mode 100644
+index 0000000..7683092
+--- /dev/null
++++ b/src/gameplay/level/campaign-graybox.ts
+@@ -0,0 +1,151 @@
++import type { AABB, Vec2 } from '@/gameplay/collision/types';
++import { makeMoveResolver } from '@/gameplay/collision/move-resolver';
++import { normalizeMoveInput } from '@/gameplay/player/movement';
++import { validateCampaignChapter, type CampaignChapter, type CampaignValidationIssue } from './campaign-contract';
++
++/** 可独立游走、校验的故事灰盒；几何数据不代表已经贴合生成位图。 */
++export interface CampaignGrayboxSpec {
++  chapter: CampaignChapter;
++  playerStart: Vec2;
++  exit: Vec2;
++  moveSpeed: number;
++  labels: Record<string, string>;
++  npcSpawns: {
++    id: string;
++    name: string;
++    locationId: string;
++    position: Vec2;
++    prerequisiteFacts: string[];
++    lines: string[];
++  }[];
++}
++
++const MAX_DELTA_MS = 250;
++const MAX_STEP = 4;
++const finitePoint = (point: Vec2): boolean => Number.isFinite(point.x) && Number.isFinite(point.y);
++const contains = (box: AABB, point: Vec2, radius = 0): boolean => finitePoint(point)
++  && point.x - radius >= box.x && point.y - radius >= box.y
++  && point.x + radius <= box.x + box.width && point.y + radius <= box.y + box.height;
++
++/** 校验故事契约、可站立出生点，以及出生点至本地点路线的实际几何连通性。 */
++export function validateGrayboxSpec(spec: CampaignGrayboxSpec): CampaignValidationIssue[] {
++  const chapter = spec.chapter;
++  const issues = validateCampaignChapter(chapter);
++  const issue = (code: string, target: string, message: string): void => { issues.push({ code, target, message }); };
++  const { worldBounds, actorRadius } = chapter.map;
++  if (!Number.isFinite(spec.moveSpeed) || spec.moveSpeed <= 0) {
++    issue('INVALID_MOVE_SPEED', chapter.id, '灰盒移动速度必须为有限正数');
++  }
++  for (const location of chapter.locations) {
++    if (!spec.labels[location.id]?.trim()) issue('MISSING_LABEL', location.id, '故事地点须有中文显示名');
++  }
++  // 无效地图交由基础契约报告；避免把无效半径带入采样循环。
++  if (!Number.isFinite(actorRadius) || actorRadius <= 0
++    || ![worldBounds.x, worldBounds.y, worldBounds.width, worldBounds.height].every(Number.isFinite)
++    || worldBounds.width < actorRadius * 2 || worldBounds.height < actorRadius * 2) return issues;
++
++  const blocks = [...chapter.map.collisions, ...chapter.map.hazards];
++  const move = makeMoveResolver({ x: actorRadius, y: actorRadius }, blocks);
++  const standable = (point: Vec2): boolean => contains(worldBounds, point, actorRadius) && !blocks.some(box =>
++    point.x + actorRadius >= box.x && point.x - actorRadius <= box.x + box.width
++    && point.y + actorRadius >= box.y && point.y - actorRadius <= box.y + box.height);
++  const pathIsClear = (from: Vec2, target: Vec2): boolean => {
++    if (!standable(from) || !standable(target)) return false;
++    const distance = Math.hypot(target.x - from.x, target.y - from.y);
++    const steps = Math.max(1, Math.ceil(distance / Math.min(MAX_STEP, actorRadius)));
++    const delta = { x: (target.x - from.x) / steps, y: (target.y - from.y) / steps };
++    let current = { ...from };
++    for (let step = 0; step < steps; step++) {
++      const allowed = move(current, delta);
++      if (allowed.x !== delta.x || allowed.y !== delta.y) return false;
++      current = { x: current.x + allowed.x, y: current.y + allowed.y };
++      if (!standable(current)) return false;
++    }
++    return true;
++  };
++  // 节点图只证明地点 ID 相连；这里再证明相邻路线在地点内部确有几何接头。
++  for (const location of chapter.locations) {
++    const endpoints = chapter.routes.flatMap(route => [
++      ...(route.from === location.id && route.points.length ? [route.points[0]] : []),
++      ...(route.to === location.id && route.points.length ? [route.points[route.points.length - 1]] : []),
++    ]);
++    if (endpoints.length < 2) continue;
++    const points = chapter.routes.flatMap(route => route.points).filter(point => contains(location.bounds, point) && standable(point));
++    const seen: Vec2[] = [endpoints[0]];
++    for (let i = 0; i < seen.length; i++) {
++      for (const point of points) {
++        if (!seen.some(known => known.x === point.x && known.y === point.y) && pathIsClear(seen[i], point)) seen.push(point);
++      }
++    }
++    if (endpoints.some(endpoint => !seen.some(point => point.x === endpoint.x && point.y === endpoint.y))) {
++      issue('DISCONNECTED_ROUTE_HANDOFF', location.id, '地点进出路线的端点隔墙，须补充可走的本地连接点');
++    }
++  }
++  const canJoinRoute = (point: Vec2, locationId: string): boolean => {
++    const location = chapter.locations.find(item => item.id === locationId);
++    if (!location) return false;
++    const candidates = chapter.routes.flatMap(route => route.points).filter(target =>
++      contains(location.bounds, target) && standable(target));
++    return candidates.some(target => pathIsClear(point, target));
++  };
++  const checkPosition = (point: Vec2, locationId: string, target: string, invalidCode: string, unreachableCode: string): void => {
++    const location = chapter.locations.find(item => item.id === locationId);
++    if (!standable(point) || !location || !contains(location.bounds, point, actorRadius)) {
++      issue(invalidCode, target, '落点必须在自身地点可站立的安全区域');
++    } else if (!canJoinRoute(point, locationId)) {
++      issue(unreachableCode, target, '落点被几何阻挡，未接通本地点的故事路线');
++    }
++  };
++  checkPosition(spec.playerStart, chapter.entryLocationId, 'playerStart', 'INVALID_PLAYER_START', 'UNREACHABLE_PLAYER_START');
++  checkPosition(spec.exit, chapter.exitLocationId, 'exit', 'INVALID_EXIT', 'UNREACHABLE_EXIT');
++  for (const checkpoint of chapter.checkpoints) {
++    checkPosition(checkpoint.position, checkpoint.locationId, checkpoint.id, 'INVALID_CHECKPOINT', 'UNREACHABLE_CHECKPOINT');
++  }
++  const facts = new Set([...chapter.initialFacts, ...chapter.outcomes.flatMap(outcome => outcome.facts)]);
++  const npcIds = new Set<string>();
++  for (const npc of spec.npcSpawns) {
++    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(npc.id)) issue('INVALID_ID', npc.id, 'NPC 须使用稳定 ID');
++    if (npcIds.has(npc.id)) issue('DUPLICATE_NPC', npc.id, 'NPC ID 重复');
++    npcIds.add(npc.id);
++    if (!chapter.locations.some(location => location.id === npc.locationId)) {
++      issue('MISSING_REFERENCE', npc.id, `NPC 地点不存在：${npc.locationId}`);
++    }
++    if (!npc.name.trim() || !npc.lines.length || npc.lines.some(line => !line.trim())) {
++      issue('EMPTY_CONTENT', npc.id, 'NPC 姓名与对白不能为空');
++    }
++    for (const fact of npc.prerequisiteFacts) {
++      if (!facts.has(fact)) issue('MISSING_FACT', npc.id, `NPC 前置事实不存在：${fact}`);
++    }
++    checkPosition(npc.position, npc.locationId, npc.id, 'INVALID_NPC_SPAWN', 'UNREACHABLE_NPC');
++  }
++  return issues;
++}
++
++/**
++ * 按毫秒推进角色并返回绝对坐标；沿墙滑动、世界边界和薄墙均逐小步解算。
++ * 单次最多模拟 250ms，暂停后的首帧不会形成超长跳跃或无界采样循环。
++ */
++export function stepGrayboxActor(spec: CampaignGrayboxSpec, from: Vec2, input: Vec2, deltaMs: number): Vec2 {
++  if (!finitePoint(from)) return { ...spec.playerStart };
++  const { worldBounds: bounds, actorRadius: radius } = spec.chapter.map;
++  const clamp = (point: Vec2): Vec2 => ({
++    x: Math.max(bounds.x + radius, Math.min(bounds.x + bounds.width - radius, point.x)),
++    y: Math.max(bounds.y + radius, Math.min(bounds.y + bounds.height - radius, point.y)),
++  });
++  let current = clamp(from);
++  if (!Number.isFinite(deltaMs) || deltaMs <= 0 || !finitePoint(input)
++    || !Number.isFinite(spec.moveSpeed) || spec.moveSpeed <= 0) return current;
++  const direction = normalizeMoveInput(input);
++  const seconds = Math.min(deltaMs, MAX_DELTA_MS) / 1000;
++  const displacement = { x: direction.x * spec.moveSpeed * seconds, y: direction.y * spec.moveSpeed * seconds };
++  const steps = Math.max(1, Math.ceil(Math.hypot(displacement.x, displacement.y) / MAX_STEP));
++  const delta = { x: displacement.x / steps, y: displacement.y / steps };
++  const move = makeMoveResolver({ x: radius, y: radius }, spec.chapter.map.collisions);
++  for (let step = 0; step < steps; step++) {
++    // 先截断越界分量，避免验墙后再钳制坐标时凭空补上一段未经检测的横移。
++    const target = clamp({ x: current.x + delta.x, y: current.y + delta.y });
++    const allowed = move(current, { x: target.x - current.x, y: target.y - current.y });
++    current = { x: current.x + allowed.x, y: current.y + allowed.y };
++  }
++  return current;
++}
+diff --git a/src/config/chapter-one-graybox.ts b/src/config/chapter-one-graybox.ts
+new file mode 100644
+index 0000000..9c027b5
+--- /dev/null
++++ b/src/config/chapter-one-graybox.ts
+@@ -0,0 +1,109 @@
++import type { CampaignGrayboxSpec } from '@/gameplay/level/campaign-graybox';
++
++/**
++ * 《血夜》独立创作的可游走灰盒。8192² 是暂定世界尺寸；建筑墙体与门洞
++ * 经过纯数据移动校验，尚未逐点贴合 AI 水墨地图，故采用独立 graybox 地图 ID。
++ */
++export const CHAPTER_ONE_GRAYBOX: CampaignGrayboxSpec = {
++  playerStart: { x: 4096, y: 7500 },
++  exit: { x: 6400, y: 7500 },
++  moveSpeed: 260,
++  labels: {
++    'south-entry': '南坡山道', 'south-gate': '染血山门', 'herb-garden': '避难药圃',
++    'scripture-archive': '藏经楼', 'bell-tower': '断钟楼', 'main-temple': '正殿',
++    'mountain-exit': '伤员下撤山道', 'luo-hui': '罗回', 'duan-su': '段素', 'a-que': '阿阙', 'shen-ji-ming': '沈既明',
++  },
++  npcSpawns: [
++    { id: 'a-he', name: '阿禾', locationId: 'south-entry', position: { x: 4096, y: 7200 }, prerequisiteFacts: [],
++      lines: ['胡婶的鞋。她没法走了，跟几个人躲在药圃。'] },
++    { id: 'hu-xing-niang', name: '胡杏娘', locationId: 'herb-garden', position: { x: 6400, y: 6000 }, prerequisiteFacts: ['drainage-open'],
++      lines: ['胡杏娘在药圃里等待下撤，阿禾举灯为伤者引路。'] },
++  ],
++  chapter: {
++    id: 'blood-night',
++    map: {
++      id: 'blood-night-graybox-v1', worldBounds: { x: 0, y: 0, width: 8192, height: 8192 }, actorRadius: 22,
++      collisions: [
++        // 山门横墙，中央保留 440px 门洞。
++        { x: 3000, y: 6500, width: 876, height: 60 }, { x: 4316, y: 6500, width: 984, height: 60 },
++        // 经阁四面墙，南面保留 340px 门洞。
++        { x: 1250, y: 3400, width: 1800, height: 60 }, { x: 1250, y: 3400, width: 60, height: 1450 },
++        { x: 2990, y: 3400, width: 60, height: 1450 }, { x: 1250, y: 4790, width: 780, height: 60 },
++        { x: 2370, y: 4790, width: 680, height: 60 },
++        // 钟楼南门朝向院落，墙后不可直接穿行。
++        { x: 5350, y: 2900, width: 1500, height: 60 }, { x: 5350, y: 2900, width: 60, height: 1450 },
++        { x: 6790, y: 2900, width: 60, height: 1450 }, { x: 5350, y: 4290, width: 580, height: 60 },
++        { x: 6270, y: 4290, width: 580, height: 60 },
++        // 正殿南北通门；战后由南门回接药圃疏散线，北门通外院。
++        { x: 3100, y: 700, width: 826, height: 60 }, { x: 4266, y: 700, width: 834, height: 60 },
++        { x: 3100, y: 700, width: 60, height: 1650 }, { x: 5040, y: 700, width: 60, height: 1650 },
++        { x: 3100, y: 2290, width: 826, height: 60 }, { x: 4266, y: 2290, width: 834, height: 60 },
++      ],
++      hazards: [],
++    },
++    entryLocationId: 'south-entry', exitLocationId: 'mountain-exit', initialFacts: ['night-assault'],
++    locations: [
++      { id: 'south-entry', bounds: { x: 3200, y: 7000, width: 1800, height: 1000 } },
++      { id: 'south-gate', bounds: { x: 3000, y: 5700, width: 2300, height: 1200 } },
++      { id: 'herb-garden', bounds: { x: 5700, y: 5100, width: 1500, height: 1800 } },
++      { id: 'scripture-archive', bounds: { x: 1100, y: 3300, width: 2200, height: 1800 } },
++      { id: 'bell-tower', bounds: { x: 5200, y: 2800, width: 1800, height: 1800 } },
++      { id: 'main-temple', bounds: { x: 3000, y: 600, width: 2200, height: 1900 } },
++      { id: 'mountain-exit', bounds: { x: 5900, y: 7100, width: 1200, height: 700 } },
++    ],
++    routes: [
++      { id: 'approach-gate', from: 'south-entry', to: 'south-gate', points: [{ x: 4096, y: 7500 }, { x: 4096, y: 6200 }] },
++      { id: 'approach-archive', from: 'south-gate', to: 'scripture-archive', points: [{ x: 4096, y: 6200 }, { x: 2200, y: 6200 }, { x: 2200, y: 5100 }, { x: 2200, y: 4000 }] },
++      { id: 'approach-bell', from: 'scripture-archive', to: 'bell-tower', points: [{ x: 2200, y: 4000 }, { x: 2200, y: 5100 }, { x: 6100, y: 5100 }, { x: 6100, y: 3500 }] },
++      { id: 'approach-temple', from: 'bell-tower', to: 'main-temple', points: [{ x: 6100, y: 3500 }, { x: 6100, y: 4600 }, { x: 4096, y: 4600 }, { x: 4096, y: 1500 }] },
++      { id: 'temple-to-evacuation', from: 'main-temple', to: 'herb-garden', points: [{ x: 4096, y: 1500 }, { x: 4096, y: 5100 }, { x: 6400, y: 5100 }, { x: 6400, y: 6200 }] },
++      { id: 'evacuation-to-exit', from: 'herb-garden', to: 'mountain-exit', points: [{ x: 6400, y: 6200 }, { x: 6400, y: 7500 }] },
++      { id: 'evacuation-out', from: 'south-gate', to: 'herb-garden', points: [{ x: 4096, y: 6200 }, { x: 5600, y: 6200 }, { x: 6400, y: 6200 }] },
++      { id: 'evacuation-return', from: 'herb-garden', to: 'south-gate', points: [{ x: 6400, y: 6200 }, { x: 5600, y: 6200 }, { x: 4096, y: 6200 }] },
++    ],
++    checkpoints: [
++      { id: 'gate-respite', locationId: 'south-gate', position: { x: 4096, y: 6750 } },
++      { id: 'archive-respite', locationId: 'scripture-archive', position: { x: 2200, y: 4870 } },
++      { id: 'bell-respite', locationId: 'bell-tower', position: { x: 6100, y: 4370 } },
++      { id: 'temple-respite', locationId: 'main-temple', position: { x: 4096, y: 2400 } },
++    ],
++    dialogues: [
++      { id: 'luo-hui-arrival', lines: ['沈师兄说再等一夜。', '门外的伤员等不得了。'] },
++      { id: 'duan-su-arrival', lines: ['你若带整本簿子下山，接应的人住哪座屋，谁家地下有能藏人的窖，都在里头。', '有人要问谁写的，叫他来问我。'] },
++      { id: 'a-que-arrival', lines: ['沈师兄让我守到天亮。', '第三声一响，山下的人会从东崖上来。东崖底下有军弩。'] },
++      { id: 'shen-ji-ming-arrival', lines: ['仔细门槛。', '把刀留下。鞘你带走。'] },
++    ],
++    moves: [
++      { id: 'gate-leaf-intercept', startupFrames: 40, activeFrames: 4, recoveryFrames: 60 },
++      { id: 'ash-covered-feint', startupFrames: 30, activeFrames: 12, recoveryFrames: 48 },
++      { id: 'three-swing-hammer', startupFrames: 54, activeFrames: 18, recoveryFrames: 36 },
++      { id: 'two-edge-turnback', startupFrames: 24, activeFrames: 8, recoveryFrames: 30 },
++    ],
++    rewards: [
++      { id: 'luo-hui-fixed-reward', cardId: 'hold-the-gate', title: '抵门' },
++      { id: 'duan-su-fixed-reward', cardId: 'page-after-ash', title: '灰后残页' },
++      { id: 'a-que-fixed-reward', cardId: 'bell-hammer-echo', title: '钟槌余响' },
++      { id: 'shen-ji-ming-fixed-reward', cardId: 'temple-returning-edge', title: '正殿回锋' },
++    ],
++    outcomes: [
++      { id: 'luo-hui-opens-drainage', facts: ['drainage-open', 'seal-fragment-collected'], text: '罗回打开排水沟，伤者开始下撤；缺角封条被留下。' },
++      { id: 'duan-su-keeps-testimony', facts: ['half-report-collected', 'duan-su-signed'], text: '段素留下半份急报并签名，指向钟楼尚未响起的第三声钟。' },
++      { id: 'a-que-rings-third-bell', facts: ['third-bell-rung', 'temple-side-key'], text: '第三声钟传向山下，阿阙交出通往正殿的钥匙。' },
++      { id: 'shen-ji-ming-yields-order', facts: ['mountain-order-collected', 'lone-city-lead'], text: '守刀人在鞘衬找到封山令与孤城回执编号，回到药圃疏散路线，同阿禾下山。' },
++    ],
++    encounters: [
++      { id: 'luo-hui', chapterId: 'blood-night', role: 'mini-boss', locationId: 'south-gate', spawn: { x: 4096, y: 6200 },
++        trigger: { x: 3500, y: 5900, width: 1200, height: 800 }, approachRouteId: 'approach-gate', prerequisiteFacts: ['night-assault'],
++        dialogueId: 'luo-hui-arrival', moveId: 'gate-leaf-intercept', outcomeId: 'luo-hui-opens-drainage', rewardId: 'luo-hui-fixed-reward', safeCheckpointId: 'gate-respite' },
++      { id: 'duan-su', chapterId: 'blood-night', role: 'mini-boss', locationId: 'scripture-archive', spawn: { x: 2200, y: 4000 },
++        trigger: { x: 1700, y: 3650, width: 1000, height: 850 }, approachRouteId: 'approach-archive', prerequisiteFacts: ['drainage-open'],
++        dialogueId: 'duan-su-arrival', moveId: 'ash-covered-feint', outcomeId: 'duan-su-keeps-testimony', rewardId: 'duan-su-fixed-reward', safeCheckpointId: 'archive-respite' },
++      { id: 'a-que', chapterId: 'blood-night', role: 'mini-boss', locationId: 'bell-tower', spawn: { x: 6100, y: 3500 },
++        trigger: { x: 5600, y: 3150, width: 1000, height: 850 }, approachRouteId: 'approach-bell', prerequisiteFacts: ['half-report-collected'],
++        dialogueId: 'a-que-arrival', moveId: 'three-swing-hammer', outcomeId: 'a-que-rings-third-bell', rewardId: 'a-que-fixed-reward', safeCheckpointId: 'bell-respite' },
++      { id: 'shen-ji-ming', chapterId: 'blood-night', role: 'boss', locationId: 'main-temple', spawn: { x: 4096, y: 1500 },
++        trigger: { x: 3500, y: 1100, width: 1200, height: 900 }, approachRouteId: 'approach-temple', prerequisiteFacts: ['temple-side-key'],
++        dialogueId: 'shen-ji-ming-arrival', moveId: 'two-edge-turnback', outcomeId: 'shen-ji-ming-yields-order', rewardId: 'shen-ji-ming-fixed-reward', safeCheckpointId: 'temple-respite' },
++    ],
++  },
++};
+diff --git a/tests/unit/level/campaign_graybox_test.ts b/tests/unit/level/campaign_graybox_test.ts
+new file mode 100644
+index 0000000..bb58b3c
+--- /dev/null
++++ b/tests/unit/level/campaign_graybox_test.ts
+@@ -0,0 +1,186 @@
++import { CHAPTER_ONE_GRAYBOX } from '@/config/chapter-one-graybox';
++import { stepGrayboxActor, validateGrayboxSpec, type CampaignGrayboxSpec } from '@/gameplay/level/campaign-graybox';
++import { validateCampaignChapter } from '@/gameplay/level/campaign-contract';
++
++const sample = (): CampaignGrayboxSpec => JSON.parse(JSON.stringify(CHAPTER_ONE_GRAYBOX));
++const codes = (spec: CampaignGrayboxSpec): string[] => validateGrayboxSpec(spec).map(issue => issue.code);
++
++function walk(spec: CampaignGrayboxSpec, start: { x: number; y: number }, targets: { x: number; y: number }[]) {
++  let position = { ...start };
++  for (const target of targets) {
++    for (let step = 0; step < 10000 && Math.hypot(target.x - position.x, target.y - position.y) > 0.01; step++) {
++      const dx = target.x - position.x, dy = target.y - position.y;
++      const divisor = Math.max(Math.hypot(dx, dy), spec.moveSpeed / 60);
++      position = stepGrayboxActor(spec, position, { x: dx / divisor, y: dy / divisor }, 1000 / 60);
++    }
++    expect(Math.hypot(target.x - position.x, target.y - position.y)).toBeLessThan(0.01);
++  }
++  return position;
++}
++
++describe('chapter-one independently authored graybox', () => {
++  test('完整四场剧情、入口出口、检查点与 NPC 通过契约和灰盒校验', () => {
++    expect(validateGrayboxSpec(sample())).toEqual([]);
++    const { chapter } = CHAPTER_ONE_GRAYBOX;
++    expect(chapter.map.id).toBe('blood-night-graybox-v1');
++    expect(chapter.encounters.map(e => [e.id, e.role])).toEqual([
++      ['luo-hui', 'mini-boss'], ['duan-su', 'mini-boss'], ['a-que', 'mini-boss'], ['shen-ji-ming', 'boss'],
++    ]);
++    expect(chapter.checkpoints).toHaveLength(4);
++    expect(chapter.map.collisions.length).toBeGreaterThan(10);
++    expect(CHAPTER_ONE_GRAYBOX.npcSpawns.map(npc => npc.name)).toEqual(expect.arrayContaining(['阿禾', '胡杏娘']));
++  });
++
++  test('真实移动解算器能逐段穿过门洞走完主路与回流支路', () => {
++    const spec = sample();
++    let distance = 0;
++    for (const route of spec.chapter.routes) {
++      walk(spec, route.points[0], route.points.slice(1));
++      for (let i = 1; i < route.points.length; i++) distance += Math.hypot(route.points[i].x - route.points[i - 1].x, route.points[i].y - route.points[i - 1].y);
++    }
++    expect(distance).toBeGreaterThan(16000);
++    expect(spec.chapter.routes.some(route => route.from === 'herb-garden')).toBe(true);
++  });
++
++  test('正殿结束后有实体路线回接药圃，再沿伤员疏散道下山', () => {
++    const { chapter } = sample();
++    const returnRoute = chapter.routes.find(route => route.id === 'temple-to-evacuation');
++    expect(returnRoute).toMatchObject({ from: 'main-temple', to: 'herb-garden' });
++    expect(chapter.routes.find(route => route.id === 'evacuation-to-exit')).toMatchObject({
++      from: 'herb-garden', to: chapter.exitLocationId,
++    });
++    expect(CHAPTER_ONE_GRAYBOX.exit.y).toBeGreaterThan(CHAPTER_ONE_GRAYBOX.playerStart.y - 100);
++  });
++
++  test('同一地点的进出路线端点不能隔墙只在节点图上相接', () => {
++    const spec = sample();
++    spec.chapter.routes.find(route => route.id === 'approach-archive')!.points[0] = { x: 3300, y: 6200 };
++    spec.chapter.map.collisions.push({ x: 3650, y: 5700, width: 30, height: 1200 });
++    expect(validateCampaignChapter(spec.chapter)).toEqual([]);
++    expect(codes(spec)).toContain('DISCONNECTED_ROUTE_HANDOFF');
++  });
++
++  test.each(['playerStart', 'exit'] as const)('%s 不能落在墙内、危险区或世界之外', key => {
++    const spec = sample(); spec[key] = { x: -100, y: 10 };
++    expect(codes(spec)).toContain(key === 'playerStart' ? 'INVALID_PLAYER_START' : 'INVALID_EXIT');
++    const blocked = sample(); blocked.chapter.map.hazards.push({ x: blocked[key].x - 40, y: blocked[key].y - 40, width: 80, height: 80 });
++    expect(codes(blocked)).toContain(key === 'playerStart' ? 'INVALID_PLAYER_START' : 'INVALID_EXIT');
++  });
++
++  test('NPC 的 ID、地点、出生位置、事实和文本引用须完整', () => {
++    const spec = sample(); spec.npcSpawns.push({ ...spec.npcSpawns[0] });
++    expect(codes(spec)).toContain('DUPLICATE_NPC');
++    const missing = sample(); missing.npcSpawns[0].locationId = 'missing';
++    expect(codes(missing)).toContain('MISSING_REFERENCE');
++    const fact = sample(); fact.npcSpawns[0].prerequisiteFacts = ['unwritten'];
++    expect(codes(fact)).toContain('MISSING_FACT');
++    const text = sample(); text.npcSpawns[0].lines = [];
++    expect(codes(text)).toContain('EMPTY_CONTENT');
++  });
++
++  test('NPC 出生点不能在墙或危险区域', () => {
++    for (const kind of ['collisions', 'hazards'] as const) {
++      const spec = sample(), npc = spec.npcSpawns[0];
++      spec.chapter.map[kind].push({ x: npc.position.x - 50, y: npc.position.y - 50, width: 100, height: 100 });
++      expect(codes(spec)).toContain('INVALID_NPC_SPAWN');
++    }
++  });
++
++  test('NPC 和玩家不能仅因地点可达，就被误判为围墙内出生点可达', () => {
++    const spec = sample(), npc = spec.npcSpawns[0];
++    const { x, y } = npc.position;
++    spec.chapter.map.collisions.push(
++      { x: x - 100, y: y - 100, width: 200, height: 10 },
++      { x: x - 100, y: y + 90, width: 200, height: 10 },
++      { x: x - 100, y: y - 100, width: 10, height: 200 },
++      { x: x + 90, y: y - 100, width: 10, height: 200 },
++    );
++    expect(codes(spec)).toContain('UNREACHABLE_NPC');
++  });
++
++  test('地图标签和移动速度都是可验证的数据', () => {
++    const spec = sample(); spec.moveSpeed = Number.NaN;
++    expect(codes(spec)).toContain('INVALID_MOVE_SPEED');
++    const labels = sample(); delete labels.labels['south-gate'];
++    expect(codes(labels)).toContain('MISSING_LABEL');
++  });
++});
++
++describe('stepGrayboxActor absolute movement', () => {
++  test('返回绝对新坐标、保留模拟摇杆幅度、不改变输入数据', () => {
++    const spec = sample(), from = { ...spec.playerStart };
++    const before = JSON.stringify(spec);
++    const moved = stepGrayboxActor(spec, from, { x: 0.5, y: 0 }, 100);
++    expect(moved.x).toBeCloseTo(from.x + spec.moveSpeed * 0.05, 8);
++    expect(moved.y).toBe(from.y);
++    expect(from).toEqual(spec.playerStart);
++    expect(JSON.stringify(spec)).toBe(before);
++  });
++
++  test('斜向输入不会更快', () => {
++    const spec = sample(), from = spec.playerStart;
++    const straight = stepGrayboxActor(spec, from, { x: 1, y: 0 }, 100);
++    const diagonal = stepGrayboxActor(spec, from, { x: 1, y: 1 }, 100);
++    expect(Math.hypot(diagonal.x - from.x, diagonal.y - from.y)).toBeCloseTo(Math.hypot(straight.x - from.x, straight.y - from.y), 7);
++  });
++
++  test('大 delta 分步检测不能越过 1 像素薄墙，且超大 delta 有工作量上限', () => {
++    const spec = sample(), from = { ...spec.playerStart };
++    spec.moveSpeed = 1000;
++    spec.chapter.map.collisions.push({ x: from.x + 60, y: from.y - 150, width: 1, height: 300 });
++    const moved = stepGrayboxActor(spec, from, { x: 1, y: 0 }, 1000000000);
++    expect(moved.x + spec.chapter.map.actorRadius).toBeLessThanOrEqual(from.x + 60);
++    expect(moved.x).toBeGreaterThan(from.x);
++    const open = sample(); open.moveSpeed = 1000;
++    const capped = stepGrayboxActor(open, from, { x: 1, y: 0 }, 1000000000);
++    expect(capped.x - from.x).toBeCloseTo(250, 6);
++  });
++
++  test('沿墙滑动保留未被阻挡方向', () => {
++    const spec = sample(), from = { ...spec.playerStart };
++    spec.chapter.map.collisions.push({ x: from.x + 23, y: from.y - 150, width: 10, height: 300 });
++    const moved = stepGrayboxActor(spec, from, { x: 1, y: -1 }, 100);
++    expect(moved.x).toBe(from.x);
++    expect(moved.y).toBeLessThan(from.y);
++  });
++
++  test('世界边界按角色碰撞半径钳制', () => {
++    const spec = sample();
++    const b = spec.chapter.map.worldBounds, r = spec.chapter.map.actorRadius;
++    expect(stepGrayboxActor(spec, { x: b.x + r, y: b.y + r }, { x: -1, y: -1 }, 100)).toEqual({ x: b.x + r, y: b.y + r });
++    expect(stepGrayboxActor(spec, { x: b.x + b.width - r, y: b.y + b.height - r }, { x: 1, y: 1 }, 100)).toEqual({ x: b.x + b.width - r, y: b.y + b.height - r });
++  });
++
++  test.each(['left', 'right', 'top', 'bottom'] as const)('%s 边界外向斜移不得在钳制后嵌入墙角，反向沿边仍可滑动', edge => {
++    const spec = sample();
++    const { width, height } = spec.chapter.map.worldBounds;
++    const cases = {
++      left: { from: { x: 22, y: 127 }, wall: { x: 43, y: 150, width: 20, height: 200 }, toward: { x: -1, y: 1 }, away: { x: -1, y: -1 } },
++      right: { from: { x: width - 22, y: 127 }, wall: { x: width - 63, y: 150, width: 20, height: 200 }, toward: { x: 1, y: 1 }, away: { x: 1, y: -1 } },
++      top: { from: { x: 127, y: 22 }, wall: { x: 150, y: 43, width: 200, height: 20 }, toward: { x: 1, y: -1 }, away: { x: -1, y: -1 } },
++      bottom: { from: { x: 127, y: height - 22 }, wall: { x: 150, y: height - 63, width: 200, height: 20 }, toward: { x: 1, y: 1 }, away: { x: -1, y: 1 } },
++    };
++    const { from, wall, toward, away } = cases[edge];
++    spec.chapter.map.collisions.push(wall);
++    expect(validateGrayboxSpec(spec)).toEqual([]);
++    expect(stepGrayboxActor(spec, from, toward, 16)).toEqual(from);
++    const sliding = stepGrayboxActor(spec, from, away, 16);
++    const distance = spec.moveSpeed * 0.016 / Math.SQRT2;
++    if (edge === 'left' || edge === 'right') {
++      expect(sliding.x).toBe(from.x);
++      expect(sliding.y).toBeCloseTo(from.y - distance, 8);
++    } else {
++      expect(sliding.y).toBe(from.y);
++      expect(sliding.x).toBeCloseTo(from.x - distance, 8);
++    }
++  });
++
++  test.each([0, -1, Number.NaN, Number.POSITIVE_INFINITY])('无效或非正 delta %s 不推进角色', delta => {
++    const spec = sample(); expect(stepGrayboxActor(spec, spec.playerStart, { x: 1, y: 0 }, delta)).toEqual(spec.playerStart);
++  });
++
++  test.each([{ x: Number.NaN, y: 0 }, { x: 0, y: Number.NEGATIVE_INFINITY }])('非有限输入 %j 不污染坐标', input => {
++    const spec = sample(); expect(stepGrayboxActor(spec, spec.playerStart, input, 16)).toEqual(spec.playerStart);
++    expect(stepGrayboxActor(spec, input, { x: 0, y: 0 }, 16)).toEqual(spec.playerStart);
++  });
++});

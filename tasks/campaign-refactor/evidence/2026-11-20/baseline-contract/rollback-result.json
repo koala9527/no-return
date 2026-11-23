@@ -1,0 +1,8 @@
+{
+  "command": "bash tasks/campaign-refactor/evidence/2026-11-20/baseline-contract/ROLLBACK.sh C:/Code/GameProject/no-return/tasks/campaign-refactor/evidence/2026-11-20/baseline-contract/rollback-copy",
+  "input": "marked duplicate containing 5 newly added files and 3 unchanged baseline source files",
+  "literalOutput": "ROLLBACK PASS: 5 new files removed; 3 baseline source hashes preserved",
+  "exitStatus": 0,
+  "restoredState": "all 5 feature files absent from duplicate, matching pre-feature absence; baseline source hashes preserved",
+  "liveState": "all 5 modified feature files retained and hash-verified in live workspace"
+}

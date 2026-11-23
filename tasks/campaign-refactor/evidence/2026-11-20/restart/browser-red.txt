@@ -1,0 +1,4 @@
+Error: Timed out: graybox entry; last={"scene":"TitleScene","menus":{"view":null,"focus":0,"ids":[]},"progress":[{"id":"blood-night","unlocked":true,"completed":false},{"id":"lone-city","unlocked":false,"completed":false},{"id":"black-market","unlocked":false,"completed":false},{"id":"northern-wastes","unlocked":false,"completed":false},{"id":"imperial-city","unlocked":false,"completed":false},{"id":"no-return","unlocked":false,"completed":false}]}
+    at Object.waitFor (file:///C:/Code/GameProject/no-return/tools/lib/browser-cdp.mjs:78:11)
+    at async file:///C:/Code/GameProject/no-return/tools/verify-campaign-graybox.mjs:65:19
+FAIL: 0 graybox browser checks

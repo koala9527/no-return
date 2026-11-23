@@ -1,0 +1,128 @@
+{
+  "url": "http://127.0.0.1:4179/?campaignLab=1",
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "development entry loads four-encounter spatial graybox",
+      "result": "PASS",
+      "actual": {
+        "worldBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 8192,
+          "height": 8192
+        },
+        "obstacles": 18
+      }
+    },
+    {
+      "name": "keyboard moves the actor and resets through actual input",
+      "result": "PASS",
+      "actual": {
+        "x": 3997.861266668217,
+        "y": 7500
+      }
+    },
+    {
+      "name": "overview and follow modes preserve spatial state",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "name": "a solid wall blocks actual movement with the actor radius",
+      "result": "PASS",
+      "actual": {
+        "x": 3440.793933333334,
+        "y": 6582.810999999991
+      }
+    },
+    {
+      "name": "the entry NPC is reachable and dialogue pauses actor movement",
+      "result": "PASS",
+      "actual": "a-he"
+    },
+    {
+      "name": "authored route reaches luo-hui and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 4096,
+        "y": 6214.981200000012
+      }
+    },
+    {
+      "name": "safe checkpoint gate-respite is reachable from its encounter",
+      "result": "PASS",
+      "actual": {
+        "x": 4096,
+        "y": 6732.363000000022
+      }
+    },
+    {
+      "name": "authored route reaches duan-su and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 2213.83919999999,
+        "y": 4004.7159999999767
+      }
+    },
+    {
+      "name": "safe checkpoint archive-respite is reachable from its encounter",
+      "result": "PASS",
+      "actual": {
+        "x": 2213.83919999999,
+        "y": 4874.018199999993
+      }
+    },
+    {
+      "name": "authored route reaches a-que and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 6096.416599999969,
+        "y": 3501.436599999947
+      }
+    },
+    {
+      "name": "safe checkpoint bell-respite is reachable from its encounter",
+      "result": "PASS",
+      "actual": {
+        "x": 6096.416599999969,
+        "y": 4360.879599999949
+      }
+    },
+    {
+      "name": "authored route reaches shen-ji-ming and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 4102.531200000015,
+        "y": 1499.5146000000086
+      }
+    },
+    {
+      "name": "safe checkpoint temple-respite is reachable from its encounter",
+      "result": "PASS",
+      "actual": {
+        "x": 4102.531200000015,
+        "y": 2394.3748000000146
+      }
+    },
+    {
+      "name": "the final arena returns through the herb garden to the evacuation exit",
+      "result": "PASS",
+      "actual": {
+        "x": 6390.36480000001,
+        "y": 7503.0264000000025
+      }
+    }
+  ],
+  "diagnostics": [],
+  "screenshots": [
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser-final\\01-start.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser-final\\02-overview.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser-final\\03-entry-npc.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser-final\\03-luo-hui.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser-final\\03-duan-su.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser-final\\03-a-que.png",
+    "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\graybox-browser-final\\03-shen-ji-ming.png"
+  ],
+  "error": "Error: CDP timeout: Runtime.evaluate\n    at Timeout._onTimeout (file:///C:/Code/GameProject/no-return/tools/lib/browser-cdp.mjs:49:72)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)"
+}

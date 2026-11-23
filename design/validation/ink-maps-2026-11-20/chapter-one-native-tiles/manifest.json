@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "blood-night",
+  "mapId": "blood-night-ink-validation-v1",
+  "worldBounds": {
+    "x": 0,
+    "y": 0,
+    "width": 8192,
+    "height": 8192
+  },
+  "anchors": [
+    {
+      "id": "luo-hui",
+      "x": 4096,
+      "y": 6400
+    },
+    {
+      "id": "duan-su",
+      "x": 1840,
+      "y": 3896
+    },
+    {
+      "id": "a-que",
+      "x": 6288,
+      "y": 4320
+    },
+    {
+      "id": "shen-ji-ming",
+      "x": 4136,
+      "y": 2808
+    }
+  ],
+  "columns": 4,
+  "rows": 4,
+  "width": 1024,
+  "height": 1024,
+  "tileWidth": 256,
+  "tileHeight": 256,
+  "inputResolution": {
+    "width": 1024,
+    "height": 1024
+  },
+  "processing": {
+    "operation": "lossless-crop-only",
+    "resized": false
+  },
+  "metadata": {
+    "purpose": "native-resolution-map-validation",
+    "upscaleStatus": "not-upscaled",
+    "maskStatus": "conservative-agent-polygons-not-production",
+    "collisionStatus": "independent-pending-runtime-validation",
+    "layout": "chapter-one-layout.json"
+  },
+  "maskMeaning": {
+    "black": "base-map",
+    "white": "depth-sorted-foreground-candidate"
+  },
+  "sources": {
+    "map": {
+      "sha256": "b12235d8dea8def2dcdbf00aac96cfd109be7b813211a6b019d21db8d55231f9",
+      "pixelSha256": "2e29884e9569739fad1bb0d9ab1a76b0fc4335dd228df9fb14981d206a7f17a2",
+      "width": 1024,
+      "height": 1024
+    },
+    "mask": {
+      "sha256": "b2627b36b49c43016fa72df2450c1d1f2183f8e8e6df41154d8e3beafcc9628f",
+      "pixelSha256": "0a947b0e42b1e164892a93e1afc75918b1441ddab4447ac9e9515fac185bb01b",
+      "width": 1024,
+      "height": 1024
+    }
+  },
+  "tiles": [
+    {
+      "row": 0,
+      "col": 0,
+      "worldBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      "colour": {
+        "file": "colour/r00-c00.png",
+        "sha256": "d7feac5ef6c146c3fa8f7ad8c1988d2dcee60b4c04c8e50caafc12b8c50ae1f7"
+      },
+      "mask": {
+        "file": "mask/r00-c00.png",
+        "sha256": "a192892d7ab257fc7fb80487225cf00409e07295794f1b0c3eac547d0bb1a76e"
+      }
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "worldBounds": {
+        "x": 2048,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      "colour": {
+        "file": "colour/r00-c01.png",
+        "sha256": "ac3386e33abf2895e5e56529da921493969313e56cdaf9b3d26dbd8f360c29ba"
+      },
+      "mask": {
+        "file": "mask/r00-c01.png",
+        "sha256": "66ae29fbb23652b748f5d5933cc4f4c50cc996b1aa1d87205cd6e1dc04526c73"
+      }
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "worldBounds": {
+        "x": 4096,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      "colour": {
+        "file": "colour/r00-c02.png",
+        "sha256": "ee69ac2e8d889f694adfd05c99add9e156f4c77217c426020bad26187a58495b"
+      },
+      "mask": {
+        "file": "mask/r00-c02.png",
+        "sha256": "f4492ba915510140a56566a8b3bf28609ea85def7e74b8f6513d224265969864"
+      }
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "worldBounds": {
+        "x": 6144,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      "colour": {
+        "file": "colour/r00-c03.png",
+        "sha256": "c5b64a678dcf8a71656450c35c5bc96e5c1f7b230ba9bd93e1af9fa4c0a217ba"
+      },
+      "mask": {
+        "file": "mask/r00-c03.png",
+        "sha256": "a192892d7ab257fc7fb80487225cf00409e07295794f1b0c3eac547d0bb1a76e"
+      }
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "worldBounds": {
+        "x": 0,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      "colour": {
+        "file": "colour/r01-c00.png",
+        "sha256": "bee4ab656fb86a6cd2f81d15c471dc7418b906f654eb55b4e3b6108c827e8dd0"
+      },
+      "mask": {
+        "file": "mask/r01-c00.png",
+        "sha256": "e74f524881296a08d97ad7dfc243d0996dc06fff380e519a0b7feb8639c442e9"
+      }
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "worldBounds": {
+        "x": 2048,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      "colour": {
+        "file": "colour/r01-c01.png",
+        "sha256": "9d4f12f219e67e6f1d5f0ef6100c598a98b26c9b40e4d9b7675ea2881bd547fa"
+      },
+      "mask": {
+        "file": "mask/r01-c01.png",
+        "sha256": "cc779d57e613f635765d07863703eacb848610d9be7d9875e72d7d4c9520e0e1"
+      }
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "worldBounds": {
+        "x": 4096,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      "colour": {
+        "file": "colour/r01-c02.png",
+        "sha256": "f53ec2c9e82beada48da38798699302f0d32d4ae0a95ed88db768a660d07b98f"
+      },
+      "mask": {
+        "file": "mask/r01-c02.png",
+        "sha256": "1e47a65462b2c4ac4c2c563c959ea6b98c264247001bf471a89e956e10832e36"
+      }
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "worldBounds": {
+        "x": 6144,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      "colour": {
+        "file": "colour/r01-c03.png",
+        "sha256": "7087eabb8a6925c3c2690d8f63228d3319da1338ffdea69863956c7205a479e1"
+      },
+      "mask": {
+        "file": "mask/r01-c03.png",
+        "sha256": "735084e142d8e6f5cb89cd8ea526ad6c7c952ff4a5351567a61c9a90be4705af"
+      }
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "worldBounds": {
+        "x": 0,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      "colour": {
+        "file": "colour/r02-c00.png",
+        "sha256": "a6475279a11d487e63c75e986376cdc190b3c7e3ae9ff4f2aec3b63e514deecc"
+      },
+      "mask": {
+        "file": "mask/r02-c00.png",
+        "sha256": "468158803ec658b15983af413393dc9d1cf7b03899d0af833c2228f6fdd552a7"
+      }
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "worldBounds": {
+        "x": 2048,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      "colour": {
+        "file": "colour/r02-c01.png",
+        "sha256": "f0b0d3d4f9cca40c601a06f61b05d44e11cc797f64bf6161ff4b274abf490c81"
+      },
+      "mask": {
+        "file": "mask/r02-c01.png",
+        "sha256": "b51fdea9b6fdfaac902b412cc04b93c1e775dd2229277b7d8e7c8ccf6f41358e"
+      }
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "worldBounds": {
+        "x": 4096,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      "colour": {
+        "file": "colour/r02-c02.png",
+        "sha256": "0071d56ccc7e76f79eb791ac0907264be3c89c6bc1a5e189bc133581e86d8be6"
+      },
+      "mask": {
+        "file": "mask/r02-c02.png",
+        "sha256": "5e21d1ce0992ac225eff911877ec39008d9a07ce28e5bdd5d70d7cf5239b3b57"
+      }
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "worldBounds": {
+        "x": 6144,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      "colour": {
+        "file": "colour/r02-c03.png",
+        "sha256": "c54fbdc4b57cbb56bfe29cbbd45d2e34ba2d4419a2ee67881d4bcc6d50412ce4"
+      },
+      "mask": {
+        "file": "mask/r02-c03.png",
+        "sha256": "a192892d7ab257fc7fb80487225cf00409e07295794f1b0c3eac547d0bb1a76e"
+      }
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "worldBounds": {
+        "x": 0,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      "colour": {
+        "file": "colour/r03-c00.png",
+        "sha256": "afcd014b10cd2f6b09ec0e1ef0fe9c548f2ead13eb0eed73694feb0369a8cd4b"
+      },
+      "mask": {
+        "file": "mask/r03-c00.png",
+        "sha256": "a192892d7ab257fc7fb80487225cf00409e07295794f1b0c3eac547d0bb1a76e"
+      }
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "worldBounds": {
+        "x": 2048,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      "colour": {
+        "file": "colour/r03-c01.png",
+        "sha256": "1db864d69e387f8f63db5708ae063b9adee1f4a0b10d1ffee79f92feff7923b7"
+      },
+      "mask": {
+        "file": "mask/r03-c01.png",
+        "sha256": "cc1fc717cd2801063fad3de6ba8323f1a3969dd44887d2abbde30a5424ba42e6"
+      }
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "worldBounds": {
+        "x": 4096,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      "colour": {
+        "file": "colour/r03-c02.png",
+        "sha256": "145a4cdd7bcc50e7ce64f6346cf21035d0195904cf6e76df0a2d2486692fdf5b"
+      },
+      "mask": {
+        "file": "mask/r03-c02.png",
+        "sha256": "7ad6935c8584f1403a9218d002a17ad6ec1f42f3cfa8a7b1a35af4951d47a3ff"
+      }
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "worldBounds": {
+        "x": 6144,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      "colour": {
+        "file": "colour/r03-c03.png",
+        "sha256": "e07016bb6bced833ef4cd2db6e2888a744c7eb90df9b8b3cab4655cb83517f78"
+      },
+      "mask": {
+        "file": "mask/r03-c03.png",
+        "sha256": "a192892d7ab257fc7fb80487225cf00409e07295794f1b0c3eac547d0bb1a76e"
+      }
+    }
+  ]
+}

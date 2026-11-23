@@ -1,0 +1,1973 @@
+{
+  "url": "http://127.0.0.1:4179/",
+  "startedAt": "2026-11-20T11:14:36.798Z",
+  "runCount": 1,
+  "result": "DEFEATED",
+  "source": "isolated copy of existing chapter-driver; no changes to gameplay/production or original tools",
+  "entry": {
+    "preflight": {
+      "status": 200,
+      "redirectedUrl": "http://127.0.0.1:4179/",
+      "contentType": "text/html"
+    },
+    "headlessProfile": "C:\\Users\\lv\\AppData\\Local\\Temp\\no-return-slice-qQLbVu",
+    "openedAt": "2026-11-20T11:14:39.913Z",
+    "viewport": [
+      1280,
+      720
+    ],
+    "hashCopies": {
+      "browser-cdp.mjs": "d166505a4875d0d4847dd60f89eb7f75d9438e78b3eeef1f271b0c6e9c4006dd",
+      "chapter-driver.mjs": "3808a1f1ea1b64c3d07e2812c0524d8eb999d6e25e2bf24b988dbbb485a49787"
+    }
+  },
+  "fights": [
+    {
+      "target": 1,
+      "enemyLabel": "山门游哨",
+      "weapon": "long_saber",
+      "durability": 100,
+      "startPosition": {
+        "x": 586.4664501704376,
+        "y": 2644.05471378319
+      },
+      "bossFlagPassedToDriver": false,
+      "startedAt": "2026-11-20T11:15:22.279Z",
+      "result": "DEFEATED",
+      "defeated": 1,
+      "frame": 1182,
+      "secret": [
+        "old-bell"
+      ]
+    },
+    {
+      "target": 2,
+      "enemyLabel": "执刀门人",
+      "weapon": "long_saber",
+      "durability": 90,
+      "startPosition": {
+        "x": 1370.3852412088563,
+        "y": 2773.962201426882
+      },
+      "bossFlagPassedToDriver": false,
+      "startedAt": "2026-11-20T11:15:44.687Z",
+      "result": "DEFEATED",
+      "defeated": 2,
+      "frame": 2492
+    },
+    {
+      "target": 3,
+      "enemyLabel": "石阶巡哨",
+      "weapon": "long_saber",
+      "durability": 80,
+      "startPosition": {
+        "x": 1860.8167385958654,
+        "y": 2471.9345838854433
+      },
+      "bossFlagPassedToDriver": false,
+      "startedAt": "2026-11-20T11:15:54.193Z",
+      "result": "DEFEATED",
+      "defeated": 3,
+      "frame": 3070
+    },
+    {
+      "target": 4,
+      "enemyLabel": "封门刀客",
+      "weapon": "long_saber",
+      "durability": 70,
+      "startPosition": {
+        "x": 2787.820746630578,
+        "y": 3092.9452463347952
+      },
+      "bossFlagPassedToDriver": true,
+      "startedAt": "2026-11-20T11:16:06.971Z",
+      "result": "DEFEATED",
+      "defeated": 4,
+      "frame": 3909,
+      "card": "light-step",
+      "hazardRetry": {
+        "checkpoint": "bamboo-path",
+        "deaths": 1,
+        "cardsRestored": true,
+        "secretsRestored": true
+      }
+    },
+    {
+      "target": 5,
+      "enemyLabel": "听风哨",
+      "weapon": "long_saber",
+      "durability": 100,
+      "startPosition": {
+        "x": 4202.740608468987,
+        "y": 2634.07394180236
+      },
+      "bossFlagPassedToDriver": false,
+      "startedAt": "2026-11-20T11:17:09.509Z",
+      "result": "DEFEATED",
+      "defeated": 5,
+      "frame": 521
+    },
+    {
+      "target": 6,
+      "enemyLabel": "竹林枪客",
+      "weapon": "long_saber",
+      "durability": 90,
+      "startPosition": {
+        "x": 4681.411243288443,
+        "y": 2945.444047629201
+      },
+      "bossFlagPassedToDriver": false,
+      "startedAt": "2026-11-20T11:17:20.419Z",
+      "result": "DEFEATED",
+      "defeated": 6,
+      "frame": 1195,
+      "secret": [
+        "old-bell",
+        "bamboo-cat"
+      ]
+    },
+    {
+      "target": 7,
+      "enemyLabel": "断桥游哨",
+      "weapon": "long_saber",
+      "durability": 80,
+      "startPosition": {
+        "x": 6192.239285279214,
+        "y": 2337.286198922313
+      },
+      "bossFlagPassedToDriver": false,
+      "startedAt": "2026-11-20T11:17:39.889Z",
+      "result": "DEFEATED",
+      "defeated": 7,
+      "frame": 2331
+    }
+  ],
+  "fight8": {
+    "target": 8,
+    "label": "竹影守卫",
+    "weapon": "long_saber",
+    "durability": 70,
+    "defeatedBeforeFight": 7,
+    "encounter": 8,
+    "panelAtFightStart": null,
+    "playerAtFightStart": {
+      "alive": true,
+      "position": {
+        "x": 6342.150661311738,
+        "y": 3133.717151647391
+      },
+      "state": "Idle",
+      "action": null,
+      "phase": null,
+      "framesInPhase": 0,
+      "phaseFrameCount": 0,
+      "facing": {
+        "x": 0,
+        "y": -1
+      },
+      "invincible": false,
+      "speed": 0,
+      "parrying": false,
+      "dodgeCooldown": 0
+    },
+    "enemyAtFightStart": {
+      "alive": true,
+      "position": {
+        "x": 6700,
+        "y": 3550
+      },
+      "guard": true,
+      "state": "Idle",
+      "action": null,
+      "phase": null,
+      "framesInPhase": 0,
+      "phaseFrameCount": 0,
+      "facing": {
+        "x": -0.49424624665993755,
+        "y": -0.869321947072869
+      },
+      "invincible": false
+    },
+    "distanceAtFightStart": 548.9513266512686,
+    "bossFlagPassedToDriver": true,
+    "traceStartedAt": "2026-11-20T11:17:51.162Z",
+    "samples": [
+      {
+        "frame": 2947,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Idle",
+          "action": null,
+          "phase": null,
+          "framesInPhase": 0,
+          "phaseFrameCount": 0,
+          "position": {
+            "x": 6700,
+            "y": 3550
+          },
+          "facing": {
+            "x": -0.49424624665993755,
+            "y": -0.869321947072869
+          }
+        },
+        "distance": 295.0868847723243,
+        "directionToEnemy": {
+          "x": 0.5940103251847669,
+          "y": 0.8044574156373271
+        },
+        "facingDot": 0.9888660228059338,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6524.715343618632,
+            "y": 3312.6151672875862
+          },
+          "state": "Moving",
+          "action": null,
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 220.00000000000003,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 24,
+        "time": "2026-11-20T11:17:52.368Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 2951,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Idle",
+          "action": null,
+          "phase": null,
+          "framesInPhase": 0,
+          "phaseFrameCount": 0,
+          "position": {
+            "x": 6700,
+            "y": 3550
+          },
+          "facing": {
+            "x": -0.49424624665993755,
+            "y": -0.869321947072869
+          }
+        },
+        "distance": 280.5920047233828,
+        "directionToEnemy": {
+          "x": 0.5877350535577142,
+          "y": 0.809053463511226
+        },
+        "facingDot": 0.9876786323029492,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6535.086243076036,
+            "y": 3322.986066744989
+          },
+          "state": "Moving",
+          "action": null,
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 220.00000000000003,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 25,
+        "time": "2026-11-20T11:17:52.426Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 2954,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Idle",
+          "action": null,
+          "phase": null,
+          "framesInPhase": 0,
+          "phaseFrameCount": 0,
+          "position": {
+            "x": 6700,
+            "y": 3550
+          },
+          "facing": {
+            "x": -0.49424624665993755,
+            "y": -0.869321947072869
+          }
+        },
+        "distance": 269.7330330355538,
+        "directionToEnemy": {
+          "x": 0.5825596537528952,
+          "y": 0.8127879488644666
+        },
+        "facingDot": 0.9866597519231283,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6542.86441766909,
+            "y": 3330.764241338041
+          },
+          "state": "Moving",
+          "action": null,
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 220.00000000000003,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 26,
+        "time": "2026-11-20T11:17:52.471Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 2956,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Idle",
+          "action": null,
+          "phase": null,
+          "framesInPhase": 0,
+          "phaseFrameCount": 0,
+          "position": {
+            "x": 6700,
+            "y": 3550
+          },
+          "facing": {
+            "x": -0.49424624665993755,
+            "y": -0.869321947072869
+          }
+        },
+        "distance": 262.50024295655766,
+        "directionToEnemy": {
+          "x": 0.5788571122479118,
+          "y": 0.8154289935978535
+        },
+        "facingDot": 0.9859091603577249,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6548.049867397792,
+            "y": 3335.949691066742
+          },
+          "state": "Moving",
+          "action": null,
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 220.00000000000003,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 27,
+        "time": "2026-11-20T11:17:52.516Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 2959,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Approach",
+          "action": null,
+          "phase": null,
+          "framesInPhase": 0,
+          "phaseFrameCount": 0,
+          "position": {
+            "x": 6695.544652588736,
+            "y": 3543.658696734362
+          },
+          "facing": {
+            "x": -0.572815626224572,
+            "y": -0.8196842430795845
+          }
+        },
+        "distance": 243.91200973123514,
+        "directionToEnemy": {
+          "x": 0.5728156262245718,
+          "y": 0.8196842430795847
+        },
+        "facingDot": 0.9846461003863501,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6555.828041990845,
+            "y": 3343.727865659794
+          },
+          "state": "Moving",
+          "action": null,
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 220.00000000000003,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 28,
+        "time": "2026-11-20T11:17:52.557Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 2963,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Approach",
+          "action": null,
+          "phase": null,
+          "framesInPhase": 0,
+          "phaseFrameCount": 0,
+          "position": {
+            "x": 6689.68457766351,
+            "y": 3535.1477520675107
+          },
+          "facing": {
+            "x": -0.56347121309036,
+            "y": -0.8261356983077769
+          }
+        },
+        "distance": 219.15163249956092,
+        "directionToEnemy": {
+          "x": 0.5634712130903604,
+          "y": 0.8261356983077766
+        },
+        "facingDot": 0.9826004702333164,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6566.19894144825,
+            "y": 3354.0987651171968
+          },
+          "state": "Moving",
+          "action": null,
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 220.00000000000003,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 29,
+        "time": "2026-11-20T11:17:52.619Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 2965,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Approach",
+          "action": null,
+          "phase": null,
+          "framesInPhase": 0,
+          "phaseFrameCount": 0,
+          "position": {
+            "x": 6686.793890956411,
+            "y": 3530.865427720012
+          },
+          "facing": {
+            "x": -0.5581172247410562,
+            "y": -0.8297621125644032
+          }
+        },
+        "distance": 206.7836193964527,
+        "directionToEnemy": {
+          "x": 0.5581172247410566,
+          "y": 0.8297621125644029
+        },
+        "facingDot": 0.9813788908773821,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6571.384391176952,
+            "y": 3359.284214845898
+          },
+          "state": "Moving",
+          "action": null,
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 220.00000000000003,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 30,
+        "time": "2026-11-20T11:17:52.661Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 2968,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Approach",
+          "action": null,
+          "phase": null,
+          "framesInPhase": 0,
+          "phaseFrameCount": 0,
+          "position": {
+            "x": 6682.51469924692,
+            "y": 3524.4039680796714
+          },
+          "facing": {
+            "x": -0.5490155236051147,
+            "y": -0.8358121528433298
+          }
+        },
+        "distance": 188.24992925200345,
+        "directionToEnemy": {
+          "x": 0.5490155236051164,
+          "y": 0.8358121528433287
+        },
+        "facingDot": 0.9792210407915056,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6579.162565770005,
+            "y": 3367.06238943895
+          },
+          "state": "Moving",
+          "action": null,
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 220.00000000000003,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 31,
+        "time": "2026-11-20T11:17:52.708Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 2971,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Approach",
+          "action": null,
+          "phase": null,
+          "framesInPhase": 0,
+          "phaseFrameCount": 0,
+          "position": {
+            "x": 6678.314115524002,
+            "y": 3517.891147450423
+          },
+          "facing": {
+            "x": -0.5383053799428498,
+            "y": -0.8427498548944308
+          }
+        },
+        "distance": 169.74263785111012,
+        "directionToEnemy": {
+          "x": 0.5383053799428499,
+          "y": 0.8427498548944308
+        },
+        "facingDot": 0.9765535217466209,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6586.9407403630585,
+            "y": 3374.840564032002
+          },
+          "state": "Moving",
+          "action": null,
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 220.00000000000003,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 32,
+        "time": "2026-11-20T11:17:52.753Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 2974,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Approach",
+          "action": null,
+          "phase": null,
+          "framesInPhase": 0,
+          "phaseFrameCount": 0,
+          "position": {
+            "x": 6674.207123564626,
+            "y": 3511.318930588482
+          },
+          "facing": {
+            "x": -0.5254781113074587,
+            "y": -0.8508071194675947
+          }
+        },
+        "distance": 151.26835333014623,
+        "directionToEnemy": {
+          "x": 0.525478111307458,
+          "y": 0.850807119467595
+        },
+        "facingDot": 0.9731806195279324,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6594.718914956112,
+            "y": 3382.618738625054
+          },
+          "state": "Moving",
+          "action": null,
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 220.00000000000003,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 33,
+        "time": "2026-11-20T11:17:52.810Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS",
+          "KeyL"
+        ],
+        "keyEvents": [
+          {
+            "seq": 461,
+            "atMs": 83905733,
+            "code": "KeyL",
+            "type": "keyDown",
+            "ack": {},
+            "ackStatus": "resolved"
+          }
+        ]
+      },
+      {
+        "frame": 2978,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Approach",
+          "action": null,
+          "phase": null,
+          "framesInPhase": 0,
+          "phaseFrameCount": 0,
+          "position": {
+            "x": 6668.871250159021,
+            "y": 3502.469919103417
+          },
+          "facing": {
+            "x": -0.5127334590007679,
+            "y": -0.858547843757765
+          }
+        },
+        "distance": 132.14847990654596,
+        "directionToEnemy": {
+          "x": 0.5127334590007685,
+          "y": 0.8585478437577647
+        },
+        "facingDot": 0.969642308094882,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6601.114302954844,
+            "y": 3389.0141266237856
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 88.00000000000001,
+          "parrying": true,
+          "invincible": false
+        },
+        "round": 34,
+        "time": "2026-11-20T11:17:52.873Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS",
+          "KeyL"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 2981,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Approach",
+          "action": null,
+          "phase": null,
+          "framesInPhase": 0,
+          "phaseFrameCount": 0,
+          "position": {
+            "x": 6664.9352104822865,
+            "y": 3495.793861192054
+          },
+          "facing": {
+            "x": -0.5053382633152222,
+            "y": -0.8629213403489076
+          }
+        },
+        "distance": 120.1366334145021,
+        "directionToEnemy": {
+          "x": 0.5053382633152209,
+          "y": 0.8629213403489084
+        },
+        "facingDot": 0.9675056441745236,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6604.225572792065,
+            "y": 3392.1253964610064
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 88.00000000000001,
+          "parrying": true,
+          "invincible": false
+        },
+        "round": 35,
+        "time": "2026-11-20T11:17:52.920Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS",
+          "KeyL"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 2983,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Approach",
+          "action": null,
+          "phase": null,
+          "framesInPhase": 0,
+          "phaseFrameCount": 0,
+          "position": {
+            "x": 6662.345548558826,
+            "y": 3491.323064378384
+          },
+          "facing": {
+            "x": -0.4998095282613716,
+            "y": -0.866135344769595
+          }
+        },
+        "distance": 112.13430858399308,
+        "directionToEnemy": {
+          "x": 0.49980952826136954,
+          "y": 0.8661353447695962
+        },
+        "facingDot": 0.9658688824471934,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6606.299752683545,
+            "y": 3394.199576352487
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 88.00000000000001,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 36,
+        "time": "2026-11-20T11:17:52.968Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS",
+          "KeyL"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 2986,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Approach",
+          "action": null,
+          "phase": null,
+          "framesInPhase": 0,
+          "phaseFrameCount": 0,
+          "position": {
+            "x": 6658.519799057783,
+            "y": 3484.58321331529
+          },
+          "facing": {
+            "x": -0.49039830872891366,
+            "y": -0.8714984215681754
+          }
+        },
+        "distance": 100.14059115396229,
+        "directionToEnemy": {
+          "x": 0.4903983087289128,
+          "y": 0.8714984215681757
+        },
+        "facingDot": 0.9630064132688577,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6609.411022520766,
+            "y": 3397.3108461897077
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 88.00000000000001,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 37,
+        "time": "2026-11-20T11:17:53.016Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS",
+          "KeyL"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 2989,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "startup",
+          "framesInPhase": 0,
+          "phaseFrameCount": 40,
+          "position": {
+            "x": 6656.013679901641,
+            "y": 3480.0650619547296
+          },
+          "facing": {
+            "x": -0.47927486824075816,
+            "y": -0.8776648566923506
+          }
+        },
+        "distance": 90.7441437588727,
+        "directionToEnemy": {
+          "x": 0.47927486824075816,
+          "y": 0.8776648566923506
+        },
+        "facingDot": 0.9595012811616095,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6612.522292357987,
+            "y": 3400.4221160269285
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 88.00000000000001,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 38,
+        "time": "2026-11-20T11:17:53.063Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS",
+          "KeyL"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 2993,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "startup",
+          "framesInPhase": 4,
+          "phaseFrameCount": 40,
+          "position": {
+            "x": 6656.013679901641,
+            "y": 3480.0650619547296
+          },
+          "facing": {
+            "x": -0.47927486824075816,
+            "y": -0.8776648566923506
+          }
+        },
+        "distance": 85.13111282345213,
+        "directionToEnemy": {
+          "x": 0.4621462877183812,
+          "y": 0.8868037036166004
+        },
+        "facingDot": 0.9538516863544999,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6616.670652140948,
+            "y": 3404.5704758098896
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 88.00000000000001,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 39,
+        "time": "2026-11-20T11:17:53.122Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS",
+          "KeyL"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 2995,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "startup",
+          "framesInPhase": 6,
+          "phaseFrameCount": 40,
+          "position": {
+            "x": 6656.013679901641,
+            "y": 3480.0650619547296
+          },
+          "facing": {
+            "x": -0.47927486824075816,
+            "y": -0.8776648566923506
+          }
+        },
+        "distance": 82.33785931093216,
+        "directionToEnemy": {
+          "x": 0.452633189411378,
+          "y": 0.8916968071285686
+        },
+        "facingDot": 0.9505848567058842,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6618.744832032428,
+            "y": 3406.64465570137
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 88.00000000000001,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 40,
+        "time": "2026-11-20T11:17:53.172Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS",
+          "KeyL"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 2999,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "startup",
+          "framesInPhase": 10,
+          "phaseFrameCount": 40,
+          "position": {
+            "x": 6656.013679901641,
+            "y": 3480.0650619547296
+          },
+          "facing": {
+            "x": -0.47927486824075816,
+            "y": -0.8776648566923506
+          }
+        },
+        "distance": 76.78270087245284,
+        "directionToEnemy": {
+          "x": 0.4313535172625591,
+          "y": 0.9021829876168243
+        },
+        "facingDot": 0.9429527055600194,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6622.893191815389,
+            "y": 3410.793015484331
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 88.00000000000001,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 41,
+        "time": "2026-11-20T11:17:53.229Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS",
+          "KeyL"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 3002,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "startup",
+          "framesInPhase": 13,
+          "phaseFrameCount": 40,
+          "position": {
+            "x": 6656.013679901641,
+            "y": 3480.0650619547296
+          },
+          "facing": {
+            "x": -0.47927486824075816,
+            "y": -0.8776648566923506
+          }
+        },
+        "distance": 72.64847930014216,
+        "directionToEnemy": {
+          "x": 0.4130742795736949,
+          "y": 0.910697336964742
+        },
+        "facingDot": 0.9360478867966069,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6626.00446165261,
+            "y": 3413.904285321552
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 88.00000000000001,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 42,
+        "time": "2026-11-20T11:17:53.279Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS",
+          "KeyL"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 3005,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "startup",
+          "framesInPhase": 16,
+          "phaseFrameCount": 40,
+          "position": {
+            "x": 6656.013679901641,
+            "y": 3480.0650619547296
+          },
+          "facing": {
+            "x": -0.47927486824075816,
+            "y": -0.8776648566923506
+          }
+        },
+        "distance": 68.54735542657936,
+        "directionToEnemy": {
+          "x": 0.39239950607022533,
+          "y": 0.919794883458178
+        },
+        "facingDot": 0.9278615510704759,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6629.115731489831,
+            "y": 3417.0155551587727
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0.7071067811865475,
+            "y": 0.7071067811865475
+          },
+          "speed": 88.00000000000001,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 43,
+        "time": "2026-11-20T11:17:53.325Z",
+        "selectedKeys": [
+          "KeyL"
+        ],
+        "keyEvents": [
+          {
+            "seq": 462,
+            "atMs": 83906248,
+            "code": "KeyD",
+            "type": "keyUp",
+            "ack": {},
+            "ackStatus": "resolved"
+          },
+          {
+            "seq": 463,
+            "atMs": 83906264,
+            "code": "KeyS",
+            "type": "keyUp",
+            "ack": {},
+            "ackStatus": "resolved"
+          }
+        ]
+      },
+      {
+        "frame": 3010,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "startup",
+          "framesInPhase": 21,
+          "phaseFrameCount": 40,
+          "position": {
+            "x": 6656.013679901641,
+            "y": 3480.0650619547296
+          },
+          "facing": {
+            "x": -0.47927486824075816,
+            "y": -0.8776648566923506
+          }
+        },
+        "distance": 65.8374655184335,
+        "directionToEnemy": {
+          "x": 0.39279851164424007,
+          "y": 0.9196245588554437
+        },
+        "facingDot": 0.9196245588554437,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6630.152821435571,
+            "y": 3419.5193117711797
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0,
+            "y": 1
+          },
+          "speed": 0,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 44,
+        "time": "2026-11-20T11:17:53.414Z",
+        "selectedKeys": [
+          "KeyL"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 3013,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "startup",
+          "framesInPhase": 24,
+          "phaseFrameCount": 40,
+          "position": {
+            "x": 6656.013679901641,
+            "y": 3480.0650619547296
+          },
+          "facing": {
+            "x": -0.47927486824075816,
+            "y": -0.8776648566923506
+          }
+        },
+        "distance": 65.8374655184335,
+        "directionToEnemy": {
+          "x": 0.39279851164424007,
+          "y": 0.9196245588554437
+        },
+        "facingDot": 0.9196245588554437,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6630.152821435571,
+            "y": 3419.5193117711797
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0,
+            "y": 1
+          },
+          "speed": 0,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 45,
+        "time": "2026-11-20T11:17:53.463Z",
+        "selectedKeys": [
+          "KeyL"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 3016,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "startup",
+          "framesInPhase": 27,
+          "phaseFrameCount": 40,
+          "position": {
+            "x": 6656.013679901641,
+            "y": 3480.0650619547296
+          },
+          "facing": {
+            "x": -0.47927486824075816,
+            "y": -0.8776648566923506
+          }
+        },
+        "distance": 65.8374655184335,
+        "directionToEnemy": {
+          "x": 0.39279851164424007,
+          "y": 0.9196245588554437
+        },
+        "facingDot": 0.9196245588554437,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6630.152821435571,
+            "y": 3419.5193117711797
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0,
+            "y": 1
+          },
+          "speed": 0,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 46,
+        "time": "2026-11-20T11:17:53.508Z",
+        "selectedKeys": [
+          "KeyL"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 3019,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "startup",
+          "framesInPhase": 30,
+          "phaseFrameCount": 40,
+          "position": {
+            "x": 6656.013679901641,
+            "y": 3480.0650619547296
+          },
+          "facing": {
+            "x": -0.47927486824075816,
+            "y": -0.8776648566923506
+          }
+        },
+        "distance": 65.8374655184335,
+        "directionToEnemy": {
+          "x": 0.39279851164424007,
+          "y": 0.9196245588554437
+        },
+        "facingDot": 0.9196245588554437,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6630.152821435571,
+            "y": 3419.5193117711797
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0,
+            "y": 1
+          },
+          "speed": 0,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 47,
+        "time": "2026-11-20T11:17:53.555Z",
+        "selectedKeys": [
+          "KeyL"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 3021,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "startup",
+          "framesInPhase": 32,
+          "phaseFrameCount": 40,
+          "position": {
+            "x": 6656.013679901641,
+            "y": 3480.0650619547296
+          },
+          "facing": {
+            "x": -0.47927486824075816,
+            "y": -0.8776648566923506
+          }
+        },
+        "distance": 65.8374655184335,
+        "directionToEnemy": {
+          "x": 0.39279851164424007,
+          "y": 0.9196245588554437
+        },
+        "facingDot": 0.9196245588554437,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6630.152821435571,
+            "y": 3419.5193117711797
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0,
+            "y": 1
+          },
+          "speed": 0,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 48,
+        "time": "2026-11-20T11:17:53.602Z",
+        "selectedKeys": [
+          "KeyL"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 3024,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "startup",
+          "framesInPhase": 35,
+          "phaseFrameCount": 40,
+          "position": {
+            "x": 6656.013679901641,
+            "y": 3480.0650619547296
+          },
+          "facing": {
+            "x": -0.47927486824075816,
+            "y": -0.8776648566923506
+          }
+        },
+        "distance": 65.8374655184335,
+        "directionToEnemy": {
+          "x": 0.39279851164424007,
+          "y": 0.9196245588554437
+        },
+        "facingDot": 0.9196245588554437,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6630.152821435571,
+            "y": 3419.5193117711797
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0,
+            "y": 1
+          },
+          "speed": 0,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 49,
+        "time": "2026-11-20T11:17:53.646Z",
+        "selectedKeys": [
+          "KeyL"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 3027,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "startup",
+          "framesInPhase": 38,
+          "phaseFrameCount": 40,
+          "position": {
+            "x": 6656.013679901641,
+            "y": 3480.0650619547296
+          },
+          "facing": {
+            "x": -0.47927486824075816,
+            "y": -0.8776648566923506
+          }
+        },
+        "distance": 65.8374655184335,
+        "directionToEnemy": {
+          "x": 0.39279851164424007,
+          "y": 0.9196245588554437
+        },
+        "facingDot": 0.9196245588554437,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6630.152821435571,
+            "y": 3419.5193117711797
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0,
+            "y": 1
+          },
+          "speed": 0,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 50,
+        "time": "2026-11-20T11:17:53.693Z",
+        "selectedKeys": [
+          "KeyL"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 3030,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "active",
+          "framesInPhase": 0,
+          "phaseFrameCount": 4,
+          "position": {
+            "x": 6656.013679901641,
+            "y": 3480.0650619547296
+          },
+          "facing": {
+            "x": -0.47927486824075816,
+            "y": -0.8776648566923506
+          }
+        },
+        "distance": 65.8374655184335,
+        "directionToEnemy": {
+          "x": 0.39279851164424007,
+          "y": 0.9196245588554437
+        },
+        "facingDot": 0.9196245588554437,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6630.152821435571,
+            "y": 3419.5193117711797
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0,
+            "y": 1
+          },
+          "speed": 0,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 51,
+        "time": "2026-11-20T11:17:53.738Z",
+        "selectedKeys": [
+          "KeyL"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 3033,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": true,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "active",
+          "framesInPhase": 2,
+          "phaseFrameCount": 4,
+          "position": {
+            "x": 6656.013679901641,
+            "y": 3480.0650619547296
+          },
+          "facing": {
+            "x": -0.47927486824075816,
+            "y": -0.8776648566923506
+          }
+        },
+        "distance": 65.8374655184335,
+        "directionToEnemy": {
+          "x": 0.39279851164424007,
+          "y": 0.9196245588554437
+        },
+        "facingDot": 0.9196245588554437,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6630.152821435571,
+            "y": 3419.5193117711797
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0,
+            "y": 1
+          },
+          "speed": 0,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 52,
+        "time": "2026-11-20T11:17:53.788Z",
+        "selectedKeys": [
+          "KeyL"
+        ],
+        "keyEvents": []
+      },
+      {
+        "frame": 3036,
+        "encounter": 8,
+        "defeated": 7,
+        "panel": null,
+        "paused": false,
+        "bossFlagPassedToDriver": true,
+        "enemy": {
+          "alive": true,
+          "guard": false,
+          "state": "Attack",
+          "action": "沉锋",
+          "phase": "recovery",
+          "framesInPhase": 1,
+          "phaseFrameCount": 60,
+          "position": {
+            "x": 6656.013679901641,
+            "y": 3480.0650619547296
+          },
+          "facing": {
+            "x": -0.47927486824075816,
+            "y": -0.8776648566923506
+          }
+        },
+        "distance": 65.8374655184335,
+        "directionToEnemy": {
+          "x": 0.39279851164424007,
+          "y": 0.9196245588554437
+        },
+        "facingDot": 0.9196245588554437,
+        "player": {
+          "alive": true,
+          "position": {
+            "x": 6630.152821435571,
+            "y": 3419.5193117711797
+          },
+          "state": "Blocking",
+          "action": "Block",
+          "phase": null,
+          "facing": {
+            "x": 0,
+            "y": 1
+          },
+          "speed": 0,
+          "parrying": false,
+          "invincible": false
+        },
+        "round": 53,
+        "time": "2026-11-20T11:17:53.852Z",
+        "selectedKeys": [
+          "KeyD",
+          "KeyS"
+        ],
+        "keyEvents": [
+          {
+            "seq": 464,
+            "atMs": 83906775,
+            "code": "KeyL",
+            "type": "keyUp",
+            "ack": {},
+            "ackStatus": "resolved"
+          },
+          {
+            "seq": 465,
+            "atMs": 83906788,
+            "code": "KeyD",
+            "type": "keyDown",
+            "ack": {},
+            "ackStatus": "resolved"
+          },
+          {
+            "seq": 466,
+            "atMs": 83906801,
+            "code": "KeyS",
+            "type": "keyDown",
+            "ack": {},
+            "ackStatus": "resolved"
+          },
+          {
+            "seq": 467,
+            "atMs": 83906815,
+            "code": "KeyJ",
+            "type": "keyDown",
+            "ack": {},
+            "ackStatus": "resolved"
+          },
+          {
+            "seq": 468,
+            "atMs": 83906856,
+            "code": "KeyJ",
+            "type": "keyUp",
+            "ack": {},
+            "ackStatus": "resolved"
+          }
+        ]
+      }
+    ],
+    "events": [],
+    "result": "DEFEATED",
+    "terminal": {
+      "frame": 3046,
+      "defeated": 8,
+      "player": {
+        "alive": true,
+        "position": {
+          "x": 6633.103526900694,
+          "y": 3421.24779501408
+        },
+        "state": "Attacking",
+        "action": "Attack",
+        "phase": "active",
+        "framesInPhase": 1,
+        "phaseFrameCount": 3,
+        "facing": {
+          "x": 0.7071067811865475,
+          "y": 0.7071067811865475
+        },
+        "invincible": false,
+        "speed": 0,
+        "parrying": false,
+        "dodgeCooldown": 0
+      },
+      "enemy": {
+        "alive": false,
+        "position": {
+          "x": 6656.013679901641,
+          "y": 3480.0650619547296
+        },
+        "guard": false,
+        "state": "Dead",
+        "action": "沉锋",
+        "phase": null,
+        "framesInPhase": 0,
+        "phaseFrameCount": 0,
+        "facing": {
+          "x": -0.47927486824075816,
+          "y": -0.8776648566923506
+        },
+        "invincible": false
+      }
+    },
+    "traceEndedAt": "2026-11-20T11:17:54.029Z",
+    "sampleCount": 53,
+    "totalKeyEvents": 12,
+    "phases": [
+      "null:null:guard=true",
+      "沉锋:startup:guard=true",
+      "沉锋:active:guard=true",
+      "沉锋:recovery:guard=false"
+    ],
+    "startedAfterDefeated": 7,
+    "rootCauseCandidate": "boss branch selected at fight start; examine terminal samples for guard-phase-dependent approach/KeyL choices and hit timing"
+  },
+  "error": null,
+  "openingCard": "snow-step",
+  "failureScreenshot": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-20\\restart\\legacy-boss-trace\\bounded-repeat-1\\failure.png",
+  "completedAt": "2026-11-20T11:17:54.776Z"
+}

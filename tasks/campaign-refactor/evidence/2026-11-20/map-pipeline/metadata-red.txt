@@ -1,0 +1,38 @@
+TAP version 13
+# Subtest: records caller validation purpose while reporting native pixels and crop-only processing
+not ok 1 - records caller validation purpose while reporting native pixels and crop-only processing
+  ---
+  duration_ms: 605.9749
+  type: 'test'
+  location: 'C:\\Code\\GameProject\\no-return\\tests\\tools\\map-pipeline.test.mjs:85:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + undefined
+    - {
+    -   purpose: 'native-validation',
+    -   upscaleStatus: 'not-upscaled'
+    - }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    purpose: 'native-validation'
+    upscaleStatus: 'not-upscaled'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Code/GameProject/no-return/tests/tools/map-pipeline.test.mjs:91:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1047.4752

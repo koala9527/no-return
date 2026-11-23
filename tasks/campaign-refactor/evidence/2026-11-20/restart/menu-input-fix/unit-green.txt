@@ -1,0 +1,13 @@
+$ jest "--runInBand" "tests/unit/input/keyboard_event_gate_test.ts"
+PASS tests/unit/input/keyboard_event_gate_test.ts (12.009 s)
+  keyboard event gate
+    √ rejects replay of the same native event after a different key interleaves (11 ms)
+    √ accepts a new event object for the same key even with an equal timestamp (3 ms)
+    √ rejects auto-repeat without swallowing the next non-repeating event (2 ms)
+    √ leaves frozen event objects unchanged (4 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        13.399 s
+Ran all test suites matching /tests\\unit\\input\\keyboard_event_gate_test.ts/i.

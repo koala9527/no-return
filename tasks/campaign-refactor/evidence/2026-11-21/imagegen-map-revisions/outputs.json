@@ -1,0 +1,35 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-21",
+  "conversion": "decoded pixels re-encoded as PNG; no resize or redraw",
+  "files": [
+    {
+      "projectFile": "02-lone-city-v3.png",
+      "absolutePath": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\revisions-2026-11-21\\02-lone-city-v3.png",
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1543537,
+      "sha256": "b3c8c9aec9e4abad19fd0d01e63f98178c806552e055fc912a5cb1b279bda494",
+      "decodedRgbSha256": "2a54f31147157add9b2bbae0ba69bfee8930f0ecb5ee613140fbc5356b8c89a3",
+      "sourceFile": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\imagegen-map-revisions\\02-lone-city-v3-source.png",
+      "sourceFormat": "jpeg",
+      "sourceBytes": 751031,
+      "sourceSha256": "fbd01ab9d19c60e5f498e11afa13f6fb7c30d264e2289b191d08d24749ba7f87"
+    },
+    {
+      "projectFile": "09-split-pass-v3.png",
+      "absolutePath": "C:\\Code\\GameProject\\no-return\\design\\validation\\ink-maps-2026-11-20\\revisions-2026-11-21\\09-split-pass-v3.png",
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1571580,
+      "sha256": "73286dcbc156a1f85fb335c6a979b6dd7eb4fee45603aab962eb3b6cdfb1b701",
+      "decodedRgbSha256": "ac6844d05d4e440c8b71a96cd11415073741afcbddcebf748ebdbf7b631c74f0",
+      "sourceFile": "C:\\Code\\GameProject\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-21\\imagegen-map-revisions\\09-split-pass-v3-source.png",
+      "sourceFormat": "jpeg",
+      "sourceBytes": 870888,
+      "sourceSha256": "8bfe2ca11e7bce6aa30d0fc7177d3569e7a9dfee8a724799fb515557416369c7"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+COMMAND: pnpm test --runInBand tests/unit/level/campaign_contract_test.ts tests/unit/level/campaign_v1_fixtures_test.ts
+$ jest "--runInBand" "tests/unit/level/campaign_contract_test.ts" "tests/unit/level/campaign_v1_fixtures_test.ts"
+FAIL tests/unit/level/campaign_v1_fixtures_test.ts
+  ● legacy V1 migration fixtures › 四组夹具与当前生产 Store 的实际写入和恢复结果相同
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      41 |       writeFileSync(destination, JSON.stringify(fixtures, null, 2) + '\n', 'utf8');
+      42 |     }
+    > 43 |     expect(existsSync(destination)).toBe(true);
+         |                                     ^
+      44 |     expect(JSON.parse(readFileSync(destination, 'utf8'))).toEqual(fixtures);
+      45 |     expect(fixtures.map(fixture => fixture.name)).toEqual(['new', 'partial', 'legacy-final', 'corrupt']);
+      46 |     expect(fixtures.find(fixture => fixture.name === 'legacy-final')?.expected.completedIds).toContain('no-return');
+
+      at Object.<anonymous> (tests/unit/level/campaign_v1_fixtures_test.ts:43:37)
+
+FAIL tests/unit/level/campaign_contract_test.ts
+  ● campaign encounter contract › 只声明但未接入任何遭遇的战果不能提供前置事实
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "MISSING_FACT"
+    Received array: []
+
+      65 |     c.outcomes.push({ id: 'unreachable-outcome', facts: ['orphan-fact'], text: '未接线的战果。' });
+      66 |     c.encounters[0].prerequisiteFacts = ['orphan-fact'];
+    > 67 |     expect(codes(c)).toContain('MISSING_FACT');
+         |                      ^
+      68 |   });
+      69 |
+      70 |   test('拒绝自引用和相互依赖的战果循环', () => {
+
+      at Object.<anonymous> (tests/unit/level/campaign_contract_test.ts:67:22)
+
+Test Suites: 2 failed, 2 total
+Tests:       2 failed, 23 passed, 25 total
+Snapshots:   0 total
+Time:        4.968 s, estimated 12 s
+Ran all test suites matching /tests\\unit\\level\\campaign_contract_test.ts|tests\\unit\\level\\campaign_v1_fixtures_test.ts/i.
+[ELIFECYCLE] Test failed. See above for more details.
+EXIT_STATUS: 1

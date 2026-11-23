@@ -1,0 +1,26 @@
+[
+  {
+    "file": "tasks/campaign-refactor/todo.md",
+    "beforeSha256": "eed103f4227d355e4994b4b4809ed55f9bc9e3b1e1b6175a24040a0f277f60f6"
+  },
+  {
+    "file": "tasks/campaign-refactor/execution-2026-11-20.md",
+    "beforeSha256": "888badc65235b2fedfc1892463f8bab72b028d3271c48b3772724e1a1422eaee"
+  },
+  {
+    "file": "design/validation/ink-maps-2026-11-20/README.md",
+    "beforeSha256": "7f8ee5e5b972260870479a53fe4f4a5f7f817596c14dcbc5c26801cd9c2f6953"
+  },
+  {
+    "file": "design/validation/ink-maps-2026-11-20/validation-results.json",
+    "beforeSha256": "06f530368c93f65de07d0278b5931d4afa4b51aaec404fd1d0dc6fe2783121b0"
+  },
+  {
+    "file": "tasks/campaign-refactor/evidence/2026-11-20/VERIFICATION.txt",
+    "beforeSha256": "92b654065b5389f368dfbba97a6d7aa97c9ece40adb7145193a76558c5b39ea1"
+  },
+  {
+    "file": "tasks/campaign-refactor/evidence/2026-11-20/generation-retries.json",
+    "beforeSha256": "178dc6453c7ad7ac9e1bf7780d0dc497c36d3c29c61a26d19e320768975cbdc5"
+  }
+]

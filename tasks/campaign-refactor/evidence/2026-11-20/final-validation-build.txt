@@ -1,0 +1,3 @@
+{"mask":"chapter-one-occlusion-candidate.png","whitePixels":32576,"totalPixels":1048576,"groups":8,"upscaled":false}
+{"overview":"overview-10-chapters.png","width":2080,"height":1040,"chapterSlots":10,"existingMaps":9,"complete":false}
+{"inventory":"inventory.json","expectedMaps":10,"existingMaps":9,"complete":false,"totalBytes":16270336}
