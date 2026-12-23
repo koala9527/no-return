@@ -66,31 +66,37 @@ async function holdToward(browser, target, stopPredicate, timeoutMs = 20000) {
 }
 
 try {
-  // 1. Verify production dist/ strips CampaignStoryScene completely
+  // 1. Verify production dist/ promotes CampaignStoryScene and still strips DEV-only labs
   const distAssets = join(ROOT, 'dist/assets');
   const jsFiles = readdirSync(distAssets).filter((f) => f.endsWith('.js'));
   assert.ok(jsFiles.length > 0, 'dist/assets must contain built JS');
-  for (const file of jsFiles) {
-    const content = readFileSync(join(distAssets, file), 'utf8');
-    assert.equal(content.includes('CampaignStoryScene'), false, `dist/${file} leaked CampaignStoryScene`);
-    assert.equal(content.includes('campaignStory'), false, `dist/${file} leaked campaignStory`);
-  }
-  check('production dist strips CampaignStoryScene and campaignStory param', { jsFiles });
+  const combined = jsFiles.map((file) => readFileSync(join(distAssets, file), 'utf8')).join('\n');
+  assert.equal(combined.includes('CampaignStoryScene'), true, 'dist must include promoted CampaignStoryScene');
+  assert.equal(combined.includes('CampaignMapTileLabScene'), false, 'dist leaked CampaignMapTileLabScene');
+  assert.equal(combined.includes('CampaignMapLabScene'), false, 'dist leaked CampaignMapLabScene');
+  check('production dist includes CampaignStoryScene and strips DEV-only labs', { jsFiles });
 
-  // 2. Open DEV ?campaignStory=1 and verify initial state
+  // 2. Open ?campaignStory=1 and verify initial state + real HD water-ink map loaded
   const browser = await openBrowser(storyUrl.href);
   browsers.push(browser);
   report.launches.push(browser.launchInfo);
 
-  const initial = await browser.waitFor((s) => s?.scene === 'CampaignStoryScene' && s.ready, 'story scene ready', 10000);
+  const initial = await browser.waitFor(
+    (s) => s?.scene === 'CampaignStoryScene' && s.ready && s.mapRenderer?.status === 'loaded',
+    'story scene and HD water-ink map ready',
+    25000,
+  );
   assert.equal(initial.mapId, 'blood-night-graybox-v1');
+  assert.equal(initial.mapRenderer.tileCount, 16);
+  assert.ok(initial.mapRenderer.foregroundFragments > 0);
   assert.equal(initial.gates.find((g) => g.id === 'drainage-gate')?.open, false);
   assert.equal(initial.gates.find((g) => g.id === 'temple-side-gate')?.open, false);
   assert.equal(initial.cards.eligibleDraftId, 'entry-draft');
   assert.equal(initial.campaignProgress.continueChapterId, 'blood-night');
-  check('story slice boots cleanly with both gates closed and entry draft ready', {
+  check('story slice boots cleanly with 16 HD ink tiles, occlusion, closed gates, and entry draft', {
     start: initial.player.position,
     checkpoint: initial.checkpoint,
+    mapRenderer: initial.mapRenderer,
   });
   await capture(browser, '01-start');
 

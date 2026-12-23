@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "kind": "mask-provenance",
+  "status": "production",
+  "binding": {
+    "chapterId": "no-return",
+    "mapId": "no-return-v2",
+    "sourceSha256": "2e35c8b2881a837a470a859e9693f8ac22bdbb86536c7a879998feeadd97ca6f",
+    "worldBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 8192,
+      "height": 8192
+    },
+    "highResolutionSha256": "3a28ae1307d2f4389799eae6cd1fc2135ab59931fdec40030bc890acbbcb0bf9",
+    "maskSha256": "b11a6dc6ab31838ab49115c8a943a1eba9c88be270ac896a4d0f693d6923230e",
+    "occlusionGroupsSha256": "17f530fe19bce6c0ce5519cfeda4080a98dceb05befe2a7e2c1ac78b42df4ae8"
+  },
+  "method": "pixel-authored",
+  "resampling": "none",
+  "unassignedWhitePixels": 0,
+  "multiplyAssignedWhitePixels": 0,
+  "whitePixels": 60393,
+  "groupWhitePixels": {
+    "north-hall-roof": 921,
+    "west-wing-roof": 21044,
+    "east-canopy": 30638,
+    "south-gate-wall-edge": 7790
+  },
+  "sourceRecord": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-23/user-decision-2026-12-23.md",
+    "sha256": "858d5af99c166bef5ca223cfbdb0cbe6a39727bbd6a3ed2100738203eb615fc8"
+  }
+}

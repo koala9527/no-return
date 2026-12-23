@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "kind": "mask-provenance",
+  "status": "production",
+  "binding": {
+    "chapterId": "sunken-ferry",
+    "mapId": "sunken-ferry-v2",
+    "sourceSha256": "be824280175dc7a069692df8c63798aa9a04471ee5c9271b6479948f985604c3",
+    "worldBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 8192,
+      "height": 8192
+    },
+    "highResolutionSha256": "d860d69ddfc255ff81ca5b4d9edf4485c9ff394e463fc4e0de4f385789fd839b",
+    "maskSha256": "b371f79642bae2bd59986e70012483fd58a3413944f4be7cd05404383294d95d",
+    "occlusionGroupsSha256": "8cce888e174718356758cb65715bc3318ef08c51fa5f79da6a32a008125b40f1"
+  },
+  "method": "pixel-authored",
+  "resampling": "none",
+  "unassignedWhitePixels": 0,
+  "multiplyAssignedWhitePixels": 0,
+  "whitePixels": 363964,
+  "groupWhitePixels": {
+    "north-hall-roof": 106053,
+    "west-wing-roof": 36667,
+    "east-canopy": 119031,
+    "south-gate-wall-edge": 102213
+  },
+  "sourceRecord": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-23/user-decision-2026-12-23.md",
+    "sha256": "858d5af99c166bef5ca223cfbdb0cbe6a39727bbd6a3ed2100738203eb615fc8"
+  }
+}

@@ -148,3 +148,9 @@ $RECYCLE.BIN/
 
 # Campaign acceptance logs are portable evidence, not runtime caches.
 !tasks/campaign-refactor/evidence/**/*.log
+
+# Regenerable 4x Real-ESRGAN HD maps & 320 exported tiles (~410 MB total).
+# Reproduce locally via tools/upscale-ten-chapters-hd.mjs and tools/export-ten-chapters-tiles.mjs.
+design/validation/ink-maps-2026-11-20/hd-2026-12-23/
+design/validation/ink-maps-2026-11-20/masks-2026-12-23/
+public/art/maps/

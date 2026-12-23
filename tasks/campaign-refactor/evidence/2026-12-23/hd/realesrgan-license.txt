@@ -1,0 +1,2 @@
+Real-ESRGAN (https://github.com/xinntao/Real-ESRGAN) — BSD-3-Clause License; realesrgan-ncnn-vulkan (https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan) — MIT License.
+Release: v0.2.5.0 (2022-04-24 windows zip).

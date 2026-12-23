@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "kind": "high-resolution-provenance",
+  "status": "production",
+  "method": "model-super-resolution",
+  "binding": {
+    "chapterId": "imperial-city",
+    "mapId": "imperial-city-v4",
+    "sourceSha256": "b4f2bf153ac3015637860ed594ff6dfd92a32d343db3dba65d6fe3508860d8df",
+    "worldBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 8192,
+      "height": 8192
+    },
+    "highResolutionSha256": "f5b92062ddbf48e36a7626b067d1c060b14ce71f8d2c54ac5618fd59556ae16b"
+  },
+  "tool": {
+    "name": "realesrgan-ncnn-vulkan",
+    "version": "v0.2.5.0-20220424"
+  },
+  "model": {
+    "name": "realesrgan-x4plus",
+    "sha256": "713ee713b0353afaa27976f0563a64a5043bd70b9bd8936c2e26e25ebcdbcddf"
+  },
+  "execution": {
+    "command": "C:\\Users\\lzorz\\.local\\tools\\realesrgan-ncnn-vulkan\\realesrgan-ncnn-vulkan.exe -i C:\\Code\\no-return\\design\\validation\\ink-maps-2026-11-20\\revisions-2026-12-23\\05-imperial-city-v4.png -o C:\\Code\\no-return\\design\\validation\\ink-maps-2026-11-20\\hd-2026-12-23\\05-imperial-city-4x.png -n realesrgan-x4plus -s 4 -f png -t 256",
+    "startedAt": "2026-12-23T13:33:15.932Z",
+    "finishedAt": "2026-12-23T13:33:23.477Z",
+    "wallClockMs": 7545,
+    "exitCode": 0,
+    "log": {
+      "path": "tasks/campaign-refactor/evidence/2026-12-23/hd/logs/05-imperial-city.log",
+      "sha256": "d59fff5067c10ce05d158c7519058a0c564830ced8498f5c6e67bfb0f22b52d2"
+    }
+  },
+  "license": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-23/hd/realesrgan-license.txt",
+    "sha256": "f6345af63eba6ecca34765922bad078deb674f6c6bdfc89250eccda36ba875ce"
+  },
+  "output": {
+    "path": "design/validation/ink-maps-2026-11-20/hd-2026-12-23/05-imperial-city-4x.png",
+    "width": 4096,
+    "height": 4096,
+    "bytes": 19039027,
+    "sha256": "f5b92062ddbf48e36a7626b067d1c060b14ce71f8d2c54ac5618fd59556ae16b"
+  }
+}

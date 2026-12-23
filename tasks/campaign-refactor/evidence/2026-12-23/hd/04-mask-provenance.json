@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "kind": "mask-provenance",
+  "status": "production",
+  "binding": {
+    "chapterId": "northern-wastes",
+    "mapId": "northern-wastes-v2",
+    "sourceSha256": "575a0447ad3da4d1eaf5f3f147f36fa548627cb0a6ff9621b8a4ce3454c1b8d7",
+    "worldBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 8192,
+      "height": 8192
+    },
+    "highResolutionSha256": "87fe14a2643774071f3e6021b89bbc5a5c9f31db0d3756c7b80cb3abc3b449a6",
+    "maskSha256": "086feb37ee4663429057f99e509d136c14cfa74eaaa498999271742119b5bce2",
+    "occlusionGroupsSha256": "98a533b4c756ee23091ebf53245a545e151211646cb6970e9b4ee2a91eac118e"
+  },
+  "method": "pixel-authored",
+  "resampling": "none",
+  "unassignedWhitePixels": 0,
+  "multiplyAssignedWhitePixels": 0,
+  "whitePixels": 81982,
+  "groupWhitePixels": {
+    "north-hall-roof": 9697,
+    "west-wing-roof": 26653,
+    "east-canopy": 29026,
+    "south-gate-wall-edge": 16606
+  },
+  "sourceRecord": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-23/user-decision-2026-12-23.md",
+    "sha256": "858d5af99c166bef5ca223cfbdb0cbe6a39727bbd6a3ed2100738203eb615fc8"
+  }
+}

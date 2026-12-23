@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "kind": "high-resolution-provenance",
+  "status": "production",
+  "method": "model-super-resolution",
+  "binding": {
+    "chapterId": "lone-city",
+    "mapId": "lone-city-v8",
+    "sourceSha256": "727ed2adbcda554277d9f2cfbd1f00657c8cc82dcfa64837a64b50ffedad7239",
+    "worldBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 8192,
+      "height": 8192
+    },
+    "highResolutionSha256": "87598444fc30972797a5d31095a743442a74f1555829773df8a79405d6ce57aa"
+  },
+  "tool": {
+    "name": "realesrgan-ncnn-vulkan",
+    "version": "v0.2.5.0-20220424"
+  },
+  "model": {
+    "name": "realesrgan-x4plus",
+    "sha256": "713ee713b0353afaa27976f0563a64a5043bd70b9bd8936c2e26e25ebcdbcddf"
+  },
+  "execution": {
+    "command": "C:\\Users\\lzorz\\.local\\tools\\realesrgan-ncnn-vulkan\\realesrgan-ncnn-vulkan.exe -i C:\\Code\\no-return\\design\\validation\\ink-maps-2026-11-20\\revisions-2026-12-23\\02-lone-city-v8.png -o C:\\Code\\no-return\\design\\validation\\ink-maps-2026-11-20\\hd-2026-12-23\\02-lone-city-4x.png -n realesrgan-x4plus -s 4 -f png -t 256",
+    "startedAt": "2026-12-23T13:32:53.126Z",
+    "finishedAt": "2026-12-23T13:33:00.781Z",
+    "wallClockMs": 7655,
+    "exitCode": 0,
+    "log": {
+      "path": "tasks/campaign-refactor/evidence/2026-12-23/hd/logs/02-lone-city.log",
+      "sha256": "9aaabf388e9978dd923ecf4cc731e5c1d9b6a64e1a7531721a3b265a2f001a02"
+    }
+  },
+  "license": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-23/hd/realesrgan-license.txt",
+    "sha256": "f6345af63eba6ecca34765922bad078deb674f6c6bdfc89250eccda36ba875ce"
+  },
+  "output": {
+    "path": "design/validation/ink-maps-2026-11-20/hd-2026-12-23/02-lone-city-4x.png",
+    "width": 4096,
+    "height": 4096,
+    "bytes": 18406278,
+    "sha256": "87598444fc30972797a5d31095a743442a74f1555829773df8a79405d6ce57aa"
+  }
+}

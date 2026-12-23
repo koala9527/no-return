@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "kind": "high-resolution-provenance",
+  "status": "production",
+  "method": "model-super-resolution",
+  "binding": {
+    "chapterId": "black-market",
+    "mapId": "black-market-v4",
+    "sourceSha256": "28b71357e3837d871729f541ac3b61e0355f2b75f9b4ee70f7208b8b83896026",
+    "worldBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 8192,
+      "height": 8192
+    },
+    "highResolutionSha256": "8b2c6543d5749e9ccf6d5b323bc1fddc6bf5a7efe5e2601edbcd4818a886f8d3"
+  },
+  "tool": {
+    "name": "realesrgan-ncnn-vulkan",
+    "version": "v0.2.5.0-20220424"
+  },
+  "model": {
+    "name": "realesrgan-x4plus",
+    "sha256": "713ee713b0353afaa27976f0563a64a5043bd70b9bd8936c2e26e25ebcdbcddf"
+  },
+  "execution": {
+    "command": "C:\\Users\\lzorz\\.local\\tools\\realesrgan-ncnn-vulkan\\realesrgan-ncnn-vulkan.exe -i C:\\Code\\no-return\\design\\validation\\ink-maps-2026-11-20\\revisions-2026-12-23\\03-black-market-v4.png -o C:\\Code\\no-return\\design\\validation\\ink-maps-2026-11-20\\hd-2026-12-23\\03-black-market-4x.png -n realesrgan-x4plus -s 4 -f png -t 256",
+    "startedAt": "2026-12-23T13:33:00.824Z",
+    "finishedAt": "2026-12-23T13:33:08.402Z",
+    "wallClockMs": 7578,
+    "exitCode": 0,
+    "log": {
+      "path": "tasks/campaign-refactor/evidence/2026-12-23/hd/logs/03-black-market.log",
+      "sha256": "903bb073c87abb6514cb58a69e535a9f82f892e411a7cd27231afcc73cce2975"
+    }
+  },
+  "license": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-23/hd/realesrgan-license.txt",
+    "sha256": "f6345af63eba6ecca34765922bad078deb674f6c6bdfc89250eccda36ba875ce"
+  },
+  "output": {
+    "path": "design/validation/ink-maps-2026-11-20/hd-2026-12-23/03-black-market-4x.png",
+    "width": 4096,
+    "height": 4096,
+    "bytes": 15855446,
+    "sha256": "8b2c6543d5749e9ccf6d5b323bc1fddc6bf5a7efe5e2601edbcd4818a886f8d3"
+  }
+}

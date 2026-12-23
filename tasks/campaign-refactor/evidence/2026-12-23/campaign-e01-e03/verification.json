@@ -63,7 +63,7 @@
   "launches": [
     {
       "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-QatRUk",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-OxxKcz",
       "args": [
         "--headless=new",
         "--disable-background-networking",
@@ -80,21 +80,21 @@
         "--enable-unsafe-swiftshader",
         "--remote-debugging-address=127.0.0.1",
         "--remote-debugging-port=0",
-        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-QatRUk",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-OxxKcz",
         "--window-size=1280,720",
         "about:blank"
       ],
-      "pid": 41436,
+      "pid": 29644,
       "stdout": "",
-      "stderr": "\r\nDevTools listening on ws://127.0.0.1:64726/devtools/browser/93655a96-8802-475f-b2f0-3c93a641ee1c\r\nCreated TensorFlow Lite XNNPACK delegate for CPU.\r\n",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:62658/devtools/browser/94abbe5f-08e3-4d72-9cd0-db95aeef0efd\r\nCreated TensorFlow Lite XNNPACK delegate for CPU.\r\n",
       "exitCode": 0,
       "signal": null,
       "profileRemoved": true,
-      "port": 64726
+      "port": 62658
     },
     {
       "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-WsiFQj",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-gT0iRH",
       "args": [
         "--headless=new",
         "--disable-background-networking",
@@ -111,21 +111,21 @@
         "--enable-unsafe-swiftshader",
         "--remote-debugging-address=127.0.0.1",
         "--remote-debugging-port=0",
-        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-WsiFQj",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-gT0iRH",
         "--window-size=1280,720",
         "about:blank"
       ],
-      "pid": 41480,
+      "pid": 41392,
       "stdout": "",
-      "stderr": "\r\nDevTools listening on ws://127.0.0.1:63248/devtools/browser/512c2a8a-008e-4bcd-8827-0c908dc845f9\r\n",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:57823/devtools/browser/2f6635c5-79ee-4a1a-92c9-23d628d37aed\r\n",
       "exitCode": 0,
       "signal": null,
       "profileRemoved": true,
-      "port": 63248
+      "port": 57823
     },
     {
       "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-CEiPHm",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-gGPUYu",
       "args": [
         "--headless=new",
         "--disable-background-networking",
@@ -142,17 +142,17 @@
         "--enable-unsafe-swiftshader",
         "--remote-debugging-address=127.0.0.1",
         "--remote-debugging-port=0",
-        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-CEiPHm",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-gGPUYu",
         "--window-size=1280,720",
         "about:blank"
       ],
-      "pid": 19100,
+      "pid": 13024,
       "stdout": "",
-      "stderr": "\r\nDevTools listening on ws://127.0.0.1:57416/devtools/browser/2a8b2f1a-6343-4f9f-8295-c4379bad23b4\r\n",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:58998/devtools/browser/df82b775-6702-4f4a-9f09-15c0751bfc4a\r\n",
       "exitCode": 0,
       "signal": null,
       "profileRemoved": true,
-      "port": 57416
+      "port": 58998
     }
   ]
 }

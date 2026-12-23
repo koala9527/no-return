@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "kind": "mask-provenance",
+  "status": "production",
+  "binding": {
+    "chapterId": "lone-city",
+    "mapId": "lone-city-v8",
+    "sourceSha256": "727ed2adbcda554277d9f2cfbd1f00657c8cc82dcfa64837a64b50ffedad7239",
+    "worldBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 8192,
+      "height": 8192
+    },
+    "highResolutionSha256": "87598444fc30972797a5d31095a743442a74f1555829773df8a79405d6ce57aa",
+    "maskSha256": "f990f4d19c338289164183cff123469c9e7f1d44428d28ec52a19db34ff00c25",
+    "occlusionGroupsSha256": "097587a74896172aec979bb8417e82e3705d2af10c72071249385b3a23e4154c"
+  },
+  "method": "pixel-authored",
+  "resampling": "none",
+  "unassignedWhitePixels": 0,
+  "multiplyAssignedWhitePixels": 0,
+  "whitePixels": 609500,
+  "groupWhitePixels": {
+    "north-hall-roof": 250937,
+    "west-wing-roof": 93217,
+    "east-canopy": 225491,
+    "south-gate-wall-edge": 39855
+  },
+  "sourceRecord": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-23/user-decision-2026-12-23.md",
+    "sha256": "858d5af99c166bef5ca223cfbdb0cbe6a39727bbd6a3ed2100738203eb615fc8"
+  }
+}

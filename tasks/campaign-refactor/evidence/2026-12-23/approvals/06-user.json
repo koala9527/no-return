@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "kind": "campaign-approval",
+  "status": "approved",
+  "role": "user",
+  "reviewer": {
+    "type": "human",
+    "id": "lzorz"
+  },
+  "approvedAt": "2026-12-23T13:26:00Z",
+  "scopes": [
+    "source-style",
+    "world-layout"
+  ],
+  "binding": {
+    "chapterId": "sunken-ferry",
+    "mapId": "sunken-ferry-v2",
+    "worldBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 8192,
+      "height": 8192
+    },
+    "sourceSha256": "be824280175dc7a069692df8c63798aa9a04471ee5c9271b6479948f985604c3"
+  },
+  "origin": {
+    "kind": "user-message",
+    "locator": "user-reply-2026-12-23-A1-A4",
+    "record": {
+      "path": "tasks/campaign-refactor/evidence/2026-12-23/user-decision-2026-12-23.md",
+      "sha256": "858d5af99c166bef5ca223cfbdb0cbe6a39727bbd6a3ed2100738203eb615fc8"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "kind": "campaign-approval",
+  "status": "approved",
+  "role": "art",
+  "reviewer": {
+    "type": "human",
+    "id": "lzorz"
+  },
+  "approvedAt": "2026-12-23T13:26:00Z",
+  "scopes": [
+    "source-style",
+    "world-layout"
+  ],
+  "binding": {
+    "chapterId": "no-return",
+    "mapId": "no-return-v2",
+    "worldBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 8192,
+      "height": 8192
+    },
+    "sourceSha256": "2e35c8b2881a837a470a859e9693f8ac22bdbb86536c7a879998feeadd97ca6f"
+  },
+  "origin": {
+    "kind": "art-review",
+    "locator": "user-reply-2026-12-23-A1-A4",
+    "record": {
+      "path": "tasks/campaign-refactor/evidence/2026-12-23/user-decision-2026-12-23.md",
+      "sha256": "858d5af99c166bef5ca223cfbdb0cbe6a39727bbd6a3ed2100738203eb615fc8"
+    }
+  }
+}

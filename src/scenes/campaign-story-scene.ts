@@ -5,6 +5,7 @@ import { ANIMATION_CONFIG } from '@/config/animation-config';
 import { TOUCH_CONFIG } from '@/config/touch-config';
 import { WEAPON_REGISTRY } from '@/config/weapon-config';
 import { CARD_SCHOOLS } from '@/config/card-config';
+import { CAMPAIGN_CHAPTER_CATALOG } from '@/config/campaign-chapters';
 import { CAMPAIGN_STORY_SLICES, getCampaignStorySlice } from '@/config/campaign-story-slices';
 import { commonAssets } from '@/data/common';
 import { FrameClock } from '@/core/frame-clock';
@@ -46,6 +47,7 @@ import {
   type CampaignStorySliceSpec,
 } from '@/gameplay/level/campaign-encounter-runtime';
 import { CampaignFinalBossController } from '@/gameplay/level/campaign-final-boss';
+import { CampaignMapRenderer } from '@/gameplay/level/campaign-map-renderer';
 import { aabbOverlap } from '@/gameplay/collision/overlap';
 import { getGameSession } from '@/gameplay/level/game-session';
 
@@ -64,6 +66,7 @@ type StoryPanel = 'intro' | 'outcome' | 'pause' | 'death' | 'victory' | 'cards' 
 
 interface StorySceneData {
   chapterId?: string;
+  carriedEndCardId?: string;
   retry?: CampaignStoryRetrySnapshot;
   cards?: CampaignCardRunState;
   secrets?: CampaignSecretState;
@@ -98,6 +101,7 @@ export class CampaignStoryScene extends Phaser.Scene {
   private activeEnemyAvatar: FighterAvatar | null = null;
   private activeHazards = new HazardField([]);
   private finalBoss: CampaignFinalBossController | null = null;
+  private mapRenderer: CampaignMapRenderer | null = null;
   private playerAvatar!: FighterAvatar;
   private playerView!: CombatantView;
   private playerAlive = true;
@@ -148,6 +152,10 @@ export class CampaignStoryScene extends Phaser.Scene {
     }
     if (event.code === 'KeyR' && (this.panel === 'death' || this.panel === 'pause' || this.panel === null)) {
       this.restartFromCheckpoint();
+      return;
+    }
+    if (event.code === 'KeyQ' && this.panel === 'pause') {
+      this.scene.start('ChapterSelectScene', { mode: 'campaign', selectedLevelId: this.chapterId });
       return;
     }
     if (event.code === 'KeyC' && (this.panel === null || this.panel === 'cards')) {
@@ -213,6 +221,9 @@ export class CampaignStoryScene extends Phaser.Scene {
       draftNodes: this.spec.draftNodes,
       secrets: this.spec.secrets,
     });
+    if (!data?.cards && data?.carriedEndCardId && this.cardRun.cardById(data.carriedEndCardId)) {
+      this.cardRun.grantFixedReward('carried-end-card', data.carriedEndCardId);
+    }
     this.secretJournal = new CampaignSecretJournal(this.spec.secrets, data?.secrets);
     this.clock = new FrameClock();
     this.bus = new EventBus<CombatEvents>();
@@ -326,6 +337,17 @@ export class CampaignStoryScene extends Phaser.Scene {
     this.cameras.main.ignore(this.uiObjects);
     this.uiCamera.ignore(this.worldObjects);
 
+    this.mapRenderer = new CampaignMapRenderer(
+      this,
+      this.chapterId,
+      this.spec.graybox.chapter.map.worldBounds,
+      (obj) => {
+        this.worldObjects.push(obj);
+        this.uiCamera.ignore(obj);
+      },
+    );
+    void this.mapRenderer.load();
+
     this.refreshDynamicWorld();
     this.refreshHud();
 
@@ -333,6 +355,8 @@ export class CampaignStoryScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.ready = false;
       window.removeEventListener('keydown', this.onKeyDown);
+      this.mapRenderer?.destroy();
+      this.mapRenderer = null;
       this.activeEnemyAvatar?.container.destroy();
       this.activeEnemyAvatar = null;
       this.clearCardActionButtons();
@@ -373,6 +397,7 @@ export class CampaignStoryScene extends Phaser.Scene {
       ready: this.ready,
       chapterId: this.chapterId,
       mapId: this.spec.graybox.chapter.map.id,
+      mapRenderer: this.mapRenderer?.snapshot() ?? null,
       panel: this.panel,
       phase: this.runtime.phase,
       activeEncounterId: this.runtime.activeEncounterId,
@@ -811,7 +836,7 @@ export class CampaignStoryScene extends Phaser.Scene {
     this.openOverlay(
       'pause',
       '暂停',
-      `检查点：${this.runtime.activeCheckpoint.id}　｜　已结算：${this.runtime.resolvedEncounterIds.length}/4　｜　倒下：${this.runtime.deaths}\n\nWASD/方向键移动　J 斩　K 重斩　L 格挡/弹反　Space 闪避\nC 心诀　F 探查　M 拾遗　R 回检查点`,
+      `检查点：${this.runtime.activeCheckpoint.id}　｜　已结算：${this.runtime.resolvedEncounterIds.length}/4　｜　倒下：${this.runtime.deaths}\n\nWASD/方向键移动　J 斩　K 重斩　L 格挡/弹反　Space 闪避\nC 心诀　F 探查　M 拾遗　R 回检查点　Q 返回十章卷宗`,
       '继续（Esc / Enter）',
     );
   }
@@ -952,23 +977,24 @@ export class CampaignStoryScene extends Phaser.Scene {
 
     for (const loc of chapter.locations) {
       const b = loc.bounds;
-      g.fillStyle(0xdfd5be, 0.85).fillRect(b.x, b.y, b.width, b.height);
-      g.lineStyle(3, PALE, 0.6).strokeRect(b.x, b.y, b.width, b.height);
+      g.fillStyle(0xdfd5be, 0.14).fillRect(b.x, b.y, b.width, b.height);
+      g.lineStyle(2, PALE, 0.36).strokeRect(b.x, b.y, b.width, b.height);
       const label = this.add.text(b.x + b.width / 2, b.y + 52, this.spec.graybox.labels[loc.id] ?? loc.id, {
-        fontFamily: FONT, fontSize: '26px', color: '#1B1712',
+        fontFamily: FONT, fontSize: '26px', color: '#1B1712', backgroundColor: 'rgba(231,223,204,0.72)', padding: { x: 8, y: 2 },
       }).setOrigin(0.5).setDepth(2);
       this.worldObjects.push(label);
     }
 
     for (const route of chapter.routes) {
-      g.lineStyle(110, OCHRE, 0.14);
+      g.lineStyle(92, OCHRE, 0.08);
       g.beginPath();
       route.points.forEach((pt, i) => (i ? g.lineTo(pt.x, pt.y) : g.moveTo(pt.x, pt.y)));
       g.strokePath();
     }
 
     for (const wall of chapter.map.collisions) {
-      g.fillStyle(INK, 0.85).fillRect(wall.x, wall.y, wall.width, wall.height);
+      g.fillStyle(INK, 0.24).fillRect(wall.x, wall.y, wall.width, wall.height);
+      g.lineStyle(2, INK, 0.65).strokeRect(wall.x, wall.y, wall.width, wall.height);
     }
 
     for (const cp of chapter.checkpoints) {
@@ -1157,7 +1183,9 @@ export class CampaignStoryScene extends Phaser.Scene {
     bar.lineStyle(1, PALE, 0.6).lineBetween(16, 74, 1264, 74);
     this.uiObjects.push(bar);
 
-    this.topHud = this.add.text(20, 10, `${this.chapterId} · 四 Boss 2D 竖切（独立灰盒 · 待绑定 M04 正式地图）`, {
+    const meta = CAMPAIGN_CHAPTER_CATALOG.find((c) => c.id === this.chapterId);
+    const titleLabel = meta ? `第 ${String(meta.order).padStart(2, '0')} 章 · 《${meta.title}》` : this.chapterId;
+    this.topHud = this.add.text(20, 10, `${titleLabel} · 水墨十章战役`, {
       fontFamily: FONT, fontSize: '20px', color: '#1B1712',
     });
     this.objectiveHud = this.add.text(20, 40, '', {

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "kind": "mask-provenance",
+  "status": "production",
+  "binding": {
+    "chapterId": "blood-night",
+    "mapId": "blood-night-v20",
+    "sourceSha256": "66b2a5e9b34683e8eacdfe299bc4bc7991d43cd13dbe8abf68e31a3973acf696",
+    "worldBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 6144,
+      "height": 6144
+    },
+    "highResolutionSha256": "815db24e03d3564f58e0850dbf0bd9d225cc38ddeb20e91ed4e5341b952902d3",
+    "maskSha256": "ba010e9c2d854b55215cc761d233124f21fc1b7447c7f9f2ebb700053351f88e",
+    "occlusionGroupsSha256": "638a62a0d246981cedc04efbdbec8689d000b0c7c4faaeff5891b82a823402eb"
+  },
+  "method": "pixel-authored",
+  "resampling": "none",
+  "unassignedWhitePixels": 0,
+  "multiplyAssignedWhitePixels": 0,
+  "whitePixels": 563440,
+  "groupWhitePixels": {
+    "main-hall-roof": 128919,
+    "bell-tower-roof": 113947,
+    "archive-west-roof": 71982,
+    "south-gate-roof": 19750,
+    "east-pavilion-canopy": 62900,
+    "east-bamboo-canopy": 15341,
+    "west-bamboo-canopy": 28907,
+    "hall-west-wall-edge": 106328,
+    "hall-east-wall-edge": 15366
+  },
+  "sourceRecord": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-23/user-decision-2026-12-23.md",
+    "sha256": "858d5af99c166bef5ca223cfbdb0cbe6a39727bbd6a3ed2100738203eb615fc8"
+  }
+}

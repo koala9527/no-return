@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "requiredMaps": 10,
+  "candidateRoot": "design/validation/ink-maps-2026-11-20",
+  "generatedAt": "2026-12-23T13:26:00Z",
+  "frozen20261121Unchanged": true,
+  "candidates": [
+    {
+      "chapterId": "01",
+      "id": "blood-night",
+      "mapId": "blood-night-v20",
+      "projectFile": "revisions-2026-12-01/01-blood-night-v20.png",
+      "worldBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 6144,
+        "height": 6144
+      },
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2092464,
+      "sha256": "66b2a5e9b34683e8eacdfe299bc4bc7991d43cd13dbe8abf68e31a3973acf696"
+    },
+    {
+      "chapterId": "02",
+      "id": "lone-city",
+      "mapId": "lone-city-v8",
+      "projectFile": "revisions-2026-12-23/02-lone-city-v8.png",
+      "worldBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 8192,
+        "height": 8192
+      },
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1809507,
+      "sha256": "727ed2adbcda554277d9f2cfbd1f00657c8cc82dcfa64837a64b50ffedad7239"
+    },
+    {
+      "chapterId": "03",
+      "id": "black-market",
+      "mapId": "black-market-v4",
+      "projectFile": "revisions-2026-12-23/03-black-market-v4.png",
+      "worldBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 8192,
+        "height": 8192
+      },
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1607093,
+      "sha256": "28b71357e3837d871729f541ac3b61e0355f2b75f9b4ee70f7208b8b83896026"
+    },
+    {
+      "chapterId": "04",
+      "id": "northern-wastes",
+      "mapId": "northern-wastes-v2",
+      "projectFile": "revisions-2026-11-21/04-northern-wastes-v2.png",
+      "worldBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 8192,
+        "height": 8192
+      },
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1478163,
+      "sha256": "575a0447ad3da4d1eaf5f3f147f36fa548627cb0a6ff9621b8a4ce3454c1b8d7"
+    },
+    {
+      "chapterId": "05",
+      "id": "imperial-city",
+      "mapId": "imperial-city-v4",
+      "projectFile": "revisions-2026-12-23/05-imperial-city-v4.png",
+      "worldBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 8192,
+        "height": 8192
+      },
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1574932,
+      "sha256": "b4f2bf153ac3015637860ed594ff6dfd92a32d343db3dba65d6fe3508860d8df"
+    },
+    {
+      "chapterId": "06",
+      "id": "sunken-ferry",
+      "mapId": "sunken-ferry-v2",
+      "projectFile": "revisions-2026-12-23/06-sunken-ferry-v2.png",
+      "worldBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 8192,
+        "height": 8192
+      },
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1747792,
+      "sha256": "be824280175dc7a069692df8c63798aa9a04471ee5c9271b6479948f985604c3"
+    },
+    {
+      "chapterId": "07",
+      "id": "paper-city",
+      "mapId": "paper-city-v4",
+      "projectFile": "revisions-2026-12-23/07-paper-city-v4.png",
+      "worldBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 8192,
+        "height": 8192
+      },
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1903849,
+      "sha256": "6a99c41446e61410d6dfe23c549c6acfe48ee695f2b20f4745659157f51ef2e2"
+    },
+    {
+      "chapterId": "08",
+      "id": "red-salt",
+      "mapId": "red-salt-v2",
+      "projectFile": "revisions-2026-12-23/08-red-salt-v2.png",
+      "worldBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 8192,
+        "height": 8192
+      },
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1882376,
+      "sha256": "4362db9337ba3a78cc5cf938a24bc967fa5ee850a6f3455b4e82e1277b72e00e"
+    },
+    {
+      "chapterId": "09",
+      "id": "split-pass",
+      "mapId": "split-pass-v7",
+      "projectFile": "revisions-2026-12-23/09-split-pass-v7.png",
+      "worldBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 8192,
+        "height": 8192
+      },
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2076655,
+      "sha256": "dc9c490ccad0e415cf04594754d5594f60e74115840963b55c4a0ef6685b0c01"
+    },
+    {
+      "chapterId": "10",
+      "id": "no-return",
+      "mapId": "no-return-v2",
+      "projectFile": "revisions-2026-11-21/10-no-return-v2.png",
+      "worldBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 8192,
+        "height": 8192
+      },
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1445631,
+      "sha256": "2e35c8b2881a837a470a859e9693f8ac22bdbb86536c7a879998feeadd97ca6f"
+    }
+  ]
+}

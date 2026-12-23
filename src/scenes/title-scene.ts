@@ -2,18 +2,17 @@ import Phaser from 'phaser';
 import { GAME_CONFIG } from '@/config/game-config';
 import { getCommonAssetUrl } from '@/data/common';
 import { getGameSession } from '@/gameplay/level/game-session';
-import { DEFAULT_LEVEL_ID } from '@/config/level-config';
 import { ChapterMenus } from './components/chapter-menus';
 
 /**
  * TitleScene —— 水墨风主标题画面。
  *
- * 「开始/继续」进入当前进度，「章节选择」打开卷宗，再经 PreloadScene 进入 BattleScene。
- * 背景图复用 capybara 生成的 HUD 起始画面；
- * 菜单以 Phaser.Text 实现，不依赖 HTML overlay，保持纯 Phaser 架构。
+ * 正式入口默认进入新版十章水墨战役（CampaignStoryScene / 十章 ChapterSelectScene），
+ * 同时保留「旧版 24 场试玩」作为二级入口，旧版 BattleScene 与 V1 存档原样保留。
  */
 export class TitleScene extends Phaser.Scene {
   private menus?: ChapterMenus;
+  private menuLabels: string[] = [];
   constructor() {
     super({ key: 'TitleScene' });
   }
@@ -45,7 +44,7 @@ export class TitleScene extends Phaser.Scene {
 
     // 主标题「无归」
     this.add
-      .text(cx, height / 2 - 130, '无归', {
+      .text(cx, height / 2 - 138, '无归', {
         fontFamily: '"STKaiti", "KaiTi", "SimSun", serif',
         fontSize: '112px',
         color: '#E7DFCC',
@@ -57,10 +56,12 @@ export class TitleScene extends Phaser.Scene {
 
     // 副标
     this.add
-      .text(cx, height / 2 - 28, '刀出无归，人去无还', {
+      .text(cx, height / 2 - 36, '刀出无归，人去无还', {
         fontFamily: '"STKaiti", "KaiTi", "SimSun", serif',
         fontSize: '22px',
-        color: '#9E6B3C',
+        color: '#E7DFCC',
+        stroke: '#1b1712',
+        strokeThickness: 2,
       })
       .setOrigin(0.5)
       .setDepth(2);
@@ -70,38 +71,43 @@ export class TitleScene extends Phaser.Scene {
       .graphics()
       .setDepth(2)
       .lineStyle(1, 0xa6231a, 0.45)
-      .lineBetween(cx - 180, height / 2 + 8, cx + 180, height / 2 + 8);
+      .lineBetween(cx - 180, height / 2, cx + 180, height / 2);
 
-    const { progress } = getGameSession(this.registry);
-    const completedCount = progress.getLevelStates().filter((state) => state.isCompleted).length;
+    const { progress, campaignProgress } = getGameSession(this.registry);
+    const campaignCompleted = campaignProgress.getCompletedChapterIds().length;
+    const codexCount = campaignProgress.getCodexCardIds().length;
+    const continueId = campaignProgress.getContinueChapterId();
     let transitioning = false;
     const showCatalog = (): void => this.menus?.showCatalog(() => this.menus?.hide());
     const menuItems: { label: string; active: boolean; modal?: boolean; action?: () => void }[] = [
       {
-        label: completedCount > 0 ? '继续游戏' : '开始游戏',
+        label: campaignCompleted > 0 ? '继续十章新篇' : '开始十章新篇',
         active: true,
-        action: () => this.scene.start('PreloadScene', { levelId: progress.getContinueLevelId() }),
+        action: () => this.scene.start('CampaignStoryScene', { chapterId: continueId }),
       },
       {
-        label: '章节选择',
+        label: '十章卷宗选择',
         active: true,
-        action: () => this.scene.start('ChapterSelectScene', { selectedLevelId: progress.getContinueLevelId() }),
+        action: () => this.scene.start('ChapterSelectScene', { mode: 'campaign', selectedLevelId: continueId }),
+      },
+      { label: `心诀图鉴 · C（${codexCount}/40）`, active: true, modal: true, action: showCatalog },
+      {
+        label: '旧版 24 场试玩',
+        active: true,
+        action: () => this.scene.start('ChapterSelectScene', { mode: 'legacy', selectedLevelId: progress.getContinueLevelId() }),
       },
     ];
-    if (completedCount > 0) menuItems.push({
-      label: '重玩第一章 · 五分钟', active: true,
-      action: () => this.scene.start('PreloadScene', { levelId: DEFAULT_LEVEL_ID }),
-    });
-    menuItems.push({ label: '心诀图鉴 · C', active: true, modal: true, action: showCatalog });
+    this.menuLabels = menuItems.map((m) => m.label);
 
     menuItems.forEach(({ label, active, action, modal }, i) => {
-      const y = height / 2 + 58 + i * 54;
-      const color = active ? '#E7DFCC' : '#6E655A';
+      const y = height / 2 + 48 + i * 52;
+      const color = i === 3 ? '#B9AE9C' : (active ? '#E7DFCC' : '#6E655A');
+      const fontSize = i === 3 ? '22px' : '28px';
 
       const txt = this.add
         .text(cx, y, label, {
           fontFamily: '"STKaiti", "KaiTi", "SimSun", serif',
-          fontSize: '28px',
+          fontSize,
           color,
         })
         .setOrigin(0.5)
@@ -112,11 +118,11 @@ export class TitleScene extends Phaser.Scene {
       txt.setInteractive({ useHandCursor: true });
       txt.on('pointerover', () => {
         txt.setColor('#A6231A');
-        txt.setFontSize(30);
+        txt.setFontSize(i === 3 ? 24 : 30);
       });
       txt.on('pointerout', () => {
-        txt.setColor('#E7DFCC');
-        txt.setFontSize(28);
+        txt.setColor(color);
+        txt.setFontSize(i === 3 ? 22 : 28);
       });
       txt.on('pointerdown', () => {
         if (transitioning || action === undefined) return;
@@ -131,20 +137,24 @@ export class TitleScene extends Phaser.Scene {
     });
 
     this.add
-      .text(cx, height - 30, `首章约 5 分钟 · 六段山道 · 组合心诀 · 三处彩蛋　｜　卷宗 ${completedCount}/6`, {
+      .text(cx, height - 30, `十章水墨新篇 · 40 Boss · 40 心诀　｜　卷宗 ${campaignCompleted}/10　｜　图鉴 ${codexCount}/40`, {
         fontFamily: '"STKaiti", "KaiTi", "SimSun", serif',
-        fontSize: '14px',
-        color: '#6E655A',
+        fontSize: '15px',
+        color: '#E7DFCC',
+        stroke: '#1b1712',
+        strokeThickness: 2,
       })
       .setOrigin(0.5)
       .setDepth(2);
 
-    // 钤印签名（左下角，art-bible 约定位）
+    // 钤印签名（左下角，避开背景印章）
     this.add
-      .text(24, height - 28, 'Claude Code Game Studios', {
-        fontFamily: 'monospace',
-        fontSize: '12px',
-        color: '#9E6B3C',
+      .text(92, height - 28, '无归 · 水墨十章', {
+        fontFamily: '"STKaiti", "KaiTi", "SimSun", serif',
+        fontSize: '13px',
+        color: '#E7DFCC',
+        stroke: '#1b1712',
+        strokeThickness: 2,
       })
       .setDepth(2);
 
@@ -160,6 +170,15 @@ export class TitleScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.input.keyboard?.off('keydown', keyboard));
   }
 
-  /** 开发构建只读观察图鉴状态。 */
-  inspectionSnapshot(): object { return { menus: this.menus?.snapshot() ?? null }; }
+  /** 开发构建只读观察图鉴与主菜单状态。 */
+  inspectionSnapshot(): object {
+    const { campaignProgress } = getGameSession(this.registry);
+    return {
+      menus: this.menus?.snapshot() ?? null,
+      menuLabels: this.menuLabels,
+      campaignCompleted: campaignProgress.getCompletedChapterIds().length,
+      codexCount: campaignProgress.getCodexCardIds().length,
+      continueChapterId: campaignProgress.getContinueChapterId(),
+    };
+  }
 }

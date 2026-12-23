@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "kind": "high-resolution-provenance",
+  "status": "production",
+  "method": "model-super-resolution",
+  "binding": {
+    "chapterId": "no-return",
+    "mapId": "no-return-v2",
+    "sourceSha256": "2e35c8b2881a837a470a859e9693f8ac22bdbb86536c7a879998feeadd97ca6f",
+    "worldBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 8192,
+      "height": 8192
+    },
+    "highResolutionSha256": "3a28ae1307d2f4389799eae6cd1fc2135ab59931fdec40030bc890acbbcb0bf9"
+  },
+  "tool": {
+    "name": "realesrgan-ncnn-vulkan",
+    "version": "v0.2.5.0-20220424"
+  },
+  "model": {
+    "name": "realesrgan-x4plus",
+    "sha256": "713ee713b0353afaa27976f0563a64a5043bd70b9bd8936c2e26e25ebcdbcddf"
+  },
+  "execution": {
+    "command": "C:\\Users\\lzorz\\.local\\tools\\realesrgan-ncnn-vulkan\\realesrgan-ncnn-vulkan.exe -i C:\\Code\\no-return\\design\\validation\\ink-maps-2026-11-20\\revisions-2026-11-21\\10-no-return-v2.png -o C:\\Code\\no-return\\design\\validation\\ink-maps-2026-11-20\\hd-2026-12-23\\10-no-return-4x.png -n realesrgan-x4plus -s 4 -f png -t 256",
+    "startedAt": "2026-12-23T13:33:54.375Z",
+    "finishedAt": "2026-12-23T13:34:01.972Z",
+    "wallClockMs": 7597,
+    "exitCode": 0,
+    "log": {
+      "path": "tasks/campaign-refactor/evidence/2026-12-23/hd/logs/10-no-return.log",
+      "sha256": "22a93b0303f223d61efd63ea3e17e4841ca514dc8427a25b1f14eb6b0fa0a213"
+    }
+  },
+  "license": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-23/hd/realesrgan-license.txt",
+    "sha256": "f6345af63eba6ecca34765922bad078deb674f6c6bdfc89250eccda36ba875ce"
+  },
+  "output": {
+    "path": "design/validation/ink-maps-2026-11-20/hd-2026-12-23/10-no-return-4x.png",
+    "width": 4096,
+    "height": 4096,
+    "bytes": 14084689,
+    "sha256": "3a28ae1307d2f4389799eae6cd1fc2135ab59931fdec40030bc890acbbcb0bf9"
+  }
+}

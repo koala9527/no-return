@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "kind": "mask-provenance",
+  "status": "production",
+  "binding": {
+    "chapterId": "red-salt",
+    "mapId": "red-salt-v2",
+    "sourceSha256": "4362db9337ba3a78cc5cf938a24bc967fa5ee850a6f3455b4e82e1277b72e00e",
+    "worldBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 8192,
+      "height": 8192
+    },
+    "highResolutionSha256": "9c71e67825b68d8bf7963c6275cac4d0ee64e0b63d8219145a3ed9aa18e7ac4a",
+    "maskSha256": "e06f650a212ad2f8e191d6330de968a557bfc184da608c4ab9e69cdd55ebd007",
+    "occlusionGroupsSha256": "0be66894e1aa7c234016223f66348940291804bf209624362daff1cf33869527"
+  },
+  "method": "pixel-authored",
+  "resampling": "none",
+  "unassignedWhitePixels": 0,
+  "multiplyAssignedWhitePixels": 0,
+  "whitePixels": 455451,
+  "groupWhitePixels": {
+    "north-hall-roof": 220341,
+    "west-wing-roof": 176175,
+    "east-canopy": 7127,
+    "south-gate-wall-edge": 51808
+  },
+  "sourceRecord": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-23/user-decision-2026-12-23.md",
+    "sha256": "858d5af99c166bef5ca223cfbdb0cbe6a39727bbd6a3ed2100738203eb615fc8"
+  }
+}

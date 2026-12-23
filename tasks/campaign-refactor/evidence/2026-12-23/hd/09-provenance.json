@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "kind": "high-resolution-provenance",
+  "status": "production",
+  "method": "model-super-resolution",
+  "binding": {
+    "chapterId": "split-pass",
+    "mapId": "split-pass-v7",
+    "sourceSha256": "dc9c490ccad0e415cf04594754d5594f60e74115840963b55c4a0ef6685b0c01",
+    "worldBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 8192,
+      "height": 8192
+    },
+    "highResolutionSha256": "00e345ecceafc6d79f20fb50450f6bdcb04c959c8c95b1e8140cd310be8c5d16"
+  },
+  "tool": {
+    "name": "realesrgan-ncnn-vulkan",
+    "version": "v0.2.5.0-20220424"
+  },
+  "model": {
+    "name": "realesrgan-x4plus",
+    "sha256": "713ee713b0353afaa27976f0563a64a5043bd70b9bd8936c2e26e25ebcdbcddf"
+  },
+  "execution": {
+    "command": "C:\\Users\\lzorz\\.local\\tools\\realesrgan-ncnn-vulkan\\realesrgan-ncnn-vulkan.exe -i C:\\Code\\no-return\\design\\validation\\ink-maps-2026-11-20\\revisions-2026-12-23\\09-split-pass-v7.png -o C:\\Code\\no-return\\design\\validation\\ink-maps-2026-11-20\\hd-2026-12-23\\09-split-pass-4x.png -n realesrgan-x4plus -s 4 -f png -t 256",
+    "startedAt": "2026-12-23T13:33:46.748Z",
+    "finishedAt": "2026-12-23T13:33:54.327Z",
+    "wallClockMs": 7579,
+    "exitCode": 0,
+    "log": {
+      "path": "tasks/campaign-refactor/evidence/2026-12-23/hd/logs/09-split-pass.log",
+      "sha256": "23845f0173b75f53802969d93d65bc9f02f060dd946eb1816ee5f3a74dc6b6d2"
+    }
+  },
+  "license": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-23/hd/realesrgan-license.txt",
+    "sha256": "f6345af63eba6ecca34765922bad078deb674f6c6bdfc89250eccda36ba875ce"
+  },
+  "output": {
+    "path": "design/validation/ink-maps-2026-11-20/hd-2026-12-23/09-split-pass-4x.png",
+    "width": 4096,
+    "height": 4096,
+    "bytes": 20418346,
+    "sha256": "00e345ecceafc6d79f20fb50450f6bdcb04c959c8c95b1e8140cd310be8c5d16"
+  }
+}

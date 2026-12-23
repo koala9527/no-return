@@ -1,0 +1,88 @@
+{
+  "classification": "A3 production menu + M04 water-ink tile renderer smoke",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "TitleScene promotes 10-chapter campaign and retains legacy entry",
+      "result": "PASS",
+      "actual": {
+        "menuLabels": [
+          "开始十章新篇",
+          "十章卷宗选择",
+          "心诀图鉴 · C（0/40）",
+          "旧版 24 场试玩"
+        ]
+      }
+    },
+    {
+      "name": "ChapterSelectScene displays all 10 campaign chapters",
+      "result": "PASS",
+      "actual": {
+        "chapterCount": 10
+      }
+    },
+    {
+      "name": "Legacy 6-chapter 24-encounter selector remains accessible",
+      "result": "PASS",
+      "actual": {
+        "chapterCount": 6
+      }
+    },
+    {
+      "name": "Blood-night launches with 16 real 4x HD ink tiles and occlusion fragments",
+      "result": "PASS",
+      "actual": {
+        "mapRenderer": {
+          "status": "loaded",
+          "chapterId": "blood-night",
+          "mapId": "blood-night-v20",
+          "width": 5016,
+          "height": 5016,
+          "tileCount": 16,
+          "groupCount": 9,
+          "foregroundFragments": 17
+        }
+      }
+    }
+  ],
+  "diagnostics": [],
+  "screenshots": [
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\production-menu\\01-title-scene.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\production-menu\\02-ten-chapter-select.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\production-menu\\03-legacy-select.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\production-menu\\04-blood-night-ink-map.png"
+  ],
+  "launches": [
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-Mkw3qx",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-Mkw3qx",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 17112,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:54879/devtools/browser/dd2b5422-5536-4471-873b-0b4cd8803c4d\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 54879
+    }
+  ]
+}

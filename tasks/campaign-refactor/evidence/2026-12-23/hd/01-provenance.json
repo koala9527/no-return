@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "kind": "high-resolution-provenance",
+  "status": "production",
+  "method": "model-super-resolution",
+  "binding": {
+    "chapterId": "blood-night",
+    "mapId": "blood-night-v20",
+    "sourceSha256": "66b2a5e9b34683e8eacdfe299bc4bc7991d43cd13dbe8abf68e31a3973acf696",
+    "worldBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 6144,
+      "height": 6144
+    },
+    "highResolutionSha256": "815db24e03d3564f58e0850dbf0bd9d225cc38ddeb20e91ed4e5341b952902d3"
+  },
+  "tool": {
+    "name": "realesrgan-ncnn-vulkan",
+    "version": "v0.2.5.0-20220424"
+  },
+  "model": {
+    "name": "realesrgan-x4plus",
+    "sha256": "713ee713b0353afaa27976f0563a64a5043bd70b9bd8936c2e26e25ebcdbcddf"
+  },
+  "execution": {
+    "command": "C:\\Users\\lzorz\\.local\\tools\\realesrgan-ncnn-vulkan\\realesrgan-ncnn-vulkan.exe -i C:\\Code\\no-return\\design\\validation\\ink-maps-2026-11-20\\revisions-2026-12-01\\01-blood-night-v20.png -o C:\\Code\\no-return\\design\\validation\\ink-maps-2026-11-20\\hd-2026-12-23\\01-blood-night-4x.png -n realesrgan-x4plus -s 4 -f png -t 256",
+    "startedAt": "2026-12-23T13:32:40.653Z",
+    "finishedAt": "2026-12-23T13:32:53.073Z",
+    "wallClockMs": 12420,
+    "exitCode": 0,
+    "log": {
+      "path": "tasks/campaign-refactor/evidence/2026-12-23/hd/logs/01-blood-night.log",
+      "sha256": "1812d6c6ec732950f73a6e8376c99082058d5d1ed7cf29defe8185ec4b5f2f37"
+    }
+  },
+  "license": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-23/hd/realesrgan-license.txt",
+    "sha256": "f6345af63eba6ecca34765922bad078deb674f6c6bdfc89250eccda36ba875ce"
+  },
+  "output": {
+    "path": "design/validation/ink-maps-2026-11-20/hd-2026-12-23/01-blood-night-4x.png",
+    "width": 5016,
+    "height": 5016,
+    "bytes": 24177086,
+    "sha256": "815db24e03d3564f58e0850dbf0bd9d225cc38ddeb20e91ed4e5341b952902d3"
+  }
+}

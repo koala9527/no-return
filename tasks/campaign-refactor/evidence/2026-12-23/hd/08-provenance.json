@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "kind": "high-resolution-provenance",
+  "status": "production",
+  "method": "model-super-resolution",
+  "binding": {
+    "chapterId": "red-salt",
+    "mapId": "red-salt-v2",
+    "sourceSha256": "4362db9337ba3a78cc5cf938a24bc967fa5ee850a6f3455b4e82e1277b72e00e",
+    "worldBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 8192,
+      "height": 8192
+    },
+    "highResolutionSha256": "9c71e67825b68d8bf7963c6275cac4d0ee64e0b63d8219145a3ed9aa18e7ac4a"
+  },
+  "tool": {
+    "name": "realesrgan-ncnn-vulkan",
+    "version": "v0.2.5.0-20220424"
+  },
+  "model": {
+    "name": "realesrgan-x4plus",
+    "sha256": "713ee713b0353afaa27976f0563a64a5043bd70b9bd8936c2e26e25ebcdbcddf"
+  },
+  "execution": {
+    "command": "C:\\Users\\lzorz\\.local\\tools\\realesrgan-ncnn-vulkan\\realesrgan-ncnn-vulkan.exe -i C:\\Code\\no-return\\design\\validation\\ink-maps-2026-11-20\\revisions-2026-12-23\\08-red-salt-v2.png -o C:\\Code\\no-return\\design\\validation\\ink-maps-2026-11-20\\hd-2026-12-23\\08-red-salt-4x.png -n realesrgan-x4plus -s 4 -f png -t 256",
+    "startedAt": "2026-12-23T13:33:38.986Z",
+    "finishedAt": "2026-12-23T13:33:46.693Z",
+    "wallClockMs": 7707,
+    "exitCode": 0,
+    "log": {
+      "path": "tasks/campaign-refactor/evidence/2026-12-23/hd/logs/08-red-salt.log",
+      "sha256": "285b4b754e2bbb7fe22484997882302a6bf3f6e2a0972f7dd90b9a4e6a97b168"
+    }
+  },
+  "license": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-23/hd/realesrgan-license.txt",
+    "sha256": "f6345af63eba6ecca34765922bad078deb674f6c6bdfc89250eccda36ba875ce"
+  },
+  "output": {
+    "path": "design/validation/ink-maps-2026-11-20/hd-2026-12-23/08-red-salt-4x.png",
+    "width": 4096,
+    "height": 4096,
+    "bytes": 18195154,
+    "sha256": "9c71e67825b68d8bf7963c6275cac4d0ee64e0b63d8219145a3ed9aa18e7ac4a"
+  }
+}

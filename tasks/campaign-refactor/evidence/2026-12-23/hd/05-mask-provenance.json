@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "kind": "mask-provenance",
+  "status": "production",
+  "binding": {
+    "chapterId": "imperial-city",
+    "mapId": "imperial-city-v4",
+    "sourceSha256": "b4f2bf153ac3015637860ed594ff6dfd92a32d343db3dba65d6fe3508860d8df",
+    "worldBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 8192,
+      "height": 8192
+    },
+    "highResolutionSha256": "f5b92062ddbf48e36a7626b067d1c060b14ce71f8d2c54ac5618fd59556ae16b",
+    "maskSha256": "3d67db7aa0f934859b1c8db99af5a606b5f548b433cddcbfe0cf3bc4deec7af4",
+    "occlusionGroupsSha256": "47121eade39039975690e8cb86757e58d78124c0e4ad39ec624a9074ffbeb1e9"
+  },
+  "method": "pixel-authored",
+  "resampling": "none",
+  "unassignedWhitePixels": 0,
+  "multiplyAssignedWhitePixels": 0,
+  "whitePixels": 513454,
+  "groupWhitePixels": {
+    "north-hall-roof": 139076,
+    "west-wing-roof": 162758,
+    "east-canopy": 145326,
+    "south-gate-wall-edge": 66294
+  },
+  "sourceRecord": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-23/user-decision-2026-12-23.md",
+    "sha256": "858d5af99c166bef5ca223cfbdb0cbe6a39727bbd6a3ed2100738203eb615fc8"
+  }
+}

@@ -5,16 +5,16 @@
   "status": "PASS",
   "checks": [
     {
-      "name": "production dist strips CampaignStoryScene and campaignStory param",
+      "name": "production dist includes CampaignStoryScene and strips DEV-only labs",
       "result": "PASS",
       "actual": {
         "jsFiles": [
-          "index-DE42GLgh.js"
+          "index-DzM0hghm.js"
         ]
       }
     },
     {
-      "name": "story slice boots cleanly with both gates closed and entry draft ready",
+      "name": "story slice boots cleanly with 16 HD ink tiles, occlusion, closed gates, and entry draft",
       "result": "PASS",
       "actual": {
         "start": {
@@ -27,6 +27,16 @@
             "x": 4096,
             "y": 7500
           }
+        },
+        "mapRenderer": {
+          "status": "loaded",
+          "chapterId": "blood-night",
+          "mapId": "blood-night-v20",
+          "width": 5016,
+          "height": 5016,
+          "tileCount": 16,
+          "groupCount": 9,
+          "foregroundFragments": 17
         }
       }
     },
@@ -41,14 +51,14 @@
       "name": "walking into south-gate triggers luo-hui intro and freezes clock",
       "result": "PASS",
       "actual": {
-        "framesAtIntro": 255
+        "framesAtIntro": 307
       }
     },
     {
       "name": "pause freezes combat clock and resumes cleanly",
       "result": "PASS",
       "actual": {
-        "framesAtPause": 260,
+        "framesAtPause": 311,
         "combatEnemy": "Idle"
       }
     },
@@ -79,7 +89,7 @@
       "result": "PASS",
       "actual": {
         "x": 4096,
-        "y": 6256.666666666777
+        "y": 6253.333333333444
       }
     },
     {
@@ -125,7 +135,7 @@
           "y": 6750
         },
         "after": {
-          "x": 4139.868092691624,
+          "x": 4155.126559714798,
           "y": 6750
         }
       }
@@ -149,7 +159,7 @@
   "launches": [
     {
       "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-kSBQUi",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-tGLdgu",
       "args": [
         "--headless=new",
         "--disable-background-networking",
@@ -166,21 +176,21 @@
         "--enable-unsafe-swiftshader",
         "--remote-debugging-address=127.0.0.1",
         "--remote-debugging-port=0",
-        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-kSBQUi",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-tGLdgu",
         "--window-size=1280,720",
         "about:blank"
       ],
-      "pid": 13092,
+      "pid": 33036,
       "stdout": "",
-      "stderr": "\r\nDevTools listening on ws://127.0.0.1:49508/devtools/browser/7504dfdb-f8d1-4ae5-99f9-8408d14eb3b5\r\nCreated TensorFlow Lite XNNPACK delegate for CPU.\r\n",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:61143/devtools/browser/0a8ba9fc-f783-47e5-a693-bce1ec4fcad0\r\nCreated TensorFlow Lite XNNPACK delegate for CPU.\r\n",
       "exitCode": 0,
       "signal": null,
       "profileRemoved": true,
-      "port": 49508
+      "port": 61143
     },
     {
       "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-kvk9X6",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-mNJQnY",
       "args": [
         "--headless=new",
         "--disable-background-networking",
@@ -197,17 +207,17 @@
         "--enable-unsafe-swiftshader",
         "--remote-debugging-address=127.0.0.1",
         "--remote-debugging-port=0",
-        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-kvk9X6",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-mNJQnY",
         "--window-size=1280,720",
         "about:blank"
       ],
-      "pid": 39800,
+      "pid": 5272,
       "stdout": "",
-      "stderr": "\r\nDevTools listening on ws://127.0.0.1:61018/devtools/browser/83991b8f-0b4e-42df-b5d1-f67bf16833fc\r\n",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:54953/devtools/browser/02dcc78f-119f-474e-90c0-bc8a5802009c\r\n",
       "exitCode": 0,
       "signal": null,
       "profileRemoved": true,
-      "port": 61018
+      "port": 54953
     }
   ]
 }

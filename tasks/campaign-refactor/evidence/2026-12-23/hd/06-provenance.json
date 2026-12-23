@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "kind": "high-resolution-provenance",
+  "status": "production",
+  "method": "model-super-resolution",
+  "binding": {
+    "chapterId": "sunken-ferry",
+    "mapId": "sunken-ferry-v2",
+    "sourceSha256": "be824280175dc7a069692df8c63798aa9a04471ee5c9271b6479948f985604c3",
+    "worldBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 8192,
+      "height": 8192
+    },
+    "highResolutionSha256": "d860d69ddfc255ff81ca5b4d9edf4485c9ff394e463fc4e0de4f385789fd839b"
+  },
+  "tool": {
+    "name": "realesrgan-ncnn-vulkan",
+    "version": "v0.2.5.0-20220424"
+  },
+  "model": {
+    "name": "realesrgan-x4plus",
+    "sha256": "713ee713b0353afaa27976f0563a64a5043bd70b9bd8936c2e26e25ebcdbcddf"
+  },
+  "execution": {
+    "command": "C:\\Users\\lzorz\\.local\\tools\\realesrgan-ncnn-vulkan\\realesrgan-ncnn-vulkan.exe -i C:\\Code\\no-return\\design\\validation\\ink-maps-2026-11-20\\revisions-2026-12-23\\06-sunken-ferry-v2.png -o C:\\Code\\no-return\\design\\validation\\ink-maps-2026-11-20\\hd-2026-12-23\\06-sunken-ferry-4x.png -n realesrgan-x4plus -s 4 -f png -t 256",
+    "startedAt": "2026-12-23T13:33:23.523Z",
+    "finishedAt": "2026-12-23T13:33:31.389Z",
+    "wallClockMs": 7866,
+    "exitCode": 0,
+    "log": {
+      "path": "tasks/campaign-refactor/evidence/2026-12-23/hd/logs/06-sunken-ferry.log",
+      "sha256": "a633fce56606a7413b4d2e0da037b8b5440026b31e12ed52873558492f4ecdf1"
+    }
+  },
+  "license": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-23/hd/realesrgan-license.txt",
+    "sha256": "f6345af63eba6ecca34765922bad078deb674f6c6bdfc89250eccda36ba875ce"
+  },
+  "output": {
+    "path": "design/validation/ink-maps-2026-11-20/hd-2026-12-23/06-sunken-ferry-4x.png",
+    "width": 4096,
+    "height": 4096,
+    "bytes": 18534608,
+    "sha256": "d860d69ddfc255ff81ca5b4d9edf4485c9ff394e463fc4e0de4f385789fd839b"
+  }
+}

@@ -54,8 +54,10 @@ try {
   browsers.push(b2);
   report.launches.push(b2.launchInfo);
 
-  const ch2Init = await b2.waitFor((s) => s?.scene === 'CampaignStoryScene' && s.ready && s.chapterId === 'lone-city', 'lone-city ready', 10000);
+  const ch2Init = await b2.waitFor((s) => s?.scene === 'CampaignStoryScene' && s.ready && s.chapterId === 'lone-city' && s.mapRenderer?.status === 'loaded', 'lone-city ready with HD map', 25000);
   assert.equal(ch2Init.mapId, 'lone-city-graybox-v1');
+  assert.equal(ch2Init.mapRenderer.tileCount, 16);
+  assert.ok(ch2Init.mapRenderer.foregroundFragments > 0);
   assert.equal(ch2Init.gates.find((g) => g.id === 'old-furnace-gate')?.open, false);
   assert.equal(ch2Init.cards.eligibleDraftId, 'ch2-entry-draft');
   check('D01 lone-city boots with closed furnace gate and ch2 entry draft', { start: ch2Init.player.position });
@@ -77,8 +79,10 @@ try {
   browsers.push(b3);
   report.launches.push(b3.launchInfo);
 
-  const ch3Init = await b3.waitFor((s) => s?.scene === 'CampaignStoryScene' && s.ready && s.chapterId === 'black-market', 'black-market ready', 10000);
+  const ch3Init = await b3.waitFor((s) => s?.scene === 'CampaignStoryScene' && s.ready && s.chapterId === 'black-market' && s.mapRenderer?.status === 'loaded', 'black-market ready with HD map', 25000);
   assert.equal(ch3Init.mapId, 'black-market-graybox-v1');
+  assert.equal(ch3Init.mapRenderer.tileCount, 16);
+  assert.ok(ch3Init.mapRenderer.foregroundFragments > 0);
   assert.equal(ch3Init.gates.find((g) => g.id === 'escort-lane-gate')?.open, false);
   assert.equal(ch3Init.cards.eligibleDraftId, 'ch3-entry-draft');
   check('D02 black-market boots with closed escort gate and ch3 entry draft', { start: ch3Init.player.position });

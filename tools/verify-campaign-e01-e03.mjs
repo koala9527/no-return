@@ -60,8 +60,10 @@ try {
     browsers.push(b);
     report.launches.push(b.launchInfo);
 
-    const init = await b.waitFor((s) => s?.scene === 'CampaignStoryScene' && s.ready && s.chapterId === c.chapterId, `${c.chapterId} ready`, 10000);
+    const init = await b.waitFor((s) => s?.scene === 'CampaignStoryScene' && s.ready && s.chapterId === c.chapterId && s.mapRenderer?.status === 'loaded', `${c.chapterId} ready with HD map`, 25000);
     assert.equal(init.mapId, c.mapId);
+    assert.equal(init.mapRenderer.tileCount, 16);
+    assert.ok(init.mapRenderer.foregroundFragments > 0);
     assert.equal(init.gates.find((g) => g.id === c.gate)?.open, false);
     assert.equal(init.cards.eligibleDraftId, c.draft);
     check(`${c.chapterId} boots cleanly with closed gate and entry draft`, { start: init.player.position });

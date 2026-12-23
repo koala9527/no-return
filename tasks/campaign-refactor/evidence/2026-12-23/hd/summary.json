@@ -1,0 +1,76 @@
+{
+  "model": "realesrgan-x4plus",
+  "modelSha256": "713ee713b0353afaa27976f0563a64a5043bd70b9bd8936c2e26e25ebcdbcddf",
+  "chapters": [
+    {
+      "chapter": "01",
+      "id": "blood-night",
+      "size": "5016x5016",
+      "bytes": 24177086,
+      "ms": 12420
+    },
+    {
+      "chapter": "02",
+      "id": "lone-city",
+      "size": "4096x4096",
+      "bytes": 18406278,
+      "ms": 7655
+    },
+    {
+      "chapter": "03",
+      "id": "black-market",
+      "size": "4096x4096",
+      "bytes": 15855446,
+      "ms": 7578
+    },
+    {
+      "chapter": "04",
+      "id": "northern-wastes",
+      "size": "4096x4096",
+      "bytes": 14790852,
+      "ms": 7459
+    },
+    {
+      "chapter": "05",
+      "id": "imperial-city",
+      "size": "4096x4096",
+      "bytes": 19039027,
+      "ms": 7545
+    },
+    {
+      "chapter": "06",
+      "id": "sunken-ferry",
+      "size": "4096x4096",
+      "bytes": 18534608,
+      "ms": 7866
+    },
+    {
+      "chapter": "07",
+      "id": "paper-city",
+      "size": "4096x4096",
+      "bytes": 21258093,
+      "ms": 7506
+    },
+    {
+      "chapter": "08",
+      "id": "red-salt",
+      "size": "4096x4096",
+      "bytes": 18195154,
+      "ms": 7707
+    },
+    {
+      "chapter": "09",
+      "id": "split-pass",
+      "size": "4096x4096",
+      "bytes": 20418346,
+      "ms": 7579
+    },
+    {
+      "chapter": "10",
+      "id": "no-return",
+      "size": "4096x4096",
+      "bytes": 14084689,
+      "ms": 7597
+    }
+  ]
+}

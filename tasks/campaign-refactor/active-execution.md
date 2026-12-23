@@ -1,5 +1,22 @@
 # 《无归》十关重构 · 当前实施记录
 
+## 2026-12-23 阶段包 1–2 完成：M01 人类审批落盘、M02 RTX 2070S Real-ESRGAN 4× 全量超分、M03 320 张正式瓦片、M04 水墨遮挡上线、A3 正式主菜单与 A4 C03 豁免修订
+
+- **用户正式拍板记录（`lzorz`，`2026-12-23T13:26:00Z`）**：见 [user-decision-2026-12-23.md](evidence/2026-12-23/user-decision-2026-12-23.md)（A1–A4）。
+- **M01 · 十章人类审批记录落盘**：新建独立索引 [map-candidate-review-2026-12-23.json](evidence/2026-12-23/map-candidate-review-2026-12-23.json)（冻结的 `2026-11-21` 索引未修改），通过 [record-all-approvals-2026-12-23.mjs](../../tools/record-all-approvals-2026-12-23.mjs) 生成全部 **20 份** `user + art` 审批 JSON（`evidence/2026-12-23/approvals/{01..10}-{user,art}.json`）。首章锁定 `v20` + `6144×6144`，第 02–10 章锁定最新版候选 + `8192×8192`。
+- **M02 · 真实 GPU 模型 4× 超分**：在仓库外 `C:\Users\lzorz\.local\tools\realesrgan-ncnn-vulkan\` 安装官方 `realesrgan-ncnn-vulkan v0.2.5.0`（`realesrgan-x4plus`），经 [upscale-ten-chapters-hd.mjs](../../tools/upscale-ten-chapters-hd.mjs) 在本机 **NVIDIA GeForce RTX 2070 SUPER** 完成全部 10 章真实 4× 超分（首章 `5016×5016` 耗时 `12.4s`，第 02–10 章 `4096×4096` 各 `~7.6s`，总计 `~81s`），全部 provenance JSON、日志及许可记录落盘于 `evidence/2026-12-23/hd/`。
+- **M03 · 原分辨率黑白遮罩与 320 张正式瓦片导出**：经 [export-ten-chapters-tiles.mjs](../../tools/export-ten-chapters-tiles.mjs) 在 4× 高清原分辨率直接光栅化单通道 `0/255` 二值遮罩（覆盖 `roof`/`canopy`/`wall-edge`），全部 10 章通过 `analyzePolygonMaskOwnership`（**`unassigned: 0`、`duplicate: 0`**，累计提取 `3,570,373` 个前景遮挡白像素）及 `verifyMap`，导出 `320` 张 PNG 瓦片至本地 `public/art/maps/<chapterId>/`。
+- **M04 · 真实水墨瓦片与前后遮挡渲染上线**：新增 [campaign-map-renderer.ts](../../src/gameplay/level/campaign-map-renderer.ts) 并接入 [campaign-story-scene.ts](../../src/scenes/campaign-story-scene.ts)；16 张底图瓦片铺于 `depth -10`，前景遮挡裁片按世界坐标 `depthAnchorY` 参与人物/Boss/NPC 的 Y 深度排序；底图上方灰盒矩形调淡为导引叠层，实看 [04-blood-night-ink-map.png](evidence/2026-12-23/production-menu/04-blood-night-ink-map.png) 水墨质感与层次清晰。
+- **A3 · 正式生产主菜单切换与 bug 修复**：[main.ts](../../src/main.ts) 将 `CampaignStoryScene` 晋升为正式场景（实验性 `CampaignMapTileLabScene`/`CampaignMapLabScene` 仍仅 DEV 动态导入并被 `dist/` 剥离）；[title-scene.ts](../../src/scenes/title-scene.ts) 默认主入口改为「开始/继续十章新篇」，保留「旧版 24 场试玩」为二级入口；[chapter-select-scene.ts](../../src/scenes/chapter-select-scene.ts) 改为 2×5 十章卷宗（支持章尾卡携带切换 `Tab`/点击）并保留旧版六章切换视图。实测中抓获并修复旧版卷宗卡片隐形热区遮挡右上角「新版十章」按钮的真实 bug，同时优化了两页文字对比度描边。
+- **A4 · C03 验收口径正式修订**：项目负责人 `lzorz` 豁免外部 5 名首次玩家招募，修订为「作者本人实玩验收 + 全量自动化端到端长测」。
+- **验证结果（2026-12-23）**：
+  - `tsc --noEmit`：exit 0；`vite build`：**108 modules，exit 0**。
+  - `jest --runInBand`：**58/58 套、531/531 项 PASS**（含新增 [campaign_production_assets_test.ts](../../tests/unit/level/campaign_production_assets_test.ts)）。
+  - 工具测试：`map-pipeline` + `record-human-map-approval` **30/30 PASS**。
+  - 全部 **5 套**隔离无头浏览器实测（**35/35 PASS、0 浏览器诊断**）：[verify-production-menu.mjs](../../tools/verify-production-menu.mjs) **4/4**、首章 **13/13**、D01/D02 **4/4**、E01–E03 **6/6**、F01–G04 **8/8**（全部 10 章均断言 16 张真实水墨瓦片加载完成且提取出前景遮挡裁片）。
+- **大文件策略**：`public/art/maps/`（`229.9 MB`）、`hd-2026-12-23/`（`176.2 MB`）与 `masks-2026-12-23/` 保留于本机磁盘且已写入 `.gitignore`，避免污染 Git 历史，随时可由提交的脚本一键复现。
+- **距离最终发布剩余（阶段包 3 视听打磨 + 正式地图碰撞精配）**：40 Boss 个性化外观区分、十章环境/战斗/机关/第三声钟响音效与 BGM、各章碰撞体与真实水墨底图墙体逐一精配、作者本人全流程实玩复核。
+
 ## 2026-12-23 第四轮收尾（工程终刺）：F01–F03、G01–G04 十章全部 2D 竖切与十章地图总览页
 
 - **本地提交保护**：第三轮 E01–E03 与 02/06/07/08 P1 候选已本地提交于 `codex/story-campaign` **`b344ac0`**（未 push）。

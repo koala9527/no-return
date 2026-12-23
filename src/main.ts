@@ -4,13 +4,15 @@ import { TitleScene } from '@/scenes/title-scene';
 import { ChapterSelectScene } from '@/scenes/chapter-select-scene';
 import { PreloadScene } from '@/scenes/preload-scene';
 import { BattleScene } from '@/scenes/battle-scene';
+import { CampaignStoryScene } from '@/scenes/campaign-story-scene';
 import { getGameSession } from '@/gameplay/level/game-session';
 
 /**
  * 《无归》引擎入口 —— 构造 Phaser.Game 实例。
  *
  * 目标平台:**手机横屏 H5**(触控优先:虚拟摇杆 + 技能按钮),兼容桌面浏览器。
- * 标题与选章进入数据驱动战斗；触控与键鼠共享同一输入、动作和帧钟契约。
+ * 正式主入口默认进入新版十章战役（CampaignStoryScene + 十章 ChapterSelectScene）；
+ * 旧版 24 场 BattleScene 保留作二级试玩入口与 V1 历史存档兼容。
  *
  * - `Scale.FIT` 等比缩放 1280×720 设计空间到实际横屏,触控相对位置不变。
  * - `input.activePointers: 3` —— 多点触控(摇杆 + 两枚技能键可同时按)。
@@ -34,24 +36,23 @@ const config: Phaser.Types.Core.GameConfig = {
     antialias: true,
     pixelArt: false,
   },
-  // 场景顺序:标题/选章 → 加载+章节序幕 → 关卡战斗
-  scene: [TitleScene, ChapterSelectScene, PreloadScene, BattleScene],
+  // 场景顺序:标题/选章 → 十章主线 / 旧版 24 场试玩
+  scene: [TitleScene, ChapterSelectScene, PreloadScene, BattleScene, CampaignStoryScene],
 };
 
 async function startGame(): Promise<void> {
-  // 灰盒/竖切仅用于开发验收；生产构建裁掉导入，普通入口仍从标题开始。
+  // 实验性瓦片/灰盒调试场景仅在开发构建动态导入；正式生产构建剥离。
   const params = new URLSearchParams(window.location.search);
-  const storyScene = import.meta.env.DEV && (() => {
+  const directStory = (() => {
     const storyParam = params.get('campaignStory');
     return storyParam !== null && storyParam !== '' && storyParam !== '0';
-  })()
-    ? (await import('@/scenes/campaign-story-scene')).CampaignStoryScene : undefined;
-  const tileLabScene = storyScene ? undefined : (import.meta.env.DEV && params.get('campaignTileLab') === '1'
+  })();
+  const tileLabScene = directStory ? undefined : (import.meta.env.DEV && params.get('campaignTileLab') === '1'
     ? (await import('@/scenes/campaign-map-tile-lab-scene')).CampaignMapTileLabScene : undefined);
-  const labScene = storyScene ?? tileLabScene ?? (import.meta.env.DEV && params.get('campaignLab') === '1'
-    ? (await import('@/scenes/campaign-map-lab-scene')).CampaignMapLabScene : undefined);
+  const labScene = directStory ? CampaignStoryScene : (tileLabScene ?? (import.meta.env.DEV && params.get('campaignLab') === '1'
+    ? (await import('@/scenes/campaign-map-lab-scene')).CampaignMapLabScene : undefined));
   const game = new Phaser.Game(labScene
-    ? { ...config, scene: [labScene, TitleScene, ChapterSelectScene, PreloadScene, BattleScene] }
+    ? { ...config, scene: [labScene, TitleScene, ChapterSelectScene, PreloadScene, BattleScene, ...(labScene === CampaignStoryScene ? [] : [CampaignStoryScene])] }
     : config);
 
   // 只在开发构建中暴露只读观察器：浏览器验收仍使用真实键盘/触控，不修改战斗状态。
@@ -61,7 +62,7 @@ async function startGame(): Promise<void> {
         const scene = game.scene.getScenes(true)[0];
         return {
           scene: scene?.sys.settings.key ?? 'Boot',
-          ...(scene instanceof BattleScene || scene instanceof TitleScene || (labScene && scene instanceof labScene)
+          ...(scene instanceof BattleScene || scene instanceof TitleScene || scene instanceof ChapterSelectScene || scene instanceof CampaignStoryScene || (labScene && scene instanceof labScene)
             ? scene.inspectionSnapshot() : {}),
           progress: getGameSession(game.registry).progress.getLevelStates().map(({ level, isUnlocked, isCompleted }) => ({ id: level.id, unlocked: isUnlocked, completed: isCompleted })),
         };
