@@ -108,27 +108,28 @@ for (const c of CANDIDATES) {
   const buf = readFileSync(abs);
   const sha256 = createHash('sha256').update(buf).digest('hex');
   const meta = await sharp(buf).metadata();
-  const href = relative(OUT_DIR, abs).replace(/\\/g, '/');
+  const previewBuf = await sharp(buf).jpeg({ quality: 86, mozjpeg: true }).toBuffer();
+  const dataUri = `data:image/jpeg;base64,${previewBuf.toString('base64')}`;
   rows.push({
     ...c,
     width: meta.width ?? 0,
     height: meta.height ?? 0,
     bytes: buf.byteLength,
     sha256,
-    href,
+    dataUri,
   });
 }
 
-const cardsHtml = rows.map((r) => `
+const cardsHtml = rows.map((r, i) => `
   <article class="card">
     <div class="card-head">
       <span class="chapter">${esc(r.chapter)} · ${esc(r.title)}</span>
       <span class="ver">${esc(r.version)}</span>
       <span class="badge">pending</span>
     </div>
-    <a class="thumb" href="${esc(r.href)}" target="_blank" rel="noreferrer">
-      <img src="${esc(r.href)}" alt="${esc(r.chapter)} ${esc(r.title)} ${esc(r.version)}" loading="lazy" />
-    </a>
+    <button type="button" class="thumb" data-lightbox-idx="${i}" aria-label="放大查看 ${esc(r.chapter)} ${esc(r.title)} ${esc(r.version)}">
+      <img src="${r.dataUri}" alt="${esc(r.chapter)} ${esc(r.title)} ${esc(r.version)}" />
+    </button>
     <dl class="meta">
       <div><dt>尺寸</dt><dd>${r.width}×${r.height} PNG</dd></div>
       <div><dt>体积</dt><dd>${(r.bytes / 1024).toFixed(1)} KiB（${r.bytes.toLocaleString('en-US')} B）</dd></div>
@@ -227,16 +228,61 @@ const html = `<!doctype html>
   }
   .thumb {
     display: block;
+    width: 100%;
+    padding: 0;
     border: 1px solid var(--ink);
     background: #fff;
     aspect-ratio: 1 / 1;
     overflow: hidden;
+    cursor: zoom-in;
+  }
+  .thumb:focus-visible {
+    outline: 3px solid var(--ochre);
+    outline-offset: 2px;
   }
   .thumb img {
     width: 100%;
     height: 100%;
     object-fit: contain;
     display: block;
+  }
+  dialog.lightbox {
+    max-width: min(94vw, 1180px);
+    max-height: 94vh;
+    padding: 14px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  dialog.lightbox::backdrop {
+    background: rgba(27, 23, 18, 0.78);
+  }
+  .lb-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .lb-title { font-size: 18px; font-weight: bold; }
+  .lb-src { font-family: ui-monospace, monospace; font-size: 12px; color: var(--pale); word-break: break-all; }
+  .lb-close {
+    margin-left: auto;
+    padding: 4px 12px;
+    border: 1px solid var(--ink);
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .lb-img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(94vh - 88px);
+    margin: 0 auto;
+    border: 1px solid var(--ink);
+    background: #fff;
   }
   .meta {
     margin: 0;
@@ -278,6 +324,7 @@ const html = `<!doctype html>
   <header>
     <h1>《无归》十章最新候选地图总览（Track A · 2026-12-23）</h1>
     <p class="sub">共 ${rows.length} 张候选 PNG（覆盖第 01–10 章，其中第 01 章并列 v13 外观版与 v20 开顶版）。冻结索引 <code>map-candidate-review-2026-11-21.json</code> 未改动。</p>
+    <p class="sub">内嵌预览由原始无损 PNG 原分辨率实时编码生成（<code>quality=86</code>），便于离线与编辑器内置预览直接显示；下方尺寸、体积与 SHA-256 均严格对应原始 PNG 文件。点击任意图片可放大查看。</p>
     <div class="warn">
       <strong>诚实状态声明：</strong>所有候选当前均为 <code>userReview: pending</code>、<code>artReview: pending</code>、<code>productionApproved: false</code>。本页仅汇总实测文件元数据与审阅说明，不构成 M01–M04 生产通过。
     </div>
@@ -289,6 +336,49 @@ const html = `<!doctype html>
     <h2>人类拍板后锁定审批 CLI 模板（拒绝 agent/codex/pending 占位署名）</h2>
     <pre>${esc(cliTemplate)}</pre>
   </footer>
+  <dialog class="lightbox" id="lightbox">
+    <div class="lb-head">
+      <div>
+        <div class="lb-title" id="lbTitle"></div>
+        <div class="lb-src" id="lbSrc"></div>
+      </div>
+      <button type="button" class="lb-close" id="lbClose">关闭（Esc）</button>
+    </div>
+    <img class="lb-img" id="lbImg" alt="" />
+  </dialog>
+  <script>
+    (() => {
+      const dialog = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbTitle = document.getElementById('lbTitle');
+      const lbSrc = document.getElementById('lbSrc');
+      const lbClose = document.getElementById('lbClose');
+      const cards = Array.from(document.querySelectorAll('.card'));
+      for (const btn of document.querySelectorAll('[data-lightbox-idx]')) {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-lightbox-idx'));
+          const card = cards[idx];
+          const img = btn.querySelector('img');
+          if (!card || !img) return;
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lbTitle.textContent = img.alt;
+          const srcEl = card.querySelectorAll('.meta dd.mono')[1];
+          lbSrc.textContent = srcEl ? srcEl.textContent : '';
+          if (typeof dialog.showModal === 'function') dialog.showModal();
+          else dialog.setAttribute('open', '');
+        });
+      }
+      const closeBox = () => {
+        if (typeof dialog.close === 'function') dialog.close();
+        else dialog.removeAttribute('open');
+      };
+      lbClose.addEventListener('click', closeBox);
+      dialog.addEventListener('click', (ev) => {
+        if (ev.target === dialog) closeBox();
+      });
+    })();
+  </script>
 </body>
 </html>
 `;
