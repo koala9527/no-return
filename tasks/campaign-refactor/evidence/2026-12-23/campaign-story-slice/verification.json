@@ -9,7 +9,7 @@
       "result": "PASS",
       "actual": {
         "jsFiles": [
-          "index-DSjBUBJn.js"
+          "index-DE42GLgh.js"
         ]
       }
     },
@@ -79,7 +79,7 @@
       "result": "PASS",
       "actual": {
         "x": 4096,
-        "y": 6253.333333333444
+        "y": 6256.666666666777
       }
     },
     {
@@ -149,7 +149,7 @@
   "launches": [
     {
       "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-bmYv6X",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-kSBQUi",
       "args": [
         "--headless=new",
         "--disable-background-networking",
@@ -166,21 +166,21 @@
         "--enable-unsafe-swiftshader",
         "--remote-debugging-address=127.0.0.1",
         "--remote-debugging-port=0",
-        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-bmYv6X",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-kSBQUi",
         "--window-size=1280,720",
         "about:blank"
       ],
-      "pid": 25492,
+      "pid": 13092,
       "stdout": "",
-      "stderr": "\r\nDevTools listening on ws://127.0.0.1:53280/devtools/browser/7d15f831-b086-40a6-8d82-7c87a5205382\r\n",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:49508/devtools/browser/7504dfdb-f8d1-4ae5-99f9-8408d14eb3b5\r\nCreated TensorFlow Lite XNNPACK delegate for CPU.\r\n",
       "exitCode": 0,
       "signal": null,
       "profileRemoved": true,
-      "port": 53280
+      "port": 49508
     },
     {
       "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-zXIp2W",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-kvk9X6",
       "args": [
         "--headless=new",
         "--disable-background-networking",
@@ -197,17 +197,17 @@
         "--enable-unsafe-swiftshader",
         "--remote-debugging-address=127.0.0.1",
         "--remote-debugging-port=0",
-        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-zXIp2W",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-kvk9X6",
         "--window-size=1280,720",
         "about:blank"
       ],
-      "pid": 17920,
+      "pid": 39800,
       "stdout": "",
-      "stderr": "\r\nDevTools listening on ws://127.0.0.1:52466/devtools/browser/310a4b80-0b1b-4a66-a7dc-2b4325fd30c8\r\n",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:61018/devtools/browser/83991b8f-0b4e-42df-b5d1-f67bf16833fc\r\n",
       "exitCode": 0,
       "signal": null,
       "profileRemoved": true,
-      "port": 52466
+      "port": 61018
     }
   ]
 }

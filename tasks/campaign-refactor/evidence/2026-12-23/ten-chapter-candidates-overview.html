@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>《无归》十章最新候选地图总览（待人工审阅）</title>
+<style>
+  :root {
+    --paper: #e7dfcc;
+    --panel: #f2ece0;
+    --ink: #1b1712;
+    --pale: #6e655a;
+    --ochre: #9e6b3c;
+    --cinnabar: #a6231a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "STKaiti", "KaiTi", "SimSun", serif;
+    line-height: 1.5;
+  }
+  header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+  }
+  h1 { margin: 0 0 6px; font-size: 28px; }
+  .sub { margin: 0; color: var(--pale); font-size: 15px; }
+  .warn {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border: 1px solid var(--cinnabar);
+    background: rgba(166, 35, 26, 0.08);
+    font-size: 14px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--pale);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: bold;
+  }
+  .ver {
+    font-family: ui-monospace, monospace;
+    font-size: 13px;
+    color: var(--ochre);
+    border: 1px solid var(--ochre);
+    padding: 1px 6px;
+  }
+  .badge {
+    margin-left: auto;
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--cinnabar);
+    border: 1px solid var(--cinnabar);
+    padding: 1px 8px;
+    text-transform: uppercase;
+  }
+  .thumb {
+    display: block;
+    border: 1px solid var(--ink);
+    background: #fff;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .meta {
+    margin: 0;
+    font-size: 13px;
+    display: grid;
+    gap: 4px;
+  }
+  .meta div { display: flex; gap: 8px; }
+  .meta dt { min-width: 58px; color: var(--pale); flex-shrink: 0; }
+  .meta dd { margin: 0; word-break: break-all; }
+  .mono { font-family: ui-monospace, monospace; font-size: 12px; }
+  .note { margin: 0; font-size: 14px; }
+  .review-line {
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--pale);
+    border-top: 1px dashed var(--pale);
+    padding-top: 6px;
+  }
+  footer {
+    margin-top: 28px;
+    padding: 16px;
+    background: var(--panel);
+    border: 1px solid var(--ink);
+  }
+  footer h2 { margin: 0 0 8px; font-size: 20px; }
+  pre {
+    margin: 0;
+    padding: 12px;
+    background: var(--ink);
+    color: var(--paper);
+    overflow-x: auto;
+    font-size: 13px;
+    font-family: ui-monospace, monospace;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>《无归》十章最新候选地图总览（Track A · 2026-12-23）</h1>
+    <p class="sub">共 11 张候选 PNG（覆盖第 01–10 章，其中第 01 章并列 v13 外观版与 v20 开顶版）。冻结索引 <code>map-candidate-review-2026-11-21.json</code> 未改动。</p>
+    <div class="warn">
+      <strong>诚实状态声明：</strong>所有候选当前均为 <code>userReview: pending</code>、<code>artReview: pending</code>、<code>productionApproved: false</code>。本页仅汇总实测文件元数据与审阅说明，不构成 M01–M04 生产通过。
+    </div>
+  </header>
+  <main class="grid">
+    
+  <article class="card">
+    <div class="card-head">
+      <span class="chapter">01 · 血夜（外观版）</span>
+      <span class="ver">v13</span>
+      <span class="badge">pending</span>
+    </div>
+    <a class="thumb" href="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v13.png" target="_blank" rel="noreferrer">
+      <img src="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v13.png" alt="01 血夜（外观版） v13" loading="lazy" />
+    </a>
+    <dl class="meta">
+      <div><dt>尺寸</dt><dd>1254×1254 PNG</dd></div>
+      <div><dt>体积</dt><dd>2024.4 KiB（2,073,017 B）</dd></div>
+      <div><dt>SHA-256</dt><dd class="mono">44c9057cfe6f58a5c032e7feff12d701e2c2000232812ee441e678f761cd7bda</dd></div>
+      <div><dt>来源</dt><dd class="mono">design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v13.png</dd></div>
+    </dl>
+    <p class="note">保留屋顶全貌、恢复两组院内物件；缺少开顶室内地面。1254² 不可直接均分 4×4。</p>
+    <div class="review-line">userReview: <strong>pending</strong> · artReview: <strong>pending</strong> · productionApproved: <strong>false</strong></div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <span class="chapter">01 · 血夜（开顶版）</span>
+      <span class="ver">v20</span>
+      <span class="badge">pending</span>
+    </div>
+    <a class="thumb" href="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-12-01/01-blood-night-v20.png" target="_blank" rel="noreferrer">
+      <img src="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-12-01/01-blood-night-v20.png" alt="01 血夜（开顶版） v20" loading="lazy" />
+    </a>
+    <dl class="meta">
+      <div><dt>尺寸</dt><dd>1254×1254 PNG</dd></div>
+      <div><dt>体积</dt><dd>2043.4 KiB（2,092,464 B）</dd></div>
+      <div><dt>SHA-256</dt><dd class="mono">66b2a5e9b34683e8eacdfe299bc4bc7991d43cd13dbe8abf68e31a3973acf696</dd></div>
+      <div><dt>来源</dt><dd class="mono">design/validation/ink-maps-2026-11-20/revisions-2026-12-01/01-blood-night-v20.png</dd></div>
+    </dl>
+    <p class="note">清掉南院残余石缝、五柱双架保留；中央带规整化及非目标屋面重画待人工裁定。</p>
+    <div class="review-line">userReview: <strong>pending</strong> · artReview: <strong>pending</strong> · productionApproved: <strong>false</strong></div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <span class="chapter">02 · 孤城</span>
+      <span class="ver">v8</span>
+      <span class="badge">pending</span>
+    </div>
+    <a class="thumb" href="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-12-23/02-lone-city-v8.png" target="_blank" rel="noreferrer">
+      <img src="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-12-23/02-lone-city-v8.png" alt="02 孤城 v8" loading="lazy" />
+    </a>
+    <dl class="meta">
+      <div><dt>尺寸</dt><dd>1024×1024 PNG</dd></div>
+      <div><dt>体积</dt><dd>1767.1 KiB（1,809,507 B）</dd></div>
+      <div><dt>SHA-256</dt><dd class="mono">727ed2adbcda554277d9f2cfbd1f00657c8cc82dcfa64837a64b50ffedad7239</dd></div>
+      <div><dt>来源</dt><dd class="mono">design/validation/ink-maps-2026-11-20/revisions-2026-12-23/02-lone-city-v8.png</dd></div>
+    </dl>
+    <p class="note">拉清 Y 型道岔与三小一大留白；剩铁砧微 3/4 阴影与淡檐影。</p>
+    <div class="review-line">userReview: <strong>pending</strong> · artReview: <strong>pending</strong> · productionApproved: <strong>false</strong></div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <span class="chapter">03 · 黑市</span>
+      <span class="ver">v4</span>
+      <span class="badge">pending</span>
+    </div>
+    <a class="thumb" href="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-12-23/03-black-market-v4.png" target="_blank" rel="noreferrer">
+      <img src="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-12-23/03-black-market-v4.png" alt="03 黑市 v4" loading="lazy" />
+    </a>
+    <dl class="meta">
+      <div><dt>尺寸</dt><dd>1024×1024 PNG</dd></div>
+      <div><dt>体积</dt><dd>1569.4 KiB（1,607,093 B）</dd></div>
+      <div><dt>SHA-256</dt><dd class="mono">28b71357e3837d871729f541ac3b61e0355f2b75f9b4ee70f7208b8b83896026</dd></div>
+      <div><dt>来源</dt><dd class="mono">design/validation/ink-maps-2026-11-20/revisions-2026-12-23/03-black-market-v4.png</dd></div>
+    </dl>
+    <p class="note">已转 90° 正交顶视并打通中央院与双桥；西院天平仍略带侧视图标感。</p>
+    <div class="review-line">userReview: <strong>pending</strong> · artReview: <strong>pending</strong> · productionApproved: <strong>false</strong></div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <span class="chapter">04 · 北荒</span>
+      <span class="ver">v2</span>
+      <span class="badge">pending</span>
+    </div>
+    <a class="thumb" href="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-11-21/04-northern-wastes-v2.png" target="_blank" rel="noreferrer">
+      <img src="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-11-21/04-northern-wastes-v2.png" alt="04 北荒 v2" loading="lazy" />
+    </a>
+    <dl class="meta">
+      <div><dt>尺寸</dt><dd>1024×1024 PNG</dd></div>
+      <div><dt>体积</dt><dd>1443.5 KiB（1,478,163 B）</dd></div>
+      <div><dt>SHA-256</dt><dd class="mono">575a0447ad3da4d1eaf5f3f147f36fa548627cb0a6ff9621b8a4ce3454c1b8d7</dd></div>
+      <div><dt>来源</dt><dd class="mono">design/validation/ink-maps-2026-11-20/revisions-2026-11-21/04-northern-wastes-v2.png</dd></div>
+    </dl>
+    <p class="note">留白与顶视基础较好，待补场地职责与出入口细节。</p>
+    <div class="review-line">userReview: <strong>pending</strong> · artReview: <strong>pending</strong> · productionApproved: <strong>false</strong></div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <span class="chapter">05 · 皇城</span>
+      <span class="ver">v4</span>
+      <span class="badge">pending</span>
+    </div>
+    <a class="thumb" href="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-12-23/05-imperial-city-v4.png" target="_blank" rel="noreferrer">
+      <img src="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-12-23/05-imperial-city-v4.png" alt="05 皇城 v4" loading="lazy" />
+    </a>
+    <dl class="meta">
+      <div><dt>尺寸</dt><dd>1024×1024 PNG</dd></div>
+      <div><dt>体积</dt><dd>1538.0 KiB（1,574,932 B）</dd></div>
+      <div><dt>SHA-256</dt><dd class="mono">b4f2bf153ac3015637860ed594ff6dfd92a32d343db3dba65d6fe3508860d8df</dd></div>
+      <div><dt>来源</dt><dd class="mono">design/validation/ink-maps-2026-11-20/revisions-2026-12-23/05-imperial-city-v4.png</dd></div>
+    </dl>
+    <p class="note">消除斜墙并拉开 NE 大院层级；屋瓦平行线偏制图（二修遇 HTTP 503，未重试）。</p>
+    <div class="review-line">userReview: <strong>pending</strong> · artReview: <strong>pending</strong> · productionApproved: <strong>false</strong></div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <span class="chapter">06 · 沉渡</span>
+      <span class="ver">v2</span>
+      <span class="badge">pending</span>
+    </div>
+    <a class="thumb" href="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-12-23/06-sunken-ferry-v2.png" target="_blank" rel="noreferrer">
+      <img src="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-12-23/06-sunken-ferry-v2.png" alt="06 沉渡 v2" loading="lazy" />
+    </a>
+    <dl class="meta">
+      <div><dt>尺寸</dt><dd>1024×1024 PNG</dd></div>
+      <div><dt>体积</dt><dd>1706.8 KiB（1,747,792 B）</dd></div>
+      <div><dt>SHA-256</dt><dd class="mono">be824280175dc7a069692df8c63798aa9a04471ee5c9271b6479948f985604c3</dd></div>
+      <div><dt>来源</dt><dd class="mono">design/validation/ink-maps-2026-11-20/revisions-2026-12-23/06-sunken-ferry-v2.png</dd></div>
+    </dl>
+    <p class="note">清空 NE 潮尺台中心并连 4 桥；水道偏浅待加墨纹（二修遇 HTTP 503，未重试）。</p>
+    <div class="review-line">userReview: <strong>pending</strong> · artReview: <strong>pending</strong> · productionApproved: <strong>false</strong></div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <span class="chapter">07 · 纸城</span>
+      <span class="ver">v4</span>
+      <span class="badge">pending</span>
+    </div>
+    <a class="thumb" href="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-12-23/07-paper-city-v4.png" target="_blank" rel="noreferrer">
+      <img src="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-12-23/07-paper-city-v4.png" alt="07 纸城 v4" loading="lazy" />
+    </a>
+    <dl class="meta">
+      <div><dt>尺寸</dt><dd>1024×1024 PNG</dd></div>
+      <div><dt>体积</dt><dd>1859.2 KiB（1,903,849 B）</dd></div>
+      <div><dt>SHA-256</dt><dd class="mono">6a99c41446e61410d6dfe23c549c6acfe48ee695f2b20f4745659157f51ef2e2</dd></div>
+      <div><dt>来源</dt><dd class="mono">design/validation/ink-maps-2026-11-20/revisions-2026-12-23/07-paper-city-v4.png</dd></div>
+    </dl>
+    <p class="note">自然围合四院并曲水三桥；屋瓦勾线偏工整（二修遇 HTTP 503，未重试）。</p>
+    <div class="review-line">userReview: <strong>pending</strong> · artReview: <strong>pending</strong> · productionApproved: <strong>false</strong></div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <span class="chapter">08 · 赤盐</span>
+      <span class="ver">v2</span>
+      <span class="badge">pending</span>
+    </div>
+    <a class="thumb" href="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-12-23/08-red-salt-v2.png" target="_blank" rel="noreferrer">
+      <img src="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-12-23/08-red-salt-v2.png" alt="08 赤盐 v2" loading="lazy" />
+    </a>
+    <dl class="meta">
+      <div><dt>尺寸</dt><dd>1024×1024 PNG</dd></div>
+      <div><dt>体积</dt><dd>1838.3 KiB（1,882,376 B）</dd></div>
+      <div><dt>SHA-256</dt><dd class="mono">4362db9337ba3a78cc5cf938a24bc967fa5ee850a6f3455b4e82e1277b72e00e</dd></div>
+      <div><dt>来源</dt><dd class="mono">design/validation/ink-maps-2026-11-20/revisions-2026-12-23/08-red-salt-v2.png</dd></div>
+    </dl>
+    <p class="note">清晰区分干盐壳、木栈道与卤池，无红底，符合美术圣经墨阶。</p>
+    <div class="review-line">userReview: <strong>pending</strong> · artReview: <strong>pending</strong> · productionApproved: <strong>false</strong></div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <span class="chapter">09 · 裂关</span>
+      <span class="ver">v7</span>
+      <span class="badge">pending</span>
+    </div>
+    <a class="thumb" href="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-12-23/09-split-pass-v7.png" target="_blank" rel="noreferrer">
+      <img src="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-12-23/09-split-pass-v7.png" alt="09 裂关 v7" loading="lazy" />
+    </a>
+    <dl class="meta">
+      <div><dt>尺寸</dt><dd>1024×1024 PNG</dd></div>
+      <div><dt>体积</dt><dd>2028.0 KiB（2,076,655 B）</dd></div>
+      <div><dt>SHA-256</dt><dd class="mono">dc9c490ccad0e415cf04594754d5594f60e74115840963b55c4a0ef6685b0c01</dd></div>
+      <div><dt>来源</dt><dd class="mono">design/validation/ink-maps-2026-11-20/revisions-2026-12-23/09-split-pass-v7.png</dd></div>
+    </dl>
+    <p class="note">补齐三站区分与东西双回流旁路；南台下缘略贴底边（二修遇 HTTP 503，未重试）。</p>
+    <div class="review-line">userReview: <strong>pending</strong> · artReview: <strong>pending</strong> · productionApproved: <strong>false</strong></div>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <span class="chapter">10 · 无归</span>
+      <span class="ver">v2</span>
+      <span class="badge">pending</span>
+    </div>
+    <a class="thumb" href="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-11-21/10-no-return-v2.png" target="_blank" rel="noreferrer">
+      <img src="../../../../design/validation/ink-maps-2026-11-20/revisions-2026-11-21/10-no-return-v2.png" alt="10 无归 v2" loading="lazy" />
+    </a>
+    <dl class="meta">
+      <div><dt>尺寸</dt><dd>1024×1024 PNG</dd></div>
+      <div><dt>体积</dt><dd>1411.7 KiB（1,445,631 B）</dd></div>
+      <div><dt>SHA-256</dt><dd class="mono">2e35c8b2881a837a470a859e9693f8ac22bdbb86536c7a879998feeadd97ca6f</dd></div>
+      <div><dt>来源</dt><dd class="mono">design/validation/ink-maps-2026-11-20/revisions-2026-11-21/10-no-return-v2.png</dd></div>
+    </dl>
+    <p class="note">留白与顶视基础较好，待补听证场职责与安全点细化。</p>
+    <div class="review-line">userReview: <strong>pending</strong> · artReview: <strong>pending</strong> · productionApproved: <strong>false</strong></div>
+  </article>
+  </main>
+  <footer>
+    <h2>人类拍板后锁定审批 CLI 模板（拒绝 agent/codex/pending 占位署名）</h2>
+    <pre>node tools/record-human-map-approval.mjs `
+  --role user `
+  --reviewer &lt;你的真实署名&gt; `
+  --at &lt;ISO时间如2026-12-23T18:30:00Z&gt; `
+  --chapter blood-night `
+  --map blood-night-v20 `
+  --world-bounds '{&quot;x&quot;:0,&quot;y&quot;:0,&quot;width&quot;:6144,&quot;height&quot;:6144}' `
+  --source design/validation/ink-maps-2026-11-20/revisions-2026-12-01/01-blood-night-v20.png `
+  --record tasks/campaign-refactor/evidence/2026-12-23/track-a-decision.md `
+  --locator 'user-reply-2026-12-23' `
+  --out tasks/campaign-refactor/evidence/2026-12-23/approvals/01-user.json</pre>
+  </footer>
+</body>
+</html>

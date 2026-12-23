@@ -1,0 +1,207 @@
+{
+  "classification": "Track B F01/F02/F03/G01-G04 2D graybox smoke; NOT M04 production acceptance",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "paper-city boots cleanly with closed gate and entry draft",
+      "result": "PASS",
+      "actual": {
+        "start": {
+          "x": 4096,
+          "y": 7400
+        }
+      }
+    },
+    {
+      "name": "paper-city triggers yan-ye intro and enters combat",
+      "result": "PASS",
+      "actual": {
+        "boss": "yan-ye"
+      }
+    },
+    {
+      "name": "red-salt boots cleanly with closed gate and entry draft",
+      "result": "PASS",
+      "actual": {
+        "start": {
+          "x": 4096,
+          "y": 7400
+        }
+      }
+    },
+    {
+      "name": "red-salt triggers shi-li intro and enters combat",
+      "result": "PASS",
+      "actual": {
+        "boss": "shi-li"
+      }
+    },
+    {
+      "name": "split-pass boots cleanly with closed gate and entry draft",
+      "result": "PASS",
+      "actual": {
+        "start": {
+          "x": 4096,
+          "y": 7400
+        }
+      }
+    },
+    {
+      "name": "split-pass triggers ji-heng intro and enters combat",
+      "result": "PASS",
+      "actual": {
+        "boss": "ji-heng"
+      }
+    },
+    {
+      "name": "no-return boots cleanly with closed gate and entry draft",
+      "result": "PASS",
+      "actual": {
+        "start": {
+          "x": 4096,
+          "y": 7400
+        }
+      }
+    },
+    {
+      "name": "no-return triggers pan-shou-cheng intro and enters combat",
+      "result": "PASS",
+      "actual": {
+        "boss": "pan-shou-cheng"
+      }
+    }
+  ],
+  "diagnostics": [],
+  "screenshots": [
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\campaign-f01-g04\\01-paper-city-intro.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\campaign-f01-g04\\02-red-salt-intro.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\campaign-f01-g04\\03-split-pass-intro.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\campaign-f01-g04\\04-no-return-intro.png"
+  ],
+  "launches": [
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-Dveiql",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-Dveiql",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 45024,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:55498/devtools/browser/5264ad7f-ad52-4b4a-b0b5-417e49957afe\r\nCreated TensorFlow Lite XNNPACK delegate for CPU.\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 55498
+    },
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-gN5gXX",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-gN5gXX",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 24200,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:49771/devtools/browser/38d71908-f372-45a7-a5aa-c3a768c3615b\r\nCreated TensorFlow Lite XNNPACK delegate for CPU.\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 49771
+    },
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-UFwXzu",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-UFwXzu",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 36544,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:55552/devtools/browser/45fed3fc-0f98-4844-9cf7-8718aef62130\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 55552
+    },
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-nUaEff",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-nUaEff",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 42856,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:60007/devtools/browser/aed51b3f-624f-44f9-afa5-d7c73c597586\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 60007
+    }
+  ]
+}

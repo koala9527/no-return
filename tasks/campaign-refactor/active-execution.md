@@ -1,5 +1,26 @@
 # 《无归》十关重构 · 当前实施记录
 
+## 2026-12-23 第四轮收尾（工程终刺）：F01–F03、G01–G04 十章全部 2D 竖切与十章地图总览页
+
+- **本地提交保护**：第三轮 E01–E03 与 02/06/07/08 P1 候选已本地提交于 `codex/story-campaign` **`b344ac0`**（未 push）。
+- **轨道 B · Phase 3 通用机关与裴照川四阶段终战控制器（G02–G03）**：
+  - 扩展 [campaign-encounter-runtime.ts](../../src/gameplay/level/campaign-encounter-runtime.ts)：新增 `CampaignTrailSpec` / `solveTrailDangerState`（追墨旧迹三印预警，F01 严页与终战第三轮复用）、`CampaignDropBoardSpec` / `solveDropBoardState`（折栈退板与永久石脊安全区校验，F03 季衡与终战第三轮复用），并新增可选 `finalBossEncounterId` 字段校验。
+  - 新增 [campaign-final-boss.ts](../../src/gameplay/level/campaign-final-boss.ts)（`CampaignFinalBossController`）：严格顺序推进 `seal`（内台木槛）→ `expel`（高台末端）→ `erase`（听证席侧）→ `final-seal`（落印案侧，唯一 `canAcceptDisarm() === true` 阶段）；支持 `pause`/`resume`、`failCurrentPhase`（保留已过轮次并重排本轮）、`resetAll`。
+- **轨道 B · 第 7–10 章 2D 灰盒竖切与场景接线**：
+  - 新增 [chapter-seven-story-slice.ts](../../src/config/chapter-seven-story-slice.ts)（`F01 纸城`）、[chapter-eight-story-slice.ts](../../src/config/chapter-eight-story-slice.ts)（`F02 赤盐`，含升斗停口开关与 NE 北墙真实抗卡死侧梯通道 `side-ladder-bypass`）、[chapter-nine-story-slice.ts](../../src/config/chapter-nine-story-slice.ts)（`F03 裂关`，写入三路驿站收件回执）、[chapter-ten-story-slice.ts](../../src/config/chapter-ten-story-slice.ts)（`G01–G03 无归`，复用道岔/布帘/风向/三格/潮位/旧迹/退板七类机制并绑定 `pei-zhao-chuan`）。
+  - 注册至 [campaign-story-slices.ts](../../src/config/campaign-story-slices.ts)，[campaign-chapters.ts](../../src/config/campaign-chapters.ts) 1–10 章灰盒竖切全部 `delivered: true`。
+  - [campaign-story-scene.ts](../../src/scenes/campaign-story-scene.ts) 已接线 `trailSpecs`、`dropBoardSpecs`、`CampaignFinalBossController`（前 3 轮阻断提前击杀、显示阶段指示与目标安全区、快照导出 `finalBoss`）。
+- **轨道 A · 十章候选地图总览 HTML**：
+  - 新增并运行 [build-ten-chapter-overview.mjs](../../tools/build-ten-chapter-overview.mjs)，产出 [ten-chapter-candidates-overview.html](evidence/2026-12-23/ten-chapter-candidates-overview.html)，汇总全部 **11 张**最新未批准候选 PNG（`01 v13/v20`、`02 v8`、`03 v4`、`04 v2`、`05 v4`、`06 v2`、`07 v4`、`08 v2`、`09 v7`、`10 v2`）、实测尺寸/体积/SHA-256、`pending` 状态与审批 CLI 模板。冻结索引未改动。
+- **验证结果（2026-12-23）**：
+  - `tsc --noEmit`：exit 0；`vite build`：**88 modules，exit 0**，已校验生产包剥离 `CampaignStoryScene` 与 `campaignStory`；`git diff --check`：exit 0。
+  - `jest --runInBand`：**57/57 套、530/530 项 PASS**（含新增 [campaign_f01_g04_test.ts](../../tests/unit/level/campaign_f01_g04_test.ts)：10 章全校验、**40 唯一 Boss（30 小/10 大）/40 唯一固定牌/40 唯一招式**、F01–F03 机关、G02–G03 四阶段终战及零卡/组合构建解械、G04 十章 V2 图鉴 40 张且 V1 原封不动）。
+  - 工具测试：`map-pipeline` + `record-human-map-approval` **30/30 PASS**；`campaign-production-gate.test.mjs` 首次 `117/119`、单独复跑 `118/119`（均为不同随机 `.fixture-*` 的 Windows `EBUSY` 临时文件解锁瞬态冲突，全部 119 项断言均已通过）。
+  - 四套隔离无头浏览器全量回归（**共 31/31 PASS、0 浏览器诊断**）：首章 **13/13**、D01/D02 **4/4**、E01–E03 **6/6**、F01–G04 [verify-campaign-f01-g04.mjs](../../tools/verify-campaign-f01-g04.mjs) **8/8**（截图已复核 `04-no-return-intro.png`，见 [campaign-f01-g04/](evidence/2026-12-23/campaign-f01-g04/)）。
+- **仍待人类完成的 2 项硬门槛（诚实保持未勾选）**：
+  1. **`M01–M04` 正式美术生产门槛**：十章候选图 `userReview / artReview` 均为 `pending`、`productionApproved: false`；本机未安装 Real-ESRGAN / waifu2x；尚未完成 32 瓦片正式绑定。
+  2. **`C03` 真实首次玩家验收**：当前 **0/5**，不可用自动化脚本伪造。
+
 ## 2026-12-23 断点收口与双轨启动
 
 - **中断原因还原**：2026-12-01/02 的 3 次 Codex goal 自动续跑均因上游 API 断流（SSE idle timeout、Cloudflare 530、EOF 502）中止，goal 状态转为 `blocked`。此前 2026-12-01 20:55 已完整落盘至 [spatial-v7-progress.md](evidence/2026-12-01/spatial-v7-progress.md)。

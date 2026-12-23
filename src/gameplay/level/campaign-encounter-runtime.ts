@@ -196,6 +196,95 @@ export function solveTideState(
   };
 }
 
+/**
+ * 可复用追墨旧迹机关（F01 纸城「三印回看」及 G03 终战第三轮·销名复用）。
+ * 按顺序点亮三处近期脚印预警，末印转暗前给出回头危险区。
+ */
+export interface CampaignTrailSpec {
+  encounterId: string;
+  cycleFrames: number;
+  marks: { id: string; label: string; bounds: AABB }[];
+}
+
+export function solveTrailDangerState(
+  spec: CampaignTrailSpec,
+  frame: number,
+): {
+  activeIndex: number;
+  activeMarkId: string;
+  marks: { id: string; label: string; bounds: AABB; phase: 'dormant' | 'warning' | 'active' }[];
+} {
+  const safeFrame = Number.isFinite(frame) && frame >= 0 ? Math.floor(frame) : 0;
+  const cycle = Math.max(2, spec.cycleFrames);
+  const count = Math.max(1, spec.marks.length);
+  const activeIndex = Math.floor(safeFrame / cycle) % count;
+  const warnIndex = (activeIndex + 1) % count;
+  const local = safeFrame % cycle;
+  const isWarningWindow = local >= Math.floor(cycle * 0.5);
+
+  return {
+    activeIndex,
+    activeMarkId: spec.marks[activeIndex]?.id ?? '',
+    marks: spec.marks.map((m, idx) => ({
+      id: m.id,
+      label: m.label,
+      bounds: { ...m.bounds },
+      phase: idx === activeIndex ? 'active' : (isWarningWindow && idx === warnIndex ? 'warning' : 'dormant'),
+    })),
+  };
+}
+
+/**
+ * 可复用折栈退板机关（F03 裂关「石脊退板」及 G03 终战第三轮·销名复用）。
+ * 石脊安全区永久不塌，绝不与任何退板区域重叠。
+ */
+export interface CampaignDropBoardSpec {
+  encounterId: string;
+  cycleFrames: number;
+  boards: { id: string; label: string; bounds: AABB }[];
+  dropSequence: number[];
+  stoneRidgeSafeZones: { id: string; label: string; bounds: AABB }[];
+}
+
+export function solveDropBoardState(
+  spec: CampaignDropBoardSpec,
+  frame: number,
+): {
+  droppedBoardId: string;
+  warningBoardId: string;
+  boards: { id: string; label: string; bounds: AABB; state: 'solid' | 'warning' | 'dropped' }[];
+  stoneRidgeSafeZones: { id: string; label: string; bounds: AABB }[];
+} {
+  const safeFrame = Number.isFinite(frame) && frame >= 0 ? Math.floor(frame) : 0;
+  const cycle = Math.max(2, spec.cycleFrames);
+  const seqLen = Math.max(1, spec.dropSequence.length);
+  const boardCount = Math.max(1, spec.boards.length);
+  const stepIdx = Math.floor(safeFrame / cycle) % seqLen;
+  const nextIdx = (stepIdx + 1) % seqLen;
+  const rawDrop = spec.dropSequence[stepIdx] ?? 0;
+  const rawWarn = spec.dropSequence[nextIdx] ?? 0;
+  const dropIdx = ((rawDrop % boardCount) + boardCount) % boardCount;
+  const warnIdx = ((rawWarn % boardCount) + boardCount) % boardCount;
+  const local = safeFrame % cycle;
+  const isWarningWindow = local >= Math.floor(cycle * 0.45);
+
+  return {
+    droppedBoardId: spec.boards[dropIdx]?.id ?? '',
+    warningBoardId: isWarningWindow ? (spec.boards[warnIdx]?.id ?? '') : '',
+    boards: spec.boards.map((b, idx) => ({
+      id: b.id,
+      label: b.label,
+      bounds: { ...b.bounds },
+      state: idx === dropIdx ? 'dropped' : (isWarningWindow && idx === warnIdx ? 'warning' : 'solid'),
+    })),
+    stoneRidgeSafeZones: spec.stoneRidgeSafeZones.map((z) => ({
+      id: z.id,
+      label: z.label,
+      bounds: { ...z.bounds },
+    })),
+  };
+}
+
 /** 独立于旧版 24 场首章的新十关竖切配置。 */
 export interface CampaignStorySliceSpec {
   graybox: CampaignGrayboxSpec;
@@ -206,6 +295,9 @@ export interface CampaignStorySliceSpec {
   windSpecs?: CampaignWindSpec[];
   gridSpecs?: CampaignGridStepSpec[];
   tideSpecs?: CampaignTideSpec[];
+  trailSpecs?: CampaignTrailSpec[];
+  dropBoardSpecs?: CampaignDropBoardSpec[];
+  finalBossEncounterId?: string;
   fixedCards?: readonly ChapterFixedCardDefinition[];
   draftNodes?: readonly StoryDraftNode[];
   secrets?: readonly StorySecretDefinition[];
@@ -432,6 +524,49 @@ export function validateStorySliceSpec(spec: CampaignStorySliceSpec): CampaignVa
     }
   }
 
+  for (const trail of spec.trailSpecs ?? []) {
+    if (!chapter.encounters.some((e) => e.id === trail.encounterId)) {
+      issue('INVALID_TRAIL', trail.encounterId, '旧迹机关必须引用已声明遭遇');
+    }
+    if (!trail.marks.length || !Number.isInteger(trail.cycleFrames) || trail.cycleFrames <= 0) {
+      issue('INVALID_TRAIL', trail.encounterId, '旧迹机关必须包含印迹与正整数周期');
+    }
+    for (const mark of trail.marks) {
+      if (!validRect(mark.bounds)) {
+        issue('INVALID_TRAIL_MARK', trail.encounterId, `旧迹边界无效：${mark.id}`);
+      }
+    }
+  }
+
+  for (const drop of spec.dropBoardSpecs ?? []) {
+    if (!chapter.encounters.some((e) => e.id === drop.encounterId)) {
+      issue('INVALID_DROP_BOARD', drop.encounterId, '退板机关必须引用已声明遭遇');
+    }
+    if (!drop.boards.length || !drop.dropSequence.length || !Number.isInteger(drop.cycleFrames) || drop.cycleFrames <= 0) {
+      issue('INVALID_DROP_BOARD', drop.encounterId, '退板机关必须包含栈板、正整数周期与落板序列');
+    }
+    for (const board of drop.boards) {
+      if (!validRect(board.bounds)) {
+        issue('INVALID_DROP_BOARD_RECT', drop.encounterId, `退板边界无效：${board.id}`);
+      }
+    }
+    for (const ridge of drop.stoneRidgeSafeZones) {
+      if (!validRect(ridge.bounds)) {
+        issue('INVALID_STONE_RIDGE', drop.encounterId, `石脊安全区边界无效：${ridge.id}`);
+        continue;
+      }
+      if (drop.boards.some((b) => validRect(b.bounds) && aabbOverlap(ridge.bounds, b.bounds))) {
+        issue('STONE_RIDGE_OVERLAPS_BOARD', drop.encounterId, `石脊安全区不得与任何退板区域重叠：${ridge.id}`);
+      }
+    }
+  }
+
+  if (spec.finalBossEncounterId !== undefined) {
+    if (!chapter.encounters.some((e) => e.id === spec.finalBossEncounterId)) {
+      issue('INVALID_FINAL_BOSS', spec.finalBossEncounterId || 'final-boss', '终战 Boss 必须引用已声明遭遇');
+    }
+  }
+
   return issues;
 }
 
@@ -566,6 +701,21 @@ export class CampaignEncounterRuntime {
   /** 返回指定遭遇关联的三潮改岸机关配置。 */
   getTideSpecs(encounterId: string): CampaignTideSpec[] {
     return (this.spec.tideSpecs ?? []).filter((t) => t.encounterId === encounterId);
+  }
+
+  /** 返回指定遭遇关联的追墨旧迹机关配置。 */
+  getTrailSpecs(encounterId: string): CampaignTrailSpec[] {
+    return (this.spec.trailSpecs ?? []).filter((t) => t.encounterId === encounterId);
+  }
+
+  /** 返回指定遭遇关联的折栈退板机关配置。 */
+  getDropBoardSpecs(encounterId: string): CampaignDropBoardSpec[] {
+    return (this.spec.dropBoardSpecs ?? []).filter((d) => d.encounterId === encounterId);
+  }
+
+  /** 是否配置了四阶段终战控制器。 */
+  get finalBossEncounterId(): string | null {
+    return this.spec.finalBossEncounterId ?? null;
   }
 
   get phase(): EncounterPhase { return this.currentPhase; }

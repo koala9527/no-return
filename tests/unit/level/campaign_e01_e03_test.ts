@@ -26,10 +26,10 @@ describe('E01 北荒 / E02 皇城 / E03 沉渡 + G02 Phase 2 reusable mechanics'
     expect(validateStorySliceSpec(CHAPTER_FOUR_STORY_SLICE)).toEqual([]);
     expect(validateStorySliceSpec(CHAPTER_FIVE_STORY_SLICE)).toEqual([]);
     expect(validateStorySliceSpec(CHAPTER_SIX_STORY_SLICE)).toEqual([]);
-    expect(Object.keys(CAMPAIGN_STORY_SLICES)).toEqual([
+    expect(Object.keys(CAMPAIGN_STORY_SLICES)).toEqual(expect.arrayContaining([
       'blood-night', 'lone-city', 'black-market',
       'northern-wastes', 'imperial-city', 'sunken-ferry',
-    ]);
+    ]));
   });
 
   test('E01 wind alternates east/west with lee-stone safety and unlocks imperial-city', () => {

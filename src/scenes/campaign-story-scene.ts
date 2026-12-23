@@ -36,13 +36,16 @@ import {
 import {
   CampaignEncounterRuntime,
   solveCurtainHemState,
+  solveDropBoardState,
   solveGridStepState,
   solveTideState,
+  solveTrailDangerState,
   solveWindState,
   validateStorySliceSpec,
   type CampaignStoryRetrySnapshot,
   type CampaignStorySliceSpec,
 } from '@/gameplay/level/campaign-encounter-runtime';
+import { CampaignFinalBossController } from '@/gameplay/level/campaign-final-boss';
 import { aabbOverlap } from '@/gameplay/collision/overlap';
 import { getGameSession } from '@/gameplay/level/game-session';
 
@@ -94,6 +97,7 @@ export class CampaignStoryScene extends Phaser.Scene {
   private activeEnemyConfig: EnemyConfig | null = null;
   private activeEnemyAvatar: FighterAvatar | null = null;
   private activeHazards = new HazardField([]);
+  private finalBoss: CampaignFinalBossController | null = null;
   private playerAvatar!: FighterAvatar;
   private playerView!: CombatantView;
   private playerAlive = true;
@@ -225,6 +229,7 @@ export class CampaignStoryScene extends Phaser.Scene {
     this.activeEnemy = null;
     this.activeEnemyConfig = null;
     this.activeHazards = new HazardField([]);
+    this.finalBoss = null;
     this.panel = null;
     this.hintText = '';
     this.hintFrames = 0;
@@ -400,6 +405,13 @@ export class CampaignStoryScene extends Phaser.Scene {
       tide: this.runtime.activeEncounterId
         ? this.runtime.getTideSpecs(this.runtime.activeEncounterId).map((t) => solveTideState(t, this.runtime.elapsedFrames))
         : [],
+      trail: this.runtime.activeEncounterId
+        ? this.runtime.getTrailSpecs(this.runtime.activeEncounterId).map((tr) => solveTrailDangerState(tr, this.runtime.elapsedFrames))
+        : [],
+      dropBoards: this.runtime.activeEncounterId
+        ? this.runtime.getDropBoardSpecs(this.runtime.activeEncounterId).map((db) => solveDropBoardState(db, this.runtime.elapsedFrames))
+        : [],
+      finalBoss: this.finalBoss ? this.finalBoss.snapshot() : null,
       gates: this.runtime.gateStates(),
       committedFacts: this.runtime.committedFacts,
       resolvedEncounterIds: this.runtime.resolvedEncounterIds,
@@ -513,7 +525,11 @@ export class CampaignStoryScene extends Phaser.Scene {
         )
         && this.playerHitLedger.registerHit(ENEMY_ID)
       ) {
-        this.combat.enqueueHit(PLAYER_ID, ENEMY_ID, 'MELEE');
+        if (this.finalBoss && !this.finalBoss.canAcceptDisarm()) {
+          this.showHint(`尚未至决胜轮 · ${this.finalBoss.currentPhase.mechanismHint}`, 90);
+        } else {
+          this.combat.enqueueHit(PLAYER_ID, ENEMY_ID, 'MELEE');
+        }
       }
 
       if (
@@ -548,6 +564,32 @@ export class CampaignStoryScene extends Phaser.Scene {
           }
         }
       }
+      for (const trail of this.runtime.getTrailSpecs(encId)) {
+        const trs = solveTrailDangerState(trail, this.runtime.elapsedFrames);
+        for (const mark of trs.marks) {
+          if (mark.phase === 'active' && this.playerAlive && aabbOverlap(pBox, mark.bounds)) {
+            this.combat.enqueueHit(99003, PLAYER_ID, 'HAZARD');
+          }
+        }
+      }
+      for (const db of this.runtime.getDropBoardSpecs(encId)) {
+        const dbs = solveDropBoardState(db, this.runtime.elapsedFrames);
+        const onSafeRidge = dbs.stoneRidgeSafeZones.some((z) => aabbOverlap(pBox, z.bounds));
+        if (!onSafeRidge) {
+          for (const board of dbs.boards) {
+            if (board.state === 'dropped' && this.playerAlive && aabbOverlap(pBox, board.bounds)) {
+              this.combat.enqueueHit(99004, PLAYER_ID, 'HAZARD');
+            }
+          }
+        }
+      }
+      if (this.finalBoss) {
+        this.finalBoss.step(false);
+        const adv = this.finalBoss.tryAdvanceWithPosition(pPos);
+        if (adv.advanced) {
+          this.showHint(`终战转段：${this.finalBoss.currentPhase.label} · ${this.finalBoss.currentPhase.mechanismHint}`, 150);
+        }
+      }
 
       if (this.prevPlayerActive && !playerActive && !this.playerHitLedger.hasHit(ENEMY_ID)) {
         this.combat.reportAttackWhiffed(PLAYER_ID);
@@ -568,12 +610,14 @@ export class CampaignStoryScene extends Phaser.Scene {
 
   private bindCombatEvents(): void {
     this.bus.on('ENEMY_KILLED', () => {
-      this.activeEnemy?.onKilled();
       const id = this.runtime.activeEncounterId;
+      if (this.finalBoss && !this.finalBoss.canAcceptDisarm()) return;
+      this.activeEnemy?.onKilled();
       if (id && this.runtime.onCombatEnemyDefeated(id)) this.openOutcomeOverlay(id);
     });
     this.bus.on('PLAYER_DIED', () => {
       this.playerAlive = false;
+      this.finalBoss?.resetAll();
       this.runtime.recordPlayerDeath();
       this.openDeathOverlay();
     });
@@ -610,6 +654,9 @@ export class CampaignStoryScene extends Phaser.Scene {
     this.clearActiveEnemy();
     this.activeEnemyConfig = combatSpec.enemyConfig;
     this.activeHazards = new HazardField(combatSpec.hazardSpecs);
+    this.finalBoss = this.runtime.finalBossEncounterId === encounterId
+      ? new CampaignFinalBossController()
+      : null;
     const move = makeMoveResolver({ x: ENEMY_RADIUS, y: ENEMY_RADIUS }, this.runtime.activeCollisionBlocks());
     this.activeEnemy = new EnemyAI({
       entityId: ENEMY_ID,
@@ -638,6 +685,7 @@ export class CampaignStoryScene extends Phaser.Scene {
     this.activeEnemy = null;
     this.activeEnemyConfig = null;
     this.activeHazards = new HazardField([]);
+    this.finalBoss = null;
   }
 
   private openOutcomeOverlay(encounterId: string): void {
@@ -793,6 +841,7 @@ export class CampaignStoryScene extends Phaser.Scene {
 
   private openOverlay(panel: StoryPanel, title: string, body: string, buttonText: string): void {
     this.panel = panel;
+    this.finalBoss?.pause();
     this.controls.setVisible(false);
     this.touchBackdrop.setVisible(false);
     this.overlayBox.setVisible(true);
@@ -804,6 +853,7 @@ export class CampaignStoryScene extends Phaser.Scene {
   private closeOverlay(): void {
     this.clearCardActionButtons();
     this.panel = null;
+    this.finalBoss?.resume();
     this.controls.setVisible(true);
     this.touchBackdrop.setVisible(true);
     this.overlayBox.setVisible(false);
@@ -931,7 +981,7 @@ export class CampaignStoryScene extends Phaser.Scene {
 
     const exit = this.spec.graybox.exit;
     g.lineStyle(5, OCHRE, 0.95).strokeCircle(exit.x, exit.y, 64);
-    const exitLabel = this.add.text(exit.x, exit.y + 84, '离山出口 · 去孤城', {
+    const exitLabel = this.add.text(exit.x, exit.y + 84, `出口 · ${this.spec.nextChapterHint.title}`, {
       fontFamily: FONT, fontSize: '22px', color: '#1B1712',
     }).setOrigin(0.5).setDepth(3);
     this.worldObjects.push(exitLabel);
@@ -1045,6 +1095,42 @@ export class CampaignStoryScene extends Phaser.Scene {
           tg.lineStyle(3, INK, 0.7).strokeRect(flood.x, flood.y, flood.width, flood.height);
         }
       }
+      for (const trail of this.runtime.getTrailSpecs(this.runtime.activeEncounterId)) {
+        const trs = solveTrailDangerState(trail, this.runtime.elapsedFrames);
+        for (const mark of trs.marks) {
+          const color = mark.phase === 'active' ? CINNABAR : (mark.phase === 'warning' ? OCHRE : PALE);
+          const alpha = mark.phase === 'active' ? 0.55 : (mark.phase === 'warning' ? 0.28 : 0.14);
+          tg.fillStyle(color, alpha).fillRect(mark.bounds.x, mark.bounds.y, mark.bounds.width, mark.bounds.height);
+          tg.lineStyle(mark.phase === 'active' ? 4 : 2, mark.phase === 'dormant' ? PALE : INK, 0.85)
+            .strokeRect(mark.bounds.x, mark.bounds.y, mark.bounds.width, mark.bounds.height);
+        }
+      }
+      for (const db of this.runtime.getDropBoardSpecs(this.runtime.activeEncounterId)) {
+        const dbs = solveDropBoardState(db, this.runtime.elapsedFrames);
+        for (const ridge of dbs.stoneRidgeSafeZones) {
+          dg.fillStyle(0xefe8d6, 0.88).fillRect(ridge.bounds.x, ridge.bounds.y, ridge.bounds.width, ridge.bounds.height);
+          dg.lineStyle(3, OCHRE, 0.95).strokeRect(ridge.bounds.x, ridge.bounds.y, ridge.bounds.width, ridge.bounds.height);
+        }
+        for (const board of dbs.boards) {
+          if (board.state === 'dropped') {
+            tg.fillStyle(INK, 0.55).fillRect(board.bounds.x, board.bounds.y, board.bounds.width, board.bounds.height);
+            tg.lineStyle(3, CINNABAR, 0.85).strokeRect(board.bounds.x, board.bounds.y, board.bounds.width, board.bounds.height);
+          } else if (board.state === 'warning') {
+            tg.fillStyle(OCHRE, 0.35).fillRect(board.bounds.x, board.bounds.y, board.bounds.width, board.bounds.height);
+            tg.lineStyle(3, CINNABAR, 0.75).strokeRect(board.bounds.x, board.bounds.y, board.bounds.width, board.bounds.height);
+          } else {
+            tg.fillStyle(0xdfd5be, 0.65).fillRect(board.bounds.x, board.bounds.y, board.bounds.width, board.bounds.height);
+            tg.lineStyle(2, INK, 0.6).strokeRect(board.bounds.x, board.bounds.y, board.bounds.width, board.bounds.height);
+          }
+        }
+      }
+      if (this.finalBoss) {
+        const z = this.finalBoss.currentPhase.advanceZone;
+        dg.fillStyle(this.finalBoss.canAcceptDisarm() ? CINNABAR : OCHRE, 0.22)
+          .fillRect(z.x, z.y, z.width, z.height);
+        dg.lineStyle(4, this.finalBoss.canAcceptDisarm() ? CINNABAR : OCHRE, 0.95)
+          .strokeRect(z.x, z.y, z.width, z.height);
+      }
     }
 
     for (const npc of this.spec.graybox.npcSpawns) {
@@ -1134,7 +1220,8 @@ export class CampaignStoryScene extends Phaser.Scene {
     if (this.runtime.phase === 'combat' && this.activeEnemy && this.runtime.activeEncounterId) {
       const name = this.spec.graybox.labels[this.runtime.activeEncounterId] ?? this.runtime.activeEncounterId;
       const phaseLabel = this.activeEnemy.getAttackPhase();
-      this.bossHud.setText(`交手中 · ${name}（状态：${this.activeEnemy.getState()} / ${phaseLabel}）`).setVisible(true);
+      const bossExtra = this.finalBoss ? ` ｜ ${this.finalBoss.currentPhase.label}` : '';
+      this.bossHud.setText(`交手中 · ${name}${bossExtra}（状态：${this.activeEnemy.getState()} / ${phaseLabel}）`).setVisible(true);
     } else {
       this.bossHud.setVisible(false);
     }
