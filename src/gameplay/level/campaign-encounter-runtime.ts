@@ -84,6 +84,118 @@ export interface CampaignEncounterCombatSpec {
   arenaBounds?: AABB;
 }
 
+/**
+ * 可复用风向机关（E01 北荒「顺旗偏锋」及 G02 终战第二轮·驱离复用）。
+ * 两个风向各有对应迎风危险带与恒定背风石湾安全区。
+ */
+export interface CampaignWindSpec {
+  encounterId: string;
+  cycleFrames: number;
+  directions: ('east' | 'west')[];
+  windHazardIdsByDir: Record<'east' | 'west', number[]>;
+  leeSafeZones: { id: string; label: string; bounds: AABB }[];
+}
+
+export function solveWindState(
+  spec: CampaignWindSpec,
+  frame: number,
+): {
+  direction: 'east' | 'west';
+  activeHazardIds: number[];
+  disabledHazardIds: number[];
+  leeSafeZones: { id: string; label: string; bounds: AABB }[];
+} {
+  const safeFrame = Number.isFinite(frame) && frame >= 0 ? Math.floor(frame) : 0;
+  const dirs = spec.directions.length ? spec.directions : (['east', 'west'] as const);
+  const idx = Math.floor(safeFrame / Math.max(1, spec.cycleFrames)) % dirs.length;
+  const direction = dirs[idx];
+  const otherDir = direction === 'east' ? 'west' : 'east';
+  return {
+    direction,
+    activeHazardIds: [...(spec.windHazardIdsByDir[direction] ?? [])],
+    disabledHazardIds: [...(spec.windHazardIdsByDir[otherDir] ?? [])],
+    leeSafeZones: spec.leeSafeZones.map((z) => ({ id: z.id, label: z.label, bounds: { ...z.bounds } })),
+  };
+}
+
+/**
+ * 可复用三格封步机关（E02 皇城「三格封步」及 G02 终战第二轮·驱离复用）。
+ * 用圆/方/菱三种几何形状区分，不依赖颜色或音效单独提示。
+ */
+export interface CampaignGridStepSpec {
+  encounterId: string;
+  cycleFrames: number;
+  cells: { id: string; label: string; bounds: AABB; shape: 'circle' | 'square' | 'diamond' }[];
+  activeSequence: number[];
+}
+
+export function solveGridStepState(
+  spec: CampaignGridStepSpec,
+  frame: number,
+): {
+  stepIndex: number;
+  warningCellId: string;
+  activeCellId: string;
+  cells: { id: string; label: string; bounds: AABB; shape: 'circle' | 'square' | 'diamond'; phase: 'safe' | 'warning' | 'active' }[];
+} {
+  const safeFrame = Number.isFinite(frame) && frame >= 0 ? Math.floor(frame) : 0;
+  const cycle = Math.max(2, spec.cycleFrames);
+  const seqLen = Math.max(1, spec.activeSequence.length);
+  const stepIndex = Math.floor(safeFrame / cycle) % seqLen;
+  const nextIndex = (stepIndex + 1) % seqLen;
+  const local = safeFrame % cycle;
+  const activeRaw = spec.activeSequence[stepIndex] ?? 0;
+  const nextRaw = spec.activeSequence[nextIndex] ?? 0;
+  const cellCount = Math.max(1, spec.cells.length);
+  const activeIdx = ((activeRaw % cellCount) + cellCount) % cellCount;
+  const warnIdx = ((nextRaw % cellCount) + cellCount) % cellCount;
+  const isWarningWindow = local >= Math.floor(cycle * 0.5);
+
+  return {
+    stepIndex,
+    warningCellId: isWarningWindow ? (spec.cells[warnIdx]?.id ?? '') : '',
+    activeCellId: spec.cells[activeIdx]?.id ?? '',
+    cells: spec.cells.map((c, idx) => ({
+      id: c.id,
+      label: c.label,
+      bounds: { ...c.bounds },
+      shape: c.shape,
+      phase: idx === activeIdx ? 'active' : (isWarningWindow && idx === warnIdx ? 'warning' : 'safe'),
+    })),
+  };
+}
+
+/**
+ * 可复用三潮改岸机关（E03 沉渡「三潮改岸」及 G02 终战第二轮·驱离复用）。
+ * 高岸安全区在低/中/高三种潮位下均不被淹没。
+ */
+export interface CampaignTideSpec {
+  encounterId: string;
+  cycleFrames: number;
+  levels: ('low' | 'mid' | 'high')[];
+  floodBoundsByLevel: Record<'low' | 'mid' | 'high', AABB[]>;
+  highBankZones: { id: string; label: string; bounds: AABB }[];
+}
+
+export function solveTideState(
+  spec: CampaignTideSpec,
+  frame: number,
+): {
+  level: 'low' | 'mid' | 'high';
+  floodBounds: AABB[];
+  highBankZones: { id: string; label: string; bounds: AABB }[];
+} {
+  const safeFrame = Number.isFinite(frame) && frame >= 0 ? Math.floor(frame) : 0;
+  const levels = spec.levels.length ? spec.levels : (['low', 'mid', 'high'] as const);
+  const idx = Math.floor(safeFrame / Math.max(1, spec.cycleFrames)) % levels.length;
+  const level = levels[idx];
+  return {
+    level,
+    floodBounds: (spec.floodBoundsByLevel[level] ?? []).map((b) => ({ ...b })),
+    highBankZones: spec.highBankZones.map((z) => ({ id: z.id, label: z.label, bounds: { ...z.bounds } })),
+  };
+}
+
 /** 独立于旧版 24 场首章的新十关竖切配置。 */
 export interface CampaignStorySliceSpec {
   graybox: CampaignGrayboxSpec;
@@ -91,6 +203,9 @@ export interface CampaignStorySliceSpec {
   combatSpecs: CampaignEncounterCombatSpec[];
   switches?: CampaignSwitchSpec[];
   curtainSpecs?: CampaignCurtainDecoySpec[];
+  windSpecs?: CampaignWindSpec[];
+  gridSpecs?: CampaignGridStepSpec[];
+  tideSpecs?: CampaignTideSpec[];
   fixedCards?: readonly ChapterFixedCardDefinition[];
   draftNodes?: readonly StoryDraftNode[];
   secrets?: readonly StorySecretDefinition[];
@@ -270,6 +385,53 @@ export function validateStorySliceSpec(spec: CampaignStorySliceSpec): CampaignVa
     }
   }
 
+  for (const wind of spec.windSpecs ?? []) {
+    if (!chapter.encounters.some((e) => e.id === wind.encounterId)) {
+      issue('INVALID_WIND', wind.encounterId, '风向机关必须引用已声明遭遇');
+    }
+    const combat = spec.combatSpecs.find((c) => c.encounterId === wind.encounterId);
+    const windHazards = (combat?.hazardSpecs ?? []).filter((h) =>
+      wind.windHazardIdsByDir.east.includes(h.id) || wind.windHazardIdsByDir.west.includes(h.id));
+    for (const safe of wind.leeSafeZones) {
+      if (!validRect(safe.bounds)) {
+        issue('INVALID_WIND_SAFE_ZONE', wind.encounterId, `背风安全区边界无效：${safe.id}`);
+        continue;
+      }
+      if (windHazards.some((h) => aabbOverlap(safe.bounds, h.bounds))) {
+        issue('WIND_SAFE_ZONE_UNSAFE', wind.encounterId, `背风安全区与风向危险带重叠：${safe.id}`);
+      }
+    }
+  }
+
+  for (const grid of spec.gridSpecs ?? []) {
+    if (!chapter.encounters.some((e) => e.id === grid.encounterId)) {
+      issue('INVALID_GRID', grid.encounterId, '三格机关必须引用已声明遭遇');
+    }
+    if (!grid.cells.length || !grid.activeSequence.length || !Number.isInteger(grid.cycleFrames) || grid.cycleFrames <= 0) {
+      issue('INVALID_GRID', grid.encounterId, '三格机关必须有格子、正整数周期与激活序列');
+    }
+  }
+
+  for (const tide of spec.tideSpecs ?? []) {
+    if (!chapter.encounters.some((e) => e.id === tide.encounterId)) {
+      issue('INVALID_TIDE', tide.encounterId, '潮位机关必须引用已声明遭遇');
+    }
+    const allFloods = [
+      ...tide.floodBoundsByLevel.low,
+      ...tide.floodBoundsByLevel.mid,
+      ...tide.floodBoundsByLevel.high,
+    ];
+    for (const bank of tide.highBankZones) {
+      if (!validRect(bank.bounds)) {
+        issue('INVALID_TIDE_BANK', tide.encounterId, `高岸安全区边界无效：${bank.id}`);
+        continue;
+      }
+      if (allFloods.some((f) => aabbOverlap(bank.bounds, f))) {
+        issue('TIDE_BANK_FLOODED', tide.encounterId, `高岸安全区不得被任一潮位淹没：${bank.id}`);
+      }
+    }
+  }
+
   return issues;
 }
 
@@ -366,8 +528,8 @@ export class CampaignEncounterRuntime {
     return { toggled: false, switchId: null, diverted: false };
   }
 
-  /** 计算指定遭遇在当前开关状态下应生效的 Hazard ID 集合。 */
-  activeEncounterHazardIds(encounterId: string): Set<number> {
+  /** 计算指定遭遇在当前开关/风向状态下应生效的 Hazard ID 集合。 */
+  activeEncounterHazardIds(encounterId: string, frame?: number): Set<number> {
     const combat = this.getCombatSpec(encounterId);
     const active = new Set((combat?.hazardSpecs ?? []).map((h) => h.id));
     for (const sw of this.spec.switches ?? []) {
@@ -376,12 +538,34 @@ export class CampaignEncounterRuntime {
       const disabled = diverted ? sw.primaryHazardIds : sw.divertedHazardIds;
       for (const id of disabled) active.delete(id);
     }
+    if (frame !== undefined) {
+      for (const wind of this.spec.windSpecs ?? []) {
+        if (wind.encounterId !== encounterId) continue;
+        const state = solveWindState(wind, frame);
+        for (const id of state.disabledHazardIds) active.delete(id);
+      }
+    }
     return active;
   }
 
   /** 返回指定遭遇关联的布帘真身机关配置。 */
   getCurtainSpecs(encounterId: string): CampaignCurtainDecoySpec[] {
     return (this.spec.curtainSpecs ?? []).filter((c) => c.encounterId === encounterId);
+  }
+
+  /** 返回指定遭遇关联的风向机关配置。 */
+  getWindSpecs(encounterId: string): CampaignWindSpec[] {
+    return (this.spec.windSpecs ?? []).filter((w) => w.encounterId === encounterId);
+  }
+
+  /** 返回指定遭遇关联的三格封步机关配置。 */
+  getGridSpecs(encounterId: string): CampaignGridStepSpec[] {
+    return (this.spec.gridSpecs ?? []).filter((g) => g.encounterId === encounterId);
+  }
+
+  /** 返回指定遭遇关联的三潮改岸机关配置。 */
+  getTideSpecs(encounterId: string): CampaignTideSpec[] {
+    return (this.spec.tideSpecs ?? []).filter((t) => t.encounterId === encounterId);
   }
 
   get phase(): EncounterPhase { return this.currentPhase; }

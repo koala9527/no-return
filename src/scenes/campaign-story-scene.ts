@@ -36,10 +36,14 @@ import {
 import {
   CampaignEncounterRuntime,
   solveCurtainHemState,
+  solveGridStepState,
+  solveTideState,
+  solveWindState,
   validateStorySliceSpec,
   type CampaignStoryRetrySnapshot,
   type CampaignStorySliceSpec,
 } from '@/gameplay/level/campaign-encounter-runtime';
+import { aabbOverlap } from '@/gameplay/collision/overlap';
 import { getGameSession } from '@/gameplay/level/game-session';
 
 const PAPER = 0xe7dfcc;
@@ -275,7 +279,21 @@ export class CampaignStoryScene extends Phaser.Scene {
       getCombatant: (id) => {
         if (id === PLAYER_ID) return this.playerView;
         if (id === ENEMY_ID && this.activeEnemy) return this.activeEnemy;
-        return this.activeHazards.getCombatant(id);
+        const haz = this.activeHazards.getCombatant(id);
+        if (haz) return haz;
+        if (id >= 99000) {
+          return {
+            id,
+            getPosition: () => this.player.getPosition(),
+            getFacing: () => ({ x: 0, y: 1 }),
+            is_invincible: () => false,
+            is_parrying: () => false,
+            is_blocking: () => false,
+            isAlive: () => true,
+            isEnemy: () => false,
+          };
+        }
+        return undefined;
       },
       getWeapon: (id) => (id === PLAYER_ID ? this.weapon : undefined),
       getLivingEnemyCount: () => (this.activeEnemy?.isAlive() ? 1 : 0),
@@ -372,6 +390,15 @@ export class CampaignStoryScene extends Phaser.Scene {
       switches: this.runtime.switchViews(this.runtime.activeEncounterId),
       curtains: this.runtime.activeEncounterId
         ? this.runtime.getCurtainSpecs(this.runtime.activeEncounterId).map((c) => solveCurtainHemState(c, this.runtime.elapsedFrames))
+        : [],
+      wind: this.runtime.activeEncounterId
+        ? this.runtime.getWindSpecs(this.runtime.activeEncounterId).map((w) => solveWindState(w, this.runtime.elapsedFrames))
+        : [],
+      grid: this.runtime.activeEncounterId
+        ? this.runtime.getGridSpecs(this.runtime.activeEncounterId).map((g) => solveGridStepState(g, this.runtime.elapsedFrames))
+        : [],
+      tide: this.runtime.activeEncounterId
+        ? this.runtime.getTideSpecs(this.runtime.activeEncounterId).map((t) => solveTideState(t, this.runtime.elapsedFrames))
         : [],
       gates: this.runtime.gateStates(),
       committedFacts: this.runtime.committedFacts,
@@ -497,10 +524,28 @@ export class CampaignStoryScene extends Phaser.Scene {
         this.combat.enqueueHit(ENEMY_ID, PLAYER_ID, 'MELEE');
       }
 
-      const enabledHazards = this.runtime.activeEncounterHazardIds(this.runtime.activeEncounterId ?? '');
+      const encId = this.runtime.activeEncounterId ?? '';
+      const enabledHazards = this.runtime.activeEncounterHazardIds(encId, this.runtime.elapsedFrames);
       for (const hit of this.activeHazards.hits([{ id: PLAYER_ID, position: pPos, radius, alive: this.playerAlive }])) {
         if (enabledHazards.has(hit.hazardId)) {
           this.combat.enqueueHit(hit.hazardId, hit.targetId, 'HAZARD');
+        }
+      }
+      const pBox = { x: pPos.x - radius, y: pPos.y - radius, width: radius * 2, height: radius * 2 };
+      for (const grid of this.runtime.getGridSpecs(encId)) {
+        const gs = solveGridStepState(grid, this.runtime.elapsedFrames);
+        for (const cell of gs.cells) {
+          if (cell.phase === 'active' && this.playerAlive && aabbOverlap(pBox, cell.bounds)) {
+            this.combat.enqueueHit(99001, PLAYER_ID, 'HAZARD');
+          }
+        }
+      }
+      for (const tide of this.runtime.getTideSpecs(encId)) {
+        const ts = solveTideState(tide, this.runtime.elapsedFrames);
+        for (const flood of ts.floodBounds) {
+          if (this.playerAlive && aabbOverlap(pBox, flood)) {
+            this.combat.enqueueHit(99002, PLAYER_ID, 'HAZARD');
+          }
         }
       }
 
@@ -926,7 +971,7 @@ export class CampaignStoryScene extends Phaser.Scene {
     const tg = this.telegraphGfx;
     tg.clear();
     const enabledHazards = this.runtime.activeEncounterId
-      ? this.runtime.activeEncounterHazardIds(this.runtime.activeEncounterId)
+      ? this.runtime.activeEncounterHazardIds(this.runtime.activeEncounterId, this.runtime.elapsedFrames)
       : new Set<number>();
     for (const h of this.activeHazards.snapshot()) {
       if (!enabledHazards.has(h.id)) {
@@ -958,6 +1003,46 @@ export class CampaignStoryScene extends Phaser.Scene {
           if (c.isTrueHem) {
             dg.fillStyle(CINNABAR, 0.85).fillRect(c.bounds.x, c.bounds.y + c.bounds.height - 14, c.bounds.width, 14);
           }
+        }
+      }
+      for (const wind of this.runtime.getWindSpecs(this.runtime.activeEncounterId)) {
+        const ws = solveWindState(wind, this.runtime.elapsedFrames);
+        for (const safe of ws.leeSafeZones) {
+          dg.fillStyle(0xd8d0ba, 0.6).fillRect(safe.bounds.x, safe.bounds.y, safe.bounds.width, safe.bounds.height);
+          dg.lineStyle(3, OCHRE, 0.9).strokeRect(safe.bounds.x, safe.bounds.y, safe.bounds.width, safe.bounds.height);
+        }
+      }
+      for (const grid of this.runtime.getGridSpecs(this.runtime.activeEncounterId)) {
+        const gs = solveGridStepState(grid, this.runtime.elapsedFrames);
+        for (const cell of gs.cells) {
+          const cx = cell.bounds.x + cell.bounds.width / 2;
+          const cy = cell.bounds.y + cell.bounds.height / 2;
+          const rx = cell.bounds.width / 2;
+          const ry = cell.bounds.height / 2;
+          const color = cell.phase === 'active' ? CINNABAR : (cell.phase === 'warning' ? OCHRE : PALE);
+          const alpha = cell.phase === 'active' ? 0.55 : (cell.phase === 'warning' ? 0.3 : 0.14);
+          tg.fillStyle(color, alpha).lineStyle(cell.phase === 'active' ? 4 : 2, cell.phase === 'safe' ? PALE : INK, 0.85);
+          if (cell.shape === 'circle') {
+            tg.fillCircle(cx, cy, Math.min(rx, ry)).strokeCircle(cx, cy, Math.min(rx, ry));
+          } else if (cell.shape === 'diamond') {
+            tg.beginPath();
+            tg.moveTo(cx, cy - ry); tg.lineTo(cx + rx, cy); tg.lineTo(cx, cy + ry); tg.lineTo(cx - rx, cy);
+            tg.closePath(); tg.fillPath(); tg.strokePath();
+          } else {
+            tg.fillRect(cell.bounds.x, cell.bounds.y, cell.bounds.width, cell.bounds.height)
+              .strokeRect(cell.bounds.x, cell.bounds.y, cell.bounds.width, cell.bounds.height);
+          }
+        }
+      }
+      for (const tide of this.runtime.getTideSpecs(this.runtime.activeEncounterId)) {
+        const ts = solveTideState(tide, this.runtime.elapsedFrames);
+        for (const bank of ts.highBankZones) {
+          dg.fillStyle(0xefe8d6, 0.85).fillRect(bank.bounds.x, bank.bounds.y, bank.bounds.width, bank.bounds.height);
+          dg.lineStyle(3, OCHRE, 0.9).strokeRect(bank.bounds.x, bank.bounds.y, bank.bounds.width, bank.bounds.height);
+        }
+        for (const flood of ts.floodBounds) {
+          tg.fillStyle(PALE, 0.45).fillRect(flood.x, flood.y, flood.width, flood.height);
+          tg.lineStyle(3, INK, 0.7).strokeRect(flood.x, flood.y, flood.width, flood.height);
         }
       }
     }

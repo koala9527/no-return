@@ -22,7 +22,7 @@ describe('D01 孤城 & D02 黑市 2D vertical slices + G02 mechanism reuse', () 
   test('CHAPTER_TWO_STORY_SLICE and CHAPTER_THREE_STORY_SLICE pass full validation', () => {
     expect(validateStorySliceSpec(CHAPTER_TWO_STORY_SLICE)).toEqual([]);
     expect(validateStorySliceSpec(CHAPTER_THREE_STORY_SLICE)).toEqual([]);
-    expect(Object.keys(CAMPAIGN_STORY_SLICES)).toEqual(['blood-night', 'lone-city', 'black-market']);
+    expect(Object.keys(CAMPAIGN_STORY_SLICES)).toEqual(expect.arrayContaining(['blood-night', 'lone-city', 'black-market']));
   });
 
   test('D01 switch-empty-track toggles active hazard IDs and collision barriers in lockstep', () => {

@@ -1,0 +1,158 @@
+{
+  "classification": "Track B E01/E02/E03 2D graybox smoke; NOT M04 production acceptance",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "northern-wastes boots cleanly with closed gate and entry draft",
+      "result": "PASS",
+      "actual": {
+        "start": {
+          "x": 4096,
+          "y": 7400
+        }
+      }
+    },
+    {
+      "name": "northern-wastes triggers wu-er-qin intro and enters combat",
+      "result": "PASS",
+      "actual": {
+        "boss": "wu-er-qin"
+      }
+    },
+    {
+      "name": "imperial-city boots cleanly with closed gate and entry draft",
+      "result": "PASS",
+      "actual": {
+        "start": {
+          "x": 4096,
+          "y": 7400
+        }
+      }
+    },
+    {
+      "name": "imperial-city triggers lu-xun intro and enters combat",
+      "result": "PASS",
+      "actual": {
+        "boss": "lu-xun"
+      }
+    },
+    {
+      "name": "sunken-ferry boots cleanly with closed gate and entry draft",
+      "result": "PASS",
+      "actual": {
+        "start": {
+          "x": 4096,
+          "y": 7400
+        }
+      }
+    },
+    {
+      "name": "sunken-ferry triggers qiao-lan intro and enters combat",
+      "result": "PASS",
+      "actual": {
+        "boss": "qiao-lan"
+      }
+    }
+  ],
+  "diagnostics": [],
+  "screenshots": [
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\campaign-e01-e03\\01-northern-wastes-intro.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\campaign-e01-e03\\02-imperial-city-intro.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\campaign-e01-e03\\03-sunken-ferry-intro.png"
+  ],
+  "launches": [
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-sdyNH7",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-sdyNH7",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 10288,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:53008/devtools/browser/b2ad4846-8940-46b3-ab49-ab9eba2bb806\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 53008
+    },
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-phRA6l",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-phRA6l",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 17192,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:59200/devtools/browser/8c32b7db-3420-4222-a69f-404d8e99f1c5\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 59200
+    },
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-TWEWmp",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-TWEWmp",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 35456,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:51483/devtools/browser/b1c8f56e-881a-43c7-9489-78ec4f2228c1\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 51483
+    }
+  ]
+}
