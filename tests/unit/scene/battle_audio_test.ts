@@ -1,6 +1,7 @@
 import type Phaser from 'phaser';
 import { BattleAudio } from '@/scenes/components/battle-audio';
 import { LevelProgressStore } from '@/gameplay/level/level-progress';
+import { CampaignProgressStore } from '@/gameplay/level/campaign-progress';
 
 function audioFixture(locked = false) {
   const music = { play: jest.fn(), stop: jest.fn(), destroy: jest.fn(), setVolume: jest.fn(), isPlaying: false };
@@ -11,7 +12,7 @@ function audioFixture(locked = false) {
     scene: { isActive: () => false }, // Phaser's create() runs before status RUNNING.
     cache: { audio: { exists: () => true } }, sound: { add: () => music, locked, once, off, context: { state: 'running', createOscillator } },
   } as unknown as Phaser.Scene;
-  const session = { progress: new LevelProgressStore(null), volume: 1 };
+  const session = { progress: new LevelProgressStore(null), campaignProgress: new CampaignProgressStore(null), volume: 1 };
   return { audio: new BattleAudio(scene, session), music, once, off, session, createOscillator };
 }
 

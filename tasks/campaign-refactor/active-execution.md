@@ -10,7 +10,42 @@
 - **2026-12-23 用户确认策略**：
   1. **冻结 3D 运动学研究**：停止钟楼 `v8/v9` 3D 骨骼/孔径细化，聚焦 2D 游戏本体与 2D 地图。
   2. **双轨解耦推进**：轨道 A（`M01–M04`）保持**未勾选**，等待真实用户在 [review-2026-11-28/index.html](review-2026-11-28/index.html) 裁定美术与世界尺寸；轨道 B 在 `src/` 基于独立 2D 灰盒契约开发首章《血夜》四 Boss 竖切（`B01–B05`），不宣称 `M04` 生产地图完成。
-  3. **基线核验与本地 Checkpoint**：`jest --runInBand`（**51 套／499 项**）、`tsc --noEmit`、`vite build`（85 modules，既有 chunk 警告）、`git diff --check` 全部退出码 0；在 `codex/story-campaign` 做本地 checkpoint 提交（不 push）。
+  3. **基线核验与本地 Checkpoint**：`jest --runInBand`（**51 套／499 项**）、`tsc --noEmit`、`vite build`（85 modules，既有 chunk 警告）、`git diff --check` 全部退出码 0；在 `codex/story-campaign` 做本地 checkpoint 提交 `e432713`（不 push）。
+
+## 2026-12-23 轨道 B 增量：《血夜》四 Boss 2D 竖切（独立灰盒）
+
+- **新增纯逻辑与配置（不改动旧版 24 场入口、V1 存档或 `CHAPTER_ONE_CAMPAIGN` 夹具）**：
+  - [campaign-encounter-runtime.ts](../../src/gameplay/level/campaign-encounter-runtime.ts)：脱离 Phaser 的 `CampaignEncounterRuntime` 与 `validateStorySliceSpec`，严格分离「战斗击败（`outcome` 演出态，不开门/不发奖/不推检查点）」与「收束提交（`commitOutcome` 原子幂等写入事实、开动态门障、发固定奖、推进安全点）」。
+  - [chapter-one-story-slice.ts](../../src/config/chapter-one-story-slice.ts)：绑定独立灰盒 `blood-night-graybox-v1`，配置 `drainage-gate` / `temple-side-gate` 两道动态门障及四场 Boss 战斗与机关（罗回门扇横扫、段素交错炭灰带、阿阙三摆错峰扫掠与两侧永久安全通道、沈既明二锋回身双拍连段）。
+  - [campaign_encounter_runtime_test.ts](../../tests/unit/level/campaign_encounter_runtime_test.ts)：覆盖 B01–B05 契约校验、真实 `CombatSystem` 同帧胜负优先、重复命中与幂等提交、暂停冻结、武器磨损及死亡重试持久化。
+- **新增可玩 DEV 入口与视觉修正**：
+  - [campaign-story-scene.ts](../../src/scenes/campaign-story-scene.ts) 与 `src/main.ts` 仅 DEV 动态入口 `?campaignStory=1`；复用 `FrameClock`、`EventBus`、`PlayerController`、`WeaponManager`、`CombatSystem`、`EnemyAI`、`HazardField`、`TouchControls`、`FighterAvatar`、`CameraController`。
+  - 实看截图后修复两处可读性问题：弹窗正文启用 `useAdvancedWrap: true` 防止中文越框、弹窗期间隐藏触控层并置于顶层（depth `1010/1011`），以及宣纸浅底上为摇杆与技能按钮增加半透明焦墨衬底（depth `990`）。
+- **验证结果（2026-12-23）**：
+  - `jest --runInBand`：**52 套／503 项 PASS**（exit 0）。
+  - `tsc --noEmit`：exit 0；`vite build`：exit 0（85 modules，产包 `index-BQImayIR.js` 未变动，已校验剥离 `CampaignStoryScene` / `campaignStory`）；`git diff --check`：exit 0。
+  - [verify-campaign-story-slice.mjs](../../tools/verify-campaign-story-slice.mjs)（隔离无头 Chrome，真实键鼠/触控）：**10/10 PASS、0 浏览器诊断**（证据：[campaign-story-slice/](evidence/2026-12-23/campaign-story-slice/)；另注：首轮复测曾在贪心战斗循环中出现 1 次 35s 超时失败，二次复跑 29s 通过，后续验收可继续优化脚本走位策略）。
+- **明确边界**：**M01–M04 仍保持未勾选**（待用户在 [review-2026-11-28/index.html](review-2026-11-28/index.html) 裁定十章水墨图与世界尺寸）；当前 `?campaignStory=1` 属轨道 B 独立灰盒竖切，尚未绑定 M04 正式 32 瓦片地图，也不替代 C03 的 ≥5 名真实首次玩家验收。
+
+## 2026-12-23 并行推进：轨道 B（C01 心诀/彩蛋 + C02 V2 存档）与轨道 A（M01 裁定单/M02 工具审计）
+
+- **轨道 B · C01（心诀、套装组合、彩蛋与换签）**：
+  - 新增 [chapter-one-cards.ts](../../src/config/chapter-one-cards.ts)（四张首章 Boss 固定牌、三次免费三选一节点、三处灰盒可选遗闻彩蛋）与 [campaign-card-run.ts](../../src/gameplay/cards/campaign-card-run.ts)（`CampaignCardRun`、`computeCampaignCardEffects` 含 GDD §4 钳制、`CampaignSecretJournal`）。旧版 `CardRun` / `SecretJournal` / `card-config.ts` 未改动。
+  - 单元测试 [campaign_card_run_test.ts](../../tests/unit/cards/campaign_card_run_test.ts) PASS。
+- **轨道 B · C02（V2 十章独立进度与 V1 只读迁移）**：
+  - 新增 [campaign-chapters.ts](../../src/config/campaign-chapters.ts) 与 [campaign-progress.ts](../../src/gameplay/level/campaign-progress.ts)（独立键 `no-return.campaign-progress.v2`，只读检查 `no-return.level-progress.v1`，旧第六关 `no-return` 完成不会越级解锁新版终章），并增量接入 [game-session.ts](../../src/gameplay/level/game-session.ts)。同步更新 [battle_audio_test.ts](../../tests/unit/scene/battle_audio_test.ts) 测试桩。
+  - 单元测试 [campaign_progress_test.ts](../../tests/unit/level/campaign_progress_test.ts)（覆盖全部四组真实 V1 夹具）PASS。
+- **轨道 B · 场景接线与实测**：
+  - [campaign-story-scene.ts](../../src/scenes/campaign-story-scene.ts) 已接线心诀 `KeyC` / 探查 `KeyF` / 拾遗 `KeyM`、真实数值修正、Boss 固定掉落、V2 通关图鉴登记及两次连续重试快照；实看截图微调 `cardHud` 位置消除顶栏微重叠。
+  - 扩展 [verify-campaign-story-slice.mjs](../../tools/verify-campaign-story-slice.mjs) 为 13 项真实输入检查，并加入门扇危险带避让策略：**23s、13/13 PASS、0 浏览器诊断**（证据：[campaign-story-slice/](evidence/2026-12-23/campaign-story-slice/)；`02-entry-draft.png` 与 `05-secret-discovered.png` 已实看确认无重叠）。
+- **轨道 A · M01 裁定单与 M02 就绪审计（无伪造审批）**：
+  - 输出一页裁定清单 [track-a-review-brief.md](evidence/2026-12-23/track-a-review-brief.md)。本机 `Node v24.21.0`、`sharp 0.35.3`；PATH **未安装** `realesrgan-ncnn-vulkan` / `waifu2x-ncnn-vulkan`。
+  - 新增显式人类审批记录 CLI [record-human-map-approval.mjs](../../tools/record-human-map-approval.mjs) 及单测 [record-human-map-approval.test.mjs](../../tests/tools/record-human-map-approval.test.mjs)（拒绝 `agent/codex/pending` 等非人类/占位署名）。
+- **汇总验证（2026-12-23）**：
+  - `jest --runInBand`：**54/54 套、513/513 项 PASS**（修改 `battle_audio_test.ts` 后单独复验 **3/3 PASS**，exit 0）。
+  - `tsc --noEmit`：exit 0；`vite build`：**88 modules，exit 0**（已校验剥离 `CampaignStoryScene` / `campaignStory`）；`git diff --check`：exit 0。
+  - `node --test tests/tools/map-pipeline.test.mjs tests/tools/record-human-map-approval.test.mjs`：**30/30 PASS**；`node --test tests/tools/campaign-production-gate.test.mjs`：**119/119 PASS**。
+  - **仍待推进**：`M01–M04` 保持未勾选待你拍板（见 [track-a-review-brief.md](evidence/2026-12-23/track-a-review-brief.md)）；`C03` 真实首次玩家仍为 **0/5**。
 
 **当前状态（2026-12-01）：完整 A–G goal 为 active。** 工具确认仍在执行，上一轮为实际 progress，不累计 blocked。首章外观候选至 v13，开顶地面研究另存 v14–v20；v17清字且保留主要结构，v18–v19铺地超范围及局部纠正均留存，v20清掉南院两侧残余石缝但中央带/非目标屋面被重画，仍待人类裁定。分支 `codex/story-campaign`，本轮 `git ls-remote` 核对 HEAD／远端同为 `9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb`；本地增量未 commit/push。A01/A02 复用，**第一个未完成项仍为 M01，M01–M04 均未验收**。当前工作只用CLI、文件及隔离无头测试，没有使用桌面或现有浏览器。
 

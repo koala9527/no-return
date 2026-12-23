@@ -1,0 +1,213 @@
+{
+  "classification": "Track B 2D graybox vertical slice (B01–B02 + C01 cards/secrets + C02 V2 progress); NOT M04 production map acceptance",
+  "storyUrl": "http://127.0.0.1:4179/?campaignStory=1",
+  "defaultUrl": "http://127.0.0.1:4179/",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "production dist strips CampaignStoryScene and campaignStory param",
+      "result": "PASS",
+      "actual": {
+        "jsFiles": [
+          "index-Crt_134f.js"
+        ]
+      }
+    },
+    {
+      "name": "story slice boots cleanly with both gates closed and entry draft ready",
+      "result": "PASS",
+      "actual": {
+        "start": {
+          "x": 4096,
+          "y": 7500
+        },
+        "checkpoint": {
+          "id": "player-start",
+          "position": {
+            "x": 4096,
+            "y": 7500
+          }
+        }
+      }
+    },
+    {
+      "name": "entry draft opens via KeyC and equips selected card via Digit1",
+      "result": "PASS",
+      "actual": {
+        "picked": "snow-step"
+      }
+    },
+    {
+      "name": "walking into south-gate triggers luo-hui intro and freezes clock",
+      "result": "PASS",
+      "actual": {
+        "framesAtIntro": 255
+      }
+    },
+    {
+      "name": "pause freezes combat clock and resumes cleanly",
+      "result": "PASS",
+      "actual": {
+        "framesAtPause": 260,
+        "combatEnemy": "Idle"
+      }
+    },
+    {
+      "name": "defeating luo-hui enters outcome while drainage gate stays closed",
+      "result": "PASS",
+      "actual": {
+        "deaths": 0,
+        "checkpoint": "player-start"
+      }
+    },
+    {
+      "name": "committing outcome unlocks drainage gate and grants fixed Boss card once",
+      "result": "PASS",
+      "actual": {
+        "owned": [
+          "snow-step",
+          "hold-the-gate"
+        ],
+        "equipped": [
+          "snow-step",
+          "hold-the-gate"
+        ]
+      }
+    },
+    {
+      "name": "re-entering resolved luo-hui trigger does not duplicate rewards or cards",
+      "result": "PASS",
+      "actual": {
+        "x": 4096,
+        "y": 6256.666666666777
+      }
+    },
+    {
+      "name": "bamboo-cat secret discovered via KeyF and grants reroll token",
+      "result": "PASS",
+      "actual": {
+        "discovered": [
+          "bamboo-cat"
+        ],
+        "rerolls": 1
+      }
+    },
+    {
+      "name": "second draft rerolls via KeyE and picks 3rd equipped card",
+      "result": "PASS",
+      "actual": {
+        "owned": [
+          "snow-step",
+          "hold-the-gate",
+          "break-army"
+        ],
+        "combos": []
+      }
+    },
+    {
+      "name": "two consecutive retries preserve exact cards, secrets, and facts",
+      "result": "PASS",
+      "actual": {
+        "owned": [
+          "snow-step",
+          "hold-the-gate",
+          "break-army"
+        ],
+        "checkpoint": "gate-respite"
+      }
+    },
+    {
+      "name": "touch joystick moves player cleanly",
+      "result": "PASS",
+      "actual": {
+        "before": {
+          "x": 4096,
+          "y": 6750
+        },
+        "after": {
+          "x": 4137.960784313727,
+          "y": 6750
+        }
+      }
+    },
+    {
+      "name": "default URL still boots legacy TitleScene with zero diagnostics",
+      "result": "PASS",
+      "actual": {
+        "scene": "TitleScene"
+      }
+    }
+  ],
+  "diagnostics": [],
+  "screenshots": [
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\campaign-story-slice\\01-start.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\campaign-story-slice\\02-entry-draft.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\campaign-story-slice\\03-pause-frozen.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\campaign-story-slice\\04-luo-hui-outcome-gate-closed.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\campaign-story-slice\\05-secret-discovered.png"
+  ],
+  "launches": [
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-V6kMce",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-V6kMce",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 42720,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:57745/devtools/browser/69f6d2e5-3146-43ef-8f1b-2451dcca4c2f\r\nCreated TensorFlow Lite XNNPACK delegate for CPU.\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 57745
+    },
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-N67CDi",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-N67CDi",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 18688,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:55311/devtools/browser/95bc282c-ee5d-4a42-83bb-c0708d95dc59\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 55311
+    }
+  ]
+}
