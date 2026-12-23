@@ -4,6 +4,8 @@
 
 **2026-12-23 并行增量（C01/C02 + 轨道 A 裁定单）：** 轨道 B 新增 `CampaignCardRun` / `CampaignSecretJournal`（`C` 心诀、`F` 探查、`M` 拾遗、换签与 GDD §4 钳制）及独立 V2 进度 `CampaignProgressStore`（`no-return.campaign-progress.v2`，V1 只读迁移），`jest --runInBand` **54/54 套、513/513 项 PASS**，`tsc` / `vite build`（88 modules，已剥离 DEV 场景）/ `git diff --check` 均 exit 0，扩展无头实测 **13/13 PASS、0 诊断（23s）**（含三选一、固定掉落、彩蛋换签、两次连续重试）。轨道 A 新增一页裁定单 [track-a-review-brief.md](evidence/2026-12-23/track-a-review-brief.md)、本机工具审计及 `record-human-map-approval.mjs` CLI（工具单测 **30/30** + 门槛 **119/119 PASS**）。**M01–M04 仍未勾选待人工审阅，C03 真实首次玩家仍为 0/5。**
 
+**2026-12-23 第二轮并行（D01/D02 + 03/05/09 重绘）：** 上一轮已本地提交 `503d035`（不 push）。轨道 A 生成并复核 3 张未批准 1024² PNG 候选：`03 v4`、`05 v4`、`09 v7`（[visual-review-03-05-09-candidates.md](evidence/2026-12-23/visual-review-03-05-09-candidates.md)，不改动冻结索引）。轨道 B 泛化 `CampaignSwitchSpec`（同步切换机关与碰撞）与 `CampaignCurtainDecoySpec`，落地 `D01 孤城` 与 `D02 黑市` 2D 灰盒竖切（`?campaignStory=lone-city|black-market`）；修复 `main.ts` 生产包字符串泄漏后 `jest` **55/55 套、517/517 项 PASS**，`tsc` / `vite build`（88 modules，已剥离）均 exit 0，首章 **13/13 PASS**、D01/D02 **4/4 PASS**（0 诊断）。**M01–M04 仍未勾选，C03 真实首次玩家 0/5。**
+
 #**2026-12-01最新增量：** 完整A–G goal继续active，首个未完成仍M01，M01–M04/user/art待验、真实首次玩家0/5。新增全章路线v2（原生29/29、1244观测，独立9/9）、救伤转运v3（29阶段原速98.222秒、UI5/5、外部计时98.463秒）与同一人物三摆/新板槽v7（独立12/12、UI6/6）。全部为候选范围，成功/失败/旧版保留；尚无完整玩家三摆躲闪/插鞘手姿/扶柱送钟/返程，分圃/转弯台/盖沟面仍未落图或获批。详见[本轮汇总](evidence/2026-12-01/spatial-v7-progress.md)。
 
  《无归》十关重构任务清单

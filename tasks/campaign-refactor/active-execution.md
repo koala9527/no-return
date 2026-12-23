@@ -47,6 +47,24 @@
   - `node --test tests/tools/map-pipeline.test.mjs tests/tools/record-human-map-approval.test.mjs`：**30/30 PASS**；`node --test tests/tools/campaign-production-gate.test.mjs`：**119/119 PASS**。
   - **仍待推进**：`M01–M04` 保持未勾选待你拍板（见 [track-a-review-brief.md](evidence/2026-12-23/track-a-review-brief.md)）；`C03` 真实首次玩家仍为 **0/5**。
 
+## 2026-12-23 第二轮并行推进：轨道 B（D01 孤城 + D02 黑市 + 可复用机关）与轨道 A（03/05/09 新候选重绘）
+
+- **本地提交保护**：上一轮 C01/C02 + 轨道 A 裁定单已本地提交于 `codex/story-campaign` **`503d035`**（未 push）。
+- **轨道 A · 三章 P1 候选重绘（均 `userReview/artReview: pending`、`productionApproved: false`，不改动冻结索引）**：
+  - [03-black-market-v4.png](../../design/validation/ink-maps-2026-11-20/revisions-2026-12-23/03-black-market-v4.png)（1024² PNG，SHA `28b71357e383…`）：转正交 90° 顶视并打通中央院与双桥；西院天平仍略带侧视图标感。
+  - [05-imperial-city-v4.png](../../design/validation/ink-maps-2026-11-20/revisions-2026-12-23/05-imperial-city-v4.png)（1024² PNG，SHA `b4f2bf153ac3…`）：消除斜立面与密集放射地砖线，拉开 NE 大院层级；屋瓦平行线仍偏制图（二修遇 503 未重试）。
+  - [09-split-pass-v7.png](../../design/validation/ink-maps-2026-11-20/revisions-2026-12-23/09-split-pass-v7.png)（1024² PNG，SHA `dc9c490ccad0…`）：三臂道具区分明显，**东西双环回流旁路完整可读**；南台下缘略贴底边（二修遇 503 未重试）。
+  - 完整来源与视觉复核：[revisions-03-05-09-lineage.json](evidence/2026-12-23/revisions-03-05-09-lineage.json)、[visual-review-03-05-09-candidates.md](evidence/2026-12-23/visual-review-03-05-09-candidates.md)。
+- **轨道 B · 通用机制与 D01 孤城 / D02 黑市 2D 灰盒竖切**：
+  - 扩展 [campaign-encounter-runtime.ts](../../src/gameplay/level/campaign-encounter-runtime.ts)：新增可复用 `CampaignSwitchSpec`（同步切换 Hazard ID 与碰撞阻挡）与 `CampaignCurtainDecoySpec` / `solveCurtainHemState`（布帘压脚真身周期），供 D01/D02 及终战 G02 复用；支持按章节注入 `fixedCards` / `draftNodes` / `secrets`。
+  - 新增 [chapter-two-story-slice.ts](../../src/config/chapter-two-story-slice.ts)（`lone-city-graybox-v1`，许砧/柳栓+空轨道岔/魏百炼/韩炉）、[chapter-three-story-slice.ts](../../src/config/chapter-three-story-slice.ts)（`black-market-graybox-v1`，黄秤/殷双鱼+布帘压脚/孟火/阮青衣）、[campaign-story-slices.ts](../../src/config/campaign-story-slices.ts)；更新 [campaign-chapters.ts](../../src/config/campaign-chapters.ts) 标记 `lone-city` 与 `black-market` 为 `delivered: true`（轨道 B 灰盒范围）。
+  - 泛化 [campaign-story-scene.ts](../../src/scenes/campaign-story-scene.ts) 与 [main.ts](../../src/main.ts)（DEV `?campaignStory=blood-night|lone-city|black-market`），支持 `KeyF` 切道岔、渲染布帘真假脚标记、通关直达下一已交付章。首测抓获并修复 `src/main.ts` 生产包泄漏 `campaignStory` 字符串的问题（移入 `import.meta.env.DEV` 分支后重新构建校验通过）。
+- **验证结果（2026-12-23）**：
+  - `jest --runInBand`：**55/55 套、517/517 项 PASS**（含新增 [campaign_d01_d02_test.ts](../../tests/unit/level/campaign_d01_d02_test.ts) 4/4 PASS）。
+  - `node --test tests/tools/map-pipeline.test.mjs tests/tools/record-human-map-approval.test.mjs`：**30/30 PASS**；`tsc --noEmit` exit 0；`vite build`：**88 modules，exit 0**（已校验剥离 `CampaignStoryScene` 与 `campaignStory`）；`git diff --check` exit 0。
+  - 首章回归 [verify-campaign-story-slice.mjs](../../tools/verify-campaign-story-slice.mjs)：**13/13 PASS、0 诊断（27s）**；新增 [verify-campaign-d01-d02.mjs](../../tools/verify-campaign-d01-d02.mjs)：**4/4 PASS、0 诊断（12s）**（截图已实看：[campaign-d01-d02/](evidence/2026-12-23/campaign-d01-d02/)）。
+  - **明确边界**：`M01–M04` 仍未勾选待人工审阅；`C03` 真实首次玩家仍为 **0/5**；`D01/D02` 为独立灰盒竖切，正式 32 瓦片绑定仍依赖 M04。
+
 **当前状态（2026-12-01）：完整 A–G goal 为 active。** 工具确认仍在执行，上一轮为实际 progress，不累计 blocked。首章外观候选至 v13，开顶地面研究另存 v14–v20；v17清字且保留主要结构，v18–v19铺地超范围及局部纠正均留存，v20清掉南院两侧残余石缝但中央带/非目标屋面被重画，仍待人类裁定。分支 `codex/story-campaign`，本轮 `git ls-remote` 核对 HEAD／远端同为 `9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb`；本地增量未 commit/push。A01/A02 复用，**第一个未完成项仍为 M01，M01–M04 均未验收**。当前工作只用CLI、文件及隔离无头测试，没有使用桌面或现有浏览器。
 
 ## 最新增量：路线v2、担架转运与同一人物三摆

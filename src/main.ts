@@ -41,7 +41,10 @@ const config: Phaser.Types.Core.GameConfig = {
 async function startGame(): Promise<void> {
   // 灰盒/竖切仅用于开发验收；生产构建裁掉导入，普通入口仍从标题开始。
   const params = new URLSearchParams(window.location.search);
-  const storyScene = import.meta.env.DEV && params.get('campaignStory') === '1'
+  const storyScene = import.meta.env.DEV && (() => {
+    const storyParam = params.get('campaignStory');
+    return storyParam !== null && storyParam !== '' && storyParam !== '0';
+  })()
     ? (await import('@/scenes/campaign-story-scene')).CampaignStoryScene : undefined;
   const tileLabScene = storyScene ? undefined : (import.meta.env.DEV && params.get('campaignTileLab') === '1'
     ? (await import('@/scenes/campaign-map-tile-lab-scene')).CampaignMapTileLabScene : undefined);

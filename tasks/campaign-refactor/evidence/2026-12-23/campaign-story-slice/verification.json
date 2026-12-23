@@ -9,7 +9,7 @@
       "result": "PASS",
       "actual": {
         "jsFiles": [
-          "index-Crt_134f.js"
+          "index-DH6sfqtY.js"
         ]
       }
     },
@@ -48,7 +48,7 @@
       "name": "pause freezes combat clock and resumes cleanly",
       "result": "PASS",
       "actual": {
-        "framesAtPause": 260,
+        "framesAtPause": 259,
         "combatEnemy": "Idle"
       }
     },
@@ -125,7 +125,7 @@
           "y": 6750
         },
         "after": {
-          "x": 4137.960784313727,
+          "x": 4139.868092691624,
           "y": 6750
         }
       }
@@ -149,7 +149,7 @@
   "launches": [
     {
       "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-V6kMce",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-TXF1EK",
       "args": [
         "--headless=new",
         "--disable-background-networking",
@@ -166,21 +166,21 @@
         "--enable-unsafe-swiftshader",
         "--remote-debugging-address=127.0.0.1",
         "--remote-debugging-port=0",
-        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-V6kMce",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-TXF1EK",
         "--window-size=1280,720",
         "about:blank"
       ],
-      "pid": 42720,
+      "pid": 41104,
       "stdout": "",
-      "stderr": "\r\nDevTools listening on ws://127.0.0.1:57745/devtools/browser/69f6d2e5-3146-43ef-8f1b-2451dcca4c2f\r\nCreated TensorFlow Lite XNNPACK delegate for CPU.\r\n",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:58991/devtools/browser/3f28cc97-1c6a-4eae-a0d1-b816149ecdcc\r\nCreated TensorFlow Lite XNNPACK delegate for CPU.\r\n",
       "exitCode": 0,
       "signal": null,
       "profileRemoved": true,
-      "port": 57745
+      "port": 58991
     },
     {
       "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-N67CDi",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-enJQSE",
       "args": [
         "--headless=new",
         "--disable-background-networking",
@@ -197,17 +197,17 @@
         "--enable-unsafe-swiftshader",
         "--remote-debugging-address=127.0.0.1",
         "--remote-debugging-port=0",
-        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-N67CDi",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-enJQSE",
         "--window-size=1280,720",
         "about:blank"
       ],
-      "pid": 18688,
+      "pid": 34600,
       "stdout": "",
-      "stderr": "\r\nDevTools listening on ws://127.0.0.1:55311/devtools/browser/95bc282c-ee5d-4a42-83bb-c0708d95dc59\r\n",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:65448/devtools/browser/398673b7-68af-4792-9a33-f9a8fd5e8b56\r\n",
       "exitCode": 0,
       "signal": null,
       "profileRemoved": true,
-      "port": 55311
+      "port": 65448
     }
   ]
 }

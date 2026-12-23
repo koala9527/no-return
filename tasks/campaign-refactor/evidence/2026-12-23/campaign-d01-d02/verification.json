@@ -1,0 +1,111 @@
+{
+  "classification": "Track B D01 lone-city & D02 black-market 2D graybox smoke; NOT M04 production acceptance",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "D01 lone-city boots with closed furnace gate and ch2 entry draft",
+      "result": "PASS",
+      "actual": {
+        "start": {
+          "x": 4096,
+          "y": 7400
+        }
+      }
+    },
+    {
+      "name": "D01 lone-city triggers xu-zhen intro and enters rail-quake combat",
+      "result": "PASS",
+      "actual": {
+        "hazards": 2
+      }
+    },
+    {
+      "name": "D02 black-market boots with closed escort gate and ch3 entry draft",
+      "result": "PASS",
+      "actual": {
+        "start": {
+          "x": 4096,
+          "y": 7400
+        }
+      }
+    },
+    {
+      "name": "D02 black-market triggers huang-cheng intro and enters scale-pan combat",
+      "result": "PASS",
+      "actual": {
+        "hazards": 2
+      }
+    }
+  ],
+  "diagnostics": [],
+  "screenshots": [
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\campaign-d01-d02\\01-lone-city-start.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\campaign-d01-d02\\02-lone-city-xu-zhen-intro.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\campaign-d01-d02\\03-black-market-start.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\campaign-d01-d02\\04-black-market-huang-cheng-intro.png"
+  ],
+  "launches": [
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-zAjbJu",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-zAjbJu",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 14184,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:64208/devtools/browser/e776de8e-63c3-4095-8d9e-95902eb95414\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 64208
+    },
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-nQCxCN",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-nQCxCN",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 6240,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:53231/devtools/browser/6d162e8d-cacf-4215-a876-b1042c35c3ce\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 53231
+    }
+  ]
+}

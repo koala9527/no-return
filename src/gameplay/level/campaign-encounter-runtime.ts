@@ -5,6 +5,11 @@ import type { HazardSpec } from '@/gameplay/environment/hazard-field';
 import type { CampaignEncounter, CampaignValidationIssue } from './campaign-contract';
 import { validateGrayboxSpec, type CampaignGrayboxSpec } from './campaign-graybox';
 import type { LevelWeaponId } from './types';
+import type {
+  ChapterFixedCardDefinition,
+  StoryDraftNode,
+  StorySecretDefinition,
+} from '@/config/chapter-one-cards';
 
 /** 受剧情事实控制的动态门障；在所需事实提交前作为真实实体碰撞阻挡。 */
 export interface CampaignGateSpec {
@@ -13,6 +18,60 @@ export interface CampaignGateSpec {
   bounds: AABB;
   openWhenFacts: string[];
   closedHint: string;
+}
+
+/**
+ * 可复用道岔/机关开关（D01 孤城「空轨」及 G02 终战复用）。
+ * 切换时同步更新启用/停用的 Hazard ID 与碰撞阻挡，确保画面与判定严格一致。
+ */
+export interface CampaignSwitchSpec {
+  id: string;
+  encounterId: string;
+  label: string;
+  position: Vec2;
+  radius: number;
+  initialDiverted: boolean;
+  primaryHazardIds: number[];
+  divertedHazardIds: number[];
+  primaryGateBounds?: AABB;
+  divertedGateBounds?: AABB;
+}
+
+/**
+ * 可复用布帘/真身提示机关（D02 黑市「压低帘脚」及 G02 终战复用）。
+ * 按确定性周期切换压低帘脚的真身位置，不依赖颜色或音效单独提示。
+ */
+export interface CampaignCurtainDecoySpec {
+  encounterId: string;
+  cycleFrames: number;
+  curtains: { id: string; bounds: AABB; label: string }[];
+  trueOrder: number[];
+}
+
+/** 计算给定逻辑帧下各扇布帘的真假帘脚状态（纯函数）。 */
+export function solveCurtainHemState(
+  spec: CampaignCurtainDecoySpec,
+  frame: number,
+): {
+  activeIndex: number;
+  trueCurtainId: string;
+  curtains: { id: string; bounds: AABB; label: string; isTrueHem: boolean }[];
+} {
+  const safeFrame = Number.isFinite(frame) && frame >= 0 ? Math.floor(frame) : 0;
+  const orderLen = Math.max(1, spec.trueOrder.length);
+  const step = Math.floor(safeFrame / Math.max(1, spec.cycleFrames)) % orderLen;
+  const rawIdx = spec.trueOrder[step] ?? 0;
+  const activeIndex = ((rawIdx % spec.curtains.length) + spec.curtains.length) % spec.curtains.length;
+  return {
+    activeIndex,
+    trueCurtainId: spec.curtains[activeIndex]?.id ?? '',
+    curtains: spec.curtains.map((c, idx) => ({
+      id: c.id,
+      bounds: { ...c.bounds },
+      label: c.label,
+      isTrueHem: idx === activeIndex,
+    })),
+  };
 }
 
 /** 单个遭遇的 2D 战斗与机关配置（零心诀可通）。 */
@@ -30,6 +89,11 @@ export interface CampaignStorySliceSpec {
   graybox: CampaignGrayboxSpec;
   gates: CampaignGateSpec[];
   combatSpecs: CampaignEncounterCombatSpec[];
+  switches?: CampaignSwitchSpec[];
+  curtainSpecs?: CampaignCurtainDecoySpec[];
+  fixedCards?: readonly ChapterFixedCardDefinition[];
+  draftNodes?: readonly StoryDraftNode[];
+  secrets?: readonly StorySecretDefinition[];
   nextChapterHint: {
     chapterId: string;
     title: string;
@@ -178,6 +242,34 @@ export function validateStorySliceSpec(spec: CampaignStorySliceSpec): CampaignVa
     issue('INVALID_NEXT_CHAPTER_HINT', chapter.id, '章末下章引导信息不能为空');
   }
 
+  for (const sw of spec.switches ?? []) {
+    if (!sw.id.trim() || !chapter.encounters.some((e) => e.id === sw.encounterId)) {
+      issue('INVALID_SWITCH', sw.id || 'switch', '道岔开关 ID 有效且必须引用已声明遭遇');
+    }
+    if (!Number.isFinite(sw.radius) || sw.radius <= 0
+      || !Number.isFinite(sw.position.x) || !Number.isFinite(sw.position.y)) {
+      issue('INVALID_SWITCH', sw.id, '道岔开关坐标与半径必须为有效正数');
+    }
+    for (const gb of [sw.primaryGateBounds, sw.divertedGateBounds]) {
+      if (gb && (!validRect(gb)
+        || gb.x < world.x || gb.y < world.y
+        || gb.x + gb.width > world.x + world.width
+        || gb.y + gb.height > world.y + world.height)) {
+        issue('INVALID_SWITCH_GATE', sw.id, '道岔同步阻挡边界必须位于世界范围内且宽高为正');
+      }
+    }
+  }
+
+  for (const curtain of spec.curtainSpecs ?? []) {
+    if (!chapter.encounters.some((e) => e.id === curtain.encounterId)) {
+      issue('INVALID_CURTAIN', curtain.encounterId, '布帘机关必须引用已声明遭遇');
+    }
+    if (!curtain.curtains.length || !curtain.trueOrder.length
+      || !Number.isInteger(curtain.cycleFrames) || curtain.cycleFrames <= 0) {
+      issue('INVALID_CURTAIN', curtain.encounterId, '布帘机关必须有至少一扇布帘、正整数周期与真身序列');
+    }
+  }
+
   return issues;
 }
 
@@ -193,6 +285,7 @@ export class CampaignEncounterRuntime {
   private readonly resolvedSet: Set<string>;
   private readonly rewardSet: Set<string>;
   private readonly observedDialogueIds = new Set<string>();
+  private readonly switchStates = new Map<string, boolean>();
   private activeCheckpointState: { id: string; position: Vec2 };
   private currentEncounterId: string | null = null;
   private currentPhase: EncounterPhase = 'idle';
@@ -225,6 +318,70 @@ export class CampaignEncounterRuntime {
       ? resume.deaths : 0;
     this.frames = typeof resume?.elapsedFrames === 'number' && Number.isSafeInteger(resume.elapsedFrames) && resume.elapsedFrames >= 0
       ? resume.elapsedFrames : 0;
+    this.resetSwitches();
+  }
+
+  /** 重置本关道岔/机关开关到配置初态。 */
+  resetSwitches(): void {
+    this.switchStates.clear();
+    for (const sw of this.spec.switches ?? []) {
+      this.switchStates.set(sw.id, sw.initialDiverted);
+    }
+  }
+
+  /** 返回当前生效的道岔开关视图清单。 */
+  switchViews(encounterId?: string | null): {
+    id: string;
+    encounterId: string;
+    label: string;
+    position: Vec2;
+    radius: number;
+    diverted: boolean;
+  }[] {
+    return (this.spec.switches ?? [])
+      .filter((sw) => encounterId === undefined || sw.encounterId === encounterId)
+      .map((sw) => ({
+        id: sw.id,
+        encounterId: sw.encounterId,
+        label: sw.label,
+        position: { ...sw.position },
+        radius: sw.radius,
+        diverted: this.switchStates.get(sw.id) ?? sw.initialDiverted,
+      }));
+  }
+
+  /** 战斗中在开关半径内切换道岔，同步更新机关与阻挡。 */
+  toggleNearbySwitch(playerPos: Vec2): { toggled: boolean; switchId: string | null; diverted: boolean; label?: string } {
+    if (this.currentPhase !== 'combat' || !this.currentEncounterId) {
+      return { toggled: false, switchId: null, diverted: false };
+    }
+    for (const sw of this.spec.switches ?? []) {
+      if (sw.encounterId !== this.currentEncounterId) continue;
+      if (Math.hypot(playerPos.x - sw.position.x, playerPos.y - sw.position.y) <= sw.radius) {
+        const next = !(this.switchStates.get(sw.id) ?? sw.initialDiverted);
+        this.switchStates.set(sw.id, next);
+        return { toggled: true, switchId: sw.id, diverted: next, label: sw.label };
+      }
+    }
+    return { toggled: false, switchId: null, diverted: false };
+  }
+
+  /** 计算指定遭遇在当前开关状态下应生效的 Hazard ID 集合。 */
+  activeEncounterHazardIds(encounterId: string): Set<number> {
+    const combat = this.getCombatSpec(encounterId);
+    const active = new Set((combat?.hazardSpecs ?? []).map((h) => h.id));
+    for (const sw of this.spec.switches ?? []) {
+      if (sw.encounterId !== encounterId) continue;
+      const diverted = this.switchStates.get(sw.id) ?? sw.initialDiverted;
+      const disabled = diverted ? sw.primaryHazardIds : sw.divertedHazardIds;
+      for (const id of disabled) active.delete(id);
+    }
+    return active;
+  }
+
+  /** 返回指定遭遇关联的布帘真身机关配置。 */
+  getCurtainSpecs(encounterId: string): CampaignCurtainDecoySpec[] {
+    return (this.spec.curtainSpecs ?? []).filter((c) => c.encounterId === encounterId);
   }
 
   get phase(): EncounterPhase { return this.currentPhase; }
@@ -240,11 +397,19 @@ export class CampaignEncounterRuntime {
   get grantedRewardIds(): string[] { return [...this.rewardSet]; }
   get observedDialogues(): string[] { return [...this.observedDialogueIds]; }
 
-  /** 返回当前仍然有效的全部实体碰撞（静态墙体 + 未开启的动态门障）。 */
+  /** 返回当前仍然有效的全部实体碰撞（静态墙体 + 未开启的动态门障 + 活跃道岔阻挡）。 */
   activeCollisionBlocks(): AABB[] {
     const blocks = this.spec.graybox.chapter.map.collisions.map((b) => ({ ...b }));
     for (const gate of this.spec.gates) {
       if (!this.isGateOpen(gate.id)) blocks.push({ ...gate.bounds });
+    }
+    if (this.currentPhase === 'combat' && this.currentEncounterId) {
+      for (const sw of this.spec.switches ?? []) {
+        if (sw.encounterId !== this.currentEncounterId) continue;
+        const diverted = this.switchStates.get(sw.id) ?? sw.initialDiverted;
+        const barrier = diverted ? sw.divertedGateBounds : sw.primaryGateBounds;
+        if (barrier) blocks.push({ ...barrier });
+      }
     }
     return blocks;
   }
@@ -365,6 +530,7 @@ export class CampaignEncounterRuntime {
     this.deathCount += 1;
     this.currentEncounterId = null;
     this.currentPhase = 'idle';
+    this.resetSwitches();
   }
 
   /** 生成可序列化重试快照，仅包含已提交事实与安全点。 */

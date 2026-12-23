@@ -5,7 +5,7 @@ import { ANIMATION_CONFIG } from '@/config/animation-config';
 import { TOUCH_CONFIG } from '@/config/touch-config';
 import { WEAPON_REGISTRY } from '@/config/weapon-config';
 import { CARD_SCHOOLS } from '@/config/card-config';
-import { CHAPTER_ONE_STORY_SLICE } from '@/config/chapter-one-story-slice';
+import { CAMPAIGN_STORY_SLICES, getCampaignStorySlice } from '@/config/campaign-story-slices';
 import { commonAssets } from '@/data/common';
 import { FrameClock } from '@/core/frame-clock';
 import { EventBus } from '@/core/event-bus';
@@ -35,8 +35,10 @@ import {
 } from '@/gameplay/cards/campaign-card-run';
 import {
   CampaignEncounterRuntime,
+  solveCurtainHemState,
   validateStorySliceSpec,
   type CampaignStoryRetrySnapshot,
+  type CampaignStorySliceSpec,
 } from '@/gameplay/level/campaign-encounter-runtime';
 import { getGameSession } from '@/gameplay/level/game-session';
 
@@ -54,6 +56,7 @@ const ENEMY_RADIUS = 20;
 type StoryPanel = 'intro' | 'outcome' | 'pause' | 'death' | 'victory' | 'cards' | 'journal' | 'secret';
 
 interface StorySceneData {
+  chapterId?: string;
   retry?: CampaignStoryRetrySnapshot;
   cards?: CampaignCardRunState;
   secrets?: CampaignSecretState;
@@ -67,7 +70,8 @@ interface StorySceneData {
  * 明确不替代 M04 正式 32 瓦片地图生产验收，也不改写旧版 24 场入口或 V1 存档。
  */
 export class CampaignStoryScene extends Phaser.Scene {
-  private readonly spec = CHAPTER_ONE_STORY_SLICE;
+  private spec: CampaignStorySliceSpec = getCampaignStorySlice('blood-night');
+  private chapterId = 'blood-night';
   private runtime!: CampaignEncounterRuntime;
   private cardRun!: CampaignCardRun;
   private secretJournal!: CampaignSecretJournal;
@@ -183,14 +187,25 @@ export class CampaignStoryScene extends Phaser.Scene {
   }
 
   create(data?: StorySceneData): void {
+    const urlChapter = new URLSearchParams(window.location.search).get('campaignStory');
+    const resolvedId = data?.chapterId ?? (urlChapter && urlChapter in CAMPAIGN_STORY_SLICES ? urlChapter : 'blood-night');
+    this.spec = getCampaignStorySlice(resolvedId);
+    this.chapterId = this.spec.graybox.chapter.id;
+
     const issues = validateStorySliceSpec(this.spec);
     if (issues.length) {
-      throw new Error(`首章四 Boss 竖切配置无效：${issues.map((i) => i.message).join('；')}`);
+      throw new Error(`章节 ${this.chapterId} 竖切配置无效：${issues.map((i) => i.message).join('；')}`);
     }
 
     this.runtime = new CampaignEncounterRuntime(this.spec, data?.retry);
-    this.cardRun = new CampaignCardRun({ state: data?.cards, seed: 20261223 });
-    this.secretJournal = new CampaignSecretJournal(undefined, data?.secrets);
+    this.cardRun = new CampaignCardRun({
+      state: data?.cards,
+      seed: 20261223,
+      fixedCards: this.spec.fixedCards,
+      draftNodes: this.spec.draftNodes,
+      secrets: this.spec.secrets,
+    });
+    this.secretJournal = new CampaignSecretJournal(this.spec.secrets, data?.secrets);
     this.clock = new FrameClock();
     this.bus = new EventBus<CombatEvents>();
     this.buffer = new InputBuffer();
@@ -333,6 +348,7 @@ export class CampaignStoryScene extends Phaser.Scene {
     return JSON.parse(JSON.stringify({
       scene: 'CampaignStoryScene',
       ready: this.ready,
+      chapterId: this.chapterId,
       mapId: this.spec.graybox.chapter.map.id,
       panel: this.panel,
       phase: this.runtime.phase,
@@ -353,6 +369,10 @@ export class CampaignStoryScene extends Phaser.Scene {
       hazards: this.activeHazards.snapshot().map((h) => ({
         id: h.id, label: h.label, phase: h.phase, bounds: h.bounds,
       })),
+      switches: this.runtime.switchViews(this.runtime.activeEncounterId),
+      curtains: this.runtime.activeEncounterId
+        ? this.runtime.getCurtainSpecs(this.runtime.activeEncounterId).map((c) => solveCurtainHemState(c, this.runtime.elapsedFrames))
+        : [],
       gates: this.runtime.gateStates(),
       committedFacts: this.runtime.committedFacts,
       resolvedEncounterIds: this.runtime.resolvedEncounterIds,
@@ -417,7 +437,11 @@ export class CampaignStoryScene extends Phaser.Scene {
     }
 
     const nearbySecret = this.secretJournal.nearby(pPos, this.runtime.committedFacts);
-    if (nearbySecret && !this.hintText) {
+    const nearbySwitch = this.runtime.switchViews(this.runtime.activeEncounterId)
+      .find((sw) => Math.hypot(pPos.x - sw.position.x, pPos.y - sw.position.y) <= sw.radius);
+    if (nearbySwitch && this.runtime.phase === 'combat' && !this.hintText) {
+      this.showHint(`靠近「${nearbySwitch.label}」（${nearbySwitch.diverted ? '已切空轨' : '主轨'}），按 F 切换`, 45);
+    } else if (nearbySecret && !this.hintText) {
       this.showHint(`靠近遗闻「${nearbySecret.name}」，按 F 探查`, 45);
     }
 
@@ -473,8 +497,11 @@ export class CampaignStoryScene extends Phaser.Scene {
         this.combat.enqueueHit(ENEMY_ID, PLAYER_ID, 'MELEE');
       }
 
+      const enabledHazards = this.runtime.activeEncounterHazardIds(this.runtime.activeEncounterId ?? '');
       for (const hit of this.activeHazards.hits([{ id: PLAYER_ID, position: pPos, radius, alive: this.playerAlive }])) {
-        this.combat.enqueueHit(hit.hazardId, hit.targetId, 'HAZARD');
+        if (enabledHazards.has(hit.hazardId)) {
+          this.combat.enqueueHit(hit.hazardId, hit.targetId, 'HAZARD');
+        }
       }
 
       if (this.prevPlayerActive && !playerActive && !this.playerHitLedger.hasHit(ENEMY_ID)) {
@@ -652,6 +679,11 @@ export class CampaignStoryScene extends Phaser.Scene {
 
   private inspectNearbySecret(): void {
     const pPos = this.player.getPosition();
+    const sw = this.runtime.toggleNearbySwitch(pPos);
+    if (sw.toggled) {
+      this.showHint(`已切换「${sw.label ?? sw.switchId}」→ ${sw.diverted ? '空轨分流' : '主轨'}`, 90);
+      return;
+    }
     const res = this.secretJournal.interact(pPos, this.runtime.committedFacts);
     if (!res) {
       this.showHint('附近暂无可探查遗闻。', 60);
@@ -702,14 +734,15 @@ export class CampaignStoryScene extends Phaser.Scene {
 
   private openVictoryOverlay(): void {
     const progress = getGameSession(this.game.registry).campaignProgress;
-    progress.completeChapter('blood-night');
+    progress.completeChapter(this.chapterId);
     const sec = Math.floor(this.runtime.elapsedFrames / 60);
     const saveState = progress.isPersisted() ? 'V2 进度已保存' : '存储受限，仅保留当前会话';
+    const nextDelivered = this.spec.nextChapterHint.chapterId in CAMPAIGN_STORY_SLICES;
     this.openOverlay(
       'victory',
-      '血夜 · 暂告收束',
+      `${this.chapterId} · 暂告收束`,
       `四场交手已结，图鉴登记：${progress.getCodexCardIds().length} 张（${saveState}）\n倒下：${this.runtime.deaths} 次　｜　用时：${sec} 秒\n\n下一站：${this.spec.nextChapterHint.title}（${this.spec.nextChapterHint.chapterId}）\n${this.spec.nextChapterHint.reason}`,
-      '重新体验（Enter）',
+      nextDelivered ? `前往「${this.spec.nextChapterHint.title}」（Enter）` : '重新体验（Enter）',
     );
   }
 
@@ -760,12 +793,18 @@ export class CampaignStoryScene extends Phaser.Scene {
     } else if (this.panel === 'death') {
       this.restartFromCheckpoint();
     } else if (this.panel === 'victory') {
-      this.scene.restart({});
+      const nextId = this.spec.nextChapterHint.chapterId;
+      if (nextId in CAMPAIGN_STORY_SLICES) {
+        this.scene.restart({ chapterId: nextId });
+      } else {
+        this.scene.restart({ chapterId: this.chapterId });
+      }
     }
   }
 
   private restartFromCheckpoint(): void {
     this.scene.restart({
+      chapterId: this.chapterId,
       retry: this.runtime.retrySnapshot(),
       cards: this.cardRun.snapshot(),
       secrets: this.secretJournal.snapshot(),
@@ -886,7 +925,14 @@ export class CampaignStoryScene extends Phaser.Scene {
 
     const tg = this.telegraphGfx;
     tg.clear();
+    const enabledHazards = this.runtime.activeEncounterId
+      ? this.runtime.activeEncounterHazardIds(this.runtime.activeEncounterId)
+      : new Set<number>();
     for (const h of this.activeHazards.snapshot()) {
+      if (!enabledHazards.has(h.id)) {
+        tg.lineStyle(1, PALE, 0.2).strokeRect(h.bounds.x, h.bounds.y, h.bounds.width, h.bounds.height);
+        continue;
+      }
       if (h.phase === 'dormant') {
         tg.lineStyle(2, PALE, 0.35).strokeRect(h.bounds.x, h.bounds.y, h.bounds.width, h.bounds.height);
       } else if (h.phase === 'warning') {
@@ -895,6 +941,24 @@ export class CampaignStoryScene extends Phaser.Scene {
       } else {
         tg.fillStyle(CINNABAR, 0.62).fillRect(h.bounds.x, h.bounds.y, h.bounds.width, h.bounds.height);
         tg.lineStyle(4, INK, 0.9).strokeRect(h.bounds.x, h.bounds.y, h.bounds.width, h.bounds.height);
+      }
+    }
+
+    for (const sw of this.runtime.switchViews(this.runtime.activeEncounterId)) {
+      dg.fillStyle(sw.diverted ? OCHRE : PALE, 0.75).fillCircle(sw.position.x, sw.position.y, 24);
+      dg.lineStyle(3, INK, 0.9).strokeCircle(sw.position.x, sw.position.y, 28);
+    }
+
+    if (this.runtime.activeEncounterId) {
+      for (const spec of this.runtime.getCurtainSpecs(this.runtime.activeEncounterId)) {
+        const state = solveCurtainHemState(spec, this.runtime.elapsedFrames);
+        for (const c of state.curtains) {
+          dg.fillStyle(PALE, c.isTrueHem ? 0.55 : 0.25).fillRect(c.bounds.x, c.bounds.y, c.bounds.width, c.bounds.height);
+          dg.lineStyle(c.isTrueHem ? 5 : 2, c.isTrueHem ? CINNABAR : INK, 0.85).strokeRect(c.bounds.x, c.bounds.y, c.bounds.width, c.bounds.height);
+          if (c.isTrueHem) {
+            dg.fillStyle(CINNABAR, 0.85).fillRect(c.bounds.x, c.bounds.y + c.bounds.height - 14, c.bounds.width, 14);
+          }
+        }
       }
     }
 
@@ -922,7 +986,7 @@ export class CampaignStoryScene extends Phaser.Scene {
     bar.lineStyle(1, PALE, 0.6).lineBetween(16, 74, 1264, 74);
     this.uiObjects.push(bar);
 
-    this.topHud = this.add.text(20, 10, '血夜 · 四 Boss 2D 竖切（独立灰盒 · 待绑定 M04 正式地图）', {
+    this.topHud = this.add.text(20, 10, `${this.chapterId} · 四 Boss 2D 竖切（独立灰盒 · 待绑定 M04 正式地图）`, {
       fontFamily: FONT, fontSize: '20px', color: '#1B1712',
     });
     this.objectiveHud = this.add.text(20, 40, '', {
