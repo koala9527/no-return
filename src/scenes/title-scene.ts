@@ -78,7 +78,7 @@ export class TitleScene extends Phaser.Scene {
     const codexCount = campaignProgress.getCodexCardIds().length;
     const continueId = campaignProgress.getContinueChapterId();
     let transitioning = false;
-    const showCatalog = (): void => this.menus?.showCatalog(() => this.menus?.hide());
+    const showCatalog = (): void => this.menus?.showCampaignCodex(campaignProgress.getCodexCardIds(), () => this.menus?.hide());
     const menuItems: { label: string; active: boolean; modal?: boolean; action?: () => void }[] = [
       {
         label: campaignCompleted > 0 ? '继续十章新篇' : '开始十章新篇',

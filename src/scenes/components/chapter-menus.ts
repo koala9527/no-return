@@ -2,19 +2,22 @@ import Phaser from 'phaser';
 import { GAME_CONFIG } from '@/config/game-config';
 import { CARD_CATALOG, CARD_REWARDS, CARD_SCHOOLS, CARD_SLOT_COUNT, type CardDefinition, type CardSchool } from '@/config/card-config';
 import { CHAPTER_SECRETS } from '@/config/chapter-secret-config';
+import { CAMPAIGN_CHAPTER_CATALOG } from '@/config/campaign-chapters';
+import { CAMPAIGN_STORY_SLICES } from '@/config/campaign-story-slices';
 import { CardRun } from '@/gameplay/cards/card-run';
 import type { LevelConfig } from '@/gameplay/level/types';
 import type { SecretJournal } from '@/gameplay/level/secret-journal';
 
 const FONT = '"STKaiti", "KaiTi", "SimSun", serif';
 const INK = '#302820';
-type MenuView = 'draft' | 'loadout' | 'catalog' | 'journal' | null;
+type MenuView = 'draft' | 'loadout' | 'catalog' | 'campaign-codex' | 'journal' | null;
 
 /** 宣纸心诀与旅途卷宗；只发显式选择命令，暂停/战斗生命周期交给场景。 */
 export class ChapterMenus {
   readonly container: Phaser.GameObjects.Container;
   private view: MenuView = null;
   private focus = 0;
+  private codexPage = 0;
   private ids: string[] = [];
   private confirm: () => void = () => undefined;
   private back: () => void = () => undefined;
@@ -32,12 +35,24 @@ export class ChapterMenus {
     if (event.code === 'Escape') this.back();
     else if (event.code === 'Enter' || event.code === 'Space') this.confirm();
     else if (/^Digit[1-9]$/.test(event.code)) this.select(Number(event.code.slice(-1)) - 1);
-    else if (event.code === 'ArrowLeft' || event.code === 'ArrowRight') this.select((this.focus + (event.code === 'ArrowLeft' ? 2 : 1)) % 3);
-    else if (event.code === 'KeyR') this.reroll();
+    else if (event.code === 'ArrowLeft' || event.code === 'ArrowRight') {
+      if (this.view === 'campaign-codex') {
+        this.select(event.code === 'ArrowLeft' ? 0 : 1);
+      } else {
+        this.select((this.focus + (event.code === 'ArrowLeft' ? 2 : 1)) % 3);
+      }
+    } else if (event.code === 'KeyR') this.reroll();
   }
 
   /** 用于只读浏览器验收，不暴露 UI/游戏修改入口。 */
-  snapshot(): object { return { view: this.view, focus: this.focus, ids: [...this.ids] }; }
+  snapshot(): object {
+    return {
+      view: this.view,
+      focus: this.focus,
+      ids: [...this.ids],
+      ...(this.view === 'campaign-codex' ? { codexPage: this.codexPage, codexTotal: 40 } : {}),
+    };
+  }
 
   /** 清理旧操作，阻止隐藏菜单接收重复确认。 */
   hide(): void {
@@ -98,6 +113,60 @@ export class ChapterMenus {
     this.text(-510, 193, notice || '1–6 / 点击装卸 · 心诀随重试保留；重开、退出或刷新会重置。', 18, '#665340');
     this.button(-353, 263, '九诀图鉴 · 组合一览', () => this.showCatalog(() => this.showLoadout(run, changed, close)), false, 320);
     this.button(352, 263, '继续旅途 · Enter', close, true, 280);
+    this.confirm = this.back = close;
+  }
+
+  /** 十章 40 张固定心诀总览图鉴（分两页展示：第 1–5 章 / 第 6–10 章），不产生任何副作用。 */
+  showCampaignCodex(collectedIds: readonly string[], close: () => void, page = 0): void {
+    const safePage = page === 1 ? 1 : 0;
+    const collected = new Set(collectedIds);
+    const chapters = CAMPAIGN_CHAPTER_CATALOG.slice(safePage * 5, safePage * 5 + 5);
+    this.base(
+      'campaign-codex',
+      '十章心诀图鉴',
+      `十章共 40 张固定 Boss 心诀（每章 3 张小 Boss + 1 张章尾卡）。当前已收录 ${collected.size} / 40。`,
+      safePage === 0 ? '第 1–5 章 · 1 / 2 页' : '第 6–10 章 · 2 / 2 页',
+    );
+    this.codexPage = safePage;
+    this.focus = safePage;
+    this.ids = [];
+
+    const colW = 248;
+    const rowH = 72;
+    const startX = -384;
+    const startY = -126;
+
+    chapters.forEach((meta, rowIdx) => {
+      const slice = CAMPAIGN_STORY_SLICES[meta.id];
+      const fixed = slice?.fixedCards ?? [];
+      fixed.forEach((card, colIdx) => {
+        this.ids.push(card.id);
+        const x = startX + colIdx * (colW + 8);
+        const y = startY + rowIdx * (rowH + 6);
+        const owned = collected.has(card.id);
+        const school = CARD_SCHOOLS[card.school];
+        this.box(
+          x,
+          y,
+          colW,
+          rowH,
+          owned ? 0xf5ecd8 : 0xdad1be,
+          owned ? (card.isChapterEndCard ? 0xa6231a : school.color) : 0xa79b86,
+        );
+        this.text(x - colW / 2 + 10, y - 28, `${String(meta.order).padStart(2, '0')} ${meta.title} · ${school.name}${card.isChapterEndCard ? ' · 章尾' : ''}`, 12, owned ? school.ink : '#6E655A');
+        this.text(x - colW / 2 + 10, y - 9, card.name, 19, owned ? '#1B1712' : '#5F564B');
+        this.text(x - colW / 2 + 10, y + 14, card.description, 13, owned ? INK : '#6E655A');
+        this.text(x + colW / 2 - 10, y - 26, owned ? '已录' : '待得', 12, owned ? '#A6231A' : '#6E655A').setOrigin(1, 0);
+      });
+    });
+
+    this.button(-360, 270, '1–5 章', () => this.showCampaignCodex(collectedIds, close, 0), safePage === 0, 160);
+    this.button(-180, 270, '6–10 章', () => this.showCampaignCodex(collectedIds, close, 1), safePage === 1, 160);
+    this.button(70, 270, '九诀与套装一览', () => this.showCatalog(() => this.showCampaignCodex(collectedIds, close, safePage)), false, 240);
+    this.button(360, 270, '返回 · Esc', close, true, 220);
+    this.select = (target) => {
+      if (target === 0 || target === 1) this.showCampaignCodex(collectedIds, close, target);
+    };
     this.confirm = this.back = close;
   }
 

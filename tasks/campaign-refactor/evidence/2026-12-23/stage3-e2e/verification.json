@@ -1,0 +1,203 @@
+{
+  "classification": "Stage 3 end-to-end polish: 40-card codex, boss visuals, audio mute toggle, and mobile landscape",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "40-card V2 codex opens on TitleScene and flips pages 1-5 / 6-10",
+      "result": "PASS",
+      "actual": {
+        "total": 40,
+        "page2Cards": 20
+      }
+    },
+    {
+      "name": "Audio volume cycles cleanly via KeyV without blocking gameplay",
+      "result": "PASS",
+      "actual": {
+        "from": 1,
+        "to": 0.5
+      }
+    },
+    {
+      "name": "blood-night renders boss visual profile and overhead nameplate",
+      "result": "PASS",
+      "actual": {
+        "enemyVisual": {
+          "id": "luo-hui",
+          "chapterId": "blood-night",
+          "role": "mini-boss",
+          "epithet": "守门",
+          "displayName": "罗回",
+          "tint": 12082772,
+          "accentColor": 10382140,
+          "scale": 1
+        }
+      }
+    },
+    {
+      "name": "no-return loads HD water-ink tiles and renders pan-shou-cheng visual",
+      "result": "PASS",
+      "actual": {
+        "enemyVisual": {
+          "id": "pan-shou-cheng",
+          "chapterId": "no-return",
+          "role": "mini-boss",
+          "epithet": "外席",
+          "displayName": "潘守诚",
+          "tint": 8879731,
+          "accentColor": 10382140,
+          "scale": 1
+        }
+      }
+    },
+    {
+      "name": "Mobile landscape 844x390 boots cleanly with 16 HD ink tiles and touch HUD",
+      "result": "PASS",
+      "actual": {
+        "mapRenderer": {
+          "status": "loaded",
+          "chapterId": "blood-night",
+          "mapId": "blood-night-v20",
+          "width": 5016,
+          "height": 5016,
+          "tileCount": 16,
+          "groupCount": 9,
+          "foregroundFragments": 17
+        }
+      }
+    }
+  ],
+  "diagnostics": [],
+  "screenshots": [
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\stage3-e2e\\01-codex-40.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\stage3-e2e\\02-boss-visual-blood-night.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\stage3-e2e\\03-no-return-hd-ink.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-23\\stage3-e2e\\04-mobile-landscape.png"
+  ],
+  "launches": [
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-0xiYV0",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-0xiYV0",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 15200,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:57123/devtools/browser/c520273b-cc52-401d-b8c8-d306718d128f\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 57123
+    },
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-ujkUtu",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-ujkUtu",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 44472,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:53603/devtools/browser/c502e76b-5673-41ec-8bfe-92ab8d31e327\r\nCreated TensorFlow Lite XNNPACK delegate for CPU.\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 53603
+    },
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-DhvxPO",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-DhvxPO",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 20200,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:60713/devtools/browser/7fcad6a9-4bc6-490b-ab59-b17df09052d9\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 60713
+    },
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-artcN7",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-artcN7",
+        "--window-size=844,390",
+        "about:blank"
+      ],
+      "pid": 43244,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:60194/devtools/browser/49aba185-d2a3-4ff6-877c-fd28724a3c10\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 60194
+    }
+  ]
+}

@@ -55,7 +55,7 @@
   "launches": [
     {
       "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-Mkw3qx",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-fpxoPx",
       "args": [
         "--headless=new",
         "--disable-background-networking",
@@ -72,17 +72,17 @@
         "--enable-unsafe-swiftshader",
         "--remote-debugging-address=127.0.0.1",
         "--remote-debugging-port=0",
-        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-Mkw3qx",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-fpxoPx",
         "--window-size=1280,720",
         "about:blank"
       ],
-      "pid": 17112,
+      "pid": 39220,
       "stdout": "",
-      "stderr": "\r\nDevTools listening on ws://127.0.0.1:54879/devtools/browser/dd2b5422-5536-4471-873b-0b4cd8803c4d\r\n",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:64989/devtools/browser/ea686650-3ba7-496f-b4ad-dd09066cd8d2\r\n",
       "exitCode": 0,
       "signal": null,
       "profileRemoved": true,
-      "port": 54879
+      "port": 64989
     }
   ]
 }

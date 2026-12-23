@@ -1,5 +1,23 @@
 # 《无归》十关重构 · 当前实施记录
 
+## 2026-12-23 阶段包 3 完成：40 Boss 外观区分与铭牌、十章音频主题与合成音效、40 卡两页图鉴、手机横屏适配与发布说明
+
+- **40 位 Boss 外观辨识与角色缩放（[campaign-boss-visuals.ts](../../src/config/campaign-boss-visuals.ts)、[fighter-avatar.ts](../../src/gameplay/animation/fighter-avatar.ts)）**：
+  - `FighterAvatar` 新增向后兼容可选参数 `{ tint, scale }`；全部 **40 位 Boss** 配置独特克制水墨色调与称号（30 位小 Boss `scale 1.0`、9 位章节大 Boss `scale 1.22` + 压阵脚环、终战裴照川 `scale 1.3` + 双环），战斗中实时渲染头顶称号铭牌。
+- **十章音频主题与战斗/机关/第三声钟响音效（[audio-config.ts](../../src/config/audio-config.ts)、[battle-audio.ts](../../src/scenes/components/battle-audio.ts)）**：
+  - 保留既有 `battleMusic` 与基础 4 音效，新增 6 种 WebAudio 合成短音（`switch_toggle`、`secret_found`、`gate_open`、`phase_shift`、`third_bell`、`player_death`）与 10 章独立音色参数 `CHAPTER_AUDIO_THEMES`。
+  - [campaign-story-scene.ts](../../src/scenes/campaign-story-scene.ts) 接入 `BattleAudio`、弹窗/死亡自动压低背景乐、顶栏 `声音(V)` / `KeyV` 静音切换。
+- **40 张 V2 心诀两页总览图鉴（[chapter-menus.ts](../../src/scenes/components/chapter-menus.ts)、[title-scene.ts](../../src/scenes/title-scene.ts)）**：
+  - 新增 `showCampaignCodex` 4×5 宣纸网格，按 1–5 章 / 6–10 章分两页展示全部 40 张固定 Boss 心诀及 `已录 / 待得` 状态，支持 `←`/`→` 翻页及跳转「九诀与套装一览」。
+- **文档与运行手册**：新增 [PLAYTEST-AND-RELEASE.md](../../docs/PLAYTEST-AND-RELEASE.md)（一键本地启动、完整键鼠/触屏对照、4× 瓦片复现步骤与诚实边界）。
+- **验证结果（2026-12-23）**：
+  - `tsc --noEmit`：exit 0；`vite build`：**109 modules，exit 0**，`dist/art/maps/` 实测包含全部 **320 张** PNG 瓦片。
+  - `jest --runInBand`：**59/59 套、534/534 项 PASS**（含新增 [campaign_stage3_test.ts](../../tests/unit/level/campaign_stage3_test.ts) 全 10 章 40 Boss 零卡/组合双构筑模拟通关，40/40 图鉴入库且 V1 原封不动）。
+  - 工具测试：`map-pipeline` + `record-human-map-approval` **30/30 PASS**。
+  - 全部 **6 套**隔离无头浏览器实测（**40/40 PASS、0 浏览器诊断**）：`verify-production-menu.mjs` **4/4**、[verify-ten-chapter-e2e.mjs](../../tools/verify-ten-chapter-e2e.mjs) **5/5**（含 40 卡图鉴翻页、`KeyV` 静音切换、`luo-hui`/`pan-shou-cheng` 外观铭牌及 `844×390` 手机横屏）、首章 **13/13**、D01/D02 **4/4**、E01–E03 **6/6**、F01–G04 **8/8**。
+  - 截图已实看：[01-codex-40.png](evidence/2026-12-23/stage3-e2e/01-codex-40.png)、[02-boss-visual-blood-night.png](evidence/2026-12-23/stage3-e2e/02-boss-visual-blood-night.png)、[03-no-return-hd-ink.png](evidence/2026-12-23/stage3-e2e/03-no-return-hd-ink.png)、[04-mobile-landscape.png](evidence/2026-12-23/stage3-e2e/04-mobile-landscape.png)。
+- **Goal 收口**：全部可自动化工程目标（阶段包 1 + 2 + 3）均已闭环并通过回归，现可由负责人 `lzorz` 直接按 [PLAYTEST-AND-RELEASE.md](../../docs/PLAYTEST-AND-RELEASE.md) 启动本地成品包实玩体验。
+
 ## 2026-12-23 阶段包 1–2 完成：M01 人类审批落盘、M02 RTX 2070S Real-ESRGAN 4× 全量超分、M03 320 张正式瓦片、M04 水墨遮挡上线、A3 正式主菜单与 A4 C03 豁免修订
 
 - **用户正式拍板记录（`lzorz`，`2026-12-23T13:26:00Z`）**：见 [user-decision-2026-12-23.md](evidence/2026-12-23/user-decision-2026-12-23.md)（A1–A4）。

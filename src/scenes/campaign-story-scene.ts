@@ -1,12 +1,15 @@
 import Phaser from 'phaser';
 import type { Vec2 } from '@/gameplay/collision/types';
 import { GAME_CONFIG } from '@/config/game-config';
+import { AUDIO_CONFIG, CHAPTER_AUDIO_THEMES } from '@/config/audio-config';
 import { ANIMATION_CONFIG } from '@/config/animation-config';
 import { TOUCH_CONFIG } from '@/config/touch-config';
 import { WEAPON_REGISTRY } from '@/config/weapon-config';
 import { CARD_SCHOOLS } from '@/config/card-config';
 import { CAMPAIGN_CHAPTER_CATALOG } from '@/config/campaign-chapters';
+import { getCampaignBossVisual, type CampaignBossVisual } from '@/config/campaign-boss-visuals';
 import { CAMPAIGN_STORY_SLICES, getCampaignStorySlice } from '@/config/campaign-story-slices';
+import { BattleAudio } from './components/battle-audio';
 import { commonAssets } from '@/data/common';
 import { FrameClock } from '@/core/frame-clock';
 import { EventBus } from '@/core/event-bus';
@@ -99,9 +102,12 @@ export class CampaignStoryScene extends Phaser.Scene {
   private activeEnemy: EnemyAI | null = null;
   private activeEnemyConfig: EnemyConfig | null = null;
   private activeEnemyAvatar: FighterAvatar | null = null;
+  private activeEnemyVisual: CampaignBossVisual | null = null;
+  private readonly enemyDecorations: Phaser.GameObjects.GameObject[] = [];
   private activeHazards = new HazardField([]);
   private finalBoss: CampaignFinalBossController | null = null;
   private mapRenderer: CampaignMapRenderer | null = null;
+  private audio!: BattleAudio;
   private playerAvatar!: FighterAvatar;
   private playerView!: CombatantView;
   private playerAlive = true;
@@ -168,6 +174,11 @@ export class CampaignStoryScene extends Phaser.Scene {
       else this.openJournalPanel();
       return;
     }
+    if (event.code === 'KeyV') {
+      const label = this.audio.cycleVolume();
+      this.showHint(label, 90);
+      return;
+    }
     if (event.code === 'KeyF' && this.panel === null) {
       this.inspectNearbySecret();
       return;
@@ -199,6 +210,10 @@ export class CampaignStoryScene extends Phaser.Scene {
     for (const id of WEAPON_IDS) {
       const url = byName.get(`prop_${id}`);
       if (url && !this.textures.exists(`wpn_${id}`)) this.load.image(`wpn_${id}`, url);
+    }
+    const musicUrl = byName.get('music_battle_ink');
+    if (musicUrl && !this.cache.audio.exists('music_battle_ink')) {
+      this.load.audio('music_battle_ink', musicUrl);
     }
   }
 
@@ -348,6 +363,10 @@ export class CampaignStoryScene extends Phaser.Scene {
     );
     void this.mapRenderer.load();
 
+    this.audio = new BattleAudio(this, getGameSession(this.game.registry));
+    const audioTheme = CHAPTER_AUDIO_THEMES[this.chapterId];
+    this.audio.start(audioTheme ? { rate: audioTheme.rate, musicScale: audioTheme.musicScale } : undefined);
+
     this.refreshDynamicWorld();
     this.refreshHud();
 
@@ -355,10 +374,10 @@ export class CampaignStoryScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.ready = false;
       window.removeEventListener('keydown', this.onKeyDown);
+      this.audio.destroy();
       this.mapRenderer?.destroy();
       this.mapRenderer = null;
-      this.activeEnemyAvatar?.container.destroy();
-      this.activeEnemyAvatar = null;
+      this.clearActiveEnemy();
       this.clearCardActionButtons();
     });
     this.ready = true;
@@ -414,6 +433,8 @@ export class CampaignStoryScene extends Phaser.Scene {
         attackPhase: this.activeEnemy.getAttackPhase(),
         alive: this.activeEnemy.isAlive(),
       } : null,
+      enemyVisual: this.activeEnemyVisual,
+      audio: this.audio.snapshot(),
       hazards: this.activeHazards.snapshot().map((h) => ({
         id: h.id, label: h.label, phase: h.phase, bounds: h.bounds,
       })),
@@ -612,6 +633,7 @@ export class CampaignStoryScene extends Phaser.Scene {
         this.finalBoss.step(false);
         const adv = this.finalBoss.tryAdvanceWithPosition(pPos);
         if (adv.advanced) {
+          this.audio.playSfx('phase_shift');
           this.showHint(`终战转段：${this.finalBoss.currentPhase.label} · ${this.finalBoss.currentPhase.mechanismHint}`, 150);
         }
       }
@@ -637,20 +659,25 @@ export class CampaignStoryScene extends Phaser.Scene {
     this.bus.on('ENEMY_KILLED', () => {
       const id = this.runtime.activeEncounterId;
       if (this.finalBoss && !this.finalBoss.canAcceptDisarm()) return;
+      this.audio.playSfx('kill_ring');
       this.activeEnemy?.onKilled();
       if (id && this.runtime.onCombatEnemyDefeated(id)) this.openOutcomeOverlay(id);
     });
     this.bus.on('PLAYER_DIED', () => {
       this.playerAlive = false;
+      this.audio.playSfx('player_death');
+      this.audio.setLevel(AUDIO_CONFIG.battleMusic.deathVolume);
       this.finalBoss?.resetAll();
       this.runtime.recordPlayerDeath();
       this.openDeathOverlay();
     });
     this.bus.on('PARRY_SUCCESS', () => {
+      this.audio.playSfx('parry');
       this.activeEnemy?.onParried();
       this.showHint('弹反成功！趁硬直反击', 60);
     });
     this.bus.on('BLOCK_SUCCESS', () => {
+      this.audio.playSfx('block');
       this.player.onBlockSuccess();
       this.showHint('格挡成功', 45);
     });
@@ -692,9 +719,35 @@ export class CampaignStoryScene extends Phaser.Scene {
       initialFacing: { x: 0, y: 1 },
       move,
     });
-    this.activeEnemyAvatar = new FighterAvatar(this, 'fighter_directional', `wpn_${combatSpec.weaponId}`, 'enemy');
+    const vis = getCampaignBossVisual(encounterId);
+    this.activeEnemyVisual = vis;
+    this.activeEnemyAvatar = new FighterAvatar(this, 'fighter_directional', `wpn_${combatSpec.weaponId}`, 'enemy', {
+      tint: vis.tint,
+      scale: vis.scale,
+    });
     this.worldObjects.push(this.activeEnemyAvatar.container);
     this.uiCamera.ignore(this.activeEnemyAvatar.container);
+
+    const isMajor = vis.role === 'boss';
+    if (isMajor) {
+      const ringRadius = encounterId === 'pei-zhao-chuan' ? 42 : 34;
+      const ring = this.add.graphics().lineStyle(3, vis.accentColor, 0.85).strokeCircle(0, 0, ringRadius);
+      if (encounterId === 'pei-zhao-chuan') {
+        ring.lineStyle(2, INK, 0.65).strokeCircle(0, 0, ringRadius + 10);
+      }
+      this.activeEnemyAvatar.container.addAt(ring, 0);
+    }
+    const label = this.add.text(0, -108 * vis.scale, `${vis.epithet} · ${vis.displayName}`, {
+      fontFamily: FONT,
+      fontSize: isMajor ? '18px' : '15px',
+      color: '#E7DFCC',
+      backgroundColor: isMajor ? '#A6231A' : '#1B1712',
+      padding: { x: 6, y: 2 },
+    }).setOrigin(0.5);
+    this.enemyDecorations.push(label);
+    this.worldObjects.push(label);
+    this.uiCamera.ignore(label);
+
     this.prevPlayerActive = false;
     this.prevEnemyActive = false;
     this.playerHitLedger.reset();
@@ -707,6 +760,9 @@ export class CampaignStoryScene extends Phaser.Scene {
       this.activeEnemyAvatar.container.destroy();
       this.activeEnemyAvatar = null;
     }
+    for (const dec of this.enemyDecorations) dec.destroy();
+    this.enemyDecorations.length = 0;
+    this.activeEnemyVisual = null;
     this.activeEnemy = null;
     this.activeEnemyConfig = null;
     this.activeHazards = new HazardField([]);
@@ -799,6 +855,7 @@ export class CampaignStoryScene extends Phaser.Scene {
     const pPos = this.player.getPosition();
     const sw = this.runtime.toggleNearbySwitch(pPos);
     if (sw.toggled) {
+      this.audio.playSfx('switch_toggle');
       this.showHint(`已切换「${sw.label ?? sw.switchId}」→ ${sw.diverted ? '空轨分流' : '主轨'}`, 90);
       return;
     }
@@ -809,6 +866,7 @@ export class CampaignStoryScene extends Phaser.Scene {
     }
     let extra = '';
     if (res.found && this.cardRun.grantReroll(res.secret.id)) {
+      this.audio.playSfx('secret_found');
       extra = '\n\n获得换签 ×1（可在三选一面板按 E 使用）。';
     }
     this.openOverlay(
@@ -851,6 +909,7 @@ export class CampaignStoryScene extends Phaser.Scene {
   }
 
   private openVictoryOverlay(): void {
+    this.audio.playSfx('third_bell');
     const progress = getGameSession(this.game.registry).campaignProgress;
     progress.completeChapter(this.chapterId);
     const sec = Math.floor(this.runtime.elapsedFrames / 60);
@@ -866,6 +925,7 @@ export class CampaignStoryScene extends Phaser.Scene {
 
   private openOverlay(panel: StoryPanel, title: string, body: string, buttonText: string): void {
     this.panel = panel;
+    this.audio?.setLevel(AUDIO_CONFIG.battleMusic.pausedVolume);
     this.finalBoss?.pause();
     this.controls.setVisible(false);
     this.touchBackdrop.setVisible(false);
@@ -878,6 +938,7 @@ export class CampaignStoryScene extends Phaser.Scene {
   private closeOverlay(): void {
     this.clearCardActionButtons();
     this.panel = null;
+    this.audio?.setLevel(AUDIO_CONFIG.battleMusic.volume);
     this.finalBoss?.resume();
     this.controls.setVisible(true);
     this.touchBackdrop.setVisible(true);
@@ -898,6 +959,13 @@ export class CampaignStoryScene extends Phaser.Scene {
       this.closeOverlay();
     } else if (this.panel === 'outcome') {
       const result = this.runtime.commitOutcome();
+      if (result.committed) {
+        this.audio.playSfx(
+          result.encounterId === 'a-que' || result.encounterId === 'pei-zhao-chuan'
+            ? 'third_bell'
+            : 'gate_open',
+        );
+      }
       if (result.committed && result.rewardId && result.encounterId) {
         const enc = this.runtime.getEncounter(result.encounterId);
         const reward = enc ? this.spec.graybox.chapter.rewards.find((r) => r.id === enc.rewardId) : undefined;
@@ -965,6 +1033,12 @@ export class CampaignStoryScene extends Phaser.Scene {
         deathFrames: this.enemyDeathFrames,
       });
       this.activeEnemyAvatar.setDepth(this.activeEnemy.getPosition().y);
+      const label = this.enemyDecorations[0] as Phaser.GameObjects.Text | undefined;
+      if (label) {
+        const ep = this.activeEnemy.getPosition();
+        const sc = this.activeEnemyVisual?.scale ?? 1;
+        label.setPosition(ep.x, ep.y - 108 * sc).setDepth(ep.y + 2);
+      }
     }
   }
 
@@ -1191,7 +1265,7 @@ export class CampaignStoryScene extends Phaser.Scene {
     this.objectiveHud = this.add.text(20, 40, '', {
       fontFamily: FONT, fontSize: '18px', color: '#6E655A',
     });
-    this.cardHud = this.add.text(695, 49, '', {
+    this.cardHud = this.add.text(672, 49, '', {
       fontFamily: FONT, fontSize: '16px', color: '#1B1712',
     }).setOrigin(0.5);
     this.bossHud = this.add.text(640, 94, '', {
@@ -1203,14 +1277,15 @@ export class CampaignStoryScene extends Phaser.Scene {
 
     const makeBtn = (x: number, label: string, onClick: () => void): Phaser.GameObjects.Text =>
       this.add.text(x, 38, label, {
-        fontFamily: FONT, fontSize: '16px', color: '#1B1712', backgroundColor: '#DFD5BE', padding: { x: 8, y: 5 },
+        fontFamily: FONT, fontSize: '15px', color: '#1B1712', backgroundColor: '#DFD5BE', padding: { x: 7, y: 5 },
       }).setOrigin(0.5).setInteractive({ useHandCursor: true }).on('pointerdown', onClick);
 
-    const cardsBtn = makeBtn(870, '心诀(C)', () => { if (this.panel === 'cards') this.closeOverlay(); else if (this.panel === null) this.openCardsPanel(); });
-    const inspectBtn = makeBtn(960, '探查(F)', () => { if (this.panel === null) this.inspectNearbySecret(); });
-    const journalBtn = makeBtn(1050, '拾遗(M)', () => { if (this.panel === 'journal') this.closeOverlay(); else if (this.panel === null) this.openJournalPanel(); });
-    const retryBtn = makeBtn(1135, '重试(R)', () => this.restartFromCheckpoint());
-    const pauseBtn = makeBtn(1220, '暂停(Esc)', () => { if (this.panel === 'pause') this.closeOverlay(); else if (this.panel === null) this.openPause(); });
+    const cardsBtn = makeBtn(790, '心诀(C)', () => { if (this.panel === 'cards') this.closeOverlay(); else if (this.panel === null) this.openCardsPanel(); });
+    const inspectBtn = makeBtn(870, '探查(F)', () => { if (this.panel === null) this.inspectNearbySecret(); });
+    const journalBtn = makeBtn(950, '拾遗(M)', () => { if (this.panel === 'journal') this.closeOverlay(); else if (this.panel === null) this.openJournalPanel(); });
+    const audioBtn = makeBtn(1030, '声音(V)', () => { this.showHint(this.audio.cycleVolume(), 90); });
+    const retryBtn = makeBtn(1110, '重试(R)', () => this.restartFromCheckpoint());
+    const pauseBtn = makeBtn(1205, '暂停(Esc)', () => { if (this.panel === 'pause') this.closeOverlay(); else if (this.panel === null) this.openPause(); });
 
     this.touchBackdrop = this.add.graphics().setDepth(990);
     this.touchBackdrop.fillStyle(INK, 0.34);
@@ -1233,7 +1308,7 @@ export class CampaignStoryScene extends Phaser.Scene {
 
     this.uiObjects.push(
       this.topHud, this.objectiveHud, this.cardHud, this.bossHud, this.hintHud,
-      cardsBtn, inspectBtn, journalBtn, retryBtn, pauseBtn,
+      cardsBtn, inspectBtn, journalBtn, audioBtn, retryBtn, pauseBtn,
       this.touchBackdrop,
       this.overlayBox, this.overlayTitle, this.overlayBody, this.overlayButton,
       ...this.controls.getDisplayObjects(),

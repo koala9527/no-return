@@ -9,7 +9,7 @@
       "result": "PASS",
       "actual": {
         "jsFiles": [
-          "index-DzM0hghm.js"
+          "index-BljaLlkq.js"
         ]
       }
     },
@@ -51,14 +51,14 @@
       "name": "walking into south-gate triggers luo-hui intro and freezes clock",
       "result": "PASS",
       "actual": {
-        "framesAtIntro": 307
+        "framesAtIntro": 304
       }
     },
     {
       "name": "pause freezes combat clock and resumes cleanly",
       "result": "PASS",
       "actual": {
-        "framesAtPause": 311,
+        "framesAtPause": 308,
         "combatEnemy": "Idle"
       }
     },
@@ -89,7 +89,7 @@
       "result": "PASS",
       "actual": {
         "x": 4096,
-        "y": 6253.333333333444
+        "y": 6256.666666666777
       }
     },
     {
@@ -135,7 +135,7 @@
           "y": 6750
         },
         "after": {
-          "x": 4155.126559714798,
+          "x": 4151.311942959004,
           "y": 6750
         }
       }
@@ -159,7 +159,7 @@
   "launches": [
     {
       "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-tGLdgu",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-2RpcsP",
       "args": [
         "--headless=new",
         "--disable-background-networking",
@@ -176,21 +176,21 @@
         "--enable-unsafe-swiftshader",
         "--remote-debugging-address=127.0.0.1",
         "--remote-debugging-port=0",
-        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-tGLdgu",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-2RpcsP",
         "--window-size=1280,720",
         "about:blank"
       ],
-      "pid": 33036,
+      "pid": 26388,
       "stdout": "",
-      "stderr": "\r\nDevTools listening on ws://127.0.0.1:61143/devtools/browser/0a8ba9fc-f783-47e5-a693-bce1ec4fcad0\r\nCreated TensorFlow Lite XNNPACK delegate for CPU.\r\n",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:51898/devtools/browser/26fd5e97-976e-4e77-b545-2138814e806a\r\nCreated TensorFlow Lite XNNPACK delegate for CPU.\r\n",
       "exitCode": 0,
       "signal": null,
       "profileRemoved": true,
-      "port": 61143
+      "port": 51898
     },
     {
       "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-mNJQnY",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-aIAdjp",
       "args": [
         "--headless=new",
         "--disable-background-networking",
@@ -207,17 +207,17 @@
         "--enable-unsafe-swiftshader",
         "--remote-debugging-address=127.0.0.1",
         "--remote-debugging-port=0",
-        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-mNJQnY",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-aIAdjp",
         "--window-size=1280,720",
         "about:blank"
       ],
-      "pid": 5272,
+      "pid": 37512,
       "stdout": "",
-      "stderr": "\r\nDevTools listening on ws://127.0.0.1:54953/devtools/browser/02dcc78f-119f-474e-90c0-bc8a5802009c\r\n",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:49946/devtools/browser/40595353-2d16-4cf3-acd0-fc8e15eef403\r\n",
       "exitCode": 0,
       "signal": null,
       "profileRemoved": true,
-      "port": 54953
+      "port": 49946
     }
   ]
 }

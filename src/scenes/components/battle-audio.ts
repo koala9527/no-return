@@ -2,10 +2,16 @@ import Phaser from 'phaser';
 import { AUDIO_CONFIG } from '@/config/audio-config';
 import type { GameSession } from '@/gameplay/level/game-session';
 
+export interface BattleAudioStartOptions {
+  rate?: number;
+  musicScale?: number;
+}
+
 /** 背景音乐和合成短音共用会话音量；关闭场景同时取消解锁回调。 */
 export class BattleAudio {
   private music: Phaser.Sound.BaseSound | null = null;
   private level: number = AUDIO_CONFIG.battleMusic.volume;
+  private musicScale = 1;
   private readonly play = (): void => {
     if (this.music && !this.music.isPlaying) this.music.play();
   };
@@ -13,9 +19,15 @@ export class BattleAudio {
   constructor(private readonly scene: Phaser.Scene, private readonly session: GameSession) {}
 
   /** 浏览器音频解锁之后再开始；静音也不影响游戏流程。 */
-  start(): void {
+  start(options?: BattleAudioStartOptions): void {
     if (!this.scene.cache.audio.exists('music_battle_ink')) return;
-    this.music = this.scene.sound.add('music_battle_ink', { loop: true, volume: this.level * this.session.volume });
+    this.musicScale = options?.musicScale ?? 1;
+    const config: Phaser.Types.Sound.SoundConfig = {
+      loop: true,
+      volume: this.level * this.musicScale * this.session.volume,
+      ...(options?.rate !== undefined ? { rate: options.rate } : {}),
+    };
+    this.music = this.scene.sound.add('music_battle_ink', config);
     if (this.scene.sound.locked) this.scene.sound.once('unlocked', this.play);
     else this.play();
   }
@@ -24,7 +36,7 @@ export class BattleAudio {
   setLevel(level: number): void {
     this.level = level;
     const sound = this.music as (Phaser.Sound.BaseSound & { setVolume?: (volume: number) => unknown }) | null;
-    sound?.setVolume?.(level * this.session.volume);
+    sound?.setVolume?.(level * this.musicScale * this.session.volume);
   }
 
   /** 音量分档，不引入难以触摸的微型滑杆。 */

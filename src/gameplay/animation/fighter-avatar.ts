@@ -21,6 +21,11 @@ export interface FighterRenderResult {
   facingAngle: number;
 }
 
+export interface FighterAvatarOptions {
+  tint?: number | null;
+  scale?: number;
+}
+
 /**
  * 4×4 方向动作表角色表现器。身体、武器和残影独立分层，所有姿态由逻辑帧快照确定。
  */
@@ -39,10 +44,11 @@ export class FighterAvatar {
     bodyTextureKey: string,
     weaponTextureKey: string,
     team: FighterTeam,
+    options?: FighterAvatarOptions,
   ) {
     const cfg = ANIMATION_CONFIG.avatar;
     scene.textures.get(bodyTextureKey).setFilter(Phaser.Textures.FilterMode.NEAREST);
-    this.baseTint = team === 'enemy' ? 0xc8645b : null;
+    this.baseTint = options?.tint !== undefined ? options.tint : (team === 'enemy' ? 0xc8645b : null);
     this.weaponTextureKey = weaponTextureKey;
     this.afterimages = Array.from({ length: cfg.afterimageCount }, () => {
       const sprite = scene.add.sprite(0, 0, bodyTextureKey, 0)
@@ -59,6 +65,7 @@ export class FighterAvatar {
     this.fitWeapon();
     if (this.baseTint !== null) this.body.setTint(this.baseTint);
     this.container = scene.add.container(0, 0, [...this.afterimages, this.body, this.weapon]);
+    if (options?.scale !== undefined) this.container.setScale(options.scale);
   }
 
   /** 切换当前手持武器贴图并保持统一显示长度。 */

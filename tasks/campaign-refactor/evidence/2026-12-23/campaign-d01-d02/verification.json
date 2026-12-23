@@ -47,7 +47,7 @@
   "launches": [
     {
       "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-SRSZxy",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-5dRP9c",
       "args": [
         "--headless=new",
         "--disable-background-networking",
@@ -64,21 +64,21 @@
         "--enable-unsafe-swiftshader",
         "--remote-debugging-address=127.0.0.1",
         "--remote-debugging-port=0",
-        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-SRSZxy",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-5dRP9c",
         "--window-size=1280,720",
         "about:blank"
       ],
-      "pid": 33492,
+      "pid": 36188,
       "stdout": "",
-      "stderr": "\r\nDevTools listening on ws://127.0.0.1:52546/devtools/browser/79f4413d-ebdf-498e-8e13-03cf731b94dd\r\n",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:53310/devtools/browser/e0ca8a88-e603-469a-bf3b-f8efea716c85\r\n",
       "exitCode": 0,
       "signal": null,
       "profileRemoved": true,
-      "port": 52546
+      "port": 53310
     },
     {
       "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-90xcUJ",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-q06Coj",
       "args": [
         "--headless=new",
         "--disable-background-networking",
@@ -95,17 +95,17 @@
         "--enable-unsafe-swiftshader",
         "--remote-debugging-address=127.0.0.1",
         "--remote-debugging-port=0",
-        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-90xcUJ",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-q06Coj",
         "--window-size=1280,720",
         "about:blank"
       ],
-      "pid": 38204,
+      "pid": 14592,
       "stdout": "",
-      "stderr": "\r\nDevTools listening on ws://127.0.0.1:49437/devtools/browser/d319ba7d-c4e6-41af-a9c6-5be1ba835fe8\r\n",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:51257/devtools/browser/6492aced-2439-4626-a22f-e910a754e227\r\n",
       "exitCode": 0,
       "signal": null,
       "profileRemoved": true,
-      "port": 49437
+      "port": 51257
     }
   ]
 }
