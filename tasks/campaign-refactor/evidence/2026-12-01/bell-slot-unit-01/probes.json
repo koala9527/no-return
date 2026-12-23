@@ -1,0 +1,255 @@
+{
+  "recordedAt": "2026-12-01T05:25:46.693Z",
+  "node": "v24.21.0",
+  "hashes": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v3.json",
+      "sha256": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc"
+    },
+    {
+      "path": "tools/lib/bell-slot-study.mjs",
+      "sha256": "ac43e481ee6a314e9b25dd43b674b350f64157ec421fec7e36cd48e00bcd3c8d"
+    }
+  ],
+  "frozenClock": {
+    "mode": "latched",
+    "elapsedMs": 900,
+    "reason": null,
+    "held": false,
+    "lockEvents": 1,
+    "pose": {
+      "timeMs": 900,
+      "phase": "positive-stop",
+      "grip": [
+        959.01953125,
+        590.5,
+        246
+      ],
+      "tip": [
+        968,
+        590.5,
+        246
+      ],
+      "bounds": {
+        "min": [
+          958.8154296875,
+          590.2958984375,
+          245
+        ],
+        "max": [
+          968.2041015625,
+          590.7041015625,
+          247
+        ]
+      },
+      "seated": true,
+      "productionApproved": false
+    },
+    "beamStrokeWorld": 0,
+    "source": "authored-latch-state-not-mechanical-force",
+    "productionApproved": false
+  },
+  "missingClearance": {
+    "mode": "latched",
+    "elapsedMs": 900,
+    "reason": null,
+    "held": false,
+    "lockEvents": 1,
+    "pose": {
+      "timeMs": 900,
+      "phase": "positive-stop",
+      "grip": [
+        959.01953125,
+        590.5,
+        246
+      ],
+      "tip": [
+        968,
+        590.5,
+        246
+      ],
+      "bounds": {
+        "min": [
+          958.8154296875,
+          590.2958984375,
+          245
+        ],
+        "max": [
+          968.2041015625,
+          590.7041015625,
+          247
+        ]
+      },
+      "seated": true,
+      "productionApproved": false
+    },
+    "beamStrokeWorld": 0,
+    "source": "authored-latch-state-not-mechanical-force",
+    "productionApproved": false
+  },
+  "truthyFlags": {
+    "mode": "inserting",
+    "elapsedMs": 0,
+    "reason": null,
+    "held": true,
+    "lockEvents": 0,
+    "pose": {
+      "timeMs": 0,
+      "phase": "held-clear",
+      "grip": [
+        958,
+        590.5,
+        274
+      ],
+      "tip": [
+        966.98046875,
+        590.5,
+        274
+      ],
+      "bounds": {
+        "min": [
+          957.7958984375,
+          590.2958984375,
+          273
+        ],
+        "max": [
+          967.1845703125,
+          590.7041015625,
+          275
+        ]
+      },
+      "seated": false,
+      "productionApproved": false
+    },
+    "beamStrokeWorld": 0,
+    "source": "authored-latch-state-not-mechanical-force",
+    "productionApproved": false
+  },
+  "pressDuringInsertion": {
+    "press": {
+      "requestedStrokeWorld": 4,
+      "allowedStrokeWorld": 4,
+      "retriggerAllowed": true,
+      "latchConstraintOnly": true,
+      "forceVerified": false
+    },
+    "final": {
+      "mode": "latched",
+      "elapsedMs": 900,
+      "reason": null,
+      "held": false,
+      "lockEvents": 1,
+      "pose": {
+        "timeMs": 900,
+        "phase": "positive-stop",
+        "grip": [
+          959.01953125,
+          590.5,
+          246
+        ],
+        "tip": [
+          968,
+          590.5,
+          246
+        ],
+        "bounds": {
+          "min": [
+            958.8154296875,
+            590.2958984375,
+            245
+          ],
+          "max": [
+            968.2041015625,
+            590.7041015625,
+            247
+          ]
+        },
+        "seated": true,
+        "productionApproved": false
+      },
+      "beamStrokeWorld": 0,
+      "source": "authored-latch-state-not-mechanical-force",
+      "productionApproved": false
+    }
+  },
+  "unsupportedBoreAxis": {
+    "axis": "+y",
+    "sweep": {
+      "conflict": false,
+      "conflictIds": [],
+      "intervals": [
+        {
+          "fromMs": 0,
+          "toMs": 200,
+          "envelope": {
+            "min": [
+              955.2154296875,
+              590.2958984375,
+              259
+            ],
+            "max": [
+              967.1845703125,
+              590.7041015625,
+              275
+            ]
+          },
+          "conflictIds": []
+        },
+        {
+          "fromMs": 200,
+          "toMs": 450,
+          "envelope": {
+            "min": [
+              955.2154296875,
+              590.2958984375,
+              245
+            ],
+            "max": [
+              964.6041015625,
+              590.7041015625,
+              261
+            ]
+          },
+          "conflictIds": []
+        },
+        {
+          "fromMs": 450,
+          "toMs": 750,
+          "envelope": {
+            "min": [
+              955.2154296875,
+              590.2958984375,
+              245
+            ],
+            "max": [
+              968.2041015625,
+              590.7041015625,
+              247
+            ]
+          },
+          "conflictIds": []
+        },
+        {
+          "fromMs": 750,
+          "toMs": 900,
+          "envelope": {
+            "min": [
+              958.8154296875,
+              590.2958984375,
+              245
+            ],
+            "max": [
+              968.2041015625,
+              590.7041015625,
+              247
+            ]
+          },
+          "conflictIds": []
+        }
+      ],
+      "kind": "rigid-translation-conservative-material-check",
+      "physicsVerified": false,
+      "productionApproved": false
+    }
+  }
+}

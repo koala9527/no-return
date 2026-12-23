@@ -1,0 +1,1040 @@
+{
+  "createdAt": "2026-12-01T11:39:12.852Z",
+  "scope": "post-freeze CLI proof/provenance review; no new animation or dynamics",
+  "status": "PASS-FROZEN-CANDIDATE-REVIEW",
+  "frozen": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3.json",
+      "sha256": "9196654d9ac89faf7f63235f6389b13798b6f1658647f5a8f91a756ea6c0985e"
+    },
+    {
+      "path": "tools/lib/stretcher-route-study.mjs",
+      "sha256": "4481d549dc5e073ce114ffc3c2bbf368d5b89252478994013a90e83c489909c6"
+    }
+  ],
+  "inputBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1.json",
+      "sha256": "c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc",
+      "actualSha256": "c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc",
+      "matches": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-proposal.json",
+      "sha256": "adca0febccf86c712f295af4b7c3c428edd6f36d6f3af4cf7dff1c457577e196",
+      "actualSha256": "adca0febccf86c712f295af4b7c3c428edd6f36d6f3af4cf7dff1c457577e196",
+      "matches": true
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "width": 1254,
+      "height": 1254,
+      "actualSha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "matches": true
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+      "actualSha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+      "matches": true
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3",
+      "actualSha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3",
+      "matches": true
+    },
+    {
+      "path": "tools/lib/stretcher-route-study.mjs",
+      "sha256": "4481d549dc5e073ce114ffc3c2bbf368d5b89252478994013a90e83c489909c6",
+      "actualSha256": "4481d549dc5e073ce114ffc3c2bbf368d5b89252478994013a90e83c489909c6",
+      "matches": true
+    }
+  ],
+  "inheritedGeometry": {
+    "floors": 101,
+    "obstacles": 93,
+    "byteEquivalentObjects": true,
+    "removedObstacleIds": []
+  },
+  "groundDelta": {
+    "floors": [
+      {
+        "id": "rescue-turn-platform-2",
+        "bounds": [
+          358,
+          567,
+          44,
+          44
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"
+      },
+      {
+        "id": "rescue-turn-platform-3",
+        "bounds": [
+          358,
+          593,
+          44,
+          44
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"
+      },
+      {
+        "id": "rescue-turn-platform-4",
+        "bounds": [
+          398,
+          593,
+          44,
+          44
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"
+      },
+      {
+        "id": "rescue-turn-platform-5",
+        "bounds": [
+          398,
+          682,
+          44,
+          44
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"
+      },
+      {
+        "id": "rescue-turn-platform-6",
+        "bounds": [
+          392,
+          682,
+          44,
+          44
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"
+      },
+      {
+        "id": "rescue-turn-platform-7",
+        "bounds": [
+          392,
+          726,
+          44,
+          44
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "414748转弯台，西缘392保留岩块东缘388，未删除岩。"
+      },
+      {
+        "id": "rescue-turn-platform-8",
+        "bounds": [
+          416,
+          726,
+          44,
+          44
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"
+      },
+      {
+        "id": "rescue-turn-platform-9",
+        "bounds": [
+          416,
+          740,
+          44,
+          44
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"
+      },
+      {
+        "id": "rescue-turn-platform-10",
+        "bounds": [
+          558,
+          740,
+          44,
+          44
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"
+      },
+      {
+        "id": "rescue-turn-platform-11",
+        "bounds": [
+          558,
+          764,
+          44,
+          44
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"
+      },
+      {
+        "id": "rescue-turn-platform-12",
+        "bounds": [
+          602,
+          764,
+          44,
+          44
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"
+      },
+      {
+        "id": "rescue-covered-lane-2",
+        "bounds": [
+          368,
+          577,
+          24,
+          50
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"
+      },
+      {
+        "id": "rescue-covered-lane-3",
+        "bounds": [
+          368,
+          603,
+          64,
+          24
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"
+      },
+      {
+        "id": "rescue-covered-lane-4",
+        "bounds": [
+          408,
+          603,
+          24,
+          113
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"
+      },
+      {
+        "id": "rescue-covered-lane-5",
+        "bounds": [
+          402,
+          692,
+          30,
+          24
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"
+      },
+      {
+        "id": "rescue-covered-lane-6",
+        "bounds": [
+          402,
+          692,
+          24,
+          68
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"
+      },
+      {
+        "id": "rescue-covered-lane-7",
+        "bounds": [
+          402,
+          736,
+          48,
+          24
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"
+      },
+      {
+        "id": "rescue-covered-lane-8",
+        "bounds": [
+          426,
+          736,
+          24,
+          38
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"
+      },
+      {
+        "id": "rescue-covered-lane-9",
+        "bounds": [
+          426,
+          750,
+          166,
+          24
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"
+      },
+      {
+        "id": "rescue-covered-lane-10",
+        "bounds": [
+          568,
+          750,
+          24,
+          48
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"
+      },
+      {
+        "id": "rescue-covered-lane-11",
+        "bounds": [
+          568,
+          774,
+          68,
+          24
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "v2A-herb-planters",
+        "bounds": [
+          306,
+          618,
+          18,
+          36
+        ],
+        "basis": "new-design-not-drawn",
+        "note": "东廊南段盆栽药苗，不把既有地板改称药圃而不画。"
+      },
+      {
+        "id": "rescue-uncovered-water-branch-0",
+        "bounds": [
+          232,
+          612,
+          12,
+          32
+        ],
+        "basis": "new-open-water-blocker",
+        "note": "未盖水支沟，禁止脚框/运输占位跨入。"
+      },
+      {
+        "id": "rescue-uncovered-water-branch-1",
+        "bounds": [
+          232,
+          612,
+          14,
+          12
+        ],
+        "basis": "new-open-water-blocker",
+        "note": "未盖水支沟，禁止脚框/运输占位跨入。"
+      }
+    ]
+  },
+  "branchCovers": {
+    "items": [
+      {
+        "id": "A-crossing-cover",
+        "bounds": [
+          246,
+          610,
+          66,
+          16
+        ],
+        "meaning": "新增齐平盖板同时覆盖患者x270与接近线x300跨沟处，不只顾玩家。"
+      },
+      {
+        "id": "A-east-under-walk-cover",
+        "bounds": [
+          292,
+          577,
+          24,
+          53
+        ],
+        "meaning": "通向东门的排水支管在盖板下，地面通行保留；不是担架钻管。"
+      },
+      {
+        "id": "A-east-mouth-cover",
+        "bounds": [
+          292,
+          577,
+          68,
+          24
+        ],
+        "meaning": "东门下排水支管封盖，不能把y589通行线挖成未列碰撞的沟。"
+      }
+    ],
+    "meaning": "Only proposed covered support surfaces; not constructed waterworks or approved source art. Remaining uncovered water stays blocked."
+  },
+  "old414748": {
+    "originalV2Witness": {
+      "id": "RED-stretcher-turn",
+      "corner": [
+        414,
+        748
+      ],
+      "envelopeWorld": [
+        180,
+        44
+      ],
+      "angleDegrees": 45,
+      "polygon": [
+        [
+          404.18613127517267,
+          731.8359809238137
+        ],
+        [
+          430.16401907618626,
+          757.8138687248273
+        ],
+        [
+          423.81386872482733,
+          764.1640190761863
+        ],
+        [
+          397.83598092381374,
+          738.1861312751727
+        ]
+      ],
+      "outsideVertices": [
+        [
+          423.81386872482733,
+          764.1640190761863
+        ],
+        [
+          397.83598092381374,
+          738.1861312751727
+        ]
+      ],
+      "conclusion": "新承担总包络是明确候选；在v1直角转弯不成立，须另画转弯bay/调整局部路形，不能拿44行人PASS冒充。"
+    },
+    "controlledComparison": "Same new carrier geometry and obstacles, only substitute frozen v1 floors; old nominal180x44 witness matches v2.",
+    "timeMs": 44547.846889952154,
+    "red": {
+      "timeMs": 44547.846889952154,
+      "durationMs": 98222.009569378,
+      "phaseId": "turn-7",
+      "phaseProgress": 0.5,
+      "center": [
+        414,
+        748
+      ],
+      "angleRadians": 0.7853981633974483,
+      "angleDegrees": 45,
+      "transportEnvelope": {
+        "sizeWorld": [
+          180,
+          44
+        ],
+        "polygon": [
+          [
+            404.18613127517267,
+            731.8359809238137
+          ],
+          [
+            430.16401907618626,
+            757.8138687248273
+          ],
+          [
+            423.81386872482733,
+            764.1640190761863
+          ],
+          [
+            397.83598092381374,
+            738.1861312751727
+          ]
+        ]
+      },
+      "vehicle": {
+        "sizeWorld": [
+          100,
+          36
+        ],
+        "polygon": [
+          [
+            409.3817088353754,
+            738.1861312751727
+          ],
+          [
+            423.8138687248274,
+            752.6182911646246
+          ],
+          [
+            418.6182911646246,
+            757.8138687248273
+          ],
+          [
+            404.1861312751726,
+            743.3817088353754
+          ]
+        ],
+        "heightWorld": 40
+      },
+      "carriers": [
+        {
+          "id": "rear-carrier",
+          "center": [
+            403.8974880773836,
+            737.8974880773836
+          ],
+          "footWorld": 40,
+          "polygon": [
+            [
+              399.8154568273836,
+              733.8154568273836
+            ],
+            [
+              407.9795193273836,
+              733.8154568273836
+            ],
+            [
+              407.9795193273836,
+              741.9795193273836
+            ],
+            [
+              399.8154568273836,
+              741.9795193273836
+            ]
+          ],
+          "note": "World-axis full40 foot AABB retained during rotation; not rotated/shrunk into nominal transport rectangle."
+        },
+        {
+          "id": "front-carrier",
+          "center": [
+            424.1025119226164,
+            758.1025119226164
+          ],
+          "footWorld": 40,
+          "polygon": [
+            [
+              420.0204806726164,
+              754.0204806726164
+            ],
+            [
+              428.1845431726164,
+              754.0204806726164
+            ],
+            [
+              428.1845431726164,
+              762.1845431726164
+            ],
+            [
+              420.0204806726164,
+              762.1845431726164
+            ]
+          ],
+          "note": "World-axis full40 foot AABB retained during rotation; not rotated/shrunk into nominal transport rectangle."
+        }
+      ],
+      "layerId": "rescue-ground",
+      "floorHeightWorld": 0,
+      "productionApproved": false,
+      "legal": false,
+      "failures": [
+        {
+          "shapeId": "transport-envelope",
+          "kind": "unsupported-ground",
+          "blockerId": "floor-void-185",
+          "bounds": [
+            0,
+            716,
+            403,
+            21
+          ]
+        },
+        {
+          "shapeId": "transport-envelope",
+          "kind": "unsupported-ground",
+          "blockerId": "floor-void-189",
+          "bounds": [
+            0,
+            737,
+            403,
+            3
+          ]
+        },
+        {
+          "shapeId": "transport-envelope",
+          "kind": "unsupported-ground",
+          "blockerId": "floor-void-193",
+          "bounds": [
+            0,
+            740,
+            403,
+            11
+          ]
+        },
+        {
+          "shapeId": "transport-envelope",
+          "kind": "unsupported-ground",
+          "blockerId": "floor-void-205",
+          "bounds": [
+            0,
+            759,
+            427,
+            4
+          ]
+        },
+        {
+          "shapeId": "transport-envelope",
+          "kind": "unsupported-ground",
+          "blockerId": "floor-void-209",
+          "bounds": [
+            0,
+            763,
+            427,
+            5
+          ]
+        },
+        {
+          "shapeId": "rear-carrier",
+          "kind": "unsupported-ground",
+          "blockerId": "floor-void-185",
+          "bounds": [
+            0,
+            716,
+            403,
+            21
+          ]
+        },
+        {
+          "shapeId": "rear-carrier",
+          "kind": "unsupported-ground",
+          "blockerId": "floor-void-189",
+          "bounds": [
+            0,
+            737,
+            403,
+            3
+          ]
+        },
+        {
+          "shapeId": "rear-carrier",
+          "kind": "unsupported-ground",
+          "blockerId": "floor-void-193",
+          "bounds": [
+            0,
+            740,
+            403,
+            11
+          ]
+        },
+        {
+          "shapeId": "front-carrier",
+          "kind": "unsupported-ground",
+          "blockerId": "floor-void-205",
+          "bounds": [
+            0,
+            759,
+            427,
+            4
+          ]
+        }
+      ],
+      "support": {
+        "carrierFeetFullySupported": false,
+        "entireProjectionOnRegisteredGround": false,
+        "meaning": "Full polygons against floor-union complement; planar support only, no load or limb physics."
+      }
+    },
+    "green": {
+      "timeMs": 44547.846889952154,
+      "durationMs": 98222.009569378,
+      "phaseId": "turn-7",
+      "phaseProgress": 0.5,
+      "center": [
+        414,
+        748
+      ],
+      "angleRadians": 0.7853981633974483,
+      "angleDegrees": 45,
+      "transportEnvelope": {
+        "sizeWorld": [
+          180,
+          44
+        ],
+        "polygon": [
+          [
+            404.18613127517267,
+            731.8359809238137
+          ],
+          [
+            430.16401907618626,
+            757.8138687248273
+          ],
+          [
+            423.81386872482733,
+            764.1640190761863
+          ],
+          [
+            397.83598092381374,
+            738.1861312751727
+          ]
+        ]
+      },
+      "vehicle": {
+        "sizeWorld": [
+          100,
+          36
+        ],
+        "polygon": [
+          [
+            409.3817088353754,
+            738.1861312751727
+          ],
+          [
+            423.8138687248274,
+            752.6182911646246
+          ],
+          [
+            418.6182911646246,
+            757.8138687248273
+          ],
+          [
+            404.1861312751726,
+            743.3817088353754
+          ]
+        ],
+        "heightWorld": 40
+      },
+      "carriers": [
+        {
+          "id": "rear-carrier",
+          "center": [
+            403.8974880773836,
+            737.8974880773836
+          ],
+          "footWorld": 40,
+          "polygon": [
+            [
+              399.8154568273836,
+              733.8154568273836
+            ],
+            [
+              407.9795193273836,
+              733.8154568273836
+            ],
+            [
+              407.9795193273836,
+              741.9795193273836
+            ],
+            [
+              399.8154568273836,
+              741.9795193273836
+            ]
+          ],
+          "note": "World-axis full40 foot AABB retained during rotation; not rotated/shrunk into nominal transport rectangle."
+        },
+        {
+          "id": "front-carrier",
+          "center": [
+            424.1025119226164,
+            758.1025119226164
+          ],
+          "footWorld": 40,
+          "polygon": [
+            [
+              420.0204806726164,
+              754.0204806726164
+            ],
+            [
+              428.1845431726164,
+              754.0204806726164
+            ],
+            [
+              428.1845431726164,
+              762.1845431726164
+            ],
+            [
+              420.0204806726164,
+              762.1845431726164
+            ]
+          ],
+          "note": "World-axis full40 foot AABB retained during rotation; not rotated/shrunk into nominal transport rectangle."
+        }
+      ],
+      "layerId": "rescue-ground",
+      "floorHeightWorld": 0,
+      "productionApproved": false,
+      "legal": true,
+      "failures": [],
+      "support": {
+        "carrierFeetFullySupported": true,
+        "entireProjectionOnRegisteredGround": true,
+        "meaning": "Full polygons against floor-union complement; planar support only, no load or limb physics."
+      }
+    },
+    "platform": {
+      "id": "rescue-turn-platform-7",
+      "bounds": [
+        392,
+        726,
+        44,
+        44
+      ],
+      "basis": "new-design-not-drawn",
+      "note": "414748转弯台，西缘392保留岩块东缘388，未删除岩。"
+    },
+    "preservedRock": {
+      "id": "ex-archive-south-rocks",
+      "bounds": [
+        254,
+        712,
+        134,
+        65
+      ],
+      "basis": "manual-visible-feature-envelope",
+      "note": "藏经楼南岩群的保守矩形；路线在x414外侧。"
+    },
+    "platformToRockGapImage": 4
+  },
+  "coverage": {
+    "durationMs": 98222.009569378,
+    "phases": [
+      {
+        "id": "turn-0",
+        "startMs": 0,
+        "endMs": 3000,
+        "evaluatedIntervals": 7,
+        "acceptedLeaves": 4,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "id": "carry-0",
+        "startMs": 3000,
+        "endMs": 5755.980861244019,
+        "evaluatedIntervals": 1,
+        "acceptedLeaves": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "id": "turn-1",
+        "startMs": 5755.980861244019,
+        "endMs": 8755.98086124402,
+        "evaluatedIntervals": 3,
+        "acceptedLeaves": 2,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "id": "carry-1",
+        "startMs": 8755.98086124402,
+        "endMs": 15492.822966507178,
+        "evaluatedIntervals": 1,
+        "acceptedLeaves": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "id": "turn-2",
+        "startMs": 15492.822966507178,
+        "endMs": 18492.822966507178,
+        "evaluatedIntervals": 11,
+        "acceptedLeaves": 6,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "id": "carry-2",
+        "startMs": 18492.822966507178,
+        "endMs": 20085.167464114835,
+        "evaluatedIntervals": 1,
+        "acceptedLeaves": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "id": "turn-3",
+        "startMs": 20085.167464114835,
+        "endMs": 23085.167464114835,
+        "evaluatedIntervals": 11,
+        "acceptedLeaves": 6,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "id": "carry-3",
+        "startMs": 23085.167464114835,
+        "endMs": 25534.928229665074,
+        "evaluatedIntervals": 1,
+        "acceptedLeaves": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "id": "turn-4",
+        "startMs": 25534.928229665074,
+        "endMs": 28534.928229665074,
+        "evaluatedIntervals": 11,
+        "acceptedLeaves": 6,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "id": "carry-4",
+        "startMs": 28534.928229665074,
+        "endMs": 33985.645933014355,
+        "evaluatedIntervals": 1,
+        "acceptedLeaves": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "id": "turn-5",
+        "startMs": 33985.645933014355,
+        "endMs": 36985.645933014355,
+        "evaluatedIntervals": 11,
+        "acceptedLeaves": 6,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "id": "carry-5",
+        "startMs": 36985.645933014355,
+        "endMs": 37353.110047846894,
+        "evaluatedIntervals": 1,
+        "acceptedLeaves": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "id": "turn-6",
+        "startMs": 37353.110047846894,
+        "endMs": 40353.110047846894,
+        "evaluatedIntervals": 9,
+        "acceptedLeaves": 5,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "id": "carry-6",
+        "startMs": 40353.110047846894,
+        "endMs": 43047.846889952154,
+        "evaluatedIntervals": 1,
+        "acceptedLeaves": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "id": "turn-7",
+        "startMs": 43047.846889952154,
+        "endMs": 46047.846889952154,
+        "evaluatedIntervals": 11,
+        "acceptedLeaves": 6,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "id": "carry-7",
+        "startMs": 46047.846889952154,
+        "endMs": 47517.703349282296,
+        "evaluatedIntervals": 1,
+        "acceptedLeaves": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "id": "turn-8",
+        "startMs": 47517.703349282296,
+        "endMs": 50517.703349282296,
+        "evaluatedIntervals": 9,
+        "acceptedLeaves": 5,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "id": "carry-8",
+        "startMs": 50517.703349282296,
+        "endMs": 51375.11961722488,
+        "evaluatedIntervals": 1,
+        "acceptedLeaves": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "id": "turn-9",
+        "startMs": 51375.11961722488,
+        "endMs": 54375.11961722488,
+        "evaluatedIntervals": 11,
+        "acceptedLeaves": 6,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "id": "carry-9",
+        "startMs": 54375.11961722488,
+        "endMs": 63071.77033492823,
+        "evaluatedIntervals": 1,
+        "acceptedLeaves": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "id": "turn-10",
+        "startMs": 63071.77033492823,
+        "endMs": 66071.77033492824,
+        "evaluatedIntervals": 11,
+        "acceptedLeaves": 6,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "id": "carry-10",
+        "startMs": 66071.77033492824,
+        "endMs": 67541.62679425838,
+        "evaluatedIntervals": 1,
+        "acceptedLeaves": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "id": "turn-11",
+        "startMs": 67541.62679425838,
+        "endMs": 70541.62679425838,
+        "evaluatedIntervals": 11,
+        "acceptedLeaves": 6,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "id": "carry-11",
+        "startMs": 70541.62679425838,
+        "endMs": 73236.36363636365,
+        "evaluatedIntervals": 1,
+        "acceptedLeaves": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "id": "turn-12",
+        "startMs": 73236.36363636365,
+        "endMs": 76236.36363636365,
+        "evaluatedIntervals": 11,
+        "acceptedLeaves": 6,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "id": "carry-12",
+        "startMs": 76236.36363636365,
+        "endMs": 85667.94258373207,
+        "evaluatedIntervals": 1,
+        "acceptedLeaves": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "id": "turn-13",
+        "startMs": 85667.94258373207,
+        "endMs": 88667.94258373207,
+        "evaluatedIntervals": 1,
+        "acceptedLeaves": 1,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "id": "carry-13",
+        "startMs": 88667.94258373207,
+        "endMs": 96384.68899521533,
+        "evaluatedIntervals": 1,
+        "acceptedLeaves": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "id": "carry-14",
+        "startMs": 96384.68899521533,
+        "endMs": 98222.009569378,
+        "evaluatedIntervals": 1,
+        "acceptedLeaves": 1,
+        "method": "exact-translation-sweep"
+      }
+    ],
+    "timelineGapCount": 0,
+    "evaluatedIntervals": 143,
+    "acceptedLeafIntervals": 86,
+    "countingNote": "143 includes parent/subdivision checks; 86 accepted leaves cover the29 phases. Leaf count derived from successful binary trees; no sampled-pose proof substituted."
+  },
+  "retainedFailures": {
+    "oldSupportWitnessRecords": 61,
+    "behavioralRedFailedTests": 2,
+    "behavioralRedRootCauses": 1,
+    "cacheRootCause": "identity-only cache ignored newly inserted obstacles; final cache binds serialized content"
+  },
+  "numericalBoundary": "IEEE754/SAT EPS1e-9; strict positive-overlap semantics. Frozen candidate only, not arbitrary malformed/extreme input certification.",
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending",
+  "physicsVerified": false
+}

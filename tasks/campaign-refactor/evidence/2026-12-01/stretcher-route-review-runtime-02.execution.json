@@ -1,0 +1,20 @@
+{
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "argv": [
+    "tools/verify-stretcher-route-review.mjs",
+    "--out",
+    "tasks/campaign-refactor/evidence/2026-12-01/stretcher-route-review-runtime-02"
+  ],
+  "cwd": "C:\\Code\\no-return\\",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T12:24:29.429Z",
+  "endedAt": "2026-12-01T12:26:10.663Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "scriptSha256Before": "8543246762e3f017d9a99675f8ebaae4eb00d2fc73c5de88c254fac189170618",
+  "scriptSha256After": "8543246762e3f017d9a99675f8ebaae4eb00d2fc73c5de88c254fac189170618",
+  "sourceUnchanged": true,
+  "stdoutSha256": "c161c294846b1dfe3ee328136f6b35f9f2b00e597dade60234e26a19af1748b9",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

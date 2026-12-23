@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "chapterId": "01",
+  "title": "血夜",
+  "version": "v16",
+  "outputStem": "01-blood-night-v16",
+  "artifactRole": "roof-open-interior-ground-study-not-approved-master",
+  "prompt": "Image 1 (v15) is the edit target. Image 2 (v14) is ONLY a structural reference for the western archive room. Make exactly three small repairs on Image 1: restore the two circular column-top footprints at approximately (140,485) and (140,689) in the 1254-square image, just inside the northwest and southwest corners of the long archive interior; match their v14 positions and small diameter. Restore the south bookcase's upper end from its shortened v15 start near y600 to the v14 start near y585, keeping its bottom near y681 and its x134–159 footprint. Keep the bookcase contents as plain unlabeled rectangular books from v15, absolutely no pseudo-characters or glyphs. Preserve every other pixel region as closely as possible: the simplified pale floors, sparse bell-platform seams, all other column tops, thresholds, stairs, rooms, roofs, desk, altar, rocks, bamboo, roads and gates. Do not bring back v14's dense paving grid or letter-like shelf markings. Keep both loose-object clusters inside the southern courtyard and the widened east court opening, herb loop and open bottom T landing. Do not alter the courtyard layout or create any extra entrances. Full square overhead map, same framing and warm black-gray ink style, no labels, coordinate markings, text, arrows, people, UI or comparison panels. The numbers only locate the three repairs and must not be drawn.",
+  "referenced_image_paths": [
+    "C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v15.png",
+    "C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png"
+  ],
+  "transparent_background": false,
+  "generatedSource": "C:/Users/lzorz/.codex/generated_images/01a21fd1-1e8a-74a0-9fa3-f344213eb2b8/call_4d8b9ea42f8f433a8927d9c23d05f599.png",
+  "serviceResult": "SUCCEEDED",
+  "agentVisualResult": "partial-column-restoration-with-footprint-drift",
+  "observations": [
+    "Two western archive column tops are visible again but appear shifted from the v14 reference; their exact original placement is not restored.",
+    "Both archive shelf footprints change: the north strip starts lower and the south strip ends higher. The request to restore the original south shelf extent was not fully satisfied.",
+    "Sparse floors and unlettered shelves remain; principal exterior openings appear retained. No broad claim of structural preservation is made.",
+    "Preserve this as a failed precision-restoration candidate. It is not automatically preferred over v14/v15, and no production, human, layer registration or runtime approval follows."
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "recordedAt": "2026-11-29T07:10:34.082Z",
+  "inputs": [
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v15.png",
+      "sha256": "c983dc2023ac50f85334ded3ddbe8e6c9623591ae3a9960be4ddd4acf328e63f"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    }
+  ],
+  "original": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v16.png",
+  "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v16.png",
+  "sha256": "93cee66a90764f5537c9b9460d10c1f0a63668abede07aa17bdcc0f9167a5761",
+  "originalSha256": "93cee66a90764f5537c9b9460d10c1f0a63668abede07aa17bdcc0f9167a5761",
+  "originalFormat": "png",
+  "width": 1254,
+  "height": 1254,
+  "decodedRgbSha256": "9bfdc6a03b0da7155e9233f48c93257cab5140ae2c3d458c387fcc4ba34868be",
+  "pngConversionPixelIdentical": true,
+  "highResolutionApproved": false,
+  "collisionVerified": false,
+  "maskVerified": false
+}

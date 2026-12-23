@@ -1,0 +1,25 @@
+{
+  "command": "node --test --test-name-pattern=review regression: tests/tools/campaign-production-gate.test.mjs",
+  "startedAt": "2026-11-28T02:47:43.186Z",
+  "finishedAt": "2026-11-28T02:47:44.246Z",
+  "exitCode": 1,
+  "node": "v24.21.0",
+  "files": [
+    {
+      "path": "tools/campaign-production-gate.mjs",
+      "sha256": "5a01f87930f8b463d40c6bf0ef44f834c6b783d2bf0b302fb7f1069066a4c1aa"
+    },
+    {
+      "path": "tests/tools/campaign-production-gate.test.mjs",
+      "sha256": "a6740370f49ad722abcf122b7bac0301f9ab359c7ba9d46d24353097dd793bfa"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/tests-first.stdout.txt",
+      "sha256": "689ff705cf286c069655be2a203ee4cdf16d45eda58ec65ffd6e2b0c994ead17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-report.json",
+      "sha256": "97b8260d8a5bc2c21bebcff0c514a99caffe93bc6d86b6bb007a77f99d2e5b7a"
+    }
+  ]
+}

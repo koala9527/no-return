@@ -1,0 +1,13 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "tools/verify-bell-slot-v5-study.mjs",
+    "--out",
+    "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5-runtime-02"
+  ],
+  "start": "2026-12-01T08:10:13.647Z",
+  "end": "2026-12-01T08:10:40.803Z",
+  "exitCode": 0,
+  "signal": null,
+  "scriptSha256": "1fd54b7792ace6ef33503562ddad8e4324cfd00af5477cd92f1201dfb6d08a1c"
+}

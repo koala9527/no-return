@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "name": "01-door-half-open.png",
+      "sha256": "3cf6851521349693543eac0963ebd295a08b81c8e1ae3aa6d86b1b8d67d7a32d"
+    },
+    {
+      "name": "02-column-shadow-full-box.png",
+      "sha256": "bd09cfd130a732f3010eb6b20a0c0dc0453871a37a882bf560e54e265886857d"
+    },
+    {
+      "name": "03-old-9_5px-step-failure.png",
+      "sha256": "625f5cf8533366522d5659ff500c44f79c2048022dbbefd2375b450d9b459a1f"
+    },
+    {
+      "name": "04-original-7px-failure.png",
+      "sha256": "6a885a606ec943bc1a166fa3cd36a6abd6c6af5b4fcbf51e8e194c2e418af9e7"
+    },
+    {
+      "name": "05-narrow-column-shadow.png",
+      "sha256": "86a8b3f5ef136b19e997139d3e6d204c6a98dc170f164aad09c6308918a62f61"
+    },
+    {
+      "name": "06-narrow-controls.png",
+      "sha256": "a7ee3712d4a40cb4afadf60d2f1bd3a34bcb162fc8848e7244b0d4ba609f6d3e"
+    },
+    {
+      "name": "report.md",
+      "sha256": "973336e43c634d5034fa2fc0cb219c3b6b7acf7290e9c3ed53520231f605acdc"
+    },
+    {
+      "name": "stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "stdout.txt",
+      "sha256": "047f8af0224db70d152e43430f3909ab399404d5d2fc52ba8352c4caf4545053"
+    },
+    {
+      "name": "verification.json",
+      "sha256": "558c16a3e7c8a5d1f0693ef2bc604cc09b2f581e0cb8b2d9c14a81ba16a65b56"
+    }
+  ]
+}

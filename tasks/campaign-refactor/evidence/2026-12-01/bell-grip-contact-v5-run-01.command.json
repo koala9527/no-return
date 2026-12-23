@@ -1,0 +1,10 @@
+{
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "argv": [
+    "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-audit.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return",
+  "nodeVersion": "v24.21.0",
+  "startedAt": "2026-12-01T07:47:19.863Z",
+  "scriptSha256": "1ca0ea8842bd4de2482e585894003526f1e145d5347ceae87b5490adcd89bce1"
+}

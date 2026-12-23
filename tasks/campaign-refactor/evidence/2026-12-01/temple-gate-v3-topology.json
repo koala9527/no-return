@@ -1,0 +1,100 @@
+{
+  "status": "PASS-CANDIDATE-TOPOLOGY",
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending",
+  "firstTimePlayers": 0,
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1.json",
+      "sha256": "c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    }
+  ],
+  "oldClosedBypass": {
+    "method": "exact-rectilinear-open-slab-connectivity-of-larger-full40-center-space",
+    "marginToFull44World": 2,
+    "nodes": 996,
+    "reachedNodes": 991,
+    "targets": {
+      "south-start": true,
+      "south-landing": true,
+      "gate-south": true,
+      "court": true,
+      "gate-north": true,
+      "archive": true,
+      "bell-ground": true,
+      "side-key": true,
+      "temple": true,
+      "herb-road": true
+    }
+  },
+  "newClosed": {
+    "method": "exact-rectilinear-open-slab-connectivity-of-larger-full40-center-space",
+    "marginToFull44World": 2,
+    "nodes": 986,
+    "reachedNodes": 916,
+    "targets": {
+      "south-start": true,
+      "south-landing": true,
+      "gate-south": true,
+      "court": true,
+      "gate-north": true,
+      "archive": true,
+      "bell-ground": true,
+      "side-key": true,
+      "temple": false,
+      "herb-road": true
+    }
+  },
+  "newOpen": {
+    "method": "exact-rectilinear-open-slab-connectivity-of-larger-full40-center-space",
+    "marginToFull44World": 2,
+    "nodes": 976,
+    "reachedNodes": 971,
+    "targets": {
+      "south-start": true,
+      "south-landing": true,
+      "gate-south": true,
+      "court": true,
+      "gate-north": true,
+      "archive": true,
+      "bell-ground": true,
+      "side-key": true,
+      "temple": true,
+      "herb-road": true
+    }
+  },
+  "additions": [
+    {
+      "id": "v3-temple-main-entrance-barrier",
+      "bounds": [
+        591,
+        518,
+        66,
+        14
+      ],
+      "basis": "new-design-not-drawn",
+      "note": "新封闭横栅接既有南墙两端，封中央绕行；不是原画已有物。侧钥门成为候选唯一入口，中央门暂不开放。"
+    }
+  ],
+  "removedOriginalFloors": 0,
+  "removedOriginalObstacles": 0,
+  "limits": [
+    "Larger40 free-center disconnection proves full44 cannot bypass on registered planar ground only.",
+    "Open connectivity is not full44 traversal: independent actual movement/runtime still required.",
+    "Central barrier and existing candidate side gate require actual art/human approval. No story key awarded.",
+    "No proof of unregistered image geometry, heights, production collision/spawn/occlusion or human play."
+  ]
+}

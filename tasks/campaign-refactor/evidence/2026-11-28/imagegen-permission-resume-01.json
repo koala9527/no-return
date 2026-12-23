@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "run": "resume-with-computer-use-permitted",
+  "resumedGoalTurn": 1,
+  "input": "design/validation/ink-maps-2026-11-20/01-blood-night.png",
+  "prompt": "Use case: precise-object-edit. Edit target is the provided Blood Night first-chapter game map. Retain square composition, warm ivory rice paper, sparse charcoal Chinese ink wash, pale navigable ground and all existing main locations. Make these precise gameplay-space repairs without labels: (1) create a clearly visible broad empty east doorway in the northern temple's courtyard wall around normalized (0.64,0.38); (2) open the east wall of the southern gate courtyard and draw a broad continuous pale evacuation walkway plus shallow drainage channel to the southeastern herb shelter; (3) move the eastern bell roof north and reduce its footprint so the walled bell courtyard has a broad open southern combat floor and wide south entrance; (4) connect the herb shelter to the bottom central stair landing through a clearly visible gap in the rocky edge. No wall strokes across these walkable openings. Preserve three distinct small encounter spaces and one large northern temple arena. Roofs and surroundings strictly 90-degree orthographic overhead, no side facades or hanging columns. Everything else stays close to the input. No characters, animals, door leaves, dynamic mechanisms, hammers, text, pseudo-writing, arrows, map symbols, UI, labels, numbers, border or saturated color. Output one coherent unannotated static map revision candidate only.",
+  "transparent_background": false,
+  "status": "FAILED",
+  "httpStatus": 502,
+  "errorBody": { "error": { "code": null, "message": "Post \"https://newapi.apps.viceme.ai/v1/chat/completions\": EOF", "param": null, "type": "api_error" } },
+  "output": null,
+  "liveJobHandle": null,
+  "fallbackExecuted": false,
+  "productionApproved": false
+}

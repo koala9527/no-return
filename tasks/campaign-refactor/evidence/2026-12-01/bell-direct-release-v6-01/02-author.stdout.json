@@ -1,0 +1,1236 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-01T09:16:53.369Z",
+  "checks": [
+    {
+      "id": "frozen source profiles bind raw bytes",
+      "pass": true
+    },
+    {
+      "id": "named stand/sit/grip/withdraw/pillar have fixed dimensions, finite reachable limbs",
+      "pass": true
+    },
+    {
+      "id": "all first-slice joints fixed length, all seat/soles supported, inventory persistent at5ms",
+      "pass": true
+    },
+    {
+      "id": "lap is same sphere tangent to both full thigh ends, grips are matched without crossed hands",
+      "pass": true
+    },
+    {
+      "id": "same head leaves directly with no pivot lift/slide or hidden preliminary animation",
+      "pass": true
+    },
+    {
+      "id": "exact sphere/capsule finite body samples have no negative gap beyond rounding",
+      "pass": true
+    },
+    {
+      "id": "sample boundary continuity and deterministic no implicit clock",
+      "pass": true
+    },
+    {
+      "id": "unreachable external hand target reports RED but never stretches arm",
+      "pass": true
+    },
+    {
+      "id": "invalid input rejected and source objects unchanged",
+      "pass": true
+    }
+  ],
+  "passed": 9,
+  "failed": 0,
+  "sourceHashes": {
+    "tools/lib/bell-character-profile.mjs": "d906b219f7e9c4d9ae29f0520e4f9884baad1828e1dd35bb82478422a3edd0bc",
+    "tools/lib/bell-direct-release.mjs": "46b36274ace1dd64c3016dc5f41ee06587619c819b301dc435f63175779e6214",
+    "tasks/campaign-refactor/evidence/2026-12-01/bell-character-profile-v6.json": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2",
+    "tasks/campaign-refactor/evidence/2026-12-01/direct-release-v6.json": "2a03e10faa4b538b99cb0072cefdbafaa25e3c08a2e9e530c490b168ae2fe334"
+  },
+  "samples": [
+    {
+      "t": 0,
+      "phase": "seated-lap-grip",
+      "root": [
+        948.9999999999999,
+        585.5061963380336,
+        248
+      ],
+      "head": {
+        "x": 949,
+        "y": 591.8579710239613,
+        "z": 301.27326653810036
+      },
+      "counts": [
+        110,
+        150,
+        73,
+        17
+      ],
+      "support": {
+        "feet": [
+          {
+            "id": "foot-0",
+            "supportId": "foot-beam-neutral-reference",
+            "soleZWorld": 248,
+            "surfaceZWorld": 248,
+            "gapWorld": 0,
+            "fullFootProjectionContained": true,
+            "geometricContact": true,
+            "loadApproved": false
+          },
+          {
+            "id": "foot-1",
+            "supportId": "foot-beam-neutral-reference",
+            "soleZWorld": 248,
+            "surfaceZWorld": 248,
+            "gapWorld": 0,
+            "fullFootProjectionContained": true,
+            "geometricContact": true,
+            "loadApproved": false
+          }
+        ],
+        "seat": {
+          "supportId": "v6-seat-pan",
+          "pelvisBottomZWorld": 278,
+          "surfaceZWorld": 278,
+          "gapWorld": 0,
+          "pelvisProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      },
+      "gripTargets": [
+        [
+          950.6328125,
+          587.3576845449437,
+          315.0511674081637
+        ],
+        [
+          947.3671875,
+          587.3576845449437,
+          315.0511674081637
+        ]
+      ],
+      "joints": {
+        "pelvis": [
+          948.9999999999999,
+          583.8733838380336,
+          284
+        ],
+        "chest": [
+          948.9999999999999,
+          583.8733838380336,
+          308
+        ],
+        "head": [
+          948.9999999999999,
+          583.8733838380336,
+          319
+        ],
+        "shoulder-0": [
+          951.2451171874999,
+          583.8733838380336,
+          308
+        ],
+        "elbow-0": [
+          953.2167729328404,
+          587.2506892690074,
+          302.26659511587513
+        ],
+        "wrist-0": [
+          950.6328124999999,
+          587.3576845449437,
+          315.0511674081637
+        ],
+        "hip-0": [
+          950.4287109374999,
+          583.8733838380336,
+          284
+        ],
+        "knee-0": [
+          950.4287109374999,
+          588.7718213380336,
+          284
+        ],
+        "ankle-0": [
+          950.4287109374999,
+          588.7718213380336,
+          252
+        ],
+        "shoulder-1": [
+          946.7548828124999,
+          583.8733838380336,
+          308
+        ],
+        "elbow-1": [
+          944.7832270671595,
+          587.2506892690074,
+          302.26659511587513
+        ],
+        "wrist-1": [
+          947.3671874999999,
+          587.3576845449437,
+          315.0511674081637
+        ],
+        "hip-1": [
+          947.5712890624999,
+          583.8733838380336,
+          284
+        ],
+        "knee-1": [
+          947.5712890624999,
+          588.7718213380336,
+          284
+        ],
+        "ankle-1": [
+          947.5712890624999,
+          588.7718213380336,
+          252
+        ]
+      }
+    },
+    {
+      "t": 800,
+      "phase": "direct-release-and-withdraw",
+      "root": [
+        948.9999999999999,
+        585.5061963380336,
+        248
+      ],
+      "head": {
+        "x": 949,
+        "y": 591.8579710239613,
+        "z": 301.27326653810036
+      },
+      "counts": [
+        110,
+        150,
+        73,
+        17
+      ],
+      "support": {
+        "feet": [
+          {
+            "id": "foot-0",
+            "supportId": "foot-beam-neutral-reference",
+            "soleZWorld": 248,
+            "surfaceZWorld": 248,
+            "gapWorld": 0,
+            "fullFootProjectionContained": true,
+            "geometricContact": true,
+            "loadApproved": false
+          },
+          {
+            "id": "foot-1",
+            "supportId": "foot-beam-neutral-reference",
+            "soleZWorld": 248,
+            "surfaceZWorld": 248,
+            "gapWorld": 0,
+            "fullFootProjectionContained": true,
+            "geometricContact": true,
+            "loadApproved": false
+          }
+        ],
+        "seat": {
+          "supportId": "v6-seat-pan",
+          "pelvisBottomZWorld": 278,
+          "surfaceZWorld": 278,
+          "gapWorld": 0,
+          "pelvisProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      },
+      "gripTargets": [
+        [
+          950.6328125,
+          587.3576845449437,
+          315.0511674081637
+        ],
+        [
+          947.3671875,
+          587.3576845449437,
+          315.0511674081637
+        ]
+      ],
+      "joints": {
+        "pelvis": [
+          948.9999999999999,
+          583.8733838380336,
+          284
+        ],
+        "chest": [
+          948.9999999999999,
+          583.8733838380336,
+          308
+        ],
+        "head": [
+          948.9999999999999,
+          583.8733838380336,
+          319
+        ],
+        "shoulder-0": [
+          951.2451171874999,
+          583.8733838380336,
+          308
+        ],
+        "elbow-0": [
+          953.2167729328404,
+          587.2506892690074,
+          302.26659511587513
+        ],
+        "wrist-0": [
+          950.6328124999999,
+          587.3576845449437,
+          315.0511674081637
+        ],
+        "hip-0": [
+          950.4287109374999,
+          583.8733838380336,
+          284
+        ],
+        "knee-0": [
+          950.4287109374999,
+          588.7718213380336,
+          284
+        ],
+        "ankle-0": [
+          950.4287109374999,
+          588.7718213380336,
+          252
+        ],
+        "shoulder-1": [
+          946.7548828124999,
+          583.8733838380336,
+          308
+        ],
+        "elbow-1": [
+          944.7832270671595,
+          587.2506892690074,
+          302.26659511587513
+        ],
+        "wrist-1": [
+          947.3671874999999,
+          587.3576845449437,
+          315.0511674081637
+        ],
+        "hip-1": [
+          947.5712890624999,
+          583.8733838380336,
+          284
+        ],
+        "knee-1": [
+          947.5712890624999,
+          588.7718213380336,
+          284
+        ],
+        "ankle-1": [
+          947.5712890624999,
+          588.7718213380336,
+          252
+        ]
+      }
+    },
+    {
+      "t": 1200,
+      "phase": "first-stair-swing",
+      "root": [
+        948.9999999999999,
+        585.5061963380336,
+        248
+      ],
+      "head": {
+        "x": 949,
+        "y": 596.2959092545415,
+        "z": 290.19426036064976
+      },
+      "counts": [
+        110,
+        150,
+        73,
+        17
+      ],
+      "support": {
+        "feet": [
+          {
+            "id": "foot-0",
+            "supportId": "foot-beam-neutral-reference",
+            "soleZWorld": 248,
+            "surfaceZWorld": 248,
+            "gapWorld": 0,
+            "fullFootProjectionContained": true,
+            "geometricContact": true,
+            "loadApproved": false
+          },
+          {
+            "id": "foot-1",
+            "supportId": "foot-beam-neutral-reference",
+            "soleZWorld": 248,
+            "surfaceZWorld": 248,
+            "gapWorld": 0,
+            "fullFootProjectionContained": true,
+            "geometricContact": true,
+            "loadApproved": false
+          }
+        ],
+        "seat": {
+          "supportId": "v6-seat-pan",
+          "pelvisBottomZWorld": 278,
+          "surfaceZWorld": 278,
+          "gapWorld": 0,
+          "pelvisProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      },
+      "gripTargets": [
+        [
+          952.6738281249999,
+          585.5061963380336,
+          296
+        ],
+        [
+          945.3261718749999,
+          585.5061963380336,
+          296
+        ]
+      ],
+      "joints": {
+        "pelvis": [
+          948.9999999999999,
+          583.8733838380336,
+          284
+        ],
+        "chest": [
+          948.9999999999999,
+          583.8733838380336,
+          308
+        ],
+        "head": [
+          948.9999999999999,
+          583.8733838380336,
+          319
+        ],
+        "shoulder-0": [
+          951.2451171874999,
+          583.8733838380336,
+          308
+        ],
+        "elbow-0": [
+          954.3521694192485,
+          582.2571849833902,
+          297.7260563715848
+        ],
+        "wrist-0": [
+          952.6738281249999,
+          585.5061963380336,
+          296
+        ],
+        "hip-0": [
+          950.4287109374999,
+          583.8733838380336,
+          284
+        ],
+        "knee-0": [
+          950.4287109374999,
+          588.7718213380336,
+          284
+        ],
+        "ankle-0": [
+          950.4287109374999,
+          588.7718213380336,
+          252
+        ],
+        "shoulder-1": [
+          946.7548828124999,
+          583.8733838380336,
+          308
+        ],
+        "elbow-1": [
+          943.6478305807512,
+          582.2571849833902,
+          297.7260563715848
+        ],
+        "wrist-1": [
+          945.3261718749999,
+          585.5061963380336,
+          296
+        ],
+        "hip-1": [
+          947.5712890624999,
+          583.8733838380336,
+          284
+        ],
+        "knee-1": [
+          947.5712890624999,
+          588.7718213380336,
+          284
+        ],
+        "ankle-1": [
+          947.5712890624999,
+          588.7718213380336,
+          252
+        ]
+      }
+    },
+    {
+      "t": 1600,
+      "phase": "first-stair-swing",
+      "root": [
+        948.9999999999999,
+        585.5061963380336,
+        248
+      ],
+      "head": {
+        "x": 949,
+        "y": 607,
+        "z": 280
+      },
+      "counts": [
+        110,
+        150,
+        73,
+        17
+      ],
+      "support": {
+        "feet": [
+          {
+            "id": "foot-0",
+            "supportId": "foot-beam-neutral-reference",
+            "soleZWorld": 248,
+            "surfaceZWorld": 248,
+            "gapWorld": 0,
+            "fullFootProjectionContained": true,
+            "geometricContact": true,
+            "loadApproved": false
+          },
+          {
+            "id": "foot-1",
+            "supportId": "foot-beam-neutral-reference",
+            "soleZWorld": 248,
+            "surfaceZWorld": 248,
+            "gapWorld": 0,
+            "fullFootProjectionContained": true,
+            "geometricContact": true,
+            "loadApproved": false
+          }
+        ],
+        "seat": {
+          "supportId": "v6-seat-pan",
+          "pelvisBottomZWorld": 278,
+          "surfaceZWorld": 278,
+          "gapWorld": 0,
+          "pelvisProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      },
+      "gripTargets": [
+        [
+          952.6738281249999,
+          585.5061963380336,
+          296
+        ],
+        [
+          945.3261718749999,
+          585.5061963380336,
+          296
+        ]
+      ],
+      "joints": {
+        "pelvis": [
+          948.9999999999999,
+          583.8733838380336,
+          284
+        ],
+        "chest": [
+          948.9999999999999,
+          583.8733838380336,
+          308
+        ],
+        "head": [
+          948.9999999999999,
+          583.8733838380336,
+          319
+        ],
+        "shoulder-0": [
+          951.2451171874999,
+          583.8733838380336,
+          308
+        ],
+        "elbow-0": [
+          954.3521694192485,
+          582.2571849833902,
+          297.7260563715848
+        ],
+        "wrist-0": [
+          952.6738281249999,
+          585.5061963380336,
+          296
+        ],
+        "hip-0": [
+          950.4287109374999,
+          583.8733838380336,
+          284
+        ],
+        "knee-0": [
+          950.4287109374999,
+          588.7718213380336,
+          284
+        ],
+        "ankle-0": [
+          950.4287109374999,
+          588.7718213380336,
+          252
+        ],
+        "shoulder-1": [
+          946.7548828124999,
+          583.8733838380336,
+          308
+        ],
+        "elbow-1": [
+          943.6478305807512,
+          582.2571849833902,
+          297.7260563715848
+        ],
+        "wrist-1": [
+          945.3261718749999,
+          585.5061963380336,
+          296
+        ],
+        "hip-1": [
+          947.5712890624999,
+          583.8733838380336,
+          284
+        ],
+        "knee-1": [
+          947.5712890624999,
+          588.7718213380336,
+          284
+        ],
+        "ankle-1": [
+          947.5712890624999,
+          588.7718213380336,
+          252
+        ]
+      }
+    },
+    {
+      "t": 2400,
+      "phase": "first-swing-end-hold",
+      "root": [
+        948.9999999999999,
+        585.5061963380336,
+        248
+      ],
+      "head": {
+        "x": 949,
+        "y": 622.1420289760387,
+        "z": 301.27326653810036
+      },
+      "counts": [
+        110,
+        150,
+        73,
+        17
+      ],
+      "support": {
+        "feet": [
+          {
+            "id": "foot-0",
+            "supportId": "foot-beam-neutral-reference",
+            "soleZWorld": 248,
+            "surfaceZWorld": 248,
+            "gapWorld": 0,
+            "fullFootProjectionContained": true,
+            "geometricContact": true,
+            "loadApproved": false
+          },
+          {
+            "id": "foot-1",
+            "supportId": "foot-beam-neutral-reference",
+            "soleZWorld": 248,
+            "surfaceZWorld": 248,
+            "gapWorld": 0,
+            "fullFootProjectionContained": true,
+            "geometricContact": true,
+            "loadApproved": false
+          }
+        ],
+        "seat": {
+          "supportId": "v6-seat-pan",
+          "pelvisBottomZWorld": 278,
+          "surfaceZWorld": 278,
+          "gapWorld": 0,
+          "pelvisProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      },
+      "gripTargets": [
+        [
+          952.6738281249999,
+          585.5061963380336,
+          296
+        ],
+        [
+          945.3261718749999,
+          585.5061963380336,
+          296
+        ]
+      ],
+      "joints": {
+        "pelvis": [
+          948.9999999999999,
+          583.8733838380336,
+          284
+        ],
+        "chest": [
+          948.9999999999999,
+          583.8733838380336,
+          308
+        ],
+        "head": [
+          948.9999999999999,
+          583.8733838380336,
+          319
+        ],
+        "shoulder-0": [
+          951.2451171874999,
+          583.8733838380336,
+          308
+        ],
+        "elbow-0": [
+          954.3521694192485,
+          582.2571849833902,
+          297.7260563715848
+        ],
+        "wrist-0": [
+          952.6738281249999,
+          585.5061963380336,
+          296
+        ],
+        "hip-0": [
+          950.4287109374999,
+          583.8733838380336,
+          284
+        ],
+        "knee-0": [
+          950.4287109374999,
+          588.7718213380336,
+          284
+        ],
+        "ankle-0": [
+          950.4287109374999,
+          588.7718213380336,
+          252
+        ],
+        "shoulder-1": [
+          946.7548828124999,
+          583.8733838380336,
+          308
+        ],
+        "elbow-1": [
+          943.6478305807512,
+          582.2571849833902,
+          297.7260563715848
+        ],
+        "wrist-1": [
+          945.3261718749999,
+          585.5061963380336,
+          296
+        ],
+        "hip-1": [
+          947.5712890624999,
+          583.8733838380336,
+          284
+        ],
+        "knee-1": [
+          947.5712890624999,
+          588.7718213380336,
+          284
+        ],
+        "ankle-1": [
+          947.5712890624999,
+          588.7718213380336,
+          252
+        ]
+      }
+    },
+    {
+      "t": 2600,
+      "phase": "first-swing-end-hold",
+      "root": [
+        948.9999999999999,
+        585.5061963380336,
+        248
+      ],
+      "head": {
+        "x": 949,
+        "y": 622.1420289760387,
+        "z": 301.27326653810036
+      },
+      "counts": [
+        110,
+        150,
+        73,
+        17
+      ],
+      "support": {
+        "feet": [
+          {
+            "id": "foot-0",
+            "supportId": "foot-beam-neutral-reference",
+            "soleZWorld": 248,
+            "surfaceZWorld": 248,
+            "gapWorld": 0,
+            "fullFootProjectionContained": true,
+            "geometricContact": true,
+            "loadApproved": false
+          },
+          {
+            "id": "foot-1",
+            "supportId": "foot-beam-neutral-reference",
+            "soleZWorld": 248,
+            "surfaceZWorld": 248,
+            "gapWorld": 0,
+            "fullFootProjectionContained": true,
+            "geometricContact": true,
+            "loadApproved": false
+          }
+        ],
+        "seat": {
+          "supportId": "v6-seat-pan",
+          "pelvisBottomZWorld": 278,
+          "surfaceZWorld": 278,
+          "gapWorld": 0,
+          "pelvisProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      },
+      "gripTargets": [
+        [
+          952.6738281249999,
+          585.5061963380336,
+          296
+        ],
+        [
+          945.3261718749999,
+          585.5061963380336,
+          296
+        ]
+      ],
+      "joints": {
+        "pelvis": [
+          948.9999999999999,
+          583.8733838380336,
+          284
+        ],
+        "chest": [
+          948.9999999999999,
+          583.8733838380336,
+          308
+        ],
+        "head": [
+          948.9999999999999,
+          583.8733838380336,
+          319
+        ],
+        "shoulder-0": [
+          951.2451171874999,
+          583.8733838380336,
+          308
+        ],
+        "elbow-0": [
+          954.3521694192485,
+          582.2571849833902,
+          297.7260563715848
+        ],
+        "wrist-0": [
+          952.6738281249999,
+          585.5061963380336,
+          296
+        ],
+        "hip-0": [
+          950.4287109374999,
+          583.8733838380336,
+          284
+        ],
+        "knee-0": [
+          950.4287109374999,
+          588.7718213380336,
+          284
+        ],
+        "ankle-0": [
+          950.4287109374999,
+          588.7718213380336,
+          252
+        ],
+        "shoulder-1": [
+          946.7548828124999,
+          583.8733838380336,
+          308
+        ],
+        "elbow-1": [
+          943.6478305807512,
+          582.2571849833902,
+          297.7260563715848
+        ],
+        "wrist-1": [
+          945.3261718749999,
+          585.5061963380336,
+          296
+        ],
+        "hip-1": [
+          947.5712890624999,
+          583.8733838380336,
+          284
+        ],
+        "knee-1": [
+          947.5712890624999,
+          588.7718213380336,
+          284
+        ],
+        "ankle-1": [
+          947.5712890624999,
+          588.7718213380336,
+          252
+        ]
+      }
+    }
+  ],
+  "finiteSampleDiagnostics": {
+    "sampleStepMs": 5,
+    "sampleCount": 521,
+    "minHeadBodyGapWorld": -2.3092638912203256e-13,
+    "at": {
+      "t": 0,
+      "component": "upper-leg-0"
+    },
+    "conservativeAabbExamples": [
+      {
+        "t": 0,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 0,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 5,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 5,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 10,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 10,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 15,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 15,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 20,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 20,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 25,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 25,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 30,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 30,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 35,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 35,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 40,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 40,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 45,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 45,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 50,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 50,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 55,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 55,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 60,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 60,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 65,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 65,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 70,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 70,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 75,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 75,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 80,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 80,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 85,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 85,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 90,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 90,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 95,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 95,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 100,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 100,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 105,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 105,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 110,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 110,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 115,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 115,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 120,
+        "character": "upper-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      },
+      {
+        "t": 120,
+        "character": "lower-leg-1",
+        "other": "head-guide-link",
+        "classification": "conservative-AABB-overlap-only"
+      }
+    ],
+    "meaning": "Finite samples and selected analytic witnesses only; AABB overlap is not actual penetration, absence is not continuous clearance."
+  },
+  "pending": [
+    {
+      "id": "new-plate-old-slot-disconnected",
+      "status": "pending-design",
+      "note": "Foot plate relocated; old receiver remains visible and cannot be claimed to jam new plate. Later jam/pillar/return/strike not integrated in this first-swing slice."
+    },
+    {
+      "id": "no-player-dodge-authored",
+      "status": "pending",
+      "note": "Head crosses original stair near y607,z280 at1600; first player lean/dodge and safe passage require subsequent authored motion, no invulnerability inferred."
+    },
+    {
+      "id": "rig-contact-uncertified",
+      "status": "pending",
+      "note": "New20/18 rig has no inherited old24/24 handle certificate. Own-hand contact and all other finite interactions must be independently checked."
+    }
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false
+}

@@ -1,0 +1,284 @@
+{
+  "kind": "unapproved-spatial-scale-study",
+  "date": "2026-12-01",
+  "maps": [
+    {
+      "version": "v13",
+      "url": "../../../design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v13.png",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v13.png",
+      "sha256": "44c9057cfe6f58a5c032e7feff12d701e2c2000232812ee441e678f761cd7bda",
+      "width": 1254,
+      "height": 1254,
+      "role": "保留屋顶的外观候选",
+      "productionApproved": false
+    },
+    {
+      "version": "v14",
+      "url": "../../../design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "width": 1254,
+      "height": 1254,
+      "role": "开顶地面研究（密纹／伪字待修）",
+      "productionApproved": false
+    },
+    {
+      "version": "v15",
+      "url": "../../../design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v15.png",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v15.png",
+      "sha256": "c983dc2023ac50f85334ded3ddbe8e6c9623591ae3a9960be4ddd4acf328e63f",
+      "width": 1254,
+      "height": 1254,
+      "role": "内层纹理修订（两柱丢失／书架缩短）",
+      "productionApproved": false
+    },
+    {
+      "version": "v16",
+      "url": "../../../design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v16.png",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v16.png",
+      "sha256": "93cee66a90764f5537c9b9460d10c1f0a63668abede07aa17bdcc0f9167a5761",
+      "width": 1254,
+      "height": 1254,
+      "role": "局部恢复尝试（柱位／书架足迹漂移）",
+      "productionApproved": false
+    },
+    {
+      "version": "v17",
+      "url": "../../../design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v17.png",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v17.png",
+      "sha256": "2a434c0f3eb7e80ca494c8657e0d4d3c802be8db58dbcb946440411395655296",
+      "width": 1254,
+      "height": 1254,
+      "role": "从v14单独清理书架伪字（仍有密网格）",
+      "productionApproved": false
+    },
+    {
+      "version": "v18",
+      "url": "../../../design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v18.png",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v18.png",
+      "sha256": "afb9b39fb542bd3a614238357fd8e671c8f118f1138be7cfd87bee09ad2b05e1",
+      "width": 1254,
+      "height": 1254,
+      "role": "从v17疏化地板（院心／下平台铺地范围额外变化）",
+      "productionApproved": false
+    },
+    {
+      "version": "v19",
+      "url": "../../../design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v19.png",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v19.png",
+      "sha256": "f29c7a7904029e1d919ed31998c8894bf25ab03513d30ad6b8780a58a3a3803b",
+      "width": 1254,
+      "height": 1254,
+      "role": "修正三处超区铺地（南院两侧仍残留）",
+      "productionApproved": false
+    },
+    {
+      "version": "v20",
+      "url": "../../../design/validation/ink-maps-2026-11-20/revisions-2026-12-01/01-blood-night-v20.png",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-12-01/01-blood-night-v20.png",
+      "sha256": "66b2a5e9b34683e8eacdfe299bc4bc7991d43cd13dbe8abf68e31a3973acf696",
+      "width": 1254,
+      "height": 1254,
+      "role": "南院两侧清纹（中央带规整化／非目标屋面重画待审）",
+      "productionApproved": false
+    }
+  ],
+  "sprite": {
+    "source": "public/art/actors/player/sheet-transparent.png",
+    "url": "../../../public/art/actors/player/sheet-transparent.png",
+    "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e"
+  },
+  "values": {
+    "framePx": 128,
+    "feetYPx": 114,
+    "displayScale": 1.16,
+    "movementHalfSize": 22,
+    "combatTargetRadius": 22,
+    "enemyTargetRadius": 20,
+    "lightStepMoveSpeed": 220,
+    "baseMoveSpeed": 200,
+    "dodgeDistance": 50,
+    "dashDistance": 80,
+    "weapon": {
+      "id": "long_saber",
+      "reach": 60,
+      "arcDegrees": 60,
+      "name": "长刀"
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "cameraZoom": {
+      "explore": 1,
+      "combat": 1.055,
+      "lerpPerFrame": 0.035
+    }
+  },
+  "sourceBindings": [
+    {
+      "path": "src/config/animation-config.ts",
+      "sha256": "62e07333ad4b16042363119c1fbb4ad8052b654e697f8e328e9dd1ff76cd580d"
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488"
+    },
+    {
+      "path": "src/config/camera-config.ts",
+      "sha256": "5a034ed6ef2ae3a3f8c3a1025ba24edd38c5b10d56e7f153869edb6f043bf241"
+    },
+    {
+      "path": "src/config/feel-config.ts",
+      "sha256": "6c52e12a1b1f2fd28a142eb8a0df073515f3bc09337f70f50239b025967e09f4"
+    },
+    {
+      "path": "src/config/weapon-config.ts",
+      "sha256": "d257b6dfa7c704b61ae416414bf3bf83ec0a8ccc2d7a4f0a96821e39dd152b2b"
+    },
+    {
+      "path": "src/config/card-config.ts",
+      "sha256": "e36cef3711883d0c62af7468c14573f654d12b6ab255470e44dd590d4428f4a7"
+    },
+    {
+      "path": "src/gameplay/animation/action-choreography.ts",
+      "sha256": "deba79c8cd169b49f913c928b051dbdbef7d8e5cddf5201a4801b7a2e460c21b"
+    },
+    {
+      "path": "src/gameplay/animation/fighter-avatar.ts",
+      "sha256": "4d8b4f741f39b3de070b66d23395b177785eb272187ded9a8c3ca995fb30d480"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/attack-sector.ts",
+      "sha256": "65b5bfcb89d004ad491ddf5dd8dc1b46272c38c07d83f148c8d05ccbb3bf6e05"
+    },
+    {
+      "path": "src/gameplay/environment/hazard-field.ts",
+      "sha256": "42f418e6d799152639406970d758ef6c1a7ad8d0d5493c6b1bf265dfc0a171f0"
+    },
+    {
+      "path": "src/gameplay/cards/card-run.ts",
+      "sha256": "6cb5cb628d66e6641ed9c74ed4e479952e8ac3f374f2fcac1aefca310941c0ef"
+    },
+    {
+      "path": "src/scenes/battle-scene.ts",
+      "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"
+    },
+    {
+      "path": "public/art/actors/player/sheet-transparent.png",
+      "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/blood-night-v13-result.json",
+      "sha256": "c42a5f6201aa6ad61e2a3481fe53a54ce9896d73fa1b11061869327ccc9bda4c"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v13.png",
+      "sha256": "44c9057cfe6f58a5c032e7feff12d701e2c2000232812ee441e678f761cd7bda"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/blood-night-v14-result.json",
+      "sha256": "5b573a89d47abb1da0e3205c71a258925fd7fc38ad9208a043e465acfae23f55"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/blood-night-v15-result.json",
+      "sha256": "c0222ad4f130f6e156ed6ce860c852e6aa9b3f7740f30bcddefaf33ad64f414a"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v15.png",
+      "sha256": "c983dc2023ac50f85334ded3ddbe8e6c9623591ae3a9960be4ddd4acf328e63f"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/blood-night-v16-result.json",
+      "sha256": "0c9b3d7855b082aaa760ff922b15ab781b61aa6b9407f0c4c86487d521892834"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v16.png",
+      "sha256": "93cee66a90764f5537c9b9460d10c1f0a63668abede07aa17bdcc0f9167a5761"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/blood-night-v17-result.json",
+      "sha256": "1a8342671d04459df932afd07935410d93cfa6a4e494d6ab875bd0dc540f3522"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v17.png",
+      "sha256": "2a434c0f3eb7e80ca494c8657e0d4d3c802be8db58dbcb946440411395655296"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/blood-night-v18-result.json",
+      "sha256": "f81ffadce315a37de43ae56109a79616536de83e1bbb06df9cd734045c37a37f"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v18.png",
+      "sha256": "afb9b39fb542bd3a614238357fd8e671c8f118f1138be7cfd87bee09ad2b05e1"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/blood-night-v19-result.json",
+      "sha256": "417ad2fc8bb9dfb70d53858435e1d17ba977577e12955899f2cc5c818c3ecb92"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v19.png",
+      "sha256": "f29c7a7904029e1d919ed31998c8894bf25ab03513d30ad6b8780a58a3a3803b"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/blood-night-v20-result.json",
+      "sha256": "5d4a39a0c1642ce9868533da7641ab1fdb5d7e20e09a9643696ab4fcdb6b28e3"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-12-01/01-blood-night-v20.png",
+      "sha256": "66b2a5e9b34683e8eacdfe299bc4bc7991d43cd13dbe8abf68e31a3973acf696"
+    }
+  ],
+  "worldWidths": [
+    4096,
+    6144,
+    8192
+  ],
+  "worldSelectedOrApproved": false,
+  "anchors": [
+    {
+      "id": "gate",
+      "label": "南山门门下",
+      "x": 624,
+      "y": 1027
+    },
+    {
+      "id": "archive",
+      "label": "藏经楼长室",
+      "x": 184,
+      "y": 580
+    },
+    {
+      "id": "bell",
+      "label": "钟楼半层平台",
+      "x": 949,
+      "y": 579
+    },
+    {
+      "id": "temple",
+      "label": "正殿柱间",
+      "x": 625,
+      "y": 260
+    }
+  ],
+  "anchorMeaning": "Manually chosen inspection centers in source-image pixels; never spawns or validated walkable points.",
+  "rulerSemantics": {
+    "actors": "Both A and B are player-sized reference markers; B is not an enemy hit-test proxy.",
+    "movementAndHazard": "Feet-centered AABB; the melee reference circle does not replace the environment hazard AABB.",
+    "melee": "Center distance <= reach + targetRadius, AND target-center angle <= arcDegrees / 2. No circle-sector intersection test is drawn or executed.",
+    "camera": "Fixed inspection center with nominal viewport/zoom only; no follow, lookahead, deadzone, bounds clamp or HUD occlusion."
+  },
+  "productionApproved": false,
+  "collisionVerified": false,
+  "runtimeVerified": false,
+  "userReview": "pending",
+  "artReview": "pending"
+}

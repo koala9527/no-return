@@ -1,0 +1,18 @@
+{
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "argv": [
+    "tools/build-stretcher-route-review.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return\\",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T12:21:23.449Z",
+  "endedAt": "2026-12-01T12:21:24.009Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "scriptSha256Before": "faec9918477439964208e0bb52e89a3ceac71b8d1d0994ce08463148be5343d9",
+  "scriptSha256After": "faec9918477439964208e0bb52e89a3ceac71b8d1d0994ce08463148be5343d9",
+  "sourceUnchanged": true,
+  "stdoutSha256": "d27a1164d2b44e2dfc7068ed369475b1dcba8472dee57ed156532e4fbb710019",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

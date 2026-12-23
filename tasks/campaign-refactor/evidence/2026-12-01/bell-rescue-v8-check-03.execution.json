@@ -1,0 +1,19 @@
+{
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "argv": [
+    "tasks/campaign-refactor/evidence/2026-12-01/bell-rescue-v8-check.mjs",
+    "bell-rescue-v8-author-03"
+  ],
+  "cwd": "C:\\Code\\no-return\\",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T14:06:23.777Z",
+  "endedAt": "2026-12-01T14:06:37.102Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "scriptSha256Before": "3e578bddd2693367e9b467ea7cda71d6b32b02b755b483397330f01d370fd9f7",
+  "scriptSha256After": "3e578bddd2693367e9b467ea7cda71d6b32b02b755b483397330f01d370fd9f7",
+  "sourceUnchanged": true,
+  "stdoutSha256": "c6dab0ceb8b86aa75740b589fad0ace732166e995928a5bf11d19100da7f3da3",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

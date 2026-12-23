@@ -1,0 +1,259 @@
+{
+  "status": "RED_REPRODUCED",
+  "recordedAt": "2026-12-01T05:34:46.711Z",
+  "proposalSha256": "3ec39edf7cc470f430938396fb2ca257c7d0a62d5e97c2ebdd2a763fecbc99a2",
+  "auditSha256": "32ffe40ceea4403694ce2622c9f68bd9c8e67173d385170bf6d50ba45e214df3",
+  "checks": [
+    {
+      "name": "bound-source-hashes",
+      "pass": true,
+      "detail": [
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+          "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+          "actual": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+          "matches": true
+        },
+        {
+          "path": "design/narrative/01-blood-night.md",
+          "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+          "actual": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+          "matches": true
+        },
+        {
+          "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+          "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+          "actual": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+          "matches": true
+        },
+        {
+          "path": "src/gameplay/collision/move-resolver.ts",
+          "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602",
+          "actual": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602",
+          "matches": true
+        },
+        {
+          "path": "src/gameplay/collision/overlap.ts",
+          "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce",
+          "actual": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce",
+          "matches": true
+        },
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v3.json",
+          "sha256": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc",
+          "actual": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "name": "unchanged-original-column-and-rails",
+      "pass": true,
+      "detail": {
+        "column": [
+          984,
+          608,
+          13,
+          13
+        ],
+        "rails": [
+          240,
+          300
+        ],
+        "plateXY": [
+          966,
+          583,
+          14,
+          10
+        ]
+      }
+    },
+    {
+      "name": "v3-vertical-revision",
+      "pass": true,
+      "detail": {
+        "boundsImage": [
+          966,
+          583,
+          14,
+          10
+        ],
+        "neutralZWorld": [
+          244,
+          248
+        ],
+        "press2ZWorld": [
+          242,
+          246
+        ],
+        "press4ZWorld": [
+          240,
+          244
+        ],
+        "duringThisAction": "neutral, mechanically fixed by the upstream jam candidate; initial sole height248",
+        "correctionSource": "User's latest explicit v3 vertical revision; v2 file is retained unchanged",
+        "notContactV2SolidBeam": true,
+        "supportContact": "NPC sole bottom may touch the plate TOP only while XY overlaps; no penetration, side passage or named exemption of body interior"
+      }
+    },
+    {
+      "name": "full-actor-sizes-and-latest-player-interface",
+      "pass": true,
+      "detail": {
+        "npc": 40,
+        "player": 44,
+        "playerFeet": [
+          963,
+          596
+        ]
+      }
+    },
+    {
+      "name": "bound-slot-terminal-obstacles",
+      "pass": true,
+      "detail": {
+        "floorCheek": {
+          "boundsImage": [
+            964.8,
+            589.8,
+            1.2,
+            1.4
+          ],
+          "zWorld": [
+            240,
+            250
+          ],
+          "meaning": "Bound bell-slot-v3 fixed receiver, retained throughout. Its entire outer AABB is conservative here; no actor clearance is borrowed from the bore."
+        },
+        "shaft": {
+          "fromImageWorldZ": [
+            959.01953125,
+            590.5,
+            246
+          ],
+          "toImageWorldZ": [
+            968,
+            590.5,
+            246
+          ],
+          "radiusWorld": 1,
+          "status": "Bound bell-slot-v3 retained terminal state; no insertion/slot validation here",
+          "collisionEnvelope": "The complete capsule AABB is used conservatively; no tool exemption for NPC or its arm"
+        },
+        "sourceSha": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc"
+      }
+    },
+    {
+      "name": "retained-red:oldZ280",
+      "pass": true,
+      "detail": {
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "pointImageWorldZ": [
+          984,
+          608,
+          280
+        ],
+        "finiteRadiusWorld": 2,
+        "penetratingRails": [
+          {
+            "id": "bell-half-east-rail",
+            "centerDistance": 0,
+            "signedSphereClearance": -2
+          },
+          {
+            "id": "bell-half-south-edge-east",
+            "centerDistance": 0,
+            "signedSphereClearance": -2
+          }
+        ]
+      }
+    },
+    {
+      "name": "retained-red:pointAboveRailFinitePalm",
+      "pass": true,
+      "detail": {
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "surfaceZ": 303,
+        "palmBottomZ": 299,
+        "penetratingSolids": [
+          "bell-half-east-rail"
+        ]
+      }
+    },
+    {
+      "name": "retained-red:originalRootReach",
+      "pass": true,
+      "detail": {
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "rootImage": [
+          977,
+          599
+        ],
+        "shoulderToWristWorld": 44.047058183613714,
+        "absoluteArmReachWorld": 32,
+        "shortfallWorld": 12.047058183613714
+      }
+    },
+    {
+      "name": "retained-red:namedContactCannotPenetrateColumn",
+      "pass": true,
+      "detail": {
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "overshootWorld": 0.01
+      }
+    }
+  ],
+  "retainedFailures": {
+    "oldZ280": {
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "pointImageWorldZ": [
+        984,
+        608,
+        280
+      ],
+      "finiteRadiusWorld": 2,
+      "penetratingRails": [
+        {
+          "id": "bell-half-east-rail",
+          "centerDistance": 0,
+          "signedSphereClearance": -2
+        },
+        {
+          "id": "bell-half-south-edge-east",
+          "centerDistance": 0,
+          "signedSphereClearance": -2
+        }
+      ]
+    },
+    "pointAboveRailFinitePalm": {
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "surfaceZ": 303,
+      "palmBottomZ": 299,
+      "penetratingSolids": [
+        "bell-half-east-rail"
+      ]
+    },
+    "originalRootReach": {
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "rootImage": [
+        977,
+        599
+      ],
+      "shoulderToWristWorld": 44.047058183613714,
+      "absoluteArmReachWorld": 32,
+      "shortfallWorld": 12.047058183613714
+    },
+    "namedContactCannotPenetrateColumn": {
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "overshootWorld": 0.01
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "url": "http://127.0.0.1:4179/?campaignTileLab=1",
+  "classification": "candidate runtime evidence only; not M04 acceptance",
+  "status": "FAIL",
+  "checks": [],
+  "diagnostics": [],
+  "screenshots": [],
+  "launches": [],
+  "error": "Error: CHROME_PATH must name an existing absolute browser executable (without shell quotes): C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\headless-portability\\verification-16S4z3\\absent-browser.exe\n    at resolveBrowserExecutable (file:///C:/Code/no-return/tools/lib/headless-runtime.mjs:21:13)\n    at launchHeadlessBrowser (file:///C:/Code/no-return/tools/lib/headless-runtime.mjs:120:22)\n    at openBrowser (file:///C:/Code/no-return/tools/lib/browser-cdp.mjs:10:25)\n    at file:///C:/Code/no-return/tools/verify-map-tile-lab.mjs:84:25",
+  "outputDirectory": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\headless-portability\\verification-16S4z3\\tile-lab-invalid-path"
+}

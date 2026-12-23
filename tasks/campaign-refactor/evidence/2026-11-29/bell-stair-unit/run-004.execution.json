@@ -1,0 +1,255 @@
+{
+  "status": "GREEN",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "--test",
+    "--test-reporter=tap",
+    "tests/tools/bell-stair-study.test.mjs",
+    "tests/tools/interior-study.test.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return",
+  "startedAt": "2026-11-29T11:07:08.061Z",
+  "endedAt": "2026-11-29T11:07:08.679Z",
+  "exitCode": 0,
+  "signal": null,
+  "node": "v24.21.0",
+  "candidate": {
+    "tests": 74,
+    "passed": 74,
+    "failed": 0
+  },
+  "existingInterior": {
+    "tests": 36,
+    "passed": 36,
+    "failed": 0
+  },
+  "sourceHashesBefore": [
+    {
+      "path": "tests/tools/bell-stair-study.test.mjs",
+      "sha256": "880be261c41098bf47d0583cbd6797b68aba28815d981dad2196b8158074b7a4"
+    },
+    {
+      "path": "tests/tools/interior-study.test.mjs",
+      "sha256": "0e18b02a3ba2752f1f624fc8dc8d23a73562292ad4b6494c878143b4817c1bdd"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb"
+    },
+    {
+      "path": "tools/build-campaign-interior-study.mjs",
+      "sha256": "e636ba6d1ae8d7db4c2a7d7e03caf27f5f31555b93bbbe2e4e0fa1b4c7f5eb17"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/gameplay/collision/types.ts",
+      "sha256": "ac54b1d122cdf3fbc1fe9a310814f5117ae7717dab94678b49461807c50a0a15"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21"
+    }
+  ],
+  "sourceHashesAfter": [
+    {
+      "path": "tests/tools/bell-stair-study.test.mjs",
+      "sha256": "880be261c41098bf47d0583cbd6797b68aba28815d981dad2196b8158074b7a4"
+    },
+    {
+      "path": "tests/tools/interior-study.test.mjs",
+      "sha256": "0e18b02a3ba2752f1f624fc8dc8d23a73562292ad4b6494c878143b4817c1bdd"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb"
+    },
+    {
+      "path": "tools/build-campaign-interior-study.mjs",
+      "sha256": "e636ba6d1ae8d7db4c2a7d7e03caf27f5f31555b93bbbe2e4e0fa1b4c7f5eb17"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/gameplay/collision/types.ts",
+      "sha256": "ac54b1d122cdf3fbc1fe9a310814f5117ae7717dab94678b49461807c50a0a15"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21"
+    }
+  ],
+  "sourcesUnchanged": true,
+  "oldEvidenceHashesBefore": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/brief-001.json",
+      "sha256": "67725f736033b8a2e19a67242aaca85c20eb70e6db03111c0bcf2a4279988531"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/brief-001.md",
+      "sha256": "05e69bc4bfc1ab993955bd16c74ea3048edd2e533b6ecf5efeb4aecc10ed4617"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/brief-002.json",
+      "sha256": "d2be8dcfeda0aa0f3e7811d989d49d2d6de1a19c42b507e5a682068a20cacb8b"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/brief-002.md",
+      "sha256": "b3123ead870613d2d99e342f2c6e44e47550bd5aaff2aa076a355149dff25ec6"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-001.execution.json",
+      "sha256": "4e0c1c7b8d2043b5a9fd3867be0913f51fe0e2639382c803c5acad693243e9bb"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-001.exit.txt",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-001.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-001.stdout.txt",
+      "sha256": "d39dfe629b6f538c9788003575f7f82588ce7bc1869048cce2b9fd74bd83d433"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-002.execution.json",
+      "sha256": "6fa30c8c36e6b4e77b33f7e0056d3f58ec1818316d6745b09fd501d3001b1756"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-002.exit.txt",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-002.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-002.stdout.txt",
+      "sha256": "188b1999583bcf1b1658583573dc543b6b872ec797f54568ed20359ed7a6ddf5"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-003.execution.json",
+      "sha256": "9423e29335f8006489717e8ab546d8be19e7c37a216e08a875d8282a07dbf50b"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-003.exit.txt",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-003.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-003.stdout.txt",
+      "sha256": "8fe2ea85bae362bc434590a6fefb3e4f9f1e88096f1be3b86343ec53a48c0799"
+    }
+  ],
+  "oldEvidenceHashesAfter": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/brief-001.json",
+      "sha256": "67725f736033b8a2e19a67242aaca85c20eb70e6db03111c0bcf2a4279988531"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/brief-001.md",
+      "sha256": "05e69bc4bfc1ab993955bd16c74ea3048edd2e533b6ecf5efeb4aecc10ed4617"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/brief-002.json",
+      "sha256": "d2be8dcfeda0aa0f3e7811d989d49d2d6de1a19c42b507e5a682068a20cacb8b"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/brief-002.md",
+      "sha256": "b3123ead870613d2d99e342f2c6e44e47550bd5aaff2aa076a355149dff25ec6"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-001.execution.json",
+      "sha256": "4e0c1c7b8d2043b5a9fd3867be0913f51fe0e2639382c803c5acad693243e9bb"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-001.exit.txt",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-001.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-001.stdout.txt",
+      "sha256": "d39dfe629b6f538c9788003575f7f82588ce7bc1869048cce2b9fd74bd83d433"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-002.execution.json",
+      "sha256": "6fa30c8c36e6b4e77b33f7e0056d3f58ec1818316d6745b09fd501d3001b1756"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-002.exit.txt",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-002.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-002.stdout.txt",
+      "sha256": "188b1999583bcf1b1658583573dc543b6b872ec797f54568ed20359ed7a6ddf5"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-003.execution.json",
+      "sha256": "9423e29335f8006489717e8ab546d8be19e7c37a216e08a875d8282a07dbf50b"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-003.exit.txt",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-003.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-003.stdout.txt",
+      "sha256": "8fe2ea85bae362bc434590a6fefb3e4f9f1e88096f1be3b86343ec53a48c0799"
+    }
+  ],
+  "oldRedAndBriefBytesUnchanged": true,
+  "priorLedgerMatches": true,
+  "sourcesMatchPreviousExceptAdjustedTest": true,
+  "testAdjustment": {
+    "path": "tests/tools/interior-study.test.mjs",
+    "expectedAdjustmentOnly": true,
+    "originalTestHash": "bf010825ccd34fb55199e591702c342129c3dead59a8522d73dc6b8fc6b6e49d",
+    "adjustedTestHash": "0e18b02a3ba2752f1f624fc8dc8d23a73562292ad4b6494c878143b4817c1bdd",
+    "verification": "Reversing only the added comment and expanded resolver-error regex reconstructs the exact previous SHA-256; throw, last-good position and recovery assertions are unchanged.",
+    "meaning": "Test expectation follows earlier defensive validation; this test-only adjustment changes no game/runtime behavior. Previous briefing wording of runtime/diagnostic compatibility is superseded."
+  },
+  "scope": "Same 74+36 tests. Oversized/opposite resolver cases are defensive fault injection, not normal real resolver behavior. No production acceptance, browser or ComputerUse. user/art pending."
+}

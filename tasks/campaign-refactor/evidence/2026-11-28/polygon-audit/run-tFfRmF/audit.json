@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "classification": "read-only audit of unapproved 4K candidate; not production or M01-M04 acceptance",
+  "auditCompleted": true,
+  "candidateOwnershipValid": false,
+  "productionAcceptance": "not-assessed/not-approved",
+  "layout": {
+    "path": "design/validation/ink-maps-2026-11-20/chapter-one-layout.json",
+    "status": "agent-annotated-not-playtested",
+    "mapId": "blood-night-ink-validation-v1",
+    "sourcePixels": {
+      "width": 1024,
+      "height": 1024
+    }
+  },
+  "candidate": {
+    "manifestPath": "design/validation/ink-maps-2026-11-20/candidates-2026-11-21/chapter-one-4096-tiles/manifest.json",
+    "mapId": "blood-night-ink-production-candidate-x4",
+    "metadata": {
+      "notFinal": true,
+      "maskMethod": "nearest-neighbour from reviewed 1024 candidate; provisional",
+      "userApproval": "pending",
+      "collisionStatus": "independent-candidate-awaiting-runtime-validation",
+      "upscaleMethod": "CPU tiled inference",
+      "upscaleTool": "Real-ESRGAN_x4plus",
+      "purpose": "high-resolution-production-candidate",
+      "sourceResolution": "4096x4096",
+      "spawnStatus": "independent-candidate-awaiting-runtime-validation"
+    },
+    "width": 4096,
+    "height": 4096,
+    "polygonScale": 4,
+    "worldBounds": {
+      "x": 0,
+      "width": 8192,
+      "height": 8192,
+      "y": 0
+    }
+  },
+  "semanticAuthority": {
+    "path": "src/gameplay/level/campaign-occlusion.ts",
+    "sha256": "1ca29a1e8d2d3f3442d3f6e606b8720ff9936e7107f67fad9ba7ae41dafa0e39",
+    "predicateSha256": "9cbd400c34bde6581425282d5237ecf0210b6b452199349e8e13144e9d1f160e",
+    "typeScriptVersion": "5.9.3",
+    "sharpVersion": "0.35.3",
+    "runtimeSha256": "fdc2afffb750247797f84de15aaf301e597d688d4d953c05cf3d0598bd045e96",
+    "method": "Actual source transpiled with only an appended private-predicate export; actual public extractor called on all 16 original tiles."
+  },
+  "native": {
+    "totalPixels": 1048576,
+    "whitePixels": 32576,
+    "blackPixels": 1016000,
+    "unassignedWhitePixels": 0,
+    "multiplyAssignedWhitePixels": 0,
+    "blackPixelsInsidePolygons": 0,
+    "rasterDifferencePixels": 0
+  },
+  "totals": {
+    "totalPixels": 16777216,
+    "whitePixels": 521216,
+    "blackPixels": 16256000,
+    "singleOwnerWhitePixels": 519988,
+    "unassignedWhitePixels": 1228,
+    "multiplyAssignedWhitePixels": 0,
+    "blackPixelsInsidePolygons": 1216,
+    "polygonCenterPixels": 521204,
+    "nearestNeighbourMismatchPixels": 0,
+    "parentOwnerChangedWhitePixels": 0
+  },
+  "whitePixelsBbox": {
+    "x": 472,
+    "y": 612,
+    "width": 2800,
+    "height": 2796,
+    "maxXInclusive": 3271,
+    "maxYInclusive": 3407
+  },
+  "anomalySummaries": {
+    "unassignedWhite": {
+      "count": 1228,
+      "bbox": {
+        "x": 1732,
+        "y": 648,
+        "width": 1540,
+        "height": 2758,
+        "maxXInclusive": 3271,
+        "maxYInclusive": 3405
+      },
+      "distancePixels": {
+        "min": 0,
+        "max": 2.042726168534013,
+        "mean": 0.6405607537479379,
+        "p95": 1.4644401106037561,
+        "histogram": {
+          "0..0.5": 582,
+          "0.5..1": 344,
+          "1..1.5": 253,
+          "1.5..2": 47,
+          "2..2.2": 2,
+          ">2.2": 0
+        }
+      },
+      "connectedComponents8": 135
+    },
+    "duplicateWhite": {
+      "count": 0,
+      "bbox": null,
+      "distancePixels": null,
+      "connectedComponents8": 0
+    },
+    "blackInsidePolygons": {
+      "count": 1216,
+      "bbox": {
+        "x": 1734,
+        "y": 621,
+        "width": 1536,
+        "height": 2779,
+        "maxXInclusive": 3269,
+        "maxYInclusive": 3399
+      },
+      "distancePixels": {
+        "min": 0,
+        "max": 2.0984174286109,
+        "mean": 0.6328970162464426,
+        "p95": 1.4414707204233592,
+        "histogram": {
+          "0..0.5": 584,
+          "0.5..1": 339,
+          "1..1.5": 248,
+          "1.5..2": 41,
+          "2..2.2": 4,
+          ">2.2": 0
+        }
+      },
+      "connectedComponents8": 137
+    }
+  },
+  "rootCause": {
+    "actual1024MaskEqualsActualRuntimePolygonCenters": true,
+    "actual4KMaskEqualsNative4xNearestNeighbour": true,
+    "sampling": {
+      "parent": "(floor(x/4)+0.5, floor(y/4)+0.5)",
+      "fine": "((x+0.5)/4, (y+0.5)/4)",
+      "perAxisFineOffsetsNativePixels": [
+        -0.375,
+        -0.125,
+        0.125,
+        0.375
+      ],
+      "maxCenterDisplacement4KPixels": 2.121320343559643
+    },
+    "everyUnassignedHasExactlyOneNativeOwner": true,
+    "everyUnassignedParentWhite": true,
+    "everyUnassignedNearestEdgeBelongsToParentOwner": true,
+    "everyMissingInteriorHasBlackNativeParent": true,
+    "allUnassignedWithinCenterDisplacementBound": true,
+    "withinDevFringeTolerance2_2": true,
+    "noEvidenceOfReconstructionOrNearestNeighbourCorruption": true,
+    "caution": "Geometric source-sampling explanation only. Existing polygons are conservative candidate annotations, not approved art edges or production ownership."
+  },
+  "tileMaskMismatches": 0,
+  "rawExtractor": {
+    "passedTiles": 8,
+    "failedTiles": 8
+  },
+  "inputFileCount": 40,
+  "inputsUnchanged": true,
+  "outputImagesCreated": 0
+}

@@ -1,0 +1,18 @@
+✔ v8 preserves the v7 motion/body prefix but installs the changed environment and key from time zero (107.4035ms)
+✔ all step/phase/9000ms boundaries preserve actual joints, all foot vertices and mechanism endpoints (1018.9802ms)
+✔ fixed limb/foot dimensions and actual IK endpoints survive the new gait (10.4242ms)
+✔ finite soles have support from actual deck/plate/ramp solids; no center-only support shortcut (67.6294ms)
+✔ full finite feet clear the retained sheath, rest and receiver, including the old 25980/26000ms witnesses (35.9501ms)
+✔ pillar/palm/handle contact uses actual finite hands, without a whole-forearm exemption (2.0494ms)
+✔ same head does not enter any bell shell section; contact is finite tangency, not a sound/impact event (29.1596ms)
+✔ outbound/reverse carry moves the same assembly and keeps slot material fixed (33.6794ms)
+✔ key follows a continuous visible candidate and never becomes a fabricated catch/reward (54.9637ms)
+✔ time clamping, nonfinite/malformed rejection and input/snapshot isolation preserve the frozen candidate (108.2424ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4643.3888

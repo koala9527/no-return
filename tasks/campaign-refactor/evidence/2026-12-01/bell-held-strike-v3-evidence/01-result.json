@@ -1,0 +1,707 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-01T05:40:28.974Z",
+  "proposalSha256": "a10798c3f84e1c865bd0211212aeb673bfde58372805ddfc34af0510bd2c373e",
+  "baselineSha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+  "method": {
+    "intervalMaxMs": 4,
+    "moving": "midpoint bound + maximum smoothstep derivative displacement per key interval; exact capsule/sphere-to-box refinement",
+    "arms": "finite IK sampled endpoints/midpoints and conservative2world pad; universal derivative bound not yet established => no continuous-arm PASS",
+    "shell": "conservative2degree angular cells and2world frustum slices; tangency separately proved on constantX,Z normal approach",
+    "actorMovement": "static full boxes at midpoint; unresolved moving-body cases retained, route hulls checked separately"
+  },
+  "intervals": 7551,
+  "checks": 2191,
+  "refinements": 2149,
+  "recordCount": 42,
+  "records": [
+    {
+      "key": "new-prop-static-overlap/all/bell-yoke-west-post/deck-slab",
+      "kind": "new-prop-static-overlap",
+      "clip": "all",
+      "firstTimeMs": 0,
+      "component": "bell-yoke-west-post",
+      "obstacle": "deck-slab",
+      "count": 1
+    },
+    {
+      "key": "new-prop-static-overlap/all/bell-yoke-east-post/deck-slab",
+      "kind": "new-prop-static-overlap",
+      "clip": "all",
+      "firstTimeMs": 0,
+      "component": "bell-yoke-east-post",
+      "obstacle": "deck-slab",
+      "count": 1
+    },
+    {
+      "key": "new-prop-static-overlap/all/cradle-leg-west/deck-slab",
+      "kind": "new-prop-static-overlap",
+      "clip": "all",
+      "firstTimeMs": 0,
+      "component": "cradle-leg-west",
+      "obstacle": "deck-slab",
+      "count": 1
+    },
+    {
+      "key": "new-prop-static-overlap/all/cradle-leg-east/deck-slab",
+      "kind": "new-prop-static-overlap",
+      "clip": "all",
+      "firstTimeMs": 0,
+      "component": "cradle-leg-east",
+      "obstacle": "deck-slab",
+      "count": 1
+    },
+    {
+      "key": "arm-envelope-overlap/pre/forearm-0/head",
+      "kind": "arm-envelope-overlap",
+      "clip": "pre",
+      "firstTimeMs": 0,
+      "component": "forearm-0",
+      "obstacle": "head",
+      "count": 160,
+      "midpointClearanceWorld": -0.950749499932499,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/pre/forearm-0/permanent-handle-0",
+      "kind": "arm-envelope-overlap",
+      "clip": "pre",
+      "firstTimeMs": 0,
+      "component": "forearm-0",
+      "obstacle": "permanent-handle-0",
+      "count": 186,
+      "midpointClearanceWorld": -3,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/pre/hand-0/head",
+      "kind": "arm-envelope-overlap",
+      "clip": "pre",
+      "firstTimeMs": 0,
+      "component": "hand-0",
+      "obstacle": "head",
+      "count": 160,
+      "midpointClearanceWorld": -0.950749499932499,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/pre/forearm-1/head",
+      "kind": "arm-envelope-overlap",
+      "clip": "pre",
+      "firstTimeMs": 0,
+      "component": "forearm-1",
+      "obstacle": "head",
+      "count": 160,
+      "midpointClearanceWorld": -0.950749499932499,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/pre/forearm-1/permanent-handle-1",
+      "kind": "arm-envelope-overlap",
+      "clip": "pre",
+      "firstTimeMs": 0,
+      "component": "forearm-1",
+      "obstacle": "permanent-handle-1",
+      "count": 186,
+      "midpointClearanceWorld": -3,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/pre/hand-1/head",
+      "kind": "arm-envelope-overlap",
+      "clip": "pre",
+      "firstTimeMs": 0,
+      "component": "hand-1",
+      "obstacle": "head",
+      "count": 160,
+      "midpointClearanceWorld": -0.950749499932499,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/post/forearm-0/permanent-handle-0",
+      "kind": "arm-envelope-overlap",
+      "clip": "post",
+      "firstTimeMs": 5472,
+      "component": "forearm-0",
+      "obstacle": "permanent-handle-0",
+      "count": 1343,
+      "midpointClearanceWorld": 1.9008566741156212,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/post/forearm-1/permanent-handle-1",
+      "kind": "arm-envelope-overlap",
+      "clip": "post",
+      "firstTimeMs": 5472,
+      "component": "forearm-1",
+      "obstacle": "permanent-handle-1",
+      "count": 1343,
+      "midpointClearanceWorld": 1.9008566741156212,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/post/forearm-0/head",
+      "kind": "arm-envelope-overlap",
+      "clip": "post",
+      "firstTimeMs": 5612,
+      "component": "forearm-0",
+      "obstacle": "head",
+      "count": 1282,
+      "midpointClearanceWorld": 1.9474367325219646,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/post/hand-0/head",
+      "kind": "arm-envelope-overlap",
+      "clip": "post",
+      "firstTimeMs": 5612,
+      "component": "hand-0",
+      "obstacle": "head",
+      "count": 1282,
+      "midpointClearanceWorld": 1.9474367325219646,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/post/forearm-1/head",
+      "kind": "arm-envelope-overlap",
+      "clip": "post",
+      "firstTimeMs": 5612,
+      "component": "forearm-1",
+      "obstacle": "head",
+      "count": 1282,
+      "midpointClearanceWorld": 1.9474367325219646,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/post/hand-1/head",
+      "kind": "arm-envelope-overlap",
+      "clip": "post",
+      "firstTimeMs": 5612,
+      "component": "hand-1",
+      "obstacle": "head",
+      "count": 1282,
+      "midpointClearanceWorld": 1.9474367325219646,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "assembly-vs-body/post/guide-0-40/npc-full40",
+      "kind": "assembly-vs-body",
+      "clip": "post",
+      "firstTimeMs": 7860,
+      "component": "guide-0-40",
+      "obstacle": "npc-full40",
+      "count": 320,
+      "midpointClearanceWorld": null,
+      "padWorld": 0.06614354066985687,
+      "status": "conservative-box-unresolved"
+    },
+    {
+      "key": "assembly-vs-body/post/guide-0-42/npc-full40",
+      "kind": "assembly-vs-body",
+      "clip": "post",
+      "firstTimeMs": 7860,
+      "component": "guide-0-42",
+      "obstacle": "npc-full40",
+      "count": 320,
+      "midpointClearanceWorld": null,
+      "padWorld": 0.06614354066985687,
+      "status": "conservative-box-unresolved"
+    },
+    {
+      "key": "assembly-vs-body/post/guide-0-44/npc-full40",
+      "kind": "assembly-vs-body",
+      "clip": "post",
+      "firstTimeMs": 7860,
+      "component": "guide-0-44",
+      "obstacle": "npc-full40",
+      "count": 320,
+      "midpointClearanceWorld": null,
+      "padWorld": 0.06614354066985687,
+      "status": "conservative-box-unresolved"
+    },
+    {
+      "key": "assembly-vs-body/post/guide-0-46/npc-full40",
+      "kind": "assembly-vs-body",
+      "clip": "post",
+      "firstTimeMs": 7860,
+      "component": "guide-0-46",
+      "obstacle": "npc-full40",
+      "count": 320,
+      "midpointClearanceWorld": null,
+      "padWorld": 0.06614354066985687,
+      "status": "conservative-box-unresolved"
+    },
+    {
+      "key": "assembly-vs-body/post/guide-1-38/npc-full40",
+      "kind": "assembly-vs-body",
+      "clip": "post",
+      "firstTimeMs": 7860,
+      "component": "guide-1-38",
+      "obstacle": "npc-full40",
+      "count": 320,
+      "midpointClearanceWorld": null,
+      "padWorld": 0.06614354066985687,
+      "status": "conservative-box-unresolved"
+    },
+    {
+      "key": "assembly-vs-body/post/guide-1-40/npc-full40",
+      "kind": "assembly-vs-body",
+      "clip": "post",
+      "firstTimeMs": 7860,
+      "component": "guide-1-40",
+      "obstacle": "npc-full40",
+      "count": 320,
+      "midpointClearanceWorld": null,
+      "padWorld": 0.06614354066985687,
+      "status": "conservative-box-unresolved"
+    },
+    {
+      "key": "assembly-vs-body/post/guide-1-42/npc-full40",
+      "kind": "assembly-vs-body",
+      "clip": "post",
+      "firstTimeMs": 7860,
+      "component": "guide-1-42",
+      "obstacle": "npc-full40",
+      "count": 320,
+      "midpointClearanceWorld": null,
+      "padWorld": 0.06614354066985687,
+      "status": "conservative-box-unresolved"
+    },
+    {
+      "key": "assembly-vs-body/post/guide-1-44/npc-full40",
+      "kind": "assembly-vs-body",
+      "clip": "post",
+      "firstTimeMs": 7860,
+      "component": "guide-1-44",
+      "obstacle": "npc-full40",
+      "count": 320,
+      "midpointClearanceWorld": null,
+      "padWorld": 0.06614354066985687,
+      "status": "conservative-box-unresolved"
+    },
+    {
+      "key": "assembly-vs-body/post/guide-1-46/npc-full40",
+      "kind": "assembly-vs-body",
+      "clip": "post",
+      "firstTimeMs": 7860,
+      "component": "guide-1-46",
+      "obstacle": "npc-full40",
+      "count": 320,
+      "midpointClearanceWorld": null,
+      "padWorld": 0.06614354066985687,
+      "status": "conservative-box-unresolved"
+    },
+    {
+      "key": "assembly-vs-body/post/guide-side-brace-1/npc-full40",
+      "kind": "assembly-vs-body",
+      "clip": "post",
+      "firstTimeMs": 7860,
+      "component": "guide-side-brace-1",
+      "obstacle": "npc-full40",
+      "count": 320,
+      "midpointClearanceWorld": 0.021108914831984293,
+      "padWorld": 0.06614354066985687,
+      "status": "conservative-box-unresolved"
+    },
+    {
+      "key": "assembly-vs-body/post/guide-end-tie-1/npc-full40",
+      "kind": "assembly-vs-body",
+      "clip": "post",
+      "firstTimeMs": 7860,
+      "component": "guide-end-tie-1",
+      "obstacle": "npc-full40",
+      "count": 320,
+      "midpointClearanceWorld": 0.021108914831984293,
+      "padWorld": 0.06614354066985687,
+      "status": "conservative-box-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/post/upper-arm-1/guide-1-46",
+      "kind": "arm-envelope-overlap",
+      "clip": "post",
+      "firstTimeMs": 7960,
+      "component": "upper-arm-1",
+      "obstacle": "guide-1-46",
+      "count": 270,
+      "midpointClearanceWorld": 1.8912241301432005,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/post/upper-arm-1/guide-end-tie-1",
+      "kind": "arm-envelope-overlap",
+      "clip": "post",
+      "firstTimeMs": 7960,
+      "component": "upper-arm-1",
+      "obstacle": "guide-end-tie-1",
+      "count": 270,
+      "midpointClearanceWorld": 1.8912241301432005,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/post/upper-arm-1/guide-1-44",
+      "kind": "arm-envelope-overlap",
+      "clip": "post",
+      "firstTimeMs": 7976,
+      "component": "upper-arm-1",
+      "obstacle": "guide-1-44",
+      "count": 262,
+      "midpointClearanceWorld": 1.982475061010927,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/post/upper-arm-1/guide-side-brace-1",
+      "kind": "arm-envelope-overlap",
+      "clip": "post",
+      "firstTimeMs": 7984,
+      "component": "upper-arm-1",
+      "obstacle": "guide-side-brace-1",
+      "count": 258,
+      "midpointClearanceWorld": 2.0225681521165972,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/post/upper-arm-1/guide-1-42",
+      "kind": "arm-envelope-overlap",
+      "clip": "post",
+      "firstTimeMs": 8016,
+      "component": "upper-arm-1",
+      "obstacle": "guide-1-42",
+      "count": 242,
+      "midpointClearanceWorld": 1.9990920796700395,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/post/upper-arm-1/guide-1-40",
+      "kind": "arm-envelope-overlap",
+      "clip": "post",
+      "firstTimeMs": 8112,
+      "component": "upper-arm-1",
+      "obstacle": "guide-1-40",
+      "count": 194,
+      "midpointClearanceWorld": 2.032811620238613,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/post/upper-arm-1/guide-0-42",
+      "kind": "arm-envelope-overlap",
+      "clip": "post",
+      "firstTimeMs": 8128,
+      "component": "upper-arm-1",
+      "obstacle": "guide-0-42",
+      "count": 186,
+      "midpointClearanceWorld": 2.026006462059838,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "conservative-static-overlap/post/guide-0-20/cradle-plate",
+      "kind": "conservative-static-overlap",
+      "clip": "post",
+      "firstTimeMs": 8188,
+      "component": "guide-0-20",
+      "obstacle": "cradle-plate",
+      "count": 156,
+      "midpointClearanceWorld": null,
+      "padWorld": 0.06614354066985687,
+      "status": "conservative-box-unresolved"
+    },
+    {
+      "key": "conservative-static-overlap/post/guide-0-22/cradle-plate",
+      "kind": "conservative-static-overlap",
+      "clip": "post",
+      "firstTimeMs": 8188,
+      "component": "guide-0-22",
+      "obstacle": "cradle-plate",
+      "count": 156,
+      "midpointClearanceWorld": null,
+      "padWorld": 0.06614354066985687,
+      "status": "conservative-box-unresolved"
+    },
+    {
+      "key": "conservative-static-overlap/post/guide-0-24/cradle-plate",
+      "kind": "conservative-static-overlap",
+      "clip": "post",
+      "firstTimeMs": 8188,
+      "component": "guide-0-24",
+      "obstacle": "cradle-plate",
+      "count": 156,
+      "midpointClearanceWorld": null,
+      "padWorld": 0.06614354066985687,
+      "status": "conservative-box-unresolved"
+    },
+    {
+      "key": "conservative-static-overlap/post/guide-1-26/cradle-plate",
+      "kind": "conservative-static-overlap",
+      "clip": "post",
+      "firstTimeMs": 8188,
+      "component": "guide-1-26",
+      "obstacle": "cradle-plate",
+      "count": 156,
+      "midpointClearanceWorld": null,
+      "padWorld": 0.06614354066985687,
+      "status": "conservative-box-unresolved"
+    },
+    {
+      "key": "conservative-static-overlap/post/guide-1-28/cradle-plate",
+      "kind": "conservative-static-overlap",
+      "clip": "post",
+      "firstTimeMs": 8188,
+      "component": "guide-1-28",
+      "obstacle": "cradle-plate",
+      "count": 156,
+      "midpointClearanceWorld": null,
+      "padWorld": 0.06614354066985687,
+      "status": "conservative-box-unresolved"
+    },
+    {
+      "key": "conservative-static-overlap/post/guide-1-30/cradle-plate",
+      "kind": "conservative-static-overlap",
+      "clip": "post",
+      "firstTimeMs": 8188,
+      "component": "guide-1-30",
+      "obstacle": "cradle-plate",
+      "count": 156,
+      "midpointClearanceWorld": null,
+      "padWorld": 0.06614354066985687,
+      "status": "conservative-box-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/post/upper-arm-1/guide-0-40",
+      "kind": "arm-envelope-overlap",
+      "clip": "post",
+      "firstTimeMs": 8204,
+      "component": "upper-arm-1",
+      "obstacle": "guide-0-40",
+      "count": 148,
+      "midpointClearanceWorld": 2.057679124414989,
+      "status": "finite-arm-envelope-unresolved"
+    },
+    {
+      "key": "arm-envelope-overlap/post/upper-arm-1/guide-0-44",
+      "kind": "arm-envelope-overlap",
+      "clip": "post",
+      "firstTimeMs": 8204,
+      "component": "upper-arm-1",
+      "obstacle": "guide-0-44",
+      "count": 148,
+      "midpointClearanceWorld": 2.050724393693635,
+      "status": "finite-arm-envelope-unresolved"
+    }
+  ],
+  "exactWitnesses": [],
+  "reachMaxWorld": 40.80503696192311,
+  "routeResults": [
+    {
+      "who": "player",
+      "from": [
+        963,
+        596
+      ],
+      "to": [
+        949,
+        596
+      ],
+      "uncovered": [],
+      "obstacles": [],
+      "ok": true
+    },
+    {
+      "who": "player",
+      "from": [
+        949,
+        596
+      ],
+      "to": [
+        936,
+        596
+      ],
+      "uncovered": [],
+      "obstacles": [],
+      "ok": true
+    },
+    {
+      "who": "player",
+      "from": [
+        936,
+        596
+      ],
+      "to": [
+        936,
+        580
+      ],
+      "uncovered": [],
+      "obstacles": [],
+      "ok": true
+    },
+    {
+      "who": "npc",
+      "from": [
+        977,
+        599
+      ],
+      "to": [
+        975,
+        599
+      ],
+      "uncovered": [],
+      "obstacles": [],
+      "ok": true
+    },
+    {
+      "who": "npc",
+      "from": [
+        975,
+        599
+      ],
+      "to": [
+        975,
+        588
+      ],
+      "uncovered": [],
+      "obstacles": [],
+      "ok": true
+    }
+  ],
+  "headClearNotSafeCounterexample": {
+    "timePostMs": 5000,
+    "player": [
+      963,
+      596
+    ],
+    "componentIds": [
+      "head",
+      "guide-0-16",
+      "guide-0-18",
+      "guide-0-20",
+      "guide-0-22",
+      "guide-0-24",
+      "guide-0-26",
+      "guide-0-28",
+      "guide-0-30",
+      "guide-0-32",
+      "guide-0-34",
+      "guide-1-14",
+      "guide-1-16",
+      "guide-1-18",
+      "guide-1-20",
+      "guide-1-22",
+      "guide-1-24",
+      "guide-1-26",
+      "guide-1-28",
+      "guide-1-30",
+      "guide-1-32",
+      "follower",
+      "head-guide-link"
+    ]
+  },
+  "contactCounts": {
+    "head-cradle-support": 30,
+    "head-bell-external-touch": 44
+  },
+  "assemblyJunctions": {
+    "preEnd": {
+      "timeMs": 5700,
+      "intervalId": "above-old-start",
+      "nextKeyframe": "join-exact-old-t0",
+      "fraction": 1,
+      "angleDegrees": -45,
+      "slideWorld": 0,
+      "pivot": {
+        "x": 949,
+        "y": 634,
+        "z": 330.1818181818182
+      },
+      "head": {
+        "x": 928.7949761547673,
+        "y": 634,
+        "z": 231.18686881570153
+      },
+      "ropeEnd": {
+        "x": 931.6814081326576,
+        "y": 634,
+        "z": 245.32900443943248
+      },
+      "headRadiusWorld": 20,
+      "finished": true
+    },
+    "oldStart": {
+      "timeMs": 0,
+      "intervalId": "held",
+      "nextKeyframe": "outgoing-start",
+      "fraction": 0,
+      "angleDegrees": -45,
+      "slideWorld": 0,
+      "pivot": {
+        "x": 949,
+        "y": 634,
+        "z": 330.1818181818182
+      },
+      "head": {
+        "x": 928.7949761547673,
+        "y": 634,
+        "z": 231.18686881570153
+      },
+      "ropeEnd": {
+        "x": 931.6814081326576,
+        "y": 634,
+        "z": 245.32900443943248
+      },
+      "headRadiusWorld": 20,
+      "finished": false
+    },
+    "postStart": {
+      "timeMs": 0,
+      "intervalId": "old-parked-entry",
+      "nextKeyframe": "preparation-complete",
+      "fraction": 0,
+      "angleDegrees": 45,
+      "slideWorld": 362.56459330143537,
+      "pivot": {
+        "x": 949,
+        "y": 560,
+        "z": 560
+      },
+      "head": {
+        "x": 969.2050238452327,
+        "y": 560,
+        "z": 461.00505063388334
+      },
+      "ropeEnd": {
+        "x": 966.3185918673424,
+        "y": 560,
+        "z": 475.1471862576143
+      },
+      "headRadiusWorld": 20,
+      "finished": false
+    },
+    "oldEnd": {
+      "timeMs": 13300,
+      "intervalId": "parked-north",
+      "nextKeyframe": "window-end-hold",
+      "fraction": 1,
+      "angleDegrees": 45,
+      "slideWorld": 362.56459330143537,
+      "pivot": {
+        "x": 949,
+        "y": 560,
+        "z": 560
+      },
+      "head": {
+        "x": 969.2050238452327,
+        "y": 560,
+        "z": 461.00505063388334
+      },
+      "ropeEnd": {
+        "x": 966.3185918673424,
+        "y": 560,
+        "z": 475.1471862576143
+      },
+      "headRadiusWorld": 20,
+      "finished": true
+    }
+  },
+  "physicsVerified": false,
+  "skeletonVerified": false,
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending"
+}

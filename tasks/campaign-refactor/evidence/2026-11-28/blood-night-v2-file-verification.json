@@ -1,0 +1,24 @@
+{
+  "recordedAt": "2026-11-28T08:43:26.306Z",
+  "status": "PASS",
+  "checks": [
+    "original-generated-JPEG-retained",
+    "review-copy-is-actual-PNG",
+    "1024-square-native-revision",
+    "decoded-RGB-identical",
+    "prior-source-unchanged"
+  ],
+  "original": {
+    "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v2.jpeg",
+    "format": "jpeg",
+    "sha256": "5c5e6d34dbb13cc05dc02e668eec078d7deeba94c1b6d0d129eb03ba6f439d36"
+  },
+  "reviewPng": {
+    "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v2.png",
+    "format": "png",
+    "sha256": "d228b1f85983f133bd98e8955c702d098332320fe6960d4cb14bf82c42924fae"
+  },
+  "decodedRgbSha256": "b956cb1b1a5c130438bb53259e02eb3a2294f079f785dc1f5b7525695830ec27",
+  "productionApproved": false,
+  "highResolutionClaim": false
+}

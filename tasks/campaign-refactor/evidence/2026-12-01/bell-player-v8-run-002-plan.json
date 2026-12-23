@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "id": "bell-player-v8",
+  "status": "proposal-not-approved",
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending",
+  "profileId": "player-fixed-candidate-v8",
+  "dimensions": {
+    "upperArm": 20,
+    "forearm": 18,
+    "upperLeg": 24,
+    "lowerLeg": 32,
+    "torsoLength": 24,
+    "neckLength": 4,
+    "headRadius": 7,
+    "hipHalfWidth": 7,
+    "shoulderHalfWidth": 11,
+    "upperArmRadius": 2.25,
+    "forearmRadius": 2,
+    "upperLegRadius": 4,
+    "lowerLegRadius": 3,
+    "pelvisRadius": 6,
+    "torsoRadius": 8,
+    "neckRadius": 3,
+    "handRadius": 3,
+    "footLength": 14,
+    "footWidth": 7,
+    "footHeight": 4,
+    "movementHeight": 102
+  },
+  "fullSizeWorld": 44,
+  "durationMs": 9000,
+  "timeMapping": "identity-v7",
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-profile-v6.json",
+      "sha256": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-v6.json",
+      "sha256": "beb7988ab715ebeabddf03b76edb1508dda78b67c9624da3bc31ae894d8c038a"
+    }
+  ],
+  "roots": [
+    {
+      "timeMs": 0,
+      "xy": [
+        949,
+        654
+      ]
+    },
+    {
+      "timeMs": 1450,
+      "xy": [
+        949,
+        621
+      ]
+    },
+    {
+      "timeMs": 2300,
+      "xy": [
+        949,
+        621
+      ]
+    },
+    {
+      "timeMs": 3200,
+      "xy": [
+        960.5,
+        607
+      ]
+    },
+    {
+      "timeMs": 5200,
+      "xy": [
+        960.5,
+        607
+      ]
+    },
+    {
+      "timeMs": 5550,
+      "xy": [
+        960.5,
+        601.5
+      ]
+    },
+    {
+      "timeMs": 5800,
+      "xy": [
+        965,
+        601.5
+      ]
+    },
+    {
+      "timeMs": 9000,
+      "xy": [
+        965,
+        601.5
+      ]
+    }
+  ],
+  "poses": [
+    {
+      "timeMs": 0,
+      "pelvisZ": 58,
+      "pitch": 0
+    },
+    {
+      "timeMs": 1200,
+      "pelvisZ": 58,
+      "pitch": 0
+    },
+    {
+      "timeMs": 1650,
+      "pelvisZ": 50,
+      "pitch": -65
+    },
+    {
+      "timeMs": 2250,
+      "pelvisZ": 50,
+      "pitch": -65
+    },
+    {
+      "timeMs": 3200,
+      "pelvisZ": 58,
+      "pitch": 0
+    },
+    {
+      "timeMs": 5400,
+      "pelvisZ": 58,
+      "pitch": 0
+    },
+    {
+      "timeMs": 6100,
+      "pelvisZ": 15,
+      "pitch": 60
+    },
+    {
+      "timeMs": 7500,
+      "pelvisZ": 15,
+      "pitch": 60
+    },
+    {
+      "timeMs": 8400,
+      "pelvisZ": 58,
+      "pitch": 0
+    },
+    {
+      "timeMs": 9000,
+      "pelvisZ": 58,
+      "pitch": 0
+    }
+  ],
+  "tool": {
+    "rotateStartMs": 5800,
+    "rotateEndMs": 6100,
+    "lowerEndMs": 6400,
+    "alignmentGripHeightWorld": 270,
+    "releaseStartMs": 7300,
+    "releaseEndMs": 8100,
+    "releaseSouthWorld": 20,
+    "releaseUpWorld": 28
+  },
+  "limits": [
+    "New authored player using frozen dimensions20/18 arms24/32 legs; full44 envelope",
+    "Original foot material and tool retained; only v8 replaces v7 player and preinsertion sheath state",
+    "No human/art/production approval"
+  ]
+}

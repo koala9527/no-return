@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "chapterId": "01",
+  "title": "血夜",
+  "version": "v20",
+  "outputStem": "01-blood-night-v20",
+  "artifactRole": "roof-open-interior-ground-study-not-approved-master",
+  "prompt": "Edit this exact ink map, with one local correction ONLY. Inside the small rectangular SOUTHERN COURTYARD (the lowest enclosed courtyard, between the two gate rooms), ERASE the light stone paving seams on the left and right sides of the central north-south walkway. Those side areas must become uninterrupted plain pale rice-paper ground, without block outlines, cracks, joints, tile lines or new texture. Preserve the narrow central paved strip between the gates, approximately x590–660 y900–990 on this 1254-square image. Thus erase ONLY the light ground seams in x510–590 y895–1020 and x660–737 y895–1020, inside the courtyard walls. Preserve every dark object and its shadow in these regions, especially the two clusters of loose objects near the courtyard's upper corners, the gate posts and all walls. Do not erase, move or redraw any structure or object. Everything outside these two side-floor patches stays as close to the input as possible: all five archive columns and two complete shelves, temple and altar, sparse interior stone joints, bell-platform planks, stairs, all roofs, herbs, rocks, trees, paths and the already plain bottom landing. Do not apply a global texture change. Full map, same square framing and overhead view, warm paper and gray-black ink. No text, numbers, labels, arrows, people, UI or comparison panels. The coordinates are edit instructions only and must never appear.",
+  "referenced_image_paths": [
+    "C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v19.png"
+  ],
+  "transparent_background": false,
+  "generatedSource": "C:/Users/lzorz/.codex/generated_images/01a21fd1-1e8a-74a0-9fa3-f344213eb2b8/call_2f7a7fd1ec444604bcb2101e395d2959.png",
+  "serviceResult": "SUCCEEDED",
+  "agentVisualResult": "courtyard-side-seams-cleared-pending-independent-review",
+  "observations": [
+    "Southern courtyard side-floor seams are visibly removed and the central paved strip remains, together with both loose-object clusters and gate columns.",
+    "Five archive columns, complete shelves and desk remain visible. The roof shading and fine strokes elsewhere appear regenerated, so no exact pixel-preservation claim is made.",
+    "This candidate still requires independent static comparison and human/art approval; no geometry, HD or production evidence is inherited."
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "recordedAt": "2026-12-01T02:11:16.470Z",
+  "inputs": [
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v19.png",
+      "sha256": "f29c7a7904029e1d919ed31998c8894bf25ab03513d30ad6b8780a58a3a3803b"
+    }
+  ],
+  "original": "design/validation/ink-maps-2026-11-20/revisions-2026-12-01/01-blood-night-v20.png",
+  "source": "design/validation/ink-maps-2026-11-20/revisions-2026-12-01/01-blood-night-v20.png",
+  "sha256": "66b2a5e9b34683e8eacdfe299bc4bc7991d43cd13dbe8abf68e31a3973acf696",
+  "originalSha256": "66b2a5e9b34683e8eacdfe299bc4bc7991d43cd13dbe8abf68e31a3973acf696",
+  "originalFormat": "png",
+  "width": 1254,
+  "height": 1254,
+  "bytes": 2092464,
+  "decodedRgbSha256": "08a2d726b84d1912e468d79507515fb8e95de124703d857ccde129a2a9c6024e",
+  "pngConversionPixelIdentical": true,
+  "preservationMethod": "byte-identical copy; no conversion or resampling",
+  "highResolutionApproved": false,
+  "registrationVerified": false,
+  "collisionVerified": false,
+  "spawnVerified": false,
+  "maskVerified": false,
+  "runtimeVerified": false
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "review-page-qa",
+  "status": "FAIL",
+  "productionApproval": false,
+  "checks": [],
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(state.images.every(i => i.loaded))\n\n    at file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-11-28/verify-review.mjs:15:3",
+  "launch": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-IyGSzN",
+    "args": [
+      "--headless=new",
+      "--disable-background-networking",
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding",
+      "--disable-component-update",
+      "--disable-extensions",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--hide-scrollbars",
+      "--mute-audio",
+      "--autoplay-policy=no-user-gesture-required",
+      "--enable-unsafe-swiftshader",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=0",
+      "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-IyGSzN",
+      "--window-size=1280,720",
+      "about:blank"
+    ],
+    "pid": 5308,
+    "stdout": "",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:50284/devtools/browser/94d8f796-e1b0-4998-ae27-6fa34f76b516\r\n[5308:7524:1128/102446.758:ERROR:gpu\\ipc\\client\\command_buffer_proxy_impl.cc:476] GPU state invalid after WaitForGetOffsetInRange.\r\n[5308:7524:1128/102446.759:ERROR:gpu\\ipc\\client\\command_buffer_proxy_impl.cc:476] GPU state invalid after WaitForGetOffsetInRange.\r\n",
+    "exitCode": 0,
+    "signal": null,
+    "profileRemoved": true,
+    "port": 50284
+  }
+}

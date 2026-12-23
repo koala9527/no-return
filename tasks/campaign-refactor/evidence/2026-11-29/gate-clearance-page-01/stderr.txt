@@ -1,0 +1,2 @@
+Error: Page initialization timeout
+    at file:///C:/Code/no-return/tools/verify-gate-clearance-review.mjs:64:62

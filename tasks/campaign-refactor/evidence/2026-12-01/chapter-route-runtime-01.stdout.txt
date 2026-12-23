@@ -1,0 +1,6 @@
+PASS Bound image, full44 source movement, continuous chapter model and no remote gate use
+PASS Pause freezes chapter motion and clock
+ROUTE 01-south-entry-to-court
+PASS Continuous native route 01-south-entry-to-court
+ROUTE 02-court-to-archive
+{"status":"FAIL","checks":3,"observations":912,"out":"C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-01\\chapter-route-runtime-01"}

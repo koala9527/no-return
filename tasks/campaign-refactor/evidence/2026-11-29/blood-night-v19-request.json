@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "chapterId": "01",
+  "title": "血夜",
+  "version": "v19",
+  "outputStem": "01-blood-night-v19",
+  "artifactRole": "roof-open-interior-ground-study-not-approved-master",
+  "prompt": "Use case: precise-object-edit. Image 1 (v18) is the edit target. Image 2 (v17) is ONLY a reference for the pale unpaved ground in THREE regions. Remove the newly added pale stone-joint lines from those three regions on Image 1, restoring their plain warm paper ground as on Image 2: (A) the EAST half of the western archive enclosure, approximately x225–325 y520–655, to the right of the five-column narrow hall; (B) the SOUTH GATE COURTYARD ground to either side of its narrow central north-south paving strip: keep the existing central strip x590–660 y900–990, remove added stone joints west of x590 and east of x660 inside that courtyard, preserving both clusters of objects; (C) the plain landing between the two bottom flights of steps, approximately x594–650 y1113–1186. Do not draw any boundary lines around these regions. KEEP Image 1's sparse stone joints INSIDE the main temple, inside the archive narrow western hall, inside both gate rooms and inside the narrow central courtyard strip. Do not reintroduce Image 2's dense fine grids. Keep all five archive columns, both full-length bookcases with unlabelled spines, desk, altar, plinth, every wall, stair tread, threshold, bell-platform plank line, roof, object, rock, bamboo and path unchanged as closely as possible. Do not resize rooms, shift columns, shorten shelves, delete stairs or close openings. Same full square overhead map and warm ink-on-paper style. No new objects, text, pseudo-glyphs, people, labels, arrows, UI or comparison panels. Coordinates are instructions only and must not appear.",
+  "referenced_image_paths": [
+    "C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v18.png",
+    "C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v17.png"
+  ],
+  "transparent_background": false,
+  "generatedSource": "C:/Users/lzorz/.codex/generated_images/01a21fd1-1e8a-74a0-9fa3-f344213eb2b8/call_a3795531007341258eb617deb34ce7c0.png",
+  "serviceResult": "SUCCEEDED",
+  "agentVisualResult": "partial-paving-scope-correction-pending-independent-review",
+  "observations": [
+    "Archive eastern enclosure and the bottom landing appear largely returned to plain ground. Archive columns and full shelf runs remain visible.",
+    "Stone joints still appear on both sides of the southern courtyard central strip. All three requested corrections cannot be declared complete from the full-map view.",
+    "This is a separate partial-correction candidate. Prior images and failures are preserved, and no geometry or production evidence is transferred."
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false
+}

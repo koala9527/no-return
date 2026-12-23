@@ -1,0 +1,9 @@
+{
+  "command": "node tools/campaign-production-gate.mjs check --manifest tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-manifest.json",
+  "cwd": "C:/Code/no-return",
+  "startedAt": "2026-11-28T02:02:51.6996318Z",
+  "finishedAt": "2026-11-28T02:02:53.9796292Z",
+  "exitCode": 1,
+  "stdout": "pending-report.json",
+  "stderr": "pending-check.stderr.txt"
+}

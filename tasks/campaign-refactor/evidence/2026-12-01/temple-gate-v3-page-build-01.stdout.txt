@@ -1,0 +1,1 @@
+{"output":"tasks\\campaign-refactor\\review-2026-11-28","kind":"temple-side-gate-v3-candidate","sourceBindings":33,"initial":{"x":623,"y":1224},"productionApproved":false}

@@ -1,0 +1,101 @@
+{
+  "kind": "image-file-lineage-verification-only",
+  "status": "PASS",
+  "entries": [
+    {
+      "version": "v3",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v3.png",
+      "sha256": "a1e8efad6e59022e933d38f0ae6a2db292207521648017f4a05bc9f72dacf47b",
+      "width": 1024,
+      "height": 1024,
+      "originalFormat": "jpeg",
+      "requestSha256": "0a49d90ccbe0a2f3c72cc576e3a5d598e232b046e269b04deab0b4d30ed98364",
+      "resultSha256": "c290bd66a34ad75eed034fba60abb47dbff75421b2d2f1cf6686c0688fe733bb",
+      "inputHashesUnchanged": true,
+      "pngPixelsMatchOriginal": true,
+      "divisibleBy4": true
+    },
+    {
+      "version": "v4",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v4.png",
+      "sha256": "632fbeed52cc196d9513b526ec7f53d3d6a68ecfb1aac8e9217f1f912704200f",
+      "width": 1254,
+      "height": 1254,
+      "originalFormat": "png",
+      "requestSha256": "3e66cb130de6a29350e09b223b74c316a8e56c010171033cbc700fc363d4a81e",
+      "resultSha256": "b0630ce77470caa1841ec2d8b1c29cce955fa8a1caac68901c011f921b0af604",
+      "inputHashesUnchanged": true,
+      "pngPixelsMatchOriginal": true,
+      "divisibleBy4": false
+    },
+    {
+      "version": "v5",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v5.png",
+      "sha256": "481b865e7a4eb28ad9369d3d0e66d3088ca6da0f18cb949b5d9c832ea6733a40",
+      "width": 1254,
+      "height": 1254,
+      "originalFormat": "png",
+      "requestSha256": "414f1ef2e8693fc0975abce8f58e2d6b4e6dc501856e3f1d1152f4c19727530d",
+      "resultSha256": "18d16d581fd6f7eac22dc1979727b914380c20f81153a8eb6a8a1a38de68f8b3",
+      "inputHashesUnchanged": true,
+      "pngPixelsMatchOriginal": true,
+      "divisibleBy4": false
+    },
+    {
+      "version": "v6",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v6.png",
+      "sha256": "f99f0b85035365e7b8e9fec13983f2cc67c09e9e78620cbf17a473460c2d8b55",
+      "width": 1254,
+      "height": 1254,
+      "originalFormat": "png",
+      "requestSha256": "d7d689a386f4313c27eaa54c09b429df06207b48c5525bef5782e51c2584fb8a",
+      "resultSha256": "4eae4d6aa637d6692759f4248aa3cec0c27c7f45e27b1d608516a4b32d20cb16",
+      "inputHashesUnchanged": true,
+      "pngPixelsMatchOriginal": true,
+      "divisibleBy4": false
+    },
+    {
+      "version": "v7",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v7.png",
+      "sha256": "c859da25d223d8bba68490f500a6fec6cd428088f45b85cb92bcb823c78d46c4",
+      "width": 1254,
+      "height": 1254,
+      "originalFormat": "png",
+      "requestSha256": "69c1b85ce8244c8c8e4a788f09e82079357c6b2add1cfa40be52497a57aaa209",
+      "resultSha256": "d747034151b59ea606eeb7de500aa1f0fa7c20831fcfbe44215c8d3dea5b1796",
+      "inputHashesUnchanged": true,
+      "pngPixelsMatchOriginal": true,
+      "divisibleBy4": false
+    },
+    {
+      "version": "v8",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v8.png",
+      "sha256": "d94c14a5edfb0e43579d56fb8140ada52d8d9092085b9efbdb244f62ff9a17ef",
+      "width": 1254,
+      "height": 1254,
+      "originalFormat": "png",
+      "requestSha256": "4996add99079d6226d8e73d894f91094e6f67ec53848948bb097b2938f14bb2c",
+      "resultSha256": "9e653eafb566a763411a2c7db12449eb44eeabe04c782fc87e01816a5030443b",
+      "inputHashesUnchanged": true,
+      "pngPixelsMatchOriginal": true,
+      "divisibleBy4": false
+    },
+    {
+      "version": "v9",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v9.png",
+      "sha256": "40ce6c3e4ffb24b2bb5c9cbe631e62e23df988321ed216108fd340f509c282df",
+      "width": 1254,
+      "height": 1254,
+      "originalFormat": "png",
+      "requestSha256": "5254a98e487fe1df6a2a448ca2faea8fe0a0a2703f4a9568858f1b8cdd558fc8",
+      "resultSha256": "7acea2cd8570c3b339ebe0e4e284566fa0eba83ae2aaf342f13438eb30859918",
+      "inputHashesUnchanged": true,
+      "pngPixelsMatchOriginal": true,
+      "divisibleBy4": false
+    }
+  ],
+  "productionApproved": false,
+  "humanReview": "pending",
+  "visualReviewPassed": false,
+  "note": "File provenance and pixel preservation only. No world size, art, HD, mask, collision, spawn or runtime approval."
+}

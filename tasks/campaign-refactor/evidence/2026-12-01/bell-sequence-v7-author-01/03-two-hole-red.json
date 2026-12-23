@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-01T11:30:50.434Z",
+  "source": "Dewey independent geometry report",
+  "status": "retained-RED",
+  "reference": "03-before-rest-plan.json",
+  "receiverCenterZ": 246,
+  "shaftCenterZ": 245.6,
+  "plateDepthWorld": 0.8,
+  "plateBoreCenterZ": 245.2,
+  "boreRadius": 1.4,
+  "shaftRadius": 1,
+  "receiverCrossSection": 1.4000000000000057,
+  "plateCrossSection": 1.4000000000000057,
+  "plateBottomZ": 243.2,
+  "deckZ": 240,
+  "conclusion": "Both apertures admit full shaft cross-section; .4 maximum needs a separately modeled lower support. This is geometry, not force simulation."
+}

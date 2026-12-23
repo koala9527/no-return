@@ -1,0 +1,316 @@
+{
+  "classification": "candidate dual-actor rendering; not production acceptance",
+  "scope": "real keyboard input and actual display depths; screenshots retained, no automated pixel-visibility proof",
+  "status": "PASS",
+  "startedAt": "2026-11-28T05:48:14.381Z",
+  "url": "http://127.0.0.1:4179/?campaignTileLab=1",
+  "checks": [
+    {
+      "name": "two independent sprites are registered without production or NPC claims",
+      "result": "PASS",
+      "actual": {
+        "player": {
+          "position": {
+            "x": 4080,
+            "y": 7808
+          },
+          "feetWorldY": 7808,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 15
+        },
+        "companion": {
+          "id": "companion",
+          "role": "independent-rendering-probe-not-production-npc",
+          "position": {
+            "x": 4080,
+            "y": 7078
+          },
+          "feetWorldY": 7078,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 14
+        },
+        "group": {
+          "id": "south-gate-front-roof",
+          "depthAnchorY": 6968,
+          "polygonWorldBounds": {
+            "x": 3592,
+            "y": 6560,
+            "width": 1200,
+            "height": 256
+          },
+          "fragmentCount": 2,
+          "present": true
+        },
+        "candidateOnly": true
+      }
+    },
+    {
+      "name": "player moves independently while both actors sort in front of the roof",
+      "result": "PASS",
+      "actual": {
+        "player": {
+          "position": {
+            "x": 4080,
+            "y": 7035.6786666658845
+          },
+          "feetWorldY": 7035.6786666658845,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 14
+        },
+        "companion": {
+          "id": "companion",
+          "role": "independent-rendering-probe-not-production-npc",
+          "position": {
+            "x": 4080,
+            "y": 7078
+          },
+          "feetWorldY": 7078,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 15
+        }
+      }
+    },
+    {
+      "name": "rear actor sorts before the roof while front actor retains later display depth",
+      "result": "PASS",
+      "actual": {
+        "player": {
+          "position": {
+            "x": 4080,
+            "y": 6749.694266665869
+          },
+          "feetWorldY": 6749.694266665869,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 12
+        },
+        "companion": {
+          "id": "companion",
+          "role": "independent-rendering-probe-not-production-npc",
+          "position": {
+            "x": 4080,
+            "y": 7078
+          },
+          "feetWorldY": 7078,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 15
+        }
+      }
+    },
+    {
+      "name": "Tab switches real keyboard control and the companion crosses behind the same roof",
+      "result": "PASS",
+      "actual": {
+        "player": {
+          "position": {
+            "x": 4080,
+            "y": 6749.694266665869
+          },
+          "feetWorldY": 6749.694266665869,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 12
+        },
+        "companion": {
+          "id": "companion",
+          "role": "independent-rendering-probe-not-production-npc",
+          "position": {
+            "x": 4080,
+            "y": 6870.012999999989
+          },
+          "feetWorldY": 6870.012999999989,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 13
+        }
+      }
+    },
+    {
+      "name": "actor-to-actor order reverses as the companion walks past the stationary player",
+      "result": "PASS",
+      "actual": {
+        "player": {
+          "position": {
+            "x": 4080,
+            "y": 6749.694266665869
+          },
+          "feetWorldY": 6749.694266665869,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 13
+        },
+        "companion": {
+          "id": "companion",
+          "role": "independent-rendering-probe-not-production-npc",
+          "position": {
+            "x": 4080,
+            "y": 6692.339399999982
+          },
+          "feetWorldY": 6692.339399999982,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 12
+        }
+      }
+    },
+    {
+      "name": "reverse companion traversal restores independent front and rear roof layers",
+      "result": "PASS",
+      "actual": {
+        "player": {
+          "position": {
+            "x": 4080,
+            "y": 6749.694266665869
+          },
+          "feetWorldY": 6749.694266665869,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 12
+        },
+        "companion": {
+          "id": "companion",
+          "role": "independent-rendering-probe-not-production-npc",
+          "position": {
+            "x": 4080,
+            "y": 7073.668399999999
+          },
+          "feetWorldY": 7073.668399999999,
+          "texture": "fighter_directional",
+          "frame": 0,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 15
+        }
+      }
+    },
+    {
+      "name": "reverse player traversal restores front-side order and overtakes the companion",
+      "result": "PASS",
+      "actual": {
+        "player": {
+          "position": {
+            "x": 4080,
+            "y": 7130.9842666658815
+          },
+          "feetWorldY": 7130.9842666658815,
+          "texture": "fighter_directional",
+          "frame": 0,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 15
+        },
+        "companion": {
+          "id": "companion",
+          "role": "independent-rendering-probe-not-production-npc",
+          "position": {
+            "x": 4080,
+            "y": 7073.668399999999
+          },
+          "feetWorldY": 7073.668399999999,
+          "texture": "fighter_directional",
+          "frame": 0,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 14
+        }
+      }
+    },
+    {
+      "name": "isolated browser diagnostics are empty",
+      "result": "PASS",
+      "actual": []
+    }
+  ],
+  "screenshots": [
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\dual-actors\\runtime-02\\01-both-front.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\dual-actors\\runtime-02\\02-player-behind-companion-front.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\dual-actors\\runtime-02\\03-companion-behind-player.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\dual-actors\\runtime-02\\04-companion-returned-front.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\dual-actors\\runtime-02\\05-player-returned-front.png"
+  ],
+  "diagnostics": [],
+  "launches": [
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-92V1OJ",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-92V1OJ",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 9304,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:63838/devtools/browser/70c33e68-9f33-4f25-ad18-98ccf7924304\r\nCreated TensorFlow Lite XNNPACK delegate for CPU.\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 63838
+    }
+  ],
+  "localSourceHashes": [
+    {
+      "path": "src/scenes/campaign-map-tile-lab-scene.ts",
+      "sha256": "4b0483c69d4ff4c49232d9a546ecf929ff2deec14d2e708ca739229d487236c8"
+    },
+    {
+      "path": "src/gameplay/level/campaign-occlusion.ts",
+      "sha256": "1ca29a1e8d2d3f3442d3f6e606b8720ff9936e7107f67fad9ba7ae41dafa0e39"
+    },
+    {
+      "path": "tools/verify-map-dual-actors.mjs",
+      "sha256": "a1c45522b3f4c2cd4594733f735d05c99362318733da36d3b967f541cbb58ece"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/chapter-one-layout.json",
+      "sha256": "c9cc4ac91a71a6eb2ad0793d258cd65fc0caf96a51f7a68e14a688792507274c"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/candidates-2026-11-21/chapter-one-4096-tiles/manifest.json",
+      "sha256": "d7e9359d09ec8b860c599f96f356cababaf3d3d59a67fa182eeff7024a3886ad"
+    }
+  ],
+  "localSourcesUnchangedDuringRun": true,
+  "finishedAt": "2026-11-28T05:48:28.980Z"
+}

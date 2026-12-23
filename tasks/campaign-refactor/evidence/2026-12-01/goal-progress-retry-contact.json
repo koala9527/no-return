@@ -1,0 +1,350 @@
+{
+  "kind": "incremental-image-contact-evidence-audit-not-production-completion",
+  "recordedAt": "2026-12-01T02:37:44.944Z",
+  "status": "PASS",
+  "classification": "progress",
+  "previousTurnClassification": "progress",
+  "goalStatusObserved": "active",
+  "complete": false,
+  "branch": "codex/story-campaign",
+  "head": "9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb",
+  "remote": "9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb\trefs/heads/codex/story-campaign",
+  "workingTreeStatus": "## codex/story-campaign...origin/codex/story-campaign\n M design/validation/ink-maps-2026-11-20/README.md\n M src/scenes/campaign-map-tile-lab-scene.ts\n M tasks/campaign-refactor/active-execution.md\n M tasks/campaign-refactor/plan.md\n M tasks/campaign-refactor/todo.md\n M tools/lib/browser-cdp.mjs\n M tools/verify-campaign-graybox.mjs\n M tools/verify-map-tile-lab.mjs\n M vite.config.ts\n?? design/validation/ink-maps-2026-11-20/revisions-2026-11-28/\n?? design/validation/ink-maps-2026-11-20/revisions-2026-11-29/\n?? design/validation/ink-maps-2026-11-20/revisions-2026-12-01/\n?? tasks/campaign-refactor/evidence/2026-11-28/\n?? tasks/campaign-refactor/evidence/2026-11-29/\n?? tasks/campaign-refactor/evidence/2026-12-01/\n?? tasks/campaign-refactor/execution-2026-11-28.md\n?? tasks/campaign-refactor/execution-2026-11-29.md\n?? tasks/campaign-refactor/execution-2026-12-01.md\n?? tasks/campaign-refactor/review-2026-11-28/\n?? tests/tools/bell-stair-study.test.mjs\n?? tests/tools/campaign-production-gate.test.mjs\n?? tests/tools/headless-runtime.test.mjs\n?? tests/tools/interior-study.test.mjs\n?? tools/build-campaign-interior-study.mjs\n?? tools/build-campaign-review.mjs\n?? tools/build-campaign-scale-study.mjs\n?? tools/build-encounter-space-review.mjs\n?? tools/build-gate-clearance-review.mjs\n?? tools/build-temple-contact-review.mjs\n?? tools/campaign-production-gate.mjs\n?? tools/lib/bell-stair-study.mjs\n?? tools/lib/headless-runtime.mjs\n?? tools/lib/interior-study.mjs\n?? tools/serve-acceptance.mjs\n?? tools/verify-bell-space.mjs\n?? tools/verify-bell-stair-study.mjs\n?? tools/verify-campaign-interior-study.mjs\n?? tools/verify-encounter-space-review.mjs\n?? tools/verify-gate-clearance-review.mjs\n?? tools/verify-map-dual-actors.mjs\n?? tools/verify-review-image-retry.mjs\n?? tools/verify-temple-contact-review.mjs",
+  "committedOrPushed": false,
+  "results": {
+    "gatePageChecks": 8,
+    "templePageChecks": 9,
+    "imagePageChecks": 4,
+    "revisions": 20,
+    "independentContactReview": "NO_NEW_GEOMETRIC_FALSE_PASS_FOUND_WITHIN_DECLARED_SCOPE",
+    "derivedDistanceReplay": "PASS"
+  },
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/gate-clearance-page-03/verification.json",
+      "sha256": "558c16a3e7c8a5d1f0693ef2bc604cc09b2f581e0cb8b2d9c14a81ba16a65b56"
+    },
+    {
+      "path": "tools/build-gate-clearance-review.mjs",
+      "sha256": "3f3c6551c545905a93a5b6fb8c622191657078531c0712c278233027a96af22f"
+    },
+    {
+      "path": "tools/verify-gate-clearance-review.mjs",
+      "sha256": "f2a6c90b05efcb84be4f89e93f40896588f22b44eee0bb573c3f3ae7a6b1f365"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/gate-clearance-review.html",
+      "sha256": "028696318e0639cea2f8e2f42f6cae2a617688ae80955ddc20ad404d7f6d6a45"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/gate-clearance-review.json",
+      "sha256": "70c54b2eab5848005aa104cd72c7c09f68916598a0826b62d9f8daf2b5c130ea"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/gate-pillar-clearance-v2.json",
+      "sha256": "276e0ae62677e0de4a3b37e14062cea5d2bf5531672b70c77ea6c1ecb38319cb"
+    },
+    {
+      "path": "tools/lib/browser-cdp.mjs",
+      "sha256": "0b989b828061a1409940f3d6151ac5488334087ee24d770086cebd1968c29eb1"
+    },
+    {
+      "path": "tools/lib/headless-runtime.mjs",
+      "sha256": "bbf66a4c96c024aac71b17b9ae5b6c43dc869f3130e79e6e30172e6222523765"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-gate-archive-v1.json",
+      "sha256": "785e343e1e212a7989441dc450188f8abff5487db06965b337da5a52fdc1a062"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-gate-archive-v1.md",
+      "sha256": "5bb286d5a59777b2b32642e196314f6df4179e31e23fea0dd41853e2e4f7f972"
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+    },
+    {
+      "path": "design/gdd/campaign-ten-chapters.md",
+      "sha256": "adf8e3badc5ffa0972064cc617de6f831566e51deadd4ac0d6c318ff36b35db7"
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488"
+    },
+    {
+      "path": "src/gameplay/player/player-controller.ts",
+      "sha256": "f9ab2bf85564c928c5fe7a56d3a84b9d9bd68d2ff71babb4b106249b3a2327fd"
+    },
+    {
+      "path": "src/gameplay/player/movement.ts",
+      "sha256": "20e1120f303d4b6007fca6e0bc9863f3f8207112691bf8a0f213f724bb7972fd"
+    },
+    {
+      "path": "src/gameplay/collision/attack-sector.ts",
+      "sha256": "65b5bfcb89d004ad491ddf5dd8dc1b46272c38c07d83f148c8d05ccbb3bf6e05"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/scenes/battle-scene.ts",
+      "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"
+    },
+    {
+      "path": "src/config/weapon-config.ts",
+      "sha256": "d257b6dfa7c704b61ae416414bf3bf83ec0a8ccc2d7a4f0a96821e39dd152b2b"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/temple-contact-page-01/qa-02/verification.json",
+      "sha256": "c1dde1d0e06b994f9879aec799c96911c9fbc9e5ff6dce43803724128576a08c"
+    },
+    {
+      "path": "tools/build-temple-contact-review.mjs",
+      "sha256": "b63c6b0ee476f45e7adeb1758b907afe60e2f75339a6c89188e06d74b55c040b"
+    },
+    {
+      "path": "tools/verify-temple-contact-review.mjs",
+      "sha256": "fe599f3c146167ef1b778a550832033643306fec2fe164faf6f9df78ab8ce8f7"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/temple-contact-review.html",
+      "sha256": "4c99754aef2c9efe5b089f563846fbb904d2e905996ca38ae5a169d8b862f036"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/temple-contact-review.json",
+      "sha256": "840b0f66bf57d3d4c6ff4b6e027ccd265971278ec0336338d9484a1943a31016"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/temple-lamp-contact-v2.json",
+      "sha256": "608501db435b85ddf4e22d0ffb394870e1bb76fb47c4051860dcfd9e9580df2e"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-temple-bell-review-v1.json",
+      "sha256": "57d7e5705c5ab23f43f5ef1404c9d5bc1cf8143da58cb6df2d3a9b3279428740"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/image-review-qa-02/verification.json",
+      "sha256": "d377205fddde6257a2a13ffdc7cf1410a04b8670b3088fe2974c332c78d5ca09"
+    },
+    {
+      "path": "tools/build-campaign-review.mjs",
+      "sha256": "38748837a030317f7a9f01a4aa04c62d1025ec9226ac409e2285665ebb46a667"
+    },
+    {
+      "path": "tools/build-campaign-scale-study.mjs",
+      "sha256": "e3337b3f89c71358f4544e32664a7860c9957e04135b9a411808bb9526b7129a"
+    },
+    {
+      "path": "tools/verify-review-image-retry.mjs",
+      "sha256": "309b7dfa7ca5c0bc34b6de188dc9f22a6c2bcaab03ce00acab9c851ab8ef0a2c"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/index.html",
+      "sha256": "4fa63c460365a839978fa09c4b459710607e10535806770611dd42dce60e46f9"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/scale-study.html",
+      "sha256": "55ae682faa2107ab4dfe0830e6b30753173cac2fa1216b1b8204eca397d54ff9"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/packet.json",
+      "sha256": "b01d03059cd46301d9e493e9ab15cf996e1c209e4c89101dbb8a807d40c54cb2"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/scale-study.json",
+      "sha256": "b4da660b0cae23edc284cce1b45947ba4f8d7729aefb7fd4461bfc306b8c83a4"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/contact-v2-independent-review.json",
+      "sha256": "ce657a1f878790b52c2c1ace7848abc2777e8ec01dcd3ec9adbe71d8f312f195"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/contact-v2-independent-review.md",
+      "sha256": "828b29ac58ce94635dc9d8e42e3e5170544e44d91fa0369c98a157bf1c17ff25"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/gate-first-retreat-replay.json",
+      "sha256": "11af142101ed1bd031ef29685291126163ff7bd8726761596005cef22f81abe7"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/replay-gate-first-retreat.mjs",
+      "sha256": "df8b2179828cda14ba1ad98017ea760852bd22d29786f58d93118d2aa72082b7"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/blood-night-v17-result.json",
+      "sha256": "1a8342671d04459df932afd07935410d93cfa6a4e494d6ab875bd0dc540f3522"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/blood-night-v17-request.json",
+      "sha256": "ff5c39522862caef598ccc46fc7542594a056d4eaef6873dfd93b5783320aa6d"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v17.png",
+      "sha256": "2a434c0f3eb7e80ca494c8657e0d4d3c802be8db58dbcb946440411395655296"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-v17-lineage.json",
+      "sha256": "47709ea151ad2f3e00ae0b80880a5fdc43138bde96ec6d3a0d0dca044a73aca5"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/visual-review-01-v17-independent.md",
+      "sha256": "b62a536bdf2372cccd36bc61132ac1c019ab5442a7f15133c86a288bc8b6d287"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/blood-night-v18-result.json",
+      "sha256": "f81ffadce315a37de43ae56109a79616536de83e1bbb06df9cd734045c37a37f"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/blood-night-v18-request.json",
+      "sha256": "2904690f498e1159211e08d2c3757d2fb2ec30a669e545e77fae1fc11f20c2b5"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v18.png",
+      "sha256": "afb9b39fb542bd3a614238357fd8e671c8f118f1138be7cfd87bee09ad2b05e1"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-v18-lineage.json",
+      "sha256": "14fbc1ad24333615659fd4e6043ae82a787a3dc13c113fff8ab48dc66d28ff18"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/visual-review-01-v18-independent.md",
+      "sha256": "74b5a194a66eac435d3ad83e85b57e8affa0af0f0f72755bbf5287f51f9193b0"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/blood-night-v19-result.json",
+      "sha256": "417ad2fc8bb9dfb70d53858435e1d17ba977577e12955899f2cc5c818c3ecb92"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/blood-night-v19-request.json",
+      "sha256": "6fca254305b4bd35932997f38d041261eeb7182b7d78d99616db5f2ca64269a9"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v19.png",
+      "sha256": "f29c7a7904029e1d919ed31998c8894bf25ab03513d30ad6b8780a58a3a3803b"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-v19-lineage.json",
+      "sha256": "e1faaba112a1878b90fc594c692048352119ef531408a8b12d82f217a1bc5ed1"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/visual-review-01-v19-independent.md",
+      "sha256": "12a35f5e74c0a48afa24ae40f334b2933cedca9b317f0b226c51d7b2fd2cdb98"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/blood-night-v20-result.json",
+      "sha256": "5d4a39a0c1642ce9868533da7641ab1fdb5d7e20e09a9643696ab4fcdb6b28e3"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/blood-night-v20-request.json",
+      "sha256": "07a69794270b7d91b61710a94d4df325f7098dda4e9b7d5c6e8c407bad80d7ce"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-12-01/01-blood-night-v20.png",
+      "sha256": "66b2a5e9b34683e8eacdfe299bc4bc7991d43cd13dbe8abf68e31a3973acf696"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/interior-v20-lineage.json",
+      "sha256": "e0be0b8fa647796e0b33c6557f25db3a0b9e9f5d2f1bd4766665d024d841a1f2"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/visual-review-01-v20-independent.md",
+      "sha256": "a35b13093c40c9e5ec7f12345db5c851350a5f746b7b1f7c80cac39d9cb9d442"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/save-image-retry-result.mjs",
+      "sha256": "ad9c67bbdee0a71981f3c61fd9dff18833f52dfaf8405fead63e8d01758e8b1e"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/verify-image-retry-lineage.mjs",
+      "sha256": "dd0d3198c3adb8a246679142fb39b331142bfc8e4437c753ed4734990d980f5a"
+    },
+    {
+      "path": "tasks/campaign-refactor/active-execution.md",
+      "sha256": "cefbe622442716995f041a4aa94d1a31d177a0e6554e69d2e958f9dd17d96a64"
+    },
+    {
+      "path": "tasks/campaign-refactor/plan.md",
+      "sha256": "a3435b341e37324db3cf56c1e1c44fce674fbdb0e2368b5780fc9703e81da761"
+    },
+    {
+      "path": "tasks/campaign-refactor/todo.md",
+      "sha256": "d5c1f4aff4e12cbc481066fa9f8294b5756518fd6ac7960ef24943a732c54dd5"
+    },
+    {
+      "path": "tasks/campaign-refactor/execution-2026-12-01.md",
+      "sha256": "7f48b8b52a4f83ede1885f05543a9adffddcda35d594829354f4b7c4799aa02f"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/README.md",
+      "sha256": "bc7255ac5962ef2eecb41b98bbfde2a7e82fcc47667a929a10ff739f3ba4cdfe"
+    }
+  ],
+  "syntax": [
+    {
+      "path": "tools/build-campaign-review.mjs",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "tools/build-campaign-scale-study.mjs",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "tools/verify-review-image-retry.mjs",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/save-image-retry-result.mjs",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/verify-image-retry-lineage.mjs",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "diffCheck": {
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "warning: in the working copy of 'tasks/campaign-refactor/todo.md', LF will be replaced by CRLF the next time Git touches it\n"
+  },
+  "approvals": {
+    "user": "pending",
+    "art": "pending",
+    "productionApproved": false,
+    "actualFirstTimePlayers": 0,
+    "requiredFirstTimePlayers": 5
+  },
+  "remaining": [
+    "M01-M04 unaccepted; no approved world dimensions or HD master.",
+    "No production16+16, collision/spawn/all-occlusion/full-route acceptance for revised art.",
+    "v20 central paving and non-target roof repaint await human/art review.",
+    "New gate landing/door frame and table lamp support require art and actual poses/heights.",
+    "Gate attack engine still lacks wall occlusion; 170 reach remains a stress hypothesis.",
+    "Bell single-hammer mechanism, pillar/sheath contact, persistent cross-layer hazard and external loops remain unfinished.",
+    "B-G and real first-time-player gates retain full original scope/dependencies."
+  ],
+  "computerUseOrExistingBrowserControlled": false
+}

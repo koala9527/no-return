@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "tools/campaign-production-gate.mjs",
+    "check",
+    "--manifest",
+    "tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-manifest.json"
+  ],
+  "exitCode": 1,
+  "stdout": "see post-polygon-continuation-03-report.json",
+  "stderr": ""
+}

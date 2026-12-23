@@ -1,0 +1,19 @@
+{
+  "command": "node tools/campaign-production-gate.mjs check --manifest tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-manifest.json",
+  "startedAt": "2026-11-28T03:02:58.196Z",
+  "finishedAt": "2026-11-28T03:03:00.491Z",
+  "exitCode": 1,
+  "node": "v24.21.0",
+  "stdout": "final-report.json",
+  "stderr": "final-check.stderr.txt",
+  "files": [
+    {
+      "path": "tools/campaign-production-gate.mjs",
+      "sha256": "28327ee5b8beb70474d77515378de1323421e0ba6c604e0f429748297155bc85"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-manifest.json",
+      "sha256": "9ff2d80dc7487c4853fff7fe799fd1d9602663c54c605c864827dbe1b178a8b2"
+    }
+  ]
+}

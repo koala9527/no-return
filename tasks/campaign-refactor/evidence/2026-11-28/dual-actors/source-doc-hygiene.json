@@ -1,0 +1,53 @@
+{
+  "recordedAt": "2026-11-28T06:37:07.969Z",
+  "status": "PASS",
+  "note": "Gate files reviewed separately by their owning agent. Original raw evidence logs excluded from whitespace rewriting.",
+  "codePaths": [
+    "src/scenes/campaign-map-tile-lab-scene.ts",
+    "tools/verify-map-dual-actors.mjs",
+    "tools/build-campaign-review.mjs",
+    "tools/lib/headless-runtime.mjs",
+    "tools/serve-acceptance.mjs",
+    "tests/tools/headless-runtime.test.mjs"
+  ],
+  "docPaths": [
+    "tasks/campaign-refactor/active-execution.md",
+    "tasks/campaign-refactor/plan.md",
+    "tasks/campaign-refactor/todo.md",
+    "tasks/campaign-refactor/execution-2026-11-28.md",
+    "design/validation/ink-maps-2026-11-20/README.md"
+  ],
+  "whitespace": [],
+  "syntax": [
+    {
+      "path": "tools/verify-map-dual-actors.mjs",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "path": "tools/build-campaign-review.mjs",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "path": "tools/lib/headless-runtime.mjs",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "path": "tools/serve-acceptance.mjs",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "path": "tests/tools/headless-runtime.test.mjs",
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "gitDiffCheck": {
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "warning: in the working copy of 'tools/lib/browser-cdp.mjs', LF will be replaced by CRLF the next time Git touches it\n"
+  }
+}

@@ -92,6 +92,7 @@ interface ForegroundLayer {
 
 interface DepthEntry {
   readonly kind: 'foreground' | 'actor';
+  readonly actorId?: 'player' | 'companion';
   readonly groupId?: string;
   readonly row?: number;
   readonly col?: number;
@@ -118,9 +119,14 @@ export class CampaignMapTileLabScene extends Phaser.Scene {
   private position: Vec2 = { x: 0, y: 0 };
   private facing: Vec2 = { x: 0, y: -1 };
   private walkMs = 0;
+  private companionPosition: Vec2 = { x: 0, y: 0 };
+  private companionFacing: Vec2 = { x: 0, y: -1 };
+  private companionWalkMs = 0;
+  private activeActorId: 'player' | 'companion' = 'player';
   private manifest?: CandidateManifest;
   private layout?: CandidateLayout;
   private actor!: Phaser.GameObjects.Sprite;
+  private companion!: Phaser.GameObjects.Sprite;
   private status!: Phaser.GameObjects.Text;
   private readonly foreground: ForegroundLayer[] = [];
   private readonly textureKeys: string[] = [];
@@ -142,6 +148,9 @@ export class CampaignMapTileLabScene extends Phaser.Scene {
     this.cancelled = false;
     this.failed = '';
     this.keys.clear();
+    this.activeActorId = 'player';
+    this.walkMs = 0;
+    this.companionWalkMs = 0;
     this.foreground.length = 0;
     this.textureKeys.length = 0;
     this.sourceTextureKeys.length = 0;
@@ -180,27 +189,35 @@ export class CampaignMapTileLabScene extends Phaser.Scene {
     const length = Math.hypot(input.x, input.y);
     const seconds = Math.min(deltaMs, 50) / 1000;
     const speed = 260;
-    const previous = this.position;
+    const previous = this.activeActorId === 'player' ? this.position : this.companionPosition;
+    let next = previous;
     if (length > 0) {
-      this.position = {
+      next = {
         x: Phaser.Math.Clamp(previous.x + input.x / length * speed * seconds, this.manifest!.worldBounds.x, this.manifest!.worldBounds.x + this.manifest!.worldBounds.width),
         y: Phaser.Math.Clamp(previous.y + input.y / length * speed * seconds, this.manifest!.worldBounds.y, this.manifest!.worldBounds.y + this.manifest!.worldBounds.height),
       };
     }
 
-    const dx = this.position.x - previous.x;
-    const dy = this.position.y - previous.y;
+    const dx = next.x - previous.x;
+    const dy = next.y - previous.y;
     const moving = dx !== 0 || dy !== 0;
-    if (moving) {
-      this.facing = { x: dx, y: dy };
-      this.walkMs += deltaMs;
+    if (this.activeActorId === 'player') {
+      this.position = next;
+      if (moving) { this.facing = { x: dx, y: dy }; this.walkMs += deltaMs; }
+    } else {
+      this.companionPosition = next;
+      if (moving) { this.companionFacing = { x: dx, y: dy }; this.companionWalkMs += deltaMs; }
     }
     const { frameSizePx, feetYPx, displayScale } = ANIMATION_CONFIG.avatar;
-    const column = moving ? Math.floor(this.walkMs / 125) % 4 : 0;
+    const column = moving && this.activeActorId === 'player' ? Math.floor(this.walkMs / 125) % 4 : 0;
     this.actor.setPosition(this.position.x, this.position.y)
       .setFrame(directionRow(this.facing) * 4 + column)
       .setOrigin(0.5, feetYPx / frameSizePx)
       .setScale(displayScale);
+    const companionColumn = moving && this.activeActorId === 'companion' ? Math.floor(this.companionWalkMs / 125) % 4 : 0;
+    this.companion.setPosition(this.companionPosition.x, this.companionPosition.y)
+      .setFrame(directionRow(this.companionFacing) * 4 + companionColumn)
+      .setOrigin(0.5, feetYPx / frameSizePx).setScale(displayScale);
     this.sortDepths();
     this.status.setText(this.hudText());
   }
@@ -231,6 +248,8 @@ export class CampaignMapTileLabScene extends Phaser.Scene {
       userApproval: manifest?.metadata.userApproval ?? 'pending',
       collisionRegistered: false,
       productionSpawnAnchor: false,
+      activeActorId: this.activeActorId,
+      camera: { scrollX: this.cameras.main.scrollX, scrollY: this.cameras.main.scrollY },
       nearestNeighborEdgePixelsIgnored: this.nearestNeighborEdgePixelsIgnored,
       demoStart: this.layout ? {
         x: this.layout.playerStart.x * 8,
@@ -255,6 +274,17 @@ export class CampaignMapTileLabScene extends Phaser.Scene {
         tint: this.actor.tintTopLeft,
         depth: this.actor.depth,
       } : null,
+      companion: this.companion ? {
+        id: 'companion',
+        role: 'independent-rendering-probe-not-production-npc',
+        position: this.companionPosition,
+        feetWorldY: this.companionPosition.y,
+        texture: PLAYER_TEXTURE,
+        frame: this.companion.frame.name,
+        originY: this.companion.originY,
+        tint: this.companion.tintTopLeft,
+        depth: this.companion.depth,
+      } : null,
       groups,
       fragments: this.foreground.map(layer => ({
         groupId: layer.groupId,
@@ -271,6 +301,7 @@ export class CampaignMapTileLabScene extends Phaser.Scene {
         'nearest-neighbor 造成的组外边界白像素只在内存中忽略；源遮罩文件保持不变。',
         '场景没有注册碰撞；遮罩未用于碰撞或通行判断。',
         '场景没有生产出生锚；当前落点只复用标注坐标作演示。',
+        '第二人物是可切换的独立渲染观察体，不是已交付的NPC或Boss。',
         '这里只观察纹理遮挡和键盘穿越，不能据此宣称 M04 通过。',
       ],
     }));
@@ -286,6 +317,9 @@ export class CampaignMapTileLabScene extends Phaser.Scene {
     this.manifest = manifest;
     this.layout = layout;
     this.position = { x: layout.playerStart.x * 8, y: layout.playerStart.y * 8 };
+    const roof = layout.occlusionGroups.find(group => group.id === 'south-gate-front-roof');
+    if (!roof) throw new Error('candidate lacks the south-gate group for dual-actor observation');
+    this.companionPosition = { x: this.position.x, y: roof.depthAnchorY * 8 + 110 };
 
     const loadKeys: string[] = [];
     for (const tile of manifest.tiles) {
@@ -530,12 +564,16 @@ export class CampaignMapTileLabScene extends Phaser.Scene {
     this.actor = this.add.sprite(this.position.x, this.position.y, PLAYER_TEXTURE, 12)
       .setOrigin(0.5, feetYPx / frameSizePx).setScale(displayScale).setTint(INK);
     this.registerWorldObject(this.actor);
+    this.companion = this.add.sprite(this.companionPosition.x, this.companionPosition.y, PLAYER_TEXTURE, 12)
+      .setOrigin(0.5, feetYPx / frameSizePx).setScale(displayScale).setTint(INK);
+    this.registerWorldObject(this.companion);
   }
 
   private sortDepths(): void {
     if (!this.actor) return;
     const entries: Array<{
       readonly kind: 'foreground' | 'actor';
+      readonly actorId?: 'player' | 'companion';
       readonly worldY: number;
       readonly groupId?: string;
       readonly row?: number;
@@ -545,8 +583,10 @@ export class CampaignMapTileLabScene extends Phaser.Scene {
       kind: 'foreground', worldY: layer.depthAnchorY, groupId: layer.groupId, row: layer.row, col: layer.col,
       setDepth: depth => layer.image.setDepth(depth),
     }));
-    entries.push({ kind: 'actor', worldY: this.position.y, setDepth: depth => this.actor.setDepth(depth) });
+    entries.push({ kind: 'actor', actorId: 'player', worldY: this.position.y, setDepth: depth => this.actor.setDepth(depth) });
+    entries.push({ kind: 'actor', actorId: 'companion', worldY: this.companionPosition.y, setDepth: depth => this.companion.setDepth(depth) });
     entries.sort((a, b) => compareOcclusionDepth(a, b)
+      || (a.actorId ?? '').localeCompare(b.actorId ?? '')
       || (a.groupId ?? '').localeCompare(b.groupId ?? '')
       || (a.row ?? -1) - (b.row ?? -1)
       || (a.col ?? -1) - (b.col ?? -1));
@@ -554,7 +594,7 @@ export class CampaignMapTileLabScene extends Phaser.Scene {
       const depth = index + 1;
       entry.setDepth(depth);
       return {
-        kind: entry.kind, groupId: entry.groupId, row: entry.row, col: entry.col,
+        kind: entry.kind, actorId: entry.actorId, groupId: entry.groupId, row: entry.row, col: entry.col,
         worldY: entry.worldY, depth,
       };
     });
@@ -569,9 +609,9 @@ export class CampaignMapTileLabScene extends Phaser.Scene {
   }
 
   private hudText(): string {
-    const actor = this.actor;
+    const actor = this.activeActorId === 'player' ? this.actor : this.companion;
     return [
-      'M04 纹理遮挡候选预览 · 方向键 / WASD 穿越',
+      `M04 纹理遮挡候选预览 · 方向键 / WASD 穿越 · Tab 切换人物（${this.activeActorId === 'player' ? '主角' : '观察体'}）`,
       '图像：未审候选；遮罩：nearest-neighbor 从 1024 候选生成（非正式精修）',
       `碰撞：本场景未注册　出生：${this.layout ? '标注演示落点，非生产出生锚' : '无生产出生锚'}`,
       `纹理：${this.manifest?.tiles.length ?? 0} 彩图 + ${this.manifest?.tiles.length ?? 0} 候选遮罩　前景片：${this.foreground.length}　脚底 Y：${Math.round(actor?.y ?? 0)}`,
@@ -583,6 +623,16 @@ export class CampaignMapTileLabScene extends Phaser.Scene {
   private bindKeyboard(): void {
     const keyboard = this.input.keyboard;
     this.keyDownHandler = (event: KeyboardEvent): void => {
+      if (event.code === 'Tab') {
+        event.preventDefault();
+        if (this.ready && !this.keys.has('Tab') && !event.repeat) {
+          this.keys.clear();
+          this.keys.add('Tab');
+          this.activeActorId = this.activeActorId === 'player' ? 'companion' : 'player';
+          this.cameras.main.startFollow(this.activeActorId === 'player' ? this.actor : this.companion, false, 1, 1);
+        }
+        return;
+      }
       if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyA', 'KeyD', 'KeyW', 'KeyS'].includes(event.code)) {
         this.keys.add(event.code);
       }

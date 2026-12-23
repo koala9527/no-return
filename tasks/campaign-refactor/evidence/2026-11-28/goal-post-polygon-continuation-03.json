@@ -1,0 +1,477 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-28T07:17:25.696Z",
+  "phase": "post-polygon-resume",
+  "turn": 3,
+  "previousTurnClassification": "no-progress",
+  "currentTurnClassification": "no-progress",
+  "goalStatusBeforeUpdate": "active",
+  "blockingCondition": "Real user/art review and approved revised master are absent; image edit terminal failure has no result or live handle.",
+  "consecutiveTurnsWithSameCondition": 3,
+  "blockedThresholdMet": true,
+  "completionProven": false,
+  "candidates": [
+    {
+      "chapterId": "01",
+      "source": "design/validation/ink-maps-2026-11-20/01-blood-night.png",
+      "sha256": "b12235d8dea8def2dcdbf00aac96cfd109be7b813211a6b019d21db8d55231f9",
+      "expectedSha256": "b12235d8dea8def2dcdbf00aac96cfd109be7b813211a6b019d21db8d55231f9",
+      "userReview": "pending",
+      "artReview": "pending",
+      "productionApproved": false
+    },
+    {
+      "chapterId": "02",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-21/02-lone-city-v7.png",
+      "sha256": "d96a51a44e0dfafbc8b4db658d2f3200c5f0263712d12c5781ce509cf294e4c3",
+      "expectedSha256": "d96a51a44e0dfafbc8b4db658d2f3200c5f0263712d12c5781ce509cf294e4c3",
+      "userReview": "pending",
+      "artReview": "pending",
+      "productionApproved": false
+    },
+    {
+      "chapterId": "03",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-21/03-black-market-v3.png",
+      "sha256": "d09c54835bc054751259307c76821500f4d243e53048920e823c0a93f9a9eff2",
+      "expectedSha256": "d09c54835bc054751259307c76821500f4d243e53048920e823c0a93f9a9eff2",
+      "userReview": "pending",
+      "artReview": "pending",
+      "productionApproved": false
+    },
+    {
+      "chapterId": "04",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-21/04-northern-wastes-v2.png",
+      "sha256": "575a0447ad3da4d1eaf5f3f147f36fa548627cb0a6ff9621b8a4ce3454c1b8d7",
+      "expectedSha256": "575a0447ad3da4d1eaf5f3f147f36fa548627cb0a6ff9621b8a4ce3454c1b8d7",
+      "userReview": "pending",
+      "artReview": "pending",
+      "productionApproved": false
+    },
+    {
+      "chapterId": "05",
+      "source": "design/validation/ink-maps-2026-11-20/05-imperial-city.png",
+      "sha256": "67b654116463136044ff6a3bbc985ea9ff0348cc77cdb2c468b8a7281f189041",
+      "expectedSha256": "67b654116463136044ff6a3bbc985ea9ff0348cc77cdb2c468b8a7281f189041",
+      "userReview": "pending",
+      "artReview": "pending",
+      "productionApproved": false
+    },
+    {
+      "chapterId": "06",
+      "source": "design/validation/ink-maps-2026-11-20/06-sunken-ferry.png",
+      "sha256": "625c956a1d15db6c86ffa070eaf5c65114ecf1c59c70b7e620db56d73cc10b83",
+      "expectedSha256": "625c956a1d15db6c86ffa070eaf5c65114ecf1c59c70b7e620db56d73cc10b83",
+      "userReview": "pending",
+      "artReview": "pending",
+      "productionApproved": false
+    },
+    {
+      "chapterId": "07",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-21/07-paper-city-v3.png",
+      "sha256": "bf607b375ac460f88972f13c10b108f456e40acaddda08d401f69355cb535028",
+      "expectedSha256": "bf607b375ac460f88972f13c10b108f456e40acaddda08d401f69355cb535028",
+      "userReview": "pending",
+      "artReview": "pending",
+      "productionApproved": false
+    },
+    {
+      "chapterId": "08",
+      "source": "design/validation/ink-maps-2026-11-20/08-red-salt.png",
+      "sha256": "e31d186533cd24474e3636102aefdabefd9c08885fc2e93e0d00553f6cd4b46c",
+      "expectedSha256": "e31d186533cd24474e3636102aefdabefd9c08885fc2e93e0d00553f6cd4b46c",
+      "userReview": "pending",
+      "artReview": "pending",
+      "productionApproved": false
+    },
+    {
+      "chapterId": "09",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-21/09-split-pass-v6.png",
+      "sha256": "052bbefd4dd4d9f60e5434b94596628bf98d1589db29fb85a4da940da9001f32",
+      "expectedSha256": "052bbefd4dd4d9f60e5434b94596628bf98d1589db29fb85a4da940da9001f32",
+      "userReview": "pending",
+      "artReview": "pending",
+      "productionApproved": false
+    },
+    {
+      "chapterId": "10",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-21/10-no-return-v2.png",
+      "sha256": "2e35c8b2881a837a470a859e9693f8ac22bdbb86536c7a879998feeadd97ca6f",
+      "expectedSha256": "2e35c8b2881a837a470a859e9693f8ac22bdbb86536c7a879998feeadd97ca6f",
+      "userReview": "pending",
+      "artReview": "pending",
+      "productionApproved": false
+    }
+  ],
+  "highResolution": {
+    "source": "design/validation/ink-maps-2026-11-20/candidates-2026-11-21/01-blood-night_x4-cpu.png",
+    "sha256": "b6c9b465cc08df97126dd983911966285e1666cb2ffa5246e112ac9b3661b08c",
+    "width": 4096,
+    "height": 4096,
+    "status": "candidate",
+    "approval": "pending",
+    "inferenceExitCode": null,
+    "currentSha256": "b6c9b465cc08df97126dd983911966285e1666cb2ffa5246e112ac9b3661b08c"
+  },
+  "humanSubmissionSearch": {
+    "command": [
+      "rg",
+      "-l",
+      "\"purpose\"\\s*:\\s*\"human-map-review-submission\"|\"kind\"\\s*:\\s*\"campaign-approval\"",
+      "tasks",
+      "design",
+      "-g",
+      "*.json"
+    ],
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "gate": {
+    "report": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/post-polygon-continuation-03-report.json",
+    "exitCode": 1,
+    "technical": "passed",
+    "production": "waiting",
+    "issues": 43,
+    "milestones": {
+      "M01": {
+        "status": "waiting",
+        "issues": [
+          {
+            "stage": "M01",
+            "code": "MANIFEST",
+            "path": "$",
+            "message": "Manifest status must be ready; pending cannot pass"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_COVERAGE",
+            "path": "reviews",
+            "message": "review chapterIds must be a nonempty stable-ID array"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_SOURCE",
+            "path": "reviews[0]",
+            "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[0].approvals.user",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[0].approvals.art",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_SOURCE",
+            "path": "reviews[1]",
+            "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[1].approvals.user",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[1].approvals.art",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_SOURCE",
+            "path": "reviews[2]",
+            "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[2].approvals.user",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[2].approvals.art",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_SOURCE",
+            "path": "reviews[3]",
+            "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[3].approvals.user",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[3].approvals.art",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_SOURCE",
+            "path": "reviews[4]",
+            "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[4].approvals.user",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[4].approvals.art",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_SOURCE",
+            "path": "reviews[5]",
+            "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[5].approvals.user",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[5].approvals.art",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_SOURCE",
+            "path": "reviews[6]",
+            "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[6].approvals.user",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[6].approvals.art",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_SOURCE",
+            "path": "reviews[7]",
+            "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[7].approvals.user",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[7].approvals.art",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_SOURCE",
+            "path": "reviews[8]",
+            "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[8].approvals.user",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[8].approvals.art",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_SOURCE",
+            "path": "reviews[9]",
+            "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[9].approvals.user",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M01",
+            "code": "REVIEW_APPROVAL",
+            "path": "reviews[9].approvals.art",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          }
+        ],
+        "waitingFor": []
+      },
+      "M02": {
+        "status": "waiting",
+        "issues": [
+          {
+            "stage": "M02",
+            "code": "PILOT_IDENTITY",
+            "path": "pilot",
+            "message": "M02-M04 require the ready chapter-01 pilot"
+          },
+          {
+            "stage": "M02",
+            "code": "HIGH_RESOLUTION",
+            "path": "pilot.highResolution",
+            "message": "Expected schemaVersion 1 high-resolution-provenance record"
+          }
+        ],
+        "waitingFor": [
+          "M01"
+        ]
+      },
+      "M03": {
+        "status": "waiting",
+        "issues": [
+          {
+            "stage": "M03",
+            "code": "TILE_BINDING",
+            "path": "pilot.tiles",
+            "message": "Tile metadata still describes candidate, pending, nearest-neighbour or non-production assets"
+          },
+          {
+            "stage": "M03",
+            "code": "MASK_PROVENANCE",
+            "path": "pilot.mask",
+            "message": "Expected schemaVersion 1 mask-provenance record"
+          },
+          {
+            "stage": "M03",
+            "code": "INDEPENDENT_DATA",
+            "path": "pilot.collision",
+            "message": "Expected schemaVersion 1 collision-data record"
+          },
+          {
+            "stage": "M03",
+            "code": "INDEPENDENT_DATA",
+            "path": "pilot.spawns",
+            "message": "Expected schemaVersion 1 spawn-data record"
+          },
+          {
+            "stage": "M03",
+            "code": "PRODUCTION_APPROVAL",
+            "path": "pilot.approvals.user",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M03",
+            "code": "PRODUCTION_APPROVAL",
+            "path": "pilot.approvals.art",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          }
+        ],
+        "waitingFor": [
+          "M01",
+          "M02"
+        ]
+      },
+      "M04": {
+        "status": "waiting",
+        "issues": [
+          {
+            "stage": "M04",
+            "code": "RUNTIME_PLAN",
+            "path": "pilot.runtime.plan",
+            "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+          },
+          {
+            "stage": "M04",
+            "code": "RUNTIME_REPORT",
+            "path": "pilot.runtime.reports[0]",
+            "message": "Expected schemaVersion 1 campaign-runtime-report record"
+          },
+          {
+            "stage": "M04",
+            "code": "RUNTIME_COVERAGE",
+            "path": "pilot.runtime",
+            "message": "Incomplete production runtime coverage: traversal:horizontal, traversal:vertical, dual-actor:front-to-back, dual-actor:back-to-front, render:seams, render:unoccluded, render:mask-ownership"
+          }
+        ],
+        "waitingFor": [
+          "M01",
+          "M02",
+          "M03"
+        ]
+      }
+    }
+  },
+  "latestImageRequest": {
+    "record": "tasks/campaign-refactor/evidence/2026-11-28/imagegen-post-polygon-continuation-02.json",
+    "status": "FAILED",
+    "httpStatus": 503,
+    "output": null,
+    "liveJobHandle": null
+  },
+  "newImageRequestMade": false,
+  "verifiedWait": false,
+  "productionGateSourcesMatchFinalTests": true,
+  "priorEvidence": "tasks/campaign-refactor/evidence/2026-11-28/goal-post-polygon-continuation-02.json",
+  "git": {
+    "head": {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb\n",
+      "stderr": ""
+    },
+    "remote": {
+      "command": [
+        "git",
+        "rev-parse",
+        "origin/codex/story-campaign"
+      ],
+      "exitCode": 0,
+      "stdout": "9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb\n",
+      "stderr": ""
+    },
+    "status": {
+      "command": [
+        "git",
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "exitCode": 0,
+      "stdout": "## codex/story-campaign...origin/codex/story-campaign\n M design/validation/ink-maps-2026-11-20/README.md\n M src/scenes/campaign-map-tile-lab-scene.ts\n M tasks/campaign-refactor/active-execution.md\n M tasks/campaign-refactor/plan.md\n M tasks/campaign-refactor/todo.md\n M tools/lib/browser-cdp.mjs\n M tools/verify-campaign-graybox.mjs\n M tools/verify-map-tile-lab.mjs\n M vite.config.ts\n?? tasks/campaign-refactor/evidence/2026-11-28/\n?? tasks/campaign-refactor/execution-2026-11-28.md\n?? tasks/campaign-refactor/review-2026-11-28/\n?? tests/tools/campaign-production-gate.test.mjs\n?? tests/tools/headless-runtime.test.mjs\n?? tools/build-campaign-review.mjs\n?? tools/campaign-production-gate.mjs\n?? tools/lib/headless-runtime.mjs\n?? tools/serve-acceptance.mjs\n?? tools/verify-map-dual-actors.mjs\n",
+      "stderr": ""
+    }
+  },
+  "scope": "Full A-G retained; no M completion or B-G dependency bypass; C03 real player gate remains later",
+  "reasonNoSafeProgress": "Available review packet, independent audits, necessary tool fixes and candidate runtime work are complete. No approved new art or genuine participant review has arrived. Repeating tests or candidate-only features does not resolve the production dependency.",
+  "computerUse": false,
+  "desktopOrExistingBrowserControl": false
+}

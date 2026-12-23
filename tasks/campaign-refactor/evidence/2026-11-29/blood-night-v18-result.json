@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "chapterId": "01",
+  "title": "血夜",
+  "version": "v18",
+  "outputStem": "01-blood-night-v18",
+  "artifactRole": "roof-open-interior-ground-study-not-approved-master",
+  "prompt": "Use case: precise-object-edit. The supplied complete ink map is the edit target. Change ONLY the dense tiny square-grid FLOOR TEXTURE in the open main temple at the top center, the tall western archive interior, the two small gate interiors at the lower center and the narrow paving strip joining those two gates. Replace the dense floor grid with pale rice-paper wash and very few faint widely spaced irregular stone joints. Preserve each floor's exact existing boundary. Keep ALL dark structures untouched: every circular column top (five in the archive, including west tops near 140,485 and 140,689), both long western archive bookcases at their full original lengths, the central archive desk, altar and raised rectangular plinth, all walls, gates, thresholds, stairs and freestanding props. Do not remove or relocate any column or shorten any shelf to clean the floor. Preserve the archive's plain unlabelled book spines. Keep the bell platform's existing wooden plank lines and every stair tread unchanged; these are structural cues, not the floor grid to remove. Preserve the rest of the map closely: all other roofs, both courtyard prop clusters, fallen logs, rocks, bamboo, paths, widened east opening, herb beds and loop, open lower T landing, original overhead camera and square framing. Same warm rice-paper black-gray ink, no new objects, no new openings, no red, no text or pseudo-characters, no symbols, people, UI, comparison panels or insets. This is a floor-texture-only revision, not a new spatial layout.",
+  "referenced_image_paths": [
+    "C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v17.png"
+  ],
+  "transparent_background": false,
+  "generatedSource": "C:/Users/lzorz/.codex/generated_images/01a21fd1-1e8a-74a0-9fa3-f344213eb2b8/call_a7aa8d2b392b44548ab86b9690cffcc7.png",
+  "serviceResult": "SUCCEEDED",
+  "agentVisualResult": "floor-grid-reduced-with-unrequested-paving-expansion",
+  "observations": [
+    "Temple and archive fine grids are replaced by broad sparse stone joints. Five archive columns, two shelves and desk remain visible in the full-map view.",
+    "The courtyard paving appears expanded beyond the requested narrow north-south strip, and new stone joints appear on the lower landing. This is an unrequested texture/extent change requiring independent review; exact preservation was not achieved.",
+    "Bell-platform plank lines and stairs remain visible. Static structure, world scale, layer registration and playability are not accepted by this observation."
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "recordedAt": "2026-11-29T13:42:29.891Z",
+  "inputs": [
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v17.png",
+      "sha256": "2a434c0f3eb7e80ca494c8657e0d4d3c802be8db58dbcb946440411395655296"
+    }
+  ],
+  "original": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v18.png",
+  "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v18.png",
+  "sha256": "afb9b39fb542bd3a614238357fd8e671c8f118f1138be7cfd87bee09ad2b05e1",
+  "originalSha256": "afb9b39fb542bd3a614238357fd8e671c8f118f1138be7cfd87bee09ad2b05e1",
+  "originalFormat": "png",
+  "width": 1254,
+  "height": 1254,
+  "bytes": 2092700,
+  "decodedRgbSha256": "e68da9ef7b72dd71e101cc3d8b8fc03277a92247d07bf137985ad25f0d8e15b7",
+  "pngConversionPixelIdentical": true,
+  "preservationMethod": "byte-identical copy; no conversion or resampling",
+  "highResolutionApproved": false,
+  "registrationVerified": false,
+  "collisionVerified": false,
+  "spawnVerified": false,
+  "maskVerified": false,
+  "runtimeVerified": false
+}

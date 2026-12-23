@@ -1,0 +1,20 @@
+{
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "argv": [
+    "tools/verify-chapter-route-study.mjs",
+    "--out",
+    "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02"
+  ],
+  "cwd": "C:\\Code\\no-return\\",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T10:01:33.090Z",
+  "endedAt": "2026-12-01T10:05:13.729Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "scriptSha256Before": "e839de9c89f9b2ffd5ab10b8eb75e88a47be8fca20d36d56ea2712924f9296f2",
+  "scriptSha256After": "e839de9c89f9b2ffd5ab10b8eb75e88a47be8fca20d36d56ea2712924f9296f2",
+  "sourceUnchanged": true,
+  "stdoutSha256": "05a54ff844f2dbf0814bee3b49f5a107689e30bd5add911c5c1c6c34584d47c1",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

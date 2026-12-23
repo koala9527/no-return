@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "version": "v9",
+  "prompt": "只做一处精确局部修图：这张地图上方最大的正殿院落，其右侧围墙上有一个狭长小亭屋，小亭屋的下方已有一个小缺口。保留这个小亭屋和屋顶，不能删除它。把亭屋下方的围墙缺口向下扩大，挖去当前缺口下方紧接着的一段竖直围墙，使缺口从图像总高度约36.6%一直延伸到40.9%，净开口约全图高度4.3%。以1254px图为例，是右侧墙x约799..810，y约459..513这段必须为空地；目前缺口下方的竖墙要明确移除至y513，保留底部y514..529的短墙和整个横向南墙。开口需要一眼可见可供角色横穿，院内浅地面与右侧山路连通；没有门板、栏杆、柱子或装饰横挡住。其他地图区域全部保持原样，尤其不能改底部阶梯的上下两段和中间空白平台，不能改药圃浅路、钟楼屋顶及空院、正殿屋顶、其他亭屋。保持暖宣纸、水墨正俯视，不新增文字、人、箭头、标签或UI。输出完整方形地图的新版本。",
+  "referenced_image_paths": [
+    "C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v8.png"
+  ],
+  "transparent_background": false,
+  "generatedSource": "C:/Users/lzorz/.codex/generated_images/01a21fd1-1e8a-74a0-9fa3-f344213eb2b8/call_0d1db3c9bf2e40679e2eb312715eebe8.png",
+  "serviceResult": "SUCCEEDED",
+  "agentVisualResult": "regression-edit-affected-wall-north-of-pavilion",
+  "observations": [
+    "The tool removed courtyard wall north of the east pavilion and detached its roof from the wall; this was not requested.",
+    "The targeted wall below the existing doorway is still present, so the requested southward extension was not achieved.",
+    "The mid-stair blank landing and herb lane appear retained. Preserve this as a regression candidate; do not promote merely because it is the latest version."
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "recordedAt": "2026-11-28T10:38:23.044Z",
+  "inputs": [
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v8.png",
+      "sha256": "d94c14a5edfb0e43579d56fb8140ada52d8d9092085b9efbdb244f62ff9a17ef"
+    }
+  ],
+  "original": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v9.png",
+  "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v9.png",
+  "sha256": "40ce6c3e4ffb24b2bb5c9cbe631e62e23df988321ed216108fd340f509c282df",
+  "originalSha256": "40ce6c3e4ffb24b2bb5c9cbe631e62e23df988321ed216108fd340f509c282df",
+  "originalFormat": "png",
+  "width": 1254,
+  "height": 1254,
+  "decodedRgbSha256": "c939ab027bbc6d7784f6b8482b4e64ea2507d0027741c2ad854e5b989c4f26d2",
+  "pngConversionPixelIdentical": true,
+  "highResolutionApproved": false,
+  "collisionVerified": false,
+  "maskVerified": false
+}

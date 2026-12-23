@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "tasks/campaign-refactor/evidence/2026-12-01/verify-bell-motion-final.mjs",
+    "goal-progress-bell-motion.json"
+  ],
+  "sourceSha256": "74fe0b41408ea7dcce7e75182c0e390d2daabc4990f61329a57932db8d13a1f1",
+  "recordedAt": "2026-12-01T04:58:17.563Z",
+  "exitCode": 0,
+  "stdout": "{\"status\":\"PASS\",\"bindings\":59,\"output\":\"tasks\\\\campaign-refactor\\\\evidence\\\\2026-12-01\\\\goal-progress-bell-motion.json\",\"complete\":false}\n",
+  "stderr": ""
+}

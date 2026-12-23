@@ -1,0 +1,88 @@
+{
+  "kind": "image-review-page-qa-not-gameplay-or-human-approval",
+  "sourceBindings": [
+    {
+      "path": "tools/build-campaign-review.mjs",
+      "sha256": "fd609f116f23052bb0924eea37f434c2a4adceebd3a6bf0a0fe5b8cdd8d343a4"
+    },
+    {
+      "path": "tools/build-campaign-scale-study.mjs",
+      "sha256": "78c901a9b77199bda5f7be4ac0eeb3bdbee663ae49f71e691d382956b6f7e0a2"
+    },
+    {
+      "path": "tools/verify-review-image-retry.mjs",
+      "sha256": "cd0aa04fc806917aae8ecb9e573e3da941d712ead5d5d986ffd7100586ecb76c"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/index.html",
+      "sha256": "9c43315b3ba681302a327af373d28558d446d28cf8a5328bb3a85e16f8ab8fd8"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/scale-study.html",
+      "sha256": "0cfa1aa68d0b33e91c14fec67b9b30d415737b5c2bfc76b20a3ac7cbc519a083"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/packet.json",
+      "sha256": "c6eb4d0a6b9d8645008fa3498f58f060ad9dd10140a4c93b25f5294d930e6e3e"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/scale-study.json",
+      "sha256": "05ecbaa4c4c20b198ff50c0274bd6d30e35d7b4e3251765d2528a859da6dd328"
+    }
+  ],
+  "startedAt": "2026-12-01T01:59:19.625Z",
+  "checks": [
+    {
+      "name": "Ten originals, nineteen unapproved revisions and independent reports bind to actual files",
+      "status": "PASS"
+    },
+    {
+      "name": "Three new revisions decode at native size and show pending status with 4×4 limitation",
+      "status": "PASS"
+    },
+    {
+      "name": "Real select input swaps v17/v18/v19/v14 at archive while preserving both rulers and unapproved scope",
+      "status": "PASS"
+    },
+    {
+      "name": "390px layout fits; zero diagnostics; no files or review decisions altered by QA",
+      "status": "PASS"
+    }
+  ],
+  "productionApproved": false,
+  "humanSubmissionCreated": false,
+  "status": "PASS",
+  "errors": [],
+  "launch": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-4Jcuoa",
+    "args": [
+      "--headless=new",
+      "--disable-background-networking",
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding",
+      "--disable-component-update",
+      "--disable-extensions",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--hide-scrollbars",
+      "--mute-audio",
+      "--autoplay-policy=no-user-gesture-required",
+      "--enable-unsafe-swiftshader",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=0",
+      "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-4Jcuoa",
+      "--window-size=1280,1000",
+      "about:blank"
+    ],
+    "pid": 34196,
+    "stdout": "",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:59917/devtools/browser/fd1358bf-7a96-4d56-86d3-7cf1037b91f5\r\n",
+    "exitCode": 0,
+    "signal": null,
+    "profileRemoved": true,
+    "port": 59917
+  },
+  "endedAt": "2026-12-01T01:59:23.688Z"
+}

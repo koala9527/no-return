@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "version": "v7",
+  "prompt": "Use case: precise-object-edit. This input is Blood Night v6. Make ONE small architectural connectivity correction in the bottom central staircase. Keep all other pixels and features as close to the input as possible. The pale evacuation path on the right currently touches the stair's solid right border but cannot visibly enter it. At about 92% of image height, build a flat rectangular stair landing across the FULL width of the stairs, with an OPEN right side leading directly to the pale herb-garden evacuation path. On this 1254px reference the landing occupies approximately x594..693, y1134..1182. Replace the stair tread lines inside this landing with a flat pale stone surface. Completely erase the vertical right stair-border segment for the full height of this landing; this must be a clearly visible open 48px-wide side entrance, not a bridge across a wall, not a line drawn over it, and not a tiny slit. The pale path must smoothly merge into the flat landing. Keep the staircase continuing both north and south of the landing with its existing width and tread pattern; the lower flight still leaves the bottom of the map. Keep the left stair boundary and nearby rock outside the opening. Preserve the paper ink style, overhead projection, entire upper map, every courtyard and roof, east pavilion/doorway, compact bell roof and spacious bell yard, broad herb path, herb shelter and beds, and framing. Do not add symbols, people, arrows, words or labels. Return the complete square map, changing only this stair landing and the immediately adjacent path junction.",
+  "referenced_image_paths": [
+    "C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v6.png"
+  ],
+  "transparent_background": false,
+  "generatedSource": "C:/Users/lzorz/.codex/generated_images/01a21fd1-1e8a-74a0-9fa3-f344213eb2b8/call_1cec0b5bce8d44c88039c10ce3068fa2.png",
+  "serviceResult": "SUCCEEDED",
+  "agentVisualResult": "stair-border-changed-requested-landing-not-fully-matched",
+  "observations": [
+    "South stair right border was removed and upper flight shortened; the requested mid-flight landing with continuing flights above and below was not rendered literally.",
+    "The pale herb lane now reaches the open stair side, but safe side-entry and elevation continuity require independent visual review and later collision/runtime verification.",
+    "East pavilion, bell yard and flatter roof/cliff treatment appear retained; no strict-top-view or human approval is inferred."
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "recordedAt": "2026-11-28T09:52:45.991Z",
+  "inputs": [
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v6.png",
+      "sha256": "f99f0b85035365e7b8e9fec13983f2cc67c09e9e78620cbf17a473460c2d8b55"
+    }
+  ],
+  "original": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v7.png",
+  "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v7.png",
+  "sha256": "c859da25d223d8bba68490f500a6fec6cd428088f45b85cb92bcb823c78d46c4",
+  "originalSha256": "c859da25d223d8bba68490f500a6fec6cd428088f45b85cb92bcb823c78d46c4",
+  "originalFormat": "png",
+  "width": 1254,
+  "height": 1254,
+  "decodedRgbSha256": "a3e17818362829bf77d17f4c5fd4a97bf5ee64400217cbb824552930e46d7ed0",
+  "pngConversionPixelIdentical": true,
+  "highResolutionApproved": false,
+  "collisionVerified": false,
+  "maskVerified": false
+}

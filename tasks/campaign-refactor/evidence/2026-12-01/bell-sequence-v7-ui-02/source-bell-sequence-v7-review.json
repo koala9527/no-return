@@ -1,0 +1,2592 @@
+{
+  "schemaVersion": 1,
+  "kind": "bell-sequence-v7-review-ui",
+  "profile": {
+    "schemaVersion": 1,
+    "id": "aque-unified-candidate-v6",
+    "date": "2026-12-01",
+    "status": "proposal-not-approved",
+    "userReview": "pending",
+    "artReview": "pending",
+    "productionApproved": false,
+    "sourceBindings": [
+      {
+        "path": "design/narrative/01-blood-night.md",
+        "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+      },
+      {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+        "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"
+      },
+      {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+        "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c"
+      },
+      {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5.json",
+        "sha256": "6a0da8e14ebac1e59b855d7242708fd74aa2bf7ffc457eaf63603ee5b9952237"
+      },
+      {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-proposal.json",
+        "sha256": "683f99f3d9d3038809988450071d750719a6286c8ffdeab81bf6c359006caec2"
+      },
+      {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-review.md",
+        "sha256": "294291a3cbd4b17cf66ef8d87f37d1368d877a4aa9ca078de3fcb6c54e5c9dd8"
+      },
+      {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/goal-progress-bell-v5.json",
+        "sha256": "1f2cf38f67aac0b374b1ccc2befe815fecab04d904010b1fbb9ceef8f0d92645"
+      },
+      {
+        "path": "public/art/actors/player/sheet-transparent.png",
+        "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e"
+      }
+    ],
+    "worldPerImage": 4.899521531100478,
+    "movementFullSizeWorld": 40,
+    "defaultRoot": [
+      949,
+      585.5061963380336,
+      248
+    ],
+    "defaultFacing": [
+      0,
+      1
+    ],
+    "dimensions": {
+      "upperArm": 20,
+      "forearm": 18,
+      "upperLeg": 24,
+      "lowerLeg": 32,
+      "torsoLength": 24,
+      "neckLength": 4,
+      "headRadius": 7,
+      "hipHalfWidth": 7,
+      "shoulderHalfWidth": 11,
+      "upperArmRadius": 2.25,
+      "forearmRadius": 2,
+      "upperLegRadius": 4,
+      "lowerLegRadius": 3,
+      "pelvisRadius": 6,
+      "torsoRadius": 8,
+      "neckRadius": 3,
+      "handRadius": 3,
+      "footLength": 14,
+      "footWidth": 7,
+      "footHeight": 4,
+      "movementHeight": 102
+    },
+    "poses": {
+      "stand": {
+        "pelvisLocal": [
+          0,
+          0,
+          60
+        ],
+        "torsoPitchDegrees": 0,
+        "feetLocal": [
+          [
+            0,
+            -7,
+            0
+          ],
+          [
+            0,
+            7,
+            0
+          ]
+        ],
+        "handsLocal": [
+          [
+            5,
+            -12,
+            48
+          ],
+          [
+            5,
+            12,
+            48
+          ]
+        ]
+      },
+      "sit": {
+        "pelvisLocal": [
+          -8,
+          0,
+          36
+        ],
+        "torsoPitchDegrees": 0,
+        "feetLocal": [
+          [
+            16,
+            -7,
+            0
+          ],
+          [
+            16,
+            7,
+            0
+          ]
+        ],
+        "handsLocal": [
+          [
+            0,
+            -18,
+            48
+          ],
+          [
+            0,
+            18,
+            48
+          ]
+        ]
+      },
+      "grip": {
+        "pelvisLocal": [
+          -8,
+          0,
+          36
+        ],
+        "torsoPitchDegrees": 0,
+        "feetLocal": [
+          [
+            16,
+            -7,
+            0
+          ],
+          [
+            16,
+            7,
+            0
+          ]
+        ],
+        "handsLocal": [
+          [
+            9.07140633433464,
+            -8,
+            67.05116740816368
+          ],
+          [
+            9.07140633433464,
+            8,
+            67.05116740816368
+          ]
+        ]
+      },
+      "withdraw": {
+        "pelvisLocal": [
+          -8,
+          0,
+          36
+        ],
+        "torsoPitchDegrees": 0,
+        "feetLocal": [
+          [
+            16,
+            -7,
+            0
+          ],
+          [
+            16,
+            7,
+            0
+          ]
+        ],
+        "handsLocal": [
+          [
+            0,
+            -18,
+            48
+          ],
+          [
+            0,
+            18,
+            48
+          ]
+        ]
+      },
+      "pillar": {
+        "pelvisLocal": [
+          0,
+          0,
+          60
+        ],
+        "torsoPitchDegrees": 8,
+        "feetLocal": [
+          [
+            0,
+            -7,
+            0
+          ],
+          [
+            0,
+            7,
+            0
+          ]
+        ],
+        "handsLocal": [
+          [
+            25,
+            -11,
+            78
+          ],
+          [
+            5,
+            12,
+            48
+          ]
+        ]
+      }
+    },
+    "visualReference": {
+      "path": "public/art/actors/player/sheet-transparent.png",
+      "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e",
+      "frameSizePx": 128,
+      "footAnchorPx": [
+        64,
+        114
+      ],
+      "displayScale": 1.16,
+      "meaning": "2D visual reference only; no bone lengths measured from pixels; a-que identity pending"
+    },
+    "designBasis": [
+      "One new candidate rest skeleton, fixed links20/18 arms and24/32 legs across all poses. Neither old17/15 nor24/24 approval is inherited.",
+      "102 standing crown height = pelvis60+torso24+neck4+head diameter14. Explicit authored proportions, not measured anatomy.",
+      "Seated pelvis36 above sole248 =>284; hip forward-8, knee/ankle forward16, upperleg24 horizontal and shank32 vertical. Head20 is initially tangent to thigh4 at knee endpoints with lateral hip offsets7; rootY computed from that contact, not arbitrary position. Full40 reservation retained.",
+      "Deterministic IK and authored animation are allowed; no true dynamics gate added."
+    ],
+    "limits": [
+      "All dimensions, pose targets, joint poles and support/load assumptions await human/art review.",
+      "The profile sampler reports finite target reach and actual bodies, not skin, anatomical limits or collision approval.",
+      "Unreachable targets retain fixed limb lengths and expose actual/requested endpoints; never stretch bones.",
+      "No unified full story timeline is claimed by separate pose presets."
+    ],
+    "lapFitDerivation": {
+      "headY": 591.8579710239613,
+      "headZ": 301.27326653810036,
+      "kneeZWorld": 284,
+      "headRadiusWorld": 20,
+      "thighRadiusWorld": 4,
+      "hipHalfWidthWorld": 7,
+      "headToKneeForwardDistanceWorld": 15.120656834401819,
+      "footForwardWorld": 16,
+      "rootYImage": 585.5061963380336,
+      "formula": "rootY=headY-(sqrt((20+4)^2-(headZ-284)^2-7^2)+16)/S",
+      "meaning": "Analytic tangent fixture; not load/balance or biomechanical approval"
+    }
+  },
+  "base": {
+    "schemaVersion": 1,
+    "id": "bell-direct-lap-release-v6",
+    "date": "2026-12-01",
+    "status": "proposal-not-approved",
+    "userReview": "pending",
+    "artReview": "pending",
+    "productionApproved": false,
+    "profileId": "aque-unified-candidate-v6",
+    "profileSource": {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-profile-v6.json",
+      "sha256": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2"
+    },
+    "sourceBindings": [
+      {
+        "path": "design/narrative/01-blood-night.md",
+        "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+      },
+      {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+        "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"
+      },
+      {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+        "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c"
+      },
+      {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5.json",
+        "sha256": "6a0da8e14ebac1e59b855d7242708fd74aa2bf7ffc457eaf63603ee5b9952237"
+      },
+      {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-proposal.json",
+        "sha256": "683f99f3d9d3038809988450071d750719a6286c8ffdeab81bf6c359006caec2"
+      },
+      {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-review.md",
+        "sha256": "294291a3cbd4b17cf66ef8d87f37d1368d877a4aa9ca078de3fcb6c54e5c9dd8"
+      },
+      {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/goal-progress-bell-v5.json",
+        "sha256": "1f2cf38f67aac0b374b1ccc2befe815fecab04d904010b1fbb9ceef8f0d92645"
+      },
+      {
+        "path": "public/art/actors/player/sheet-transparent.png",
+        "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e"
+      }
+    ],
+    "releaseTimeMs": 800,
+    "withdrawEndMs": 1200,
+    "firstSwingEndMs": 2400,
+    "motion": {
+      "worldPerImage": 4.899521531100478,
+      "pivotImage": [
+        949,
+        607
+      ],
+      "horizontalAxis": [
+        0,
+        1
+      ],
+      "slideAxis": [
+        0,
+        -1
+      ],
+      "ropeLengthWorld": 140,
+      "headRadiusWorld": 20,
+      "headShape": "sphere",
+      "ropeLengthSemantics": "pivot-to-head-center; exposed taut rope length=140-20=120world to nearest sphere surface",
+      "exposedRopeLengthWorld": 120,
+      "ropeRadiusWorld": 1.5,
+      "keyframes": [
+        {
+          "id": "lap-hold",
+          "timeMs": 0,
+          "angleDegrees": -32,
+          "slideWorld": 0,
+          "pivotHeightWorld": 420
+        },
+        {
+          "id": "release-from-lap",
+          "timeMs": 800,
+          "angleDegrees": -32,
+          "slideWorld": 0,
+          "pivotHeightWorld": 420
+        },
+        {
+          "id": "first-south-extreme",
+          "timeMs": 2400,
+          "angleDegrees": 32,
+          "slideWorld": 0,
+          "pivotHeightWorld": 420
+        },
+        {
+          "id": "first-end-hold",
+          "timeMs": 2600,
+          "angleDegrees": 32,
+          "slideWorld": 0,
+          "pivotHeightWorld": 420
+        }
+      ],
+      "floor": {
+        "groundHeightWorld": 0,
+        "halfHeightWorld": 240,
+        "stairBottomY": 652,
+        "stairTopY": 602,
+        "rampTopY": 608,
+        "deckThicknessWorld": 12,
+        "stairFormula": "240*clamp((652-y)/(652-608),0,1); y608..602 is flat upper landing; seam remains602",
+        "basis": "new-design-height-hypothesis; all XY floors/rails/columns retained",
+        "stairHeadGeometryMeaning": "旧half-stair-head XY矩形只标可支撑覆盖；其y>608部分与ramp共用同一表面，不另造240高平板；y<=608为240平顶，原half deck y<=608 unchanged."
+      },
+      "actorBodyHeightWorld": 102,
+      "npcBodyHeightWorld": 102,
+      "easing": "s(u)=3*u*u-2*u*u*u",
+      "interpolation": "Four keys0/800/2400/2600. Hold-32deg0..800; smoothstep-32 to+32deg800..2400; hold+32deg2400..2600. Fixed pivot, slide0. Clamp endpoints outside clip.",
+      "pivotFormula": "[949,607,420] (fixed throughout0..2600ms)",
+      "headFormula": "[949,607+140*sin(theta)/S,420-140*cos(theta)]",
+      "ropeEndFormula": "[949,607+120*sin(theta)/S,420-120*cos(theta)]",
+      "basis": "new-design-deterministic-direct-lap-release-first-swing-only",
+      "revisionNote": "v6 four keys; no hoist/slide/reset-to-old-t0. No fast return or third swing in this slice.",
+      "peakAngularSpeedDegreesPerSecond": {
+        "firstSwing": 60,
+        "formula": "1.5*64degrees/1.6seconds=60deg/s",
+        "atTimeMs": 1600
+      }
+    },
+    "assemblyPlan": {
+      "schemaVersion": 1,
+      "status": "proposal-not-approved",
+      "productionApproved": false,
+      "source": {
+        "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+        "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "width": 1254,
+        "height": 1254,
+        "actualViewImage": true,
+        "viewedOn": "2026-12-01"
+      },
+      "baseline": {
+        "unit": {
+          "id": "bell",
+          "label": "钟楼：楼下连续院地／短梯端点／半层楼板",
+          "viewBounds": [
+            846,
+            492,
+            245,
+            226
+          ],
+          "layers": [
+            {
+              "id": "ground",
+              "label": "钟楼入口层（含新增平台下底层）",
+              "floors": [
+                {
+                  "id": "bell-under-platform-ground",
+                  "bounds": [
+                    870,
+                    517,
+                    153,
+                    94
+                  ]
+                },
+                {
+                  "id": "bell-ground-west-passage",
+                  "bounds": [
+                    870,
+                    605,
+                    54,
+                    80
+                  ]
+                },
+                {
+                  "id": "bell-ground-east-passage",
+                  "bounds": [
+                    974,
+                    605,
+                    49,
+                    80
+                  ]
+                },
+                {
+                  "id": "bell-ground-south-court",
+                  "bounds": [
+                    870,
+                    641,
+                    153,
+                    44
+                  ]
+                },
+                {
+                  "id": "bell-stair-lower-landing",
+                  "bounds": [
+                    932,
+                    639,
+                    34,
+                    24
+                  ]
+                },
+                {
+                  "id": "bell-south-entry",
+                  "bounds": [
+                    923,
+                    680,
+                    54,
+                    30
+                  ]
+                }
+              ],
+              "obstacles": [
+                {
+                  "id": "bell-ground-west-wall-north",
+                  "kind": "wall-foot",
+                  "bounds": [
+                    858,
+                    503,
+                    12,
+                    82
+                  ],
+                  "basis": "visible-feature",
+                  "note": "西围墙上段；人工近似包络，非像素分割或已验证碰撞。"
+                },
+                {
+                  "id": "bell-ground-west-wall-south",
+                  "kind": "wall-foot",
+                  "bounds": [
+                    858,
+                    620,
+                    12,
+                    74
+                  ],
+                  "basis": "visible-feature",
+                  "note": "西围墙下段；人工近似包络，非像素分割或已验证碰撞。"
+                },
+                {
+                  "id": "bell-ground-east-wall-north",
+                  "kind": "wall-foot",
+                  "bounds": [
+                    1023,
+                    503,
+                    12,
+                    82
+                  ],
+                  "basis": "visible-feature",
+                  "note": "东围墙上段；人工近似包络，非像素分割或已验证碰撞。"
+                },
+                {
+                  "id": "bell-ground-east-wall-south",
+                  "kind": "wall-foot",
+                  "bounds": [
+                    1023,
+                    620,
+                    12,
+                    74
+                  ],
+                  "basis": "visible-feature",
+                  "note": "东围墙下段；人工近似包络，非像素分割或已验证碰撞。"
+                },
+                {
+                  "id": "bell-ground-north-wall-west",
+                  "kind": "wall-foot",
+                  "bounds": [
+                    858,
+                    503,
+                    74,
+                    12
+                  ],
+                  "basis": "visible-feature",
+                  "note": "北围墙西段；人工近似包络，非像素分割或已验证碰撞。"
+                },
+                {
+                  "id": "bell-ground-north-wall-east",
+                  "kind": "wall-foot",
+                  "bounds": [
+                    965,
+                    503,
+                    70,
+                    12
+                  ],
+                  "basis": "visible-feature",
+                  "note": "北围墙东段；人工近似包络，非像素分割或已验证碰撞。"
+                },
+                {
+                  "id": "bell-ground-south-wall-west",
+                  "kind": "wall-foot",
+                  "bounds": [
+                    858,
+                    681,
+                    62,
+                    13
+                  ],
+                  "basis": "visible-feature",
+                  "note": "南入口西肩；人工近似包络，非像素分割或已验证碰撞。"
+                },
+                {
+                  "id": "bell-ground-south-wall-east",
+                  "kind": "wall-foot",
+                  "bounds": [
+                    979,
+                    681,
+                    56,
+                    13
+                  ],
+                  "basis": "visible-feature",
+                  "note": "南入口东肩；人工近似包络，非像素分割或已验证碰撞。"
+                },
+                {
+                  "id": "bell-ground-support-nw",
+                  "kind": "support-column-base",
+                  "bounds": [
+                    898,
+                    528,
+                    13,
+                    13
+                  ],
+                  "basis": "new-design",
+                  "note": "在v14上层西北柱投影处新增落地支撑；落地柱基不是从上层柱顶直接证实。"
+                },
+                {
+                  "id": "bell-ground-support-ne",
+                  "kind": "support-column-base",
+                  "bounds": [
+                    984,
+                    528,
+                    13,
+                    13
+                  ],
+                  "basis": "new-design",
+                  "note": "新增东北落地支撑。"
+                },
+                {
+                  "id": "bell-ground-support-sw",
+                  "kind": "support-column-base",
+                  "bounds": [
+                    898,
+                    608,
+                    13,
+                    13
+                  ],
+                  "basis": "new-design",
+                  "note": "新增西南落地支撑。"
+                },
+                {
+                  "id": "bell-ground-support-se",
+                  "kind": "support-column-base",
+                  "bounds": [
+                    984,
+                    608,
+                    13,
+                    13
+                  ],
+                  "basis": "new-design",
+                  "note": "新增东南落地支撑。"
+                },
+                {
+                  "id": "bell-stair-west-rail-foot",
+                  "kind": "stair-rail-foot",
+                  "bounds": [
+                    924,
+                    611,
+                    7,
+                    53
+                  ],
+                  "basis": "visible-feature",
+                  "note": "南短梯西侧边构件拟议包络；人工近似包络，非像素分割或已验证碰撞。"
+                },
+                {
+                  "id": "bell-stair-east-rail-foot",
+                  "kind": "stair-rail-foot",
+                  "bounds": [
+                    967,
+                    611,
+                    7,
+                    53
+                  ],
+                  "basis": "visible-feature",
+                  "note": "南短梯东侧边构件拟议包络；人工近似包络，非像素分割或已验证碰撞。"
+                }
+              ],
+              "thresholds": [
+                {
+                  "id": "bell-south-entry-low-sill",
+                  "bounds": [
+                    923,
+                    681,
+                    54,
+                    4
+                  ],
+                  "meaning": "walkable-low-threshold-proposal",
+                  "note": "南院入口低槛候选；外部南路未连接。"
+                }
+              ],
+              "start": [
+                949,
+                699
+              ],
+              "route": [
+                {
+                  "x": 949,
+                  "y": 699
+                },
+                {
+                  "x": 949,
+                  "y": 673
+                },
+                {
+                  "x": 1012,
+                  "y": 673
+                },
+                {
+                  "x": 1012,
+                  "y": 560
+                },
+                {
+                  "x": 949,
+                  "y": 560
+                },
+                {
+                  "x": 880,
+                  "y": 560
+                },
+                {
+                  "x": 880,
+                  "y": 673
+                },
+                {
+                  "x": 949,
+                  "y": 673
+                },
+                {
+                  "x": 949,
+                  "y": 652
+                },
+                {
+                  "x": 949,
+                  "y": 673
+                },
+                {
+                  "x": 949,
+                  "y": 699
+                }
+              ],
+              "notes": [
+                "本层只显示本层地面、静态障碍与候选路线；v14仅作结构对照，不能把其他层或屋顶当可走地面。",
+                "可走包络为floors矩形并集减obstacles；完整脚部AABB必须留在该集合中。thresholds只是可跨低槛语义，不可覆盖墙柱，也不添加隐含地面。",
+                "start为局部量尺初始点，不是生产出生；route首尾回到start，给出双向进出及返程见证；并非全章路线。",
+                "院地、两侧通廊与平台下底层构成局部连续回路；平台下铺地是new-design，因为v14合成图在那里画的是半层木板。",
+                "短梯中上段不提供ground地面；仅在下端F区域执行明确层连接，不可从侧面直接跨入梯中部。",
+                "同XY的楼下地面与half楼板可以重叠；layer身份不同，不因重叠、靠近、脚底Y或进区域自动切层。",
+                "显示ground时必须隐藏half木板、half栏边等结构；若仍叠完整v14对照图，应标为旁置参考，不能将上层板面当本层渲染结果。",
+                "route包含(949,560)楼板下点、南院返程和短梯下端(949,652)；这些点不代表半层或Boss出生。"
+              ]
+            },
+            {
+              "id": "half",
+              "label": "钟楼半层（有边界的楼板与梯顶落地）",
+              "floors": [
+                {
+                  "id": "bell-half-deck",
+                  "bounds": [
+                    910,
+                    540,
+                    74,
+                    68
+                  ]
+                },
+                {
+                  "id": "bell-half-stair-head",
+                  "bounds": [
+                    933,
+                    602,
+                    33,
+                    14
+                  ]
+                }
+              ],
+              "obstacles": [
+                {
+                  "id": "bell-half-north-edge-rail",
+                  "kind": "edge-rail",
+                  "bounds": [
+                    905,
+                    530,
+                    85,
+                    9
+                  ],
+                  "basis": "visible-feature",
+                  "note": "平台北边界拟议栏沿，当前不向北借地；人工近似包络，非像素分割或已验证碰撞。"
+                },
+                {
+                  "id": "bell-half-west-rail",
+                  "kind": "edge-rail",
+                  "bounds": [
+                    900,
+                    540,
+                    10,
+                    70
+                  ],
+                  "basis": "visible-feature",
+                  "note": "西侧边构件，栏外无half地面；人工近似包络，非像素分割或已验证碰撞。"
+                },
+                {
+                  "id": "bell-half-east-rail",
+                  "kind": "edge-rail",
+                  "bounds": [
+                    984,
+                    540,
+                    10,
+                    70
+                  ],
+                  "basis": "visible-feature",
+                  "note": "东侧边构件，栏外无half地面；人工近似包络，非像素分割或已验证碰撞。"
+                },
+                {
+                  "id": "bell-half-south-edge-west",
+                  "kind": "edge-rail",
+                  "bounds": [
+                    905,
+                    608,
+                    27,
+                    10
+                  ],
+                  "basis": "visible-feature",
+                  "note": "南边楼板西肩，不延伸到下层院地；人工近似包络，非像素分割或已验证碰撞。"
+                },
+                {
+                  "id": "bell-half-south-edge-east",
+                  "kind": "edge-rail",
+                  "bounds": [
+                    967,
+                    608,
+                    27,
+                    10
+                  ],
+                  "basis": "visible-feature",
+                  "note": "南边楼板东肩，中央仅保留梯顶落地；人工近似包络，非像素分割或已验证碰撞。"
+                },
+                {
+                  "id": "bell-half-column-nw",
+                  "kind": "column-base",
+                  "bounds": [
+                    898,
+                    528,
+                    13,
+                    13
+                  ],
+                  "basis": "visible-feature",
+                  "note": "v14平台西北柱顶保留；人工近似包络，非像素分割或已验证碰撞。"
+                },
+                {
+                  "id": "bell-half-column-ne",
+                  "kind": "column-base",
+                  "bounds": [
+                    984,
+                    528,
+                    13,
+                    13
+                  ],
+                  "basis": "visible-feature",
+                  "note": "东北柱顶保留；人工近似包络，非像素分割或已验证碰撞。"
+                },
+                {
+                  "id": "bell-half-column-sw",
+                  "kind": "column-base",
+                  "bounds": [
+                    898,
+                    608,
+                    13,
+                    13
+                  ],
+                  "basis": "visible-feature",
+                  "note": "西南柱顶保留；人工近似包络，非像素分割或已验证碰撞。"
+                },
+                {
+                  "id": "bell-half-column-se",
+                  "kind": "column-base",
+                  "bounds": [
+                    984,
+                    608,
+                    13,
+                    13
+                  ],
+                  "basis": "visible-feature",
+                  "note": "东南柱顶保留；人工近似包络，非像素分割或已验证碰撞。"
+                }
+              ],
+              "thresholds": [
+                {
+                  "id": "bell-half-stair-top-sill",
+                  "bounds": [
+                    933,
+                    602,
+                    33,
+                    6
+                  ],
+                  "meaning": "walkable-low-threshold-proposal",
+                  "note": "梯顶与楼板之间低接缝候选；不是侧向越层入口。"
+                }
+              ],
+              "start": [
+                949,
+                602
+              ],
+              "route": [
+                {
+                  "x": 949,
+                  "y": 602
+                },
+                {
+                  "x": 949,
+                  "y": 585
+                },
+                {
+                  "x": 926,
+                  "y": 585
+                },
+                {
+                  "x": 926,
+                  "y": 555
+                },
+                {
+                  "x": 970,
+                  "y": 555
+                },
+                {
+                  "x": 970,
+                  "y": 585
+                },
+                {
+                  "x": 949,
+                  "y": 585
+                },
+                {
+                  "x": 949,
+                  "y": 602
+                }
+              ],
+              "notes": [
+                "本层只显示本层地面、静态障碍与候选路线；v14仅作结构对照，不能把其他层或屋顶当可走地面。",
+                "可走包络为floors矩形并集减obstacles；完整脚部AABB必须留在该集合中。thresholds只是可跨低槛语义，不可覆盖墙柱，也不添加隐含地面。",
+                "start为局部量尺初始点，不是生产出生；route首尾回到start，给出双向进出及返程见证；并非全章路线。",
+                "half只允许完整脚框位于两块floor并集内；其外即使PNG为浅色、下方有ground地面也禁止站立或移动。",
+                "本层向下的唯一连接是梯顶F区域；按F才走显式half-to-ground连接，不能跌下/跨栏自动切层。",
+                "start就是梯顶连接落点；route在楼板内绕行并返回该点，保留回程，不借楼下庭院补半层面积。",
+                "半层地板外缘和梯顶小平台是人工结构提案，不承诺梁柱承载、实际高差或可放下横木/槌。",
+                "渲染只显示half地面/栏柱及本层标记；不以完整v14下层院地填补half空白。"
+              ]
+            }
+          ],
+          "transitions": [
+            {
+              "id": "bell-ground-to-half",
+              "fromLayer": "ground",
+              "toLayer": "half",
+              "from": [
+                938,
+                646,
+                22,
+                14
+              ],
+              "to": [
+                949,
+                602
+              ],
+              "note": "仅当前ground、逻辑脚点进入短梯下端from且完整脚框合法时，按F触发一次沿短梯至上端的局部候选层连接。目标是half梯顶；不自动切层、不在其他同XY触发。中间约50图像px梯段此轮用端点映射表达，不假称已有连续爬梯/高度/动画。"
+            },
+            {
+              "id": "bell-half-to-ground",
+              "fromLayer": "half",
+              "toLayer": "ground",
+              "from": [
+                939,
+                596,
+                20,
+                12
+              ],
+              "to": [
+                949,
+                652
+              ],
+              "note": "仅当前half、脚点在梯顶from且脚框合法时按F返回ground短梯下端。与上行成对；新按键边沿触发，切层后须松开再按，避免落点位于反向区域导致连跳。禁止在半层边缘或其他重叠XY切层。"
+            }
+          ],
+          "requiredDynamicProps": [
+            "钟体、钟槌、转轴/绳、可下沉横木及卡槽、滑槽：保持独立层身份；本轮不提供扫掠、危险或Boss出生。",
+            "断绳堆、三声钟及层内地纹：未来装配；上层攻击不能因同XY命中楼下。"
+          ],
+          "knownConflicts": [
+            "v14只是合成平台/短梯图，没有独立ground与half美术；平台下新增地面和支撑需另画，不能声称原图已有。",
+            "F是局部短梯端点拓扑提案；梯段高差、连续爬梯表现、真实楼板开洞/支承未验证，不能称为楼层运行完成。",
+            "半层无地面的区域禁止进入；底层地面不可被合并到half可走集，也不能将低庭院作为三摆主场。",
+            "原东侧外长阶未绑定任何transition或floor，西/北/东外开口也未接完整章路线。",
+            "未证明半层容纳两高一低、等待区、横木卡槽及末摆进身；这个局部往返只能证明自设静态包络有见证。"
+          ]
+        },
+        "stair": {
+          "id": "stair",
+          "label": "钟楼短梯（连续步行的候选连接层）",
+          "floors": [
+            {
+              "id": "bell-continuous-stair",
+              "bounds": [
+                933,
+                596,
+                33,
+                70
+              ]
+            }
+          ],
+          "obstacles": [
+            {
+              "id": "stair-west-edge",
+              "kind": "stair-rail",
+              "bounds": [
+                924,
+                611,
+                7,
+                53
+              ],
+              "basis": "visible-feature",
+              "note": "依据v14短梯边构件的人工矩形包络；不声称栏高或承载已验证。"
+            },
+            {
+              "id": "stair-east-edge",
+              "kind": "stair-rail",
+              "bounds": [
+                967,
+                611,
+                7,
+                53
+              ],
+              "basis": "visible-feature",
+              "note": "保留短梯东边构件；梯侧的floor补集仍阻挡。"
+            }
+          ],
+          "thresholds": [],
+          "start": [
+            949,
+            625
+          ],
+          "route": [
+            {
+              "x": 949,
+              "y": 625
+            },
+            {
+              "x": 949,
+              "y": 646
+            },
+            {
+              "x": 949,
+              "y": 608
+            },
+            {
+              "x": 949,
+              "y": 625
+            }
+          ],
+          "notes": [
+            "独立stair层新增连续地面，底层和半层原有floor/墙柱不变。完整44²脚框在地面并集内才能走。",
+            "y652为底层接缝、y602为半层接缝，通口x933–966。只有跨越对应接缝的步行才切层，XY保持连续，不按F映射位置。",
+            "stair.start只供构造合法性检查；真实预览从ground外口进入，不提供任意选层/放置角色。",
+            "楼梯按平面投影200世界单位/秒试走；实际层高、斜长、升降动画和行走速度调节仍未定义。"
+          ]
+        },
+        "walkConnections": [
+          {
+            "id": "ground-enter-stair",
+            "fromLayer": "ground",
+            "toLayer": "stair",
+            "axis": "y",
+            "at": 652,
+            "direction": -1,
+            "span": [
+              933,
+              966
+            ]
+          },
+          {
+            "id": "stair-return-ground",
+            "fromLayer": "stair",
+            "toLayer": "ground",
+            "axis": "y",
+            "at": 652,
+            "direction": 1,
+            "span": [
+              933,
+              966
+            ]
+          },
+          {
+            "id": "stair-enter-half",
+            "fromLayer": "stair",
+            "toLayer": "half",
+            "axis": "y",
+            "at": 602,
+            "direction": -1,
+            "span": [
+              933,
+              966
+            ]
+          },
+          {
+            "id": "half-return-stair",
+            "fromLayer": "half",
+            "toLayer": "stair",
+            "axis": "y",
+            "at": 602,
+            "direction": 1,
+            "span": [
+              933,
+              966
+            ]
+          }
+        ],
+        "xyGeometryChanged": false,
+        "legacyFTransitionsNotUsed": true
+      },
+      "mechanism": {
+        "id": "one-head-one-rope-one-carriage-one-undergroove",
+        "degreesOfFreedom": {
+          "angle": "only animated DOF in v6 first slice, -32 to+32deg",
+          "slide": "0 locked",
+          "pivotHeight": "420 fixed",
+          "mounting": "canonical assembly XZ descriptors rotated+90degrees into YZ around fixed pivot; static frame and carriage remain unrotated"
+        },
+        "head": {
+          "id": "same-wooden-head",
+          "shape": "sphere",
+          "radiusWorld": 20,
+          "diameterWorld": 40
+        },
+        "rope": {
+          "id": "same-taut-rope",
+          "radiusWorld": 1.5,
+          "visibleLengthWorld": 120,
+          "material": "new-design",
+          "attachment": "nearest head surface on center-to-pivot radius"
+        },
+        "frame": {
+          "columnHeightWorld": 680,
+          "beamCenterHeightWorld": 660,
+          "beamThicknessWorld": 16,
+          "existingColumnFootprints": "all four unchanged; new elevation/load attachment assumption",
+          "bridges": [
+            {
+              "id": "north-crossbridge",
+              "fromImage": [
+                904.5,
+                534.5
+              ],
+              "toImage": [
+                990.5,
+                534.5
+              ]
+            },
+            {
+              "id": "south-crossbridge",
+              "fromImage": [
+                904.5,
+                614.5
+              ],
+              "toImage": [
+                990.5,
+                614.5
+              ]
+            }
+          ],
+          "longitudinalBeams": [
+            {
+              "id": "west-overhead-rail",
+              "fromImage": [
+                904.5,
+                534.5
+              ],
+              "toImage": [
+                904.5,
+                640
+              ]
+            },
+            {
+              "id": "east-overhead-rail",
+              "fromImage": [
+                990.5,
+                534.5
+              ],
+              "toImage": [
+                990.5,
+                640
+              ]
+            }
+          ],
+          "carriageTracks": [
+            {
+              "bounds": [
+                942,
+                555,
+                2,
+                85
+              ],
+              "zWorld": [
+                612,
+                628
+              ]
+            },
+            {
+              "bounds": [
+                954,
+                555,
+                2,
+                85
+              ],
+              "zWorld": [
+                612,
+                628
+              ]
+            }
+          ],
+          "frontTrackBridge": {
+            "bounds": [
+              904.5,
+              637,
+              86,
+              3
+            ],
+            "zWorld": [
+              652,
+              668
+            ]
+          },
+          "note": "南端超出原柱轴25.5px为新增悬臂；只查空间，不证明荷载/强度/绳索受力。轨道在顶部不占楼板走区。 RED修订：上部固定桥梁652–668、下挂轨道612–628分离；四柱XY不动，候选柱高680。新增端点吊杆，梁架承载仍未知。 顶轨两端Y555/640各有横桥与端吊杆；轨端吊杆不能悬空；前桥也置于652..668。",
+          "beamZWorld": [
+            652,
+            668
+          ],
+          "trackHangers": [
+            {
+              "positionImage": [
+                943,
+                555
+              ],
+              "radiusWorld": 2,
+              "zWorld": [
+                628,
+                652
+              ]
+            },
+            {
+              "positionImage": [
+                955,
+                555
+              ],
+              "radiusWorld": 2,
+              "zWorld": [
+                628,
+                652
+              ]
+            },
+            {
+              "positionImage": [
+                943,
+                640
+              ],
+              "radiusWorld": 2,
+              "zWorld": [
+                628,
+                652
+              ]
+            },
+            {
+              "positionImage": [
+                955,
+                640
+              ],
+              "radiusWorld": 2,
+              "zWorld": [
+                628,
+                652
+              ]
+            }
+          ],
+          "rearTrackBridge": {
+            "bounds": [
+              904.5,
+              553.5,
+              86,
+              3
+            ],
+            "zWorld": [
+              652,
+              668
+            ]
+          }
+        },
+        "suspension": {
+          "kind": "rigid-guided-telescopic-rack",
+          "centerXY": "pivotXY",
+          "zWorld": "[pivotZ,610]",
+          "radiusWorld": 3,
+          "carriageCrossbar": {
+            "xOffsetsImage": [
+              -8,
+              8
+            ],
+            "yHalfImage": 1,
+            "zWorld": [
+              608,
+              612
+            ]
+          },
+          "topBracket": "named contact to tracks; rope only meets rack at pivot"
+        },
+        "undergroove": {
+          "id": "same-undergroove",
+          "basis": "new-design",
+          "plane": "Internal canonical XZ descriptor; OUTPUT rotates+90deg to YZ, guide offset becomes west5.4imagepx",
+          "yOffsetImage": 5.4,
+          "yThicknessWorld": 4,
+          "angleRangeDegrees": [
+            -48,
+            48
+          ],
+          "solidRadialBandsWorld": [
+            [
+              159,
+              163
+            ],
+            [
+              169,
+              173
+            ]
+          ],
+          "slotRadialRangeWorld": [
+            163,
+            169
+          ],
+          "followerCenterRadiusWorld": 166,
+          "followerRadiusWorld": 1.5,
+          "headConnection": {
+            "fromRadiusWorld": 140,
+            "toRadiusWorld": 166,
+            "fromYOffsetImage": 0,
+            "toYOffsetImage": 5.4,
+            "rodRadiusWorld": 1,
+            "note": "v6 RED fix: attach same radius1 link at head center R140, not lower R158. ToR166/west5.4px follower unchanged. Embedded portion is a named structural attachment inside same head; no component removal or body exemption. Rod length becomes sqrt(26^2+(5.4*S)^2); force/join strength unknown."
+          },
+          "formula": "OUTPUT guide(phi)=[949-5.4,607+R*sin(phi)/S,420-R*cos(phi)]; canonical XZ only inside original assembly sampler",
+          "followerFormula": "OUTPUT guide at phi=theta(t),R166",
+          "sideBraces": {
+            "xOffsetsImage": [
+              -27,
+              27
+            ],
+            "yOffsetImage": 5.4,
+            "zRelativeWorld": [
+              -120,
+              12
+            ],
+            "radiusWorld": 2,
+            "endpointTies": "OUTPUT braces at x=943.6,y=607±27,z300..432; ties connect their bottoms to YZ guide endpoints R166,±48deg"
+          },
+          "topCrossbar": {
+            "boundsRelativeImage": [
+              -27,
+              5,
+              54,
+              0.8
+            ],
+            "zRelativeWorld": [
+              10,
+              14
+            ]
+          },
+          "rackLink": {
+            "fromRelative": [
+              0,
+              0,
+              12
+            ],
+            "toRelative": [
+              0,
+              5.4,
+              12
+            ],
+            "radiusWorld": 2
+          },
+          "note": "弧槽在槌下方，滑销迫使回摆沿同一几何。槽/侧撑/连接销始终可见且参与占地，不只检测槌球。其速度由cam输入指定；动力学、能量及传动延迟未解。 6world槽宽与3world滑销直径均新假设，单侧1.5world仅机械几何余隙，不代表制造公差/受力合格。",
+          "slotClearanceWorldEachSide": 1.5,
+          "mechanicalDegreesOfFreedom": {
+            "headRodToFollower": "same theta; v6 output YZ plane, no phase offset; deterministic prescribed coupling",
+            "followerRadial": 166,
+            "outerBandMax": 173,
+            "headAttachmentRadius": [
+              140,
+              140
+            ],
+            "noSeparateHeadPerPhase": true,
+            "headAttachmentMeaning": "same head center attachment, radius1 solid rod retained; initial lower-head R158 linkage retained as RED evidence"
+          },
+          "bottomAtZeroAngleWorld": 247
+        },
+        "footBeam": {
+          "bounds": [
+            966,
+            583,
+            14,
+            10
+          ],
+          "deckHeightWorld": 240,
+          "topHeightWorld": 244,
+          "thicknessWorld": 4,
+          "firstDepressionWorld": 2,
+          "secondDepressionWorld": 4,
+          "camLink": "hypothetical enclosed cable/cam drive to top rack; depression depth is input not a conservation-of-energy derivation",
+          "walkableLowThresholdProposal": true,
+          "note": "Canonical legacy reference only; direct sampler returns same ID at explicit v6 footPlate geometry. Old slot certificate not transferred."
+        },
+        "sheathSlot": {
+          "bounds": [
+            966,
+            589,
+            2,
+            3
+          ],
+          "zWorld": [
+            240,
+            244
+          ],
+          "contactPoint": [
+            967,
+            590.5,
+            242
+          ],
+          "requiredToolReachWorld": 44,
+          "basis": "historical-v2-descriptor-not-active-v6-slot",
+          "toolHypothesis": "44world rigid sheath proxy from candidate hand[963,595,264], equal to one player footprint width solely as explicit new-design size choice; not sourced from existing approved sheath asset.",
+          "note": "Preserved historical numeric descriptor only; live retained v5 receiver is separately explicit, disconnected from relocated plate."
+        }
+      },
+      "verticalSemantics": {
+        "bodyHeightWorld": 102,
+        "bodyMeaning": "New profile standing crown102; live seated finite anatomy and support diagnostics come from character sampler. Movement envelope40x40x102 is a conservative reservation, not anatomy or approval.",
+        "zeroAngleFirstSwing": "At1600ms head center[949,607,280], local upper landingZ240; radius20 gives head bottom/top260/300,20..60 above floor. No second/third swing encoded.",
+        "groundUnderDeck": "Ground floor0; old slab and all support descriptors retained. Character anatomy profile separate from layer labels; no automatic immunity.",
+        "supportFloorRule": "Full40 NPC movement square retained; actor finite feet and pelvis are separately tested against declared seat/plate. Player44 path not authored here. Stair rampTop608; original XY floor/rail/column geometry retained.",
+        "seam": "Original walkConnections y652/y602 retained as floor data; first release clip does not move between layers.",
+        "halfRailHeightWorld": 60,
+        "stairRailHeightWorld": 60,
+        "columnHeightWorld": 680,
+        "groundWallHeightWorld": 120
+      }
+    },
+    "handles": {
+      "sideOffsetsWorld": [
+        8,
+        -8
+      ],
+      "fromTangentWorld": 17,
+      "toTangentWorld": 29,
+      "radiusWorld": 2,
+      "gripTangentWorld": 26,
+      "tangentSign": -1,
+      "basis": "Same paired finite handles, now on backward tangent to present grips to the seated actor; permanent attachment, not per-phase replacement."
+    },
+    "footPlate": {
+      "bounds": [
+        942,
+        587,
+        14,
+        10
+      ],
+      "zWorld": [
+        244,
+        248
+      ],
+      "oldBounds": [
+        966,
+        583,
+        14,
+        10
+      ],
+      "basis": "Same14x10 plate explicitly moved24imagepx west and4imagepx south from legacy[966,583,14,10]; top248/bottom244 unchanged. Whole soles remain contained. New southern edge clears two seat legs by1.2imagepx=5.879425837world; old slot fit not transferred."
+    },
+    "seat": {
+      "bounds": [
+        946,
+        582,
+        6,
+        4
+      ],
+      "zWorld": [
+        274,
+        278
+      ],
+      "legs": [
+        [
+          946.2,
+          582.2,
+          0.6,
+          0.6
+        ],
+        [
+          951.2,
+          582.2,
+          0.6,
+          0.6
+        ],
+        [
+          946.2,
+          585.2,
+          0.6,
+          0.6
+        ],
+        [
+          951.2,
+          585.2,
+          0.6,
+          0.6
+        ]
+      ],
+      "basis": "Explicit new seat. Pelvis center284 radius6 bottom278 exactly meets pan top278. No body proxy exemption."
+    },
+    "retainedFixedComponents": [
+      {
+        "id": "bell-lower-band",
+        "group": "fixed",
+        "shape": "hollow-cylinder",
+        "centerImage": [
+          964.1420289760387,
+          573.78671875
+        ],
+        "zWorld": [
+          280,
+          316
+        ],
+        "outerRadiusWorld": 32,
+        "innerRadiusWorld": 28,
+        "endCaps": "annular-material-ends",
+        "bounds": {
+          "min": [
+            957.6107789760387,
+            567.25546875,
+            280
+          ],
+          "max": [
+            970.6732789760387,
+            580.31796875,
+            316
+          ]
+        },
+        "boundsMeaning": "conservative-AABB-not-material"
+      },
+      {
+        "id": "bell-shoulder",
+        "group": "fixed",
+        "shape": "hollow-frustum",
+        "centerImage": [
+          964.1420289760387,
+          573.78671875
+        ],
+        "zWorld": [
+          316,
+          334
+        ],
+        "outerRadiusWorld": [
+          32,
+          20
+        ],
+        "innerRadiusWorld": [
+          28,
+          16
+        ],
+        "endCaps": "annular-material-ends",
+        "bounds": {
+          "min": [
+            957.6107789760387,
+            567.25546875,
+            316
+          ],
+          "max": [
+            970.6732789760387,
+            580.31796875,
+            334
+          ]
+        },
+        "boundsMeaning": "conservative-AABB-not-material"
+      },
+      {
+        "id": "bell-crown",
+        "group": "fixed",
+        "shape": "cylinder",
+        "centerImage": [
+          964.1420289760387,
+          573.78671875
+        ],
+        "zWorld": [
+          334,
+          338
+        ],
+        "outerRadiusWorld": 20,
+        "innerRadiusWorld": 0,
+        "endCaps": "flat",
+        "bounds": {
+          "min": [
+            960.0599977260387,
+            569.7046875,
+            334
+          ],
+          "max": [
+            968.2240602260387,
+            577.86875,
+            338
+          ]
+        },
+        "boundsMeaning": "conservative-AABB-not-material"
+      },
+      {
+        "id": "bell-yoke-west-post",
+        "group": "fixed",
+        "shape": "cylinder",
+        "centerImage": [
+          920,
+          573.78671875
+        ],
+        "zWorld": [
+          240,
+          354
+        ],
+        "outerRadiusWorld": 3,
+        "innerRadiusWorld": 0,
+        "endCaps": "flat",
+        "bounds": {
+          "min": [
+            919.3876953125,
+            573.1744140625,
+            240
+          ],
+          "max": [
+            920.6123046875,
+            574.3990234375,
+            354
+          ]
+        },
+        "boundsMeaning": "conservative-AABB-not-material"
+      },
+      {
+        "id": "bell-yoke-east-post",
+        "group": "fixed",
+        "shape": "cylinder",
+        "centerImage": [
+          980,
+          573.78671875
+        ],
+        "zWorld": [
+          240,
+          354
+        ],
+        "outerRadiusWorld": 3,
+        "innerRadiusWorld": 0,
+        "endCaps": "flat",
+        "bounds": {
+          "min": [
+            979.3876953125,
+            573.1744140625,
+            240
+          ],
+          "max": [
+            980.6123046875,
+            574.3990234375,
+            354
+          ]
+        },
+        "boundsMeaning": "conservative-AABB-not-material"
+      },
+      {
+        "id": "bell-yoke-crossbar",
+        "group": "fixed",
+        "shape": "capsule",
+        "from": [
+          920,
+          573.78671875,
+          354
+        ],
+        "to": [
+          980,
+          573.78671875,
+          354
+        ],
+        "radiusWorld": 4,
+        "bounds": {
+          "min": [
+            919.18359375,
+            572.9703125,
+            350
+          ],
+          "max": [
+            980.81640625,
+            574.603125,
+            358
+          ]
+        },
+        "boundsMeaning": "conservative-AABB-not-material",
+        "lines": [
+          [
+            {
+              "x": 920,
+              "y": 573.78671875,
+              "z": 354
+            },
+            {
+              "x": 980,
+              "y": 573.78671875,
+              "z": 354
+            }
+          ]
+        ]
+      },
+      {
+        "id": "bell-short-hanger",
+        "group": "fixed",
+        "shape": "capsule",
+        "from": [
+          964.1420289760387,
+          573.78671875,
+          338
+        ],
+        "to": [
+          964.1420289760387,
+          573.78671875,
+          350
+        ],
+        "radiusWorld": 2,
+        "bounds": {
+          "min": [
+            963.7338258510387,
+            573.378515625,
+            336
+          ],
+          "max": [
+            964.5502321010387,
+            574.194921875,
+            352
+          ]
+        },
+        "boundsMeaning": "conservative-AABB-not-material",
+        "lines": [
+          [
+            {
+              "x": 964.1420289760387,
+              "y": 573.78671875,
+              "z": 338
+            },
+            {
+              "x": 964.1420289760387,
+              "y": 573.78671875,
+              "z": 350
+            }
+          ]
+        ]
+      },
+      {
+        "id": "cradle-plate",
+        "group": "fixed",
+        "shape": "box",
+        "bounds": {
+          "min": [
+            961,
+            587,
+            277.27326653810036
+          ],
+          "max": [
+            967,
+            589,
+            281.27326653810036
+          ]
+        },
+        "boundsMeaning": "exact-box"
+      },
+      {
+        "id": "cradle-leg-west",
+        "group": "fixed",
+        "shape": "cylinder",
+        "centerImage": [
+          961.5,
+          588
+        ],
+        "zWorld": [
+          240,
+          277.27326653810036
+        ],
+        "outerRadiusWorld": 2,
+        "innerRadiusWorld": 0,
+        "endCaps": "flat",
+        "bounds": {
+          "min": [
+            961.091796875,
+            587.591796875,
+            240
+          ],
+          "max": [
+            961.908203125,
+            588.408203125,
+            277.27326653810036
+          ]
+        },
+        "boundsMeaning": "conservative-AABB-not-material"
+      },
+      {
+        "id": "cradle-leg-east",
+        "group": "fixed",
+        "shape": "cylinder",
+        "centerImage": [
+          964,
+          588
+        ],
+        "zWorld": [
+          240,
+          277.27326653810036
+        ],
+        "outerRadiusWorld": 2,
+        "innerRadiusWorld": 0,
+        "endCaps": "flat",
+        "bounds": {
+          "min": [
+            963.591796875,
+            587.591796875,
+            240
+          ],
+          "max": [
+            964.408203125,
+            588.408203125,
+            277.27326653810036
+          ]
+        },
+        "boundsMeaning": "conservative-AABB-not-material"
+      }
+    ],
+    "retainedReceiver": {
+      "bounds": [
+        964.8,
+        589.8,
+        1.2,
+        1.4
+      ],
+      "zWorld": [
+        240,
+        250
+      ],
+      "basis": "Retained v5 cheek in old position, no sheath inserted in release slice; incompatible new plate link remains pending."
+    },
+    "phases": [
+      {
+        "id": "seated-lap-grip",
+        "fromMs": 0,
+        "toMs": 800
+      },
+      {
+        "id": "direct-release-and-withdraw",
+        "fromMs": 800,
+        "toMs": 1200
+      },
+      {
+        "id": "first-stair-swing",
+        "fromMs": 1200,
+        "toMs": 2400
+      },
+      {
+        "id": "first-swing-end-hold",
+        "fromMs": 2400,
+        "toMs": 2600
+      }
+    ],
+    "constraints": {
+      "fullMovement40": true,
+      "originalFloorsRailsColumnsUnchanged": true,
+      "firstHeadAfterRelease": "same head/rope/guide, fixed pivot, smooth angle only",
+      "headRadiusWorld": 20,
+      "ropeLengthWorld": 140,
+      "pivotNoHoist": true,
+      "componentInventoryPolicy": "All108 old moving IDs retained; old static/support IDs retained; same foot plate ID with explicit new geometry; all10 v4 fixed props retained. No hidden pieces."
+    },
+    "knownConflicts": [
+      {
+        "id": "new-plate-old-slot-disconnected",
+        "status": "pending-design",
+        "note": "Foot plate relocated; old receiver remains visible and cannot be claimed to jam new plate. Later jam/pillar/return/strike not integrated in this first-swing slice."
+      },
+      {
+        "id": "no-player-dodge-authored",
+        "status": "pending",
+        "note": "Head crosses original stair near y607,z280 at1600; first player lean/dodge and safe passage require subsequent authored motion, no invulnerability inferred."
+      },
+      {
+        "id": "rig-contact-uncertified",
+        "status": "pending",
+        "note": "New20/18 rig has no inherited old24/24 handle certificate. Own-hand contact and all other finite interactions must be independently checked."
+      }
+    ],
+    "limits": [
+      "Only seated grip, hand withdrawal and first outgoing swing; no claim of three swings or completedM01.",
+      "YZ rotation of guide/braces/ties leaves original static frame and carriage crossbar. Mounting redesign explicitly candidate.",
+      "Finite first-slice author and independent samples recorded separately; conservative AABB overlap not exact collision, sampled clearance not a continuous certificate. Own hand/handle contact remains separately uncertified.",
+      "Head bottom near280-20=260 at stair top; no lowering/hoist staging before release.",
+      "No physical dynamics mandatory gate introduced; deterministic motion chosen and load unknown disclosed."
+    ],
+    "lap": {
+      "root": [
+        949,
+        585.5061963380336,
+        248
+      ],
+      "head": [
+        949,
+        591.8579710239613,
+        301.27326653810036
+      ],
+      "pose": "grip",
+      "thighContact": "two finite thigh capsule end surfaces tangent to same sphere at t0",
+      "releaseAtMs": 800
+    },
+    "revisions": [
+      {
+        "id": "initial-seat-penetration",
+        "status": "retained-RED",
+        "evidence": "bell-direct-release-v6-01/01-initial-samples.json",
+        "detail": "First draft pelvis bottom270 vs seat272 overlap2; revised coherent fixed skeleton and pan recorded, old snapshot retained."
+      },
+      {
+        "id": "paired-grip-order",
+        "detail": "Facing south local left=-X; handle side0 is+X to match shoulder0. Reverses old initial array order; no limb crosses to opposite handle."
+      },
+      {
+        "id": "independent-link-thigh-RED",
+        "status": "retained-RED-with-candidate-fix",
+        "evidence": "bell-direct-release-independent-run-02",
+        "oldPlanSnapshot": "bell-direct-release-v6-01/03-before-link-fix.json",
+        "oldPlanSha256": "2a03e10faa4b538b99cb0072cefdbafaa25e3c08a2e9e530c490b168ae2fe334",
+        "detail": "Dewey exact capsule witness: t0 upper-leg-1 vs head-guide-link gap -0.5955740893544013world, world witness[4642.0819448056345,2888.1782286075304,284.0261102302993]. Same radius1 rod attachment moved from R158 to head centerR140; unchanged followerR166/west5.4px, character bones/pose/seat/footplate/motion/IDs. No exemptions added."
+      },
+      {
+        "id": "independent-seat-leg-plate-RED",
+        "status": "retained-RED-with-candidate-fix",
+        "evidence": "bell-direct-release-independent-run-03",
+        "oldPlanSnapshot": "bell-direct-release-v6-01/04-before-seat-plate-fix.json",
+        "oldPlanSha256": "c3bd636eafdd90a470facd1646b14a1478861ce1b15a8519d992326253a8f092",
+        "detail": "Two full seat-leg boxes at[946.2,585.2,.6,.6]/[951.2,585.2,.6,.6] z240..274 overlapped solid footplate z244..248. Move unchanged14x10 plate south4imagepx from y583 to587; all seat legs, full feet and character unchanged. No notch, material exemption or automatic slot closure."
+      }
+    ]
+  },
+  "plan": {
+    "schemaVersion": 1,
+    "id": "bell-three-swings-slot-v7",
+    "date": "2026-12-01",
+    "status": "proposal-not-approved",
+    "userReview": "pending",
+    "artReview": "pending",
+    "productionApproved": false,
+    "profileId": "aque-unified-candidate-v6",
+    "profileSource": {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-profile-v6.json",
+      "sha256": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2"
+    },
+    "baseSource": {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-v6.json",
+      "sha256": "beb7988ab715ebeabddf03b76edb1508dda78b67c9624da3bc31ae894d8c038a"
+    },
+    "sourceBindings": [
+      {
+        "path": "design/narrative/01-blood-night.md",
+        "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+      },
+      {
+        "path": "tools/lib/bell-character-profile.mjs",
+        "sha256": "d906b219f7e9c4d9ae29f0520e4f9884baad1828e1dd35bb82478422a3edd0bc"
+      },
+      {
+        "path": "tools/lib/bell-direct-release.mjs",
+        "sha256": "7d76fe92fd093313549a32d1374e288f4b2d7c4d04e36ad21cd38226b9589984"
+      }
+    ],
+    "worldPerImage": 4.899521531100478,
+    "motion": {
+      "worldPerImage": 4.899521531100478,
+      "pivotImage": [
+        949,
+        607
+      ],
+      "horizontalAxis": [
+        0,
+        1
+      ],
+      "slideAxis": [
+        0,
+        -1
+      ],
+      "ropeLengthWorld": 140,
+      "headRadiusWorld": 20,
+      "headShape": "sphere",
+      "ropeLengthSemantics": "pivot-to-head-center; exposed taut rope length=140-20=120world to nearest sphere surface",
+      "exposedRopeLengthWorld": 120,
+      "ropeRadiusWorld": 1.5,
+      "keyframes": [
+        {
+          "id": "v7-key-0",
+          "timeMs": 0,
+          "angleDegrees": -32,
+          "pivotHeightWorld": 420,
+          "slideWorld": 0
+        },
+        {
+          "id": "v7-key-1",
+          "timeMs": 600,
+          "angleDegrees": -32,
+          "pivotHeightWorld": 420,
+          "slideWorld": 0
+        },
+        {
+          "id": "v7-key-2",
+          "timeMs": 800,
+          "angleDegrees": -32,
+          "pivotHeightWorld": 420,
+          "slideWorld": 0
+        },
+        {
+          "id": "v7-key-3",
+          "timeMs": 2400,
+          "angleDegrees": 32,
+          "pivotHeightWorld": 420,
+          "slideWorld": 0
+        },
+        {
+          "id": "v7-key-4",
+          "timeMs": 3200,
+          "angleDegrees": -20,
+          "pivotHeightWorld": 420,
+          "slideWorld": 0
+        },
+        {
+          "id": "v7-key-5",
+          "timeMs": 3500,
+          "angleDegrees": -20,
+          "pivotHeightWorld": 408,
+          "slideWorld": 0
+        },
+        {
+          "id": "v7-key-6",
+          "timeMs": 4700,
+          "angleDegrees": 32,
+          "pivotHeightWorld": 408,
+          "slideWorld": 0
+        },
+        {
+          "id": "v7-key-7",
+          "timeMs": 5200,
+          "angleDegrees": 45,
+          "pivotHeightWorld": 420,
+          "slideWorld": 0
+        },
+        {
+          "id": "v7-key-8",
+          "timeMs": 5500,
+          "angleDegrees": 45,
+          "pivotHeightWorld": 420,
+          "slideWorld": 0
+        },
+        {
+          "id": "v7-key-9",
+          "timeMs": 9000,
+          "angleDegrees": 45,
+          "pivotHeightWorld": 420,
+          "slideWorld": 0
+        }
+      ],
+      "floor": {
+        "groundHeightWorld": 0,
+        "halfHeightWorld": 240,
+        "stairBottomY": 652,
+        "stairTopY": 602,
+        "rampTopY": 608,
+        "deckThicknessWorld": 12,
+        "stairFormula": "240*clamp((652-y)/(652-608),0,1); y608..602 is flat upper landing; seam remains602",
+        "basis": "new-design-height-hypothesis; all XY floors/rails/columns retained",
+        "stairHeadGeometryMeaning": "旧half-stair-head XY矩形只标可支撑覆盖；其y>608部分与ramp共用同一表面，不另造240高平板；y<=608为240平顶，原half deck y<=608 unchanged."
+      },
+      "actorBodyHeightWorld": 102,
+      "npcBodyHeightWorld": 102,
+      "easing": "s(u)=3*u*u-2*u*u*u",
+      "interpolation": "smoothstep per explicit key; cam Z agrees with actual plate pressure before insertion, third descent12world over second press2world.",
+      "pivotFormula": "[949,607,420-6*max(actualPlateDepthWorld-2,0)]",
+      "headFormula": "pivot+[0,140*sin(theta)/S,-140*cos(theta)]",
+      "ropeEndFormula": "pivot+[0,120*sin(theta)/S,-120*cos(theta)]",
+      "basis": "v7 prescribed three-swing pressure-cam candidate",
+      "revisionNote": "First1600ms,-32..32; fast return800ms,32..-20; third1200ms,-20..32 at pivot408; continuous park/unload to45deg/pivot420. No pre-release hoist. One head/rope/guide throughout.",
+      "peakAngularSpeedDegreesPerSecond": {
+        "first": 60,
+        "return": 97.5,
+        "third": 65,
+        "park": 39,
+        "formula": "1.5*abs(deltaDegrees)/durationSeconds"
+      }
+    },
+    "guide": {
+      "id": "same-undergroove",
+      "basis": "new-design",
+      "plane": "Internal canonical XZ rotated+90deg into output YZ; entire guide assembly installation west8imagepx atX941",
+      "yOffsetImage": 8,
+      "yThicknessWorld": 4,
+      "angleRangeDegrees": [
+        -48,
+        48
+      ],
+      "solidRadialBandsWorld": [
+        [
+          147,
+          151
+        ],
+        [
+          157,
+          161
+        ]
+      ],
+      "slotRadialRangeWorld": [
+        151,
+        157
+      ],
+      "followerCenterRadiusWorld": 154,
+      "followerRadiusWorld": 1.5,
+      "headConnection": {
+        "fromRadiusWorld": 140,
+        "toRadiusWorld": 154,
+        "fromYOffsetImage": 0,
+        "toYOffsetImage": 8,
+        "rodRadiusWorld": 1,
+        "note": "Same finite radius1 link from same head centerR140 to followerR154 at west8imagepx. Whole guide/sidebrace/tie/crossbar/rackLink plane relocated together after true arm/end-tie RED; no limb exemptions."
+      },
+      "formula": "guide(phi)=[941,607+R*sin(phi)/S,pivotZ-R*cos(phi)]",
+      "followerFormula": "same theta, R154",
+      "sideBraces": {
+        "xOffsetsImage": [
+          -27,
+          27
+        ],
+        "yOffsetImage": 8,
+        "zRelativeWorld": [
+          -120,
+          12
+        ],
+        "radiusWorld": 2,
+        "endpointTies": "Output bracesX941,Y580/634, Zpivot-120..pivot+12. Ties connect bottoms to sameR154/±48deg guide, all present."
+      },
+      "topCrossbar": {
+        "boundsRelativeImage": [
+          -27,
+          7.6,
+          54,
+          0.8
+        ],
+        "zRelativeWorld": [
+          10,
+          14
+        ]
+      },
+      "rackLink": {
+        "fromRelative": [
+          0,
+          0,
+          12
+        ],
+        "toRelative": [
+          0,
+          8,
+          12
+        ],
+        "radiusWorld": 2
+      },
+      "note": "v7 same two radial bands and six-world slot, all radial radii reduced12world so pivot408 minimum retains guide bottom247 above floor240. OldR166/outer173 lowered result235 is RED retained in author evidence. Not load or art approval.",
+      "slotClearanceWorldEachSide": 1.5,
+      "mechanicalDegreesOfFreedom": {
+        "headRodToFollower": "same theta, finite radius1 link; deterministic coupling",
+        "followerRadial": 154,
+        "outerBandMax": 161,
+        "headAttachmentRadius": [
+          140,
+          140
+        ],
+        "noSeparateHeadPerPhase": true
+      },
+      "bottomAtZeroAngleWorld": 247
+    },
+    "plate": {
+      "id": "foot-beam-neutral-reference",
+      "bounds": [
+        942,
+        587,
+        14,
+        10
+      ],
+      "neutralZWorld": [
+        244,
+        248
+      ],
+      "deckZWorld": 240,
+      "maxStrokeWorld": 4,
+      "pressureKeys": [
+        {
+          "timeMs": 0,
+          "depthWorld": 0
+        },
+        {
+          "timeMs": 600,
+          "depthWorld": 0
+        },
+        {
+          "timeMs": 800,
+          "depthWorld": 2
+        },
+        {
+          "timeMs": 3200,
+          "depthWorld": 2
+        },
+        {
+          "timeMs": 3500,
+          "depthWorld": 4
+        },
+        {
+          "timeMs": 4700,
+          "depthWorld": 4
+        },
+        {
+          "timeMs": 5200,
+          "depthWorld": 2
+        },
+        {
+          "timeMs": 5500,
+          "depthWorld": 0
+        },
+        {
+          "timeMs": 7500,
+          "depthWorld": 0
+        },
+        {
+          "timeMs": 8000,
+          "depthWorld": 2
+        },
+        {
+          "timeMs": 8600,
+          "depthWorld": 2
+        },
+        {
+          "timeMs": 9000,
+          "depthWorld": 0
+        }
+      ],
+      "easing": "smoothstep",
+      "cam": {
+        "freeDepthWorld": 2,
+        "pivotDropPerDepthWorld": 6
+      },
+      "basis": "same14x10 footprint and4 thickness; two successive2world depressions; feet ride actual top, fixed pelvis remains on seat. Rebound and latch are authored kinematics."
+    },
+    "npc": {
+      "releaseTimeMs": 800,
+      "withdrawEndMs": 1200,
+      "root": [
+        949,
+        585.5061963380336,
+        248
+      ],
+      "feet": "same finite feet XY; soles follow actual plate top each sample, IK preserves24/32",
+      "pelvis": "same seat/pelvis position; no shrinking and no translating chair",
+      "profileDimensions": "one frozen v6 profile20/18 arms24/32 legs; no per-action dimensions"
+    },
+    "slot": {
+      "id": "new-current-plate-slot-v7",
+      "receiverId": "retained-v5-receiver-envelope",
+      "receiverBounds": [
+        956.8,
+        594.8,
+        1.2,
+        1.4
+      ],
+      "receiverZWorld": [
+        240,
+        250
+      ],
+      "oldReceiverBounds": [
+        964.8,
+        589.8,
+        1.2,
+        1.4
+      ],
+      "bore": {
+        "axis": "x",
+        "centerYZ": [
+          595.5,
+          246
+        ],
+        "xRange": [
+          954.2958984375,
+          958.2
+        ],
+        "radiusWorld": 1.4,
+        "materialMeaning": "cylindrical void subtracted from moving plate and relocated fixed cheek; plate bore centerZ follows actual plate depth; receiver bore stays fixed"
+      },
+      "sheath": {
+        "id": "v7-retained-sheath",
+        "lengthWorld": 44,
+        "radiusWorld": 1,
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "initialTip": [
+          959,
+          595.5,
+          246
+        ],
+        "finalTip": [
+          954.5,
+          595.5,
+          246
+        ]
+      },
+      "readyTimeMs": 5500,
+      "insertStartMs": 6400,
+      "insertEndMs": 7300,
+      "latchCompressionWorld": 0.4,
+      "retainedThroughMs": 9000,
+      "basis": "New east-side -X bore, full44 shaft and explicit under-shaft rest. Same receiverID relocated and bored; no v5 certificate transfer. For authored X-aligned shaft supported by rest, moving-bore slack1.4-1=.4world stops downward board travel. Without rest, two-hole .8world displacement counterexample is retained.",
+      "rest": {
+        "id": "v7-sheath-rest",
+        "bounds": [
+          958.5,
+          594.8,
+          4.5,
+          1.4
+        ],
+        "zWorld": [
+          240,
+          245
+        ],
+        "basis": "New fixed solid rest outside receiver, top245 tangent to radius1 shaft atcenter246. Prevents whole aligned shaft translating down; no invisible world-Z pin. Footprint3.97world north of full44 final player box, independently checked. Fixed-axis kinematic constraint only; no force/friction/rotational stability certificate."
+      }
+    },
+    "player": {
+      "fullSizeWorld": 44,
+      "bodyHeightWorld": 102,
+      "activeFromMs": 5500,
+      "route": [
+        {
+          "timeMs": 5500,
+          "position": [
+            960.8,
+            603,
+            240
+          ]
+        },
+        {
+          "timeMs": 6400,
+          "position": [
+            965,
+            601.5,
+            240
+          ]
+        },
+        {
+          "timeMs": 9000,
+          "position": [
+            965,
+            601.5,
+            240
+          ]
+        }
+      ],
+      "anchor": [
+        965,
+        601.5
+      ],
+      "basis": "full44 conservative upright envelope over original half deck; new slot-side anchor and scripted short approach only. No player skeletal reach, earlier stair dodge or input success certified."
+    },
+    "phases": [
+      {
+        "id": "seated-lap",
+        "fromMs": 0,
+        "toMs": 600
+      },
+      {
+        "id": "first-press",
+        "fromMs": 600,
+        "toMs": 800
+      },
+      {
+        "id": "direct-release-withdraw",
+        "fromMs": 800,
+        "toMs": 1200
+      },
+      {
+        "id": "first-outgoing",
+        "fromMs": 1200,
+        "toMs": 2400
+      },
+      {
+        "id": "fast-return",
+        "fromMs": 2400,
+        "toMs": 3200
+      },
+      {
+        "id": "second-press-lower",
+        "fromMs": 3200,
+        "toMs": 3500
+      },
+      {
+        "id": "third-lower-swing",
+        "fromMs": 3500,
+        "toMs": 4700
+      },
+      {
+        "id": "clear-shadow-unload",
+        "fromMs": 4700,
+        "toMs": 5500
+      },
+      {
+        "id": "enter-slot-window",
+        "fromMs": 5500,
+        "toMs": 6400
+      },
+      {
+        "id": "insert-new-slot",
+        "fromMs": 6400,
+        "toMs": 7300
+      },
+      {
+        "id": "sheath-retained",
+        "fromMs": 7300,
+        "toMs": 7500
+      },
+      {
+        "id": "attempt-press-blocked",
+        "fromMs": 7500,
+        "toMs": 8600
+      },
+      {
+        "id": "release-blocked-pressure",
+        "fromMs": 8600,
+        "toMs": 9000
+      }
+    ],
+    "componentPolicy": "Retain every v6 moving/static/support ID; explicit radial guide resize/west8 installation, moving plate bore, receiver relocation. Add finite sheath and fixed support rest IDs. No hidden discarded parts.",
+    "remaining": [
+      {
+        "id": "player-first-two-dodges",
+        "status": "pending",
+        "note": "Only slot-side full44 approach is authored; previous first/return staircase dodge is not declared safe."
+      },
+      {
+        "id": "slot-player-hand-pose",
+        "status": "pending",
+        "note": "Tool has deterministic finite insertion; full44 anchor checked separately. No arbitrary reach or old finite-arm certificate."
+      },
+      {
+        "id": "pillar-send-bell-return",
+        "status": "pending",
+        "note": "NPC remains seated and finite, feet follow board. Stand/reach pillar/send/strike/return not stitched; new v7 stops at slot interface."
+      },
+      {
+        "id": "load-art",
+        "status": "pending",
+        "note": "Authored geometry and kinematics only; user/art and structural load remain unapproved."
+      }
+    ],
+    "limits": [
+      "No old v5 full-flow approval transferred.",
+      "Finite diagnostics and sample checks, no new real-dynamics requirement.",
+      "Initial full40 NPC envelope and finite bones retained. Playerfull44 envelope separate from feet/anatomy.",
+      "Full fixed prop inventory retained; all redesigns have explicit old v6 source hash."
+    ],
+    "revisions": [
+      {
+        "id": "north-end-tie-left-arm",
+        "status": "retained-RED-with-revised-installation",
+        "evidence": "bell-sequence-v7-author-01/01.stdout.json",
+        "oldPlan": "bell-sequence-v7-author-01/01-plan.json",
+        "detail": "t3380 exact guide-end-tie--1/upper-arm-1 clearance-.6211840429391957world, forearm-.363332466097225. Entire guide subassembly moved west2.6imagepx, fromX943.6 toX941; body/bones/remaining motion and plate unchanged. All old pieces retained."
+      },
+      {
+        "id": "two-hole-vertical-slack",
+        "status": "retained-RED-with-explicit-rest",
+        "evidence": "bell-sequence-v7-author-01/03-two-hole-red.json",
+        "oldPlan": "bell-sequence-v7-author-01/03-before-rest-plan.json",
+        "detail": "Independent Dewey witness: receivercenter246, shaft245.6, depressed platecenter245.2 (depth.8) =>both offsets.4+r1 fitr1.4. Adds real fixed support rest[958.5,594.8,4.5,1.4] z240..245; no hidden Z constraint. Same axis shaft moving down.4 penetrates rest. Whole rigid orientation/load and finite player hands remain pending."
+      }
+    ]
+  },
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-sequence-v7.json",
+      "sha256": "c3f45d508e326f49c9fbe0014671eed17e9fb1da19c1a81af3c12bd20274e59d"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-profile-v6.json",
+      "sha256": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-v6.json",
+      "sha256": "beb7988ab715ebeabddf03b76edb1508dda78b67c9624da3bc31ae894d8c038a"
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+    },
+    {
+      "path": "tools/lib/bell-character-profile.mjs",
+      "sha256": "d906b219f7e9c4d9ae29f0520e4f9884baad1828e1dd35bb82478422a3edd0bc"
+    },
+    {
+      "path": "tools/lib/bell-direct-release.mjs",
+      "sha256": "7d76fe92fd093313549a32d1374e288f4b2d7c4d04e36ad21cd38226b9589984"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+      "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5.json",
+      "sha256": "6a0da8e14ebac1e59b855d7242708fd74aa2bf7ffc457eaf63603ee5b9952237"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-proposal.json",
+      "sha256": "683f99f3d9d3038809988450071d750719a6286c8ffdeab81bf6c359006caec2"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-review.md",
+      "sha256": "294291a3cbd4b17cf66ef8d87f37d1368d877a4aa9ca078de3fcb6c54e5c9dd8"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/goal-progress-bell-v5.json",
+      "sha256": "1f2cf38f67aac0b374b1ccc2befe815fecab04d904010b1fbb9ceef8f0d92645"
+    },
+    {
+      "path": "public/art/actors/player/sheet-transparent.png",
+      "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110"
+    },
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa"
+    },
+    {
+      "path": "tools/lib/bell-sequence-v7.mjs",
+      "sha256": "4b30e29ca8f061f62721ddc0bb401b62a32255ab267dd581ec393fee0d13898e"
+    },
+    {
+      "path": "tools/build-bell-sequence-v7-review.mjs",
+      "sha256": "87dd9cc91f69e2bf246670ffa06a7e458e34203bac1e3939a87dc29e2624acef"
+    },
+    {
+      "path": "tools/verify-bell-sequence-v7-review.mjs",
+      "sha256": "f1801ac5629bc99ec0aee2d2a1334901bb40065e3584d3b6e5660cc2b8bcebeb"
+    },
+    {
+      "path": "tools/lib/browser-cdp.mjs",
+      "sha256": "0b989b828061a1409940f3d6151ac5488334087ee24d770086cebd1968c29eb1"
+    },
+    {
+      "path": "tools/lib/headless-runtime.mjs",
+      "sha256": "bbf66a4c96c024aac71b17b9ae5b6c43dc869f3130e79e6e30172e6222523765"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/run-spatial-v6-command.mjs",
+      "sha256": "763872e06f2896e52ce67e83d911ef1e12f73a3226fda48abeb646efe856f0cc"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-sequence-v7-independent-review.md",
+      "sha256": "355a18178877cb8b9fb79d8e5dd03187bb67eb95290bd960e17b8492a9cf8839"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-sequence-v7-independent-freeze-01.json",
+      "sha256": "21b80494796cb7a0457621791f9ba373255aec9b397d7a170764400d967cddcf"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-sequence-v7.md",
+      "sha256": "17cdba57c7804e7bb55e9e6a94e2a964b04879957a92194010c359ab7c1bdea8"
+    },
+    {
+      "path": "node_modules/typescript/package.json",
+      "sha256": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6"
+    },
+    {
+      "path": "node_modules/typescript/lib/typescript.js",
+      "sha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675"
+    }
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "firstTimePlayers": 0,
+  "limits": [
+    "9-second prescribed kinematic review; no player-input encounter simulation.",
+    "Before5500ms no player is present; first-two-dodges and third-knee clearance are not authored.",
+    "Axial sheath geometry only; finite player hand pose, rotation stability, load, pillar/send/return pending.",
+    "Native UI verification does not expand the separate finite geometry evidence."
+  ]
+}

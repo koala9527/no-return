@@ -1,0 +1,5 @@
+{
+  "command": "node tools/build-campaign-interior-study.mjs",
+  "exitCode": 0,
+  "capturedAt": "2026-11-29T17:11:55.2019740+08:00"
+}

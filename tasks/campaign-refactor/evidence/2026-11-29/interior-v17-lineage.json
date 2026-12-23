@@ -1,0 +1,27 @@
+{
+  "kind": "image-file-lineage-and-rgb-difference-only",
+  "date": "2026-11-29",
+  "status": "PASS",
+  "version": "v17",
+  "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v17.png",
+  "sha256": "2a434c0f3eb7e80ca494c8657e0d4d3c802be8db58dbcb946440411395655296",
+  "width": 1254,
+  "height": 1254,
+  "requestSha256": "ff5c39522862caef598ccc46fc7542594a056d4eaef6873dfd93b5783320aa6d",
+  "resultSha256": "1a8342671d04459df932afd07935410d93cfa6a4e494d6ab875bd0dc540f3522",
+  "inputHashesUnchanged": true,
+  "pngPixelsMatchOriginal": true,
+  "divisibleBy4": false,
+  "pixelComparison": {
+    "reference": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+    "changedPixels": 1538879,
+    "totalPixels": 1572516,
+    "maxChannelDelta": 248,
+    "meanAbsoluteChannelDelta": 2.908742422970577,
+    "changedOutsideShelfContents": 1534329,
+    "note": "Exact RGB comparison outside the two prompted shelf rectangles; not segmentation, visual similarity, or structural acceptance."
+  },
+  "productionApproved": false,
+  "humanReview": "pending",
+  "note": "PASS checks byte preservation and metadata only. Actual changes beyond the requested region are reported, never treated as registration or visual approval."
+}

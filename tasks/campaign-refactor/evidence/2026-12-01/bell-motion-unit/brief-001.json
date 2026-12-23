@@ -1,0 +1,99 @@
+{
+  "status": "GREEN",
+  "createdAt": "2026-12-01T04:37:05.894Z",
+  "run": "run-001",
+  "mechanism": {
+    "tests": 53,
+    "passed": 53,
+    "failed": 0
+  },
+  "session": {
+    "tests": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "total": {
+    "tests": 65,
+    "passed": 65,
+    "failed": 0,
+    "skipped": 0,
+    "exitCode": 0
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "--test",
+    "--test-reporter=tap",
+    "tests/tools/bell-mechanism-study.test.mjs",
+    "tests/tools/bell-motion-session.test.mjs"
+  ],
+  "sourceHashes": [
+    {
+      "path": "tests/tools/bell-mechanism-study.test.mjs",
+      "sha256": "456eae06e0aa6f5ef001a28ecc9e6a9159201d4edce0f53e9ccc1bc919f3ecf4"
+    },
+    {
+      "path": "tests/tools/bell-motion-session.test.mjs",
+      "sha256": "76881f9b76c8034de9a9e2d600fd9b44876a306cfa361e6ee5aa722902e2da5a"
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110"
+    },
+    {
+      "path": "tools/lib/bell-motion-session.mjs",
+      "sha256": "dc5d734e93021ca09b5081634e3370f00a8f9577f7aef05e1ccd049c3e07836a"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/gameplay/collision/types.ts",
+      "sha256": "ac54b1d122cdf3fbc1fe9a310814f5117ae7717dab94678b49461807c50a0a15"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21"
+    }
+  ],
+  "sourcesUnchangedDuringRun": true,
+  "oldPreIntegrationRedHashes": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-pre-integration/bell-mechanism-study.before.mjs",
+      "sha256": "7151e5a0cd9ca8a978cfc8cb4b4a2755c35df9d8c03198450e1c6883b80eda9e"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-pre-integration/verification.json",
+      "sha256": "221214be1dfc894642a5439794f96615ba9740744d7e1132b0a78579df7eaa01"
+    }
+  ],
+  "oldRedUnchanged": true,
+  "implementationDefectsObserved": [],
+  "scope": "Candidate head kinematics and real interior walking session, not forces/dynamics, exact continuous contact, full assembly clearance, combat, boss trigger/reward or production acceptance.",
+  "assemblyScope": "Only injected callback wiring/counts/time/envelope/pause/reset; no assembly module imported, no assembly mathematics certified.",
+  "startMotionSemantics": "Explicit experiment/replay resets mechanism clock and diagnostics while preserving player position and floor; does not imply a Boss trigger or game outcome.",
+  "sourcePlanMapping": "Compile actual plan.motion; consumer explicitly maps mechanism.footBeam bounds/top244 into floor.supportPatches. Full-foot min-floor..max-floor+88 tested for both44 and40 footprints.",
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending"
+}

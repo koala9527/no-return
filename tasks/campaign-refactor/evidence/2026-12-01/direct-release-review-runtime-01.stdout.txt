@@ -1,0 +1,5 @@
+PASS Bound first-swing candidate displays one fixed profile and all component IDs
+PASS Native seek crosses direct release with fixed pivot, unchanged lengths and persistent assembly
+PASS Real-time playback freezes on pause then reaches first-swing end with one release event
+PASS Focus loss pauses playback and narrow layout has no diagnostics
+{"status":"PASS","checks":4,"out":"C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-01\\direct-release-review-runtime-01"}

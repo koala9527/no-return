@@ -1,0 +1,10 @@
+AssertionError [ERR_ASSERTION]: Expected "actual" not to be strictly deep-equal to:
+
+[
+  228,
+  175,
+  128,
+  255
+]
+
+    at file:///C:/Code/no-return/tools/verify-bell-sequence-v7-review.mjs:104:97

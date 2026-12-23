@@ -1,0 +1,203 @@
+TAP version 13
+# Subtest: real collision modules retain strict touching and axis-separated sliding
+ok 1 - real collision modules retain strict touching and axis-separated sliding
+  ---
+  duration_ms: 1.1856
+  type: 'test'
+  ...
+# Subtest: model scales only world quantities and preserves raw geometry plus image-unit AABB colliders
+ok 2 - model scales only world quantities and preserves raw geometry plus image-unit AABB colliders
+  ---
+  duration_ms: 3.2296
+  type: 'test'
+  ...
+# Subtest: 200 world/s, normalized direction, 250ms clamp and <=4-world-pixel real resolver substeps
+ok 3 - 200 world/s, normalized direction, 250ms clamp and <=4-world-pixel real resolver substeps
+  ---
+  duration_ms: 1.3276
+  type: 'test'
+  ...
+# Subtest: zero input does not drift and negative/zero dt cannot rewind or move the actor
+ok 4 - zero input does not drift and negative/zero dt cannot rewind or move the actor
+  ---
+  duration_ms: 0.4494
+  type: 'test'
+  ...
+# Subtest: full actor box may span a shared floor seam: single-floor containment is not required
+ok 5 - full actor box may span a shared floor seam: single-floor containment is not required
+  ---
+  duration_ms: 0.5528
+  type: 'test'
+  ...
+# Subtest: a fractional slit between floors is a blocking complement, not a walkable seam
+ok 6 - a fractional slit between floors is a blocking complement, not a walkable seam
+  ---
+  duration_ms: 0.6488
+  type: 'test'
+  ...
+# Subtest: reject a spawn whose center and four corners are floor but whose body encloses an internal hole
+ok 7 - reject a spawn whose center and four corners are floor but whose body encloses an internal hole
+  ---
+  duration_ms: 0.6714
+  type: 'test'
+  ...
+# Subtest: movement blocks an interior floor hole even while the center remains on a floor strip
+ok 8 - movement blocks an interior floor hole even while the center remains on a floor strip
+  ---
+  duration_ms: 0.4562
+  type: 'test'
+  ...
+# Subtest: thin explicit wall cannot be tunneled through by a clamped long frame
+ok 9 - thin explicit wall cannot be tunneled through by a clamped long frame
+  ---
+  duration_ms: 1.1065
+  type: 'test'
+  ...
+# Subtest: diagonal input slides along an explicit wall instead of cancelling both axes
+ok 10 - diagonal input slides along an explicit wall instead of cancelling both axes
+  ---
+  duration_ms: 0.5496
+  type: 'test'
+  ...
+# Subtest: diagonal input also slides along the nonfloor complement boundary
+ok 11 - diagonal input also slides along the nonfloor complement boundary
+  ---
+  duration_ms: 0.4324
+  type: 'test'
+  ...
+# Subtest: low threshold traverses existing floor but cannot add floor over a gap
+ok 12 - low threshold traverses existing floor but cannot add floor over a gap
+  ---
+  duration_ms: 0.7763
+  type: 'test'
+  ...
+# Subtest: low threshold cannot erase a column or wall occupying the same area
+ok 13 - low threshold cannot erase a column or wall occupying the same area
+  ---
+  duration_ms: 0.7497
+  type: 'test'
+  ...
+# Subtest: reject a spawn that overlaps an obstacle or only partly fits the floor
+ok 14 - reject a spawn that overlaps an obstacle or only partly fits the floor
+  ---
+  duration_ms: 0.9341
+  type: 'test'
+  ...
+# Subtest: selectUnit/reset return to the selected unit first layer and cannot mutate state through snapshot
+ok 15 - selectUnit/reset return to the selected unit first layer and cannot mutate state through snapshot
+  ---
+  duration_ms: 0.9301
+  type: 'test'
+  ...
+# Subtest: real proposal complete return witness: gate-south/ground
+ok 16 - real proposal complete return witness: gate-south/ground
+  ---
+  duration_ms: 2.7094
+  type: 'test'
+  ...
+# Subtest: real proposal complete return witness: gate-north/ground
+ok 17 - real proposal complete return witness: gate-north/ground
+  ---
+  duration_ms: 1.5617
+  type: 'test'
+  ...
+# Subtest: real proposal complete return witness: archive/ground
+ok 18 - real proposal complete return witness: archive/ground
+  ---
+  duration_ms: 3.7034
+  type: 'test'
+  ...
+# Subtest: real proposal complete return witness: bell/ground
+ok 19 - real proposal complete return witness: bell/ground
+  ---
+  duration_ms: 2.482
+  type: 'test'
+  ...
+# Subtest: real proposal complete return witness: temple/ground
+ok 20 - real proposal complete return witness: temple/ground
+  ---
+  duration_ms: 2.1516
+  type: 'test'
+  ...
+# Subtest: real bell: paired F endpoints, complete half route, empty edge blocking and full descent return
+ok 21 - real bell: paired F endpoints, complete half route, empty edge blocking and full descent return
+  ---
+  duration_ms: 2.8504
+  type: 'test'
+  ...
+# Subtest: real bell ground at the half return endpoint and at shared XY cannot trigger wrong-layer F
+ok 22 - real bell ground at the half return endpoint and at shared XY cannot trigger wrong-layer F
+  ---
+  duration_ms: 1.5323
+  type: 'test'
+  ...
+# Subtest: real half blank south court and stair middle cannot be used as initial positions
+ok 23 - real half blank south court and stair middle cannot be used as initial positions
+  ---
+  duration_ms: 2.7699
+  type: 'test'
+  ...
+# Subtest: interaction requires a legal target full box, not just a valid target center
+ok 24 - interaction requires a legal target full box, not just a valid target center
+  ---
+  duration_ms: 0.5237
+  type: 'test'
+  ...
+# Subtest: invalid current-layer position cannot interact even when its center is inside from
+ok 25 - invalid current-layer position cannot interact even when its center is inside from
+  ---
+  duration_ms: 0.4187
+  type: 'test'
+  ...
+# Subtest: floorComplement has no seam walls and retains the full interior hole area
+ok 26 - floorComplement has no seam walls and retains the full interior hole area
+  ---
+  duration_ms: 0.2529
+  type: 'test'
+  ...
+# Subtest: legalPosition rejects full-box interior holes and all source-boundary overruns
+ok 27 - legalPosition rejects full-box interior holes and all source-boundary overruns
+  ---
+  duration_ms: 0.6124
+  type: 'test'
+  ...
+# Subtest: movement cannot cross any of the four source-image edges
+not ok 28 - movement cannot cross any of the four source-image edges
+  ---
+  duration_ms: 0.503
+  type: 'test'
+  location: 'C:\\Code\\no-return\\tests\\tools\\interior-study.test.mjs:498:1'
+  failureType: 'testCodeFailure'
+  error: 'Resolver escaped the current floor'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.move (file:///C:/Code/no-return/tools/lib/interior-study.mjs:101:57)
+    TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/interior-study.test.mjs:505:11)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: build validates an illegal noninitial layer start before that layer is selected
+ok 29 - build validates an illegal noninitial layer start before that layer is selected
+  ---
+  duration_ms: 0.533
+  type: 'test'
+  ...
+# Subtest: all 64 proposal segments and six layers remain pending; source file is unchanged
+ok 30 - all 64 proposal segments and six layers remain pending; source file is unchanged
+  ---
+  duration_ms: 0.9706
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 29
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 400.9586

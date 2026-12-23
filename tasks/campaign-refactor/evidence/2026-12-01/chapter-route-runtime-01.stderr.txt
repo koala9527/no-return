@@ -1,0 +1,3 @@
+Error: Route timeout y:786 at {"x":624.1338975694443,"y":786.3155381945026}
+    at axis (file:///C:/Code/no-return/tools/verify-chapter-route-study.mjs:49:40)
+    at async file:///C:/Code/no-return/tools/verify-chapter-route-study.mjs:62:75

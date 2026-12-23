@@ -1,0 +1,18 @@
+{
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "argv": [
+    "tools/build-temple-gate-v3-study.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return\\",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T14:32:09.640Z",
+  "endedAt": "2026-12-01T14:32:10.087Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "scriptSha256Before": "5d7a341893eec089c2e028b1ed65c7da03c9b7c85e15824e6167b93aa94433b6",
+  "scriptSha256After": "5d7a341893eec089c2e028b1ed65c7da03c9b7c85e15824e6167b93aa94433b6",
+  "sourceUnchanged": true,
+  "stdoutSha256": "4c90ca201104f51e2f4bbdc214a1b2026968ad1c105b1e032fdc6225add0fe72",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

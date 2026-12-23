@@ -1,0 +1,10 @@
+{
+  "command": "node --test tests/tools/campaign-production-gate.test.mjs",
+  "cwd": "C:/Code/no-return",
+  "startedAt": "2026-11-28T01:56:40.0394112Z",
+  "finishedAt": "2026-11-28T01:56:57.1831774Z",
+  "exitCode": 0,
+  "node": "v24.21.0",
+  "stdout": "tests-first.stdout.txt",
+  "stderr": "tests-first.stderr.txt"
+}

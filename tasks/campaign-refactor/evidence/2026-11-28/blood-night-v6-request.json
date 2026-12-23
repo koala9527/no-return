@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "version": "v6",
+  "prompt": "Use case: style-transfer with strict geometry preservation. Edit target: the provided Blood Night v5 full square map. Correct ONLY the camera projection, making the entire illustrated game map a strict orthographic 90-degree bird's-eye plan viewed from directly overhead. Preserve exact positions and footprints of all courtyards, buildings, openings, paths and rocks. Preserve the small bell pavilion and its large empty southern combat yard; preserve the restored east-side pavilion and doorway immediately below it; preserve the broad pale evacuation lane east of the southern gate, the herb garden beds and its return to the south staircase. Preserve composition, crop, warm rice-paper background, black Chinese ink brush style and small amount of soft gray wash. Specifically replace any visible FRONT FACADE, vertical pillar length, vertical door panel or building elevation beneath roofs with appropriate top surfaces/very short plan-view contact shadows. Remove the visible cliff SIDE FACES and tall elevation strokes along both lower edges, expressing the same boundaries as overhead irregular rocky contour edges and top surface texture. Stairs are flat plan-view sequences of treads; roofs show only their overhead pitched surfaces, symmetrical about their ridges. No horizon, isometric projection, tilted aerial perspective, front-facing structures or cutaway elevation. Do not simplify or relocate the level layout; do not enlarge the bell roof, erase the east pavilion or close any existing passage. No people, labels, symbols, arrows, text, interface or comparison panels. Return a single full square map with all existing route improvements retained, preferably 2048x2048 if supported.",
+  "referenced_image_paths": ["C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v5.png"],
+  "transparent_background": false,
+  "generatedSource": "C:/Users/lzorz/.codex/generated_images/01a21fd1-1e8a-74a0-9fa3-f344213eb2b8/call_62eeb9469c4e467ba540bf3153c65f98.png",
+  "serviceResult": "SUCCEEDED",
+  "agentVisualResult": "projection-improved-pending-independent-review",
+  "observations": [
+    "Roof front elevations reduced; bell roof reads more symmetrically from above. Cliff edge treatment is flatter.",
+    "East pavilion, small bell roof and herb lane retained; south stair right border again appears continuous and route entry needs correction.",
+    "Main hall columns, bamboo and roof style still require strict overhead and human art review. Native dimensions must be measured."
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false
+}

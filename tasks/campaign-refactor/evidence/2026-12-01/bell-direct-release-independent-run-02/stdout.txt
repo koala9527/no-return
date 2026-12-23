@@ -1,0 +1,45 @@
+✔ bound input sources stay explicit candidates; no old body measurement or approval is inherited (6.3352ms)
+✔ one set of actual arm/leg lengths across presets, blends and release; finite hands/feet are retained (28.9848ms)
+✔ unreachable requests disclose error while preserving bones; per-action dimensions are rejected (0.5818ms)
+✔ phase boundaries are spatially continuous for every finite joint and complete mechanism component (6.0743ms)
+✔ initial same head is tangent to both finite thighs and both hands meet their own permanent grips (0.3857ms)
+✔ first swing starts at the held pose with fixed pivot; no old-v4 hoist/reposition staging (0.9471ms)
+✔ all old moving IDs, fixed props and original floor/rail/column inventories survive; changes are explicit (133.6066ms)
+✔ actual finite soles and pelvis geometrically meet declared plate/seat; no load approval implied (1.4645ms)
+✔ finite character capsules do not penetrate exact support/static boxes at checked first-swing poses (660.9834ms)
+✔ same head does not penetrate finite character capsules during hold/release/first swing (2.7529ms)
+✔ head has no exact fixed/support box penetration; zero-width proxies cannot hide obstacles (8.9595ms)
+✖ finite limbs versus rope/link/braces/opposite handle have no actual solid intersection at checked poses (68.8385ms)
+✔ guide/rope/link capsule segments do not enter exact static/support boxes in the first slice (453.8288ms)
+✔ clamped ends, invalid inputs and snapshots preserve sources and deterministic results (9.8405ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 13
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1599.07
+
+✖ failing tests:
+
+test at tests\tools\bell-direct-release.test.mjs:242:1
+✖ finite limbs versus rope/link/braces/opposite handle have no actual solid intersection at checked poses (68.8385ms)
+  AssertionError [ERR_ASSERTION]: actual capsule/capsule witnesses: [{"t":0,"character":"upper-leg-1","mechanism":"head-guide-link","gapWorld":-0.5955740893544013,"witnessWorld":[4642.0819448056345,2888.1782286075304,284.0261102302993]},{"t":20,"character":"upper-leg-1","mechanism":"head-guide-link","gapWorld":-0.5955740893544013,"witnessWorld":[4642.0819448056345,2888.1782286075304,284.0261102302993]},{"t":40,"character":"upper-leg-1","mechanism":"head-guide-link","gapWorld":-0.5955740893544013,"witnessWorld":[4642.0819448056345,2888.1782286075304,284.0261102302993]},{"t":60,"character":"upper-leg-1","mechanism":"head-guide-link","gapWorld":-0.5955740893544013,"witnessWorld":[4642.0819448056345,2888.1782286075304,284.0261102302993]},{"t":80,"character":"upper-leg-1","mechanism":"head-guide-link","gapWorld":-0.5955740893544013,"witnessWorld":[4642.0819448056345,2888.1782286075304,284.0261102302993]},{"t":100,"character":"upper-leg-1","mechanism":"head-guide-link","gapWorld":-0.5955740893544013,"witnessWorld":[4642.0819448056345,2888.1782286075304,284.0261102302993]},{"t":120,"character":"upper-leg-1","mechanism":"head-guide-link","gapWorld":-0.5955740893544013,"witnessWorld":[4642.0819448056345,2888.1782286075304,284.0261102302993]},{"t":140,"character":"upper-leg-1","mechanism":"head-guide-link","gapWorld":-0.5955740893544013,"witnessWorld":[4642.0819448056345,2888.1782286075304,284.0261102302993]}]; total=43
+  
+  43 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/bell-direct-release.test.mjs:262:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 43,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

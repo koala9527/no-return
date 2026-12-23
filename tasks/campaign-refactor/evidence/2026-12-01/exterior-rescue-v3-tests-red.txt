@@ -1,0 +1,64 @@
+✔ rotation endpoints clear cannot hide interior load/carrier collision (2.6532ms)
+✔ whole polygon support rejects interior hole, not just corners/center (0.3395ms)
+✔ floor union supports seamless crossing between two distinct rectangles (0.3025ms)
+✖ axis-aligned40 feet are independently rejected outside rotating nominal180x44 envelope (0.8482ms)
+✖ plan edits after a sample cannot reuse stale obstacle certificate (0.7713ms)
+✔ actual polygon collision differs from AABB approximation and preserves exact touching (0.1522ms)
+✔ thin obstacle anywhere in translation sweep rejects clear endpoints (0.2657ms)
+✔ unresolved conservative interval cannot become PASS (0.3396ms)
+✔ pause retains exact pose, retry restores initial pose, invalid delta cannot advance (1.3285ms)
+✔ invalid route refuses play; external mutation cannot alter owned session (0.4706ms)
+✔ nonfinite time, shrunk actor, pose jumps and discontinuous time rejected (0.2722ms)
+✔ v3 entire route certificate, full-size feet, all phase boundaries, pause/retry and final arrival (307.3773ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 10
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 397.9787
+
+✖ failing tests:
+
+test at tasks\campaign-refactor\evidence\2026-12-01\exterior-rescue-v3.test.mjs:24:1
+✖ axis-aligned40 feet are independently rejected outside rotating nominal180x44 envelope (0.8482ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3.test.mjs:29:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tasks\campaign-refactor\evidence\2026-12-01\exterior-rescue-v3.test.mjs:31:1
+✖ plan edits after a sample cannot reuse stale obstacle certificate (0.7713ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3.test.mjs:34:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,413 @@
+{
+  "recordedAt": "2026-11-28T06:38:46.263Z",
+  "node": "v24.21.0",
+  "cwd": "C:\\Code\\no-return",
+  "status": "complete",
+  "allowedWriteScope": [
+    "tools/campaign-production-gate.mjs",
+    "tests/tools/campaign-production-gate.test.mjs",
+    "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/review-fix/"
+  ],
+  "fixes": [
+    {
+      "id": "P2",
+      "result": "Occlusion world depth anchors use inclusive lower/upper endpoints matching runtime pixel-Y [0,imageHeight]; finite checks retained"
+    },
+    {
+      "id": "P3",
+      "result": "Polygon analysis accepts Uint8Array/Buffer and Uint8ClampedArray; exact byte length and binary values still enforced"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tools/campaign-production-gate.mjs",
+      "sha256": "041c8af633ed7a2deb097cf877a2c083df2bdda21b1fc98dd31d5894deff0852"
+    },
+    {
+      "path": "tests/tools/campaign-production-gate.test.mjs",
+      "sha256": "810548df67f9961983d1334aa2d963427f4f3e4d42edf9571402b227dbcd5094"
+    }
+  ],
+  "red": {
+    "record": "red.execution.json",
+    "tests": 2,
+    "passed": 0,
+    "failed": 2,
+    "exitCode": 1
+  },
+  "green": {
+    "record": "green.execution.json",
+    "tests": 119,
+    "passed": 119,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "exitCode": 0,
+    "originalTests": 98,
+    "addedTests": 21,
+    "originalTestsRetained": true,
+    "testedArtifactsUnchanged": true
+  },
+  "coverage": {
+    "worldBounds": {
+      "x": 40,
+      "y": 80,
+      "width": 800,
+      "height": 800
+    },
+    "motherImage": {
+      "width": 8,
+      "height": 8
+    },
+    "worldUnitsPerPixel": 100,
+    "validWorldAnchors": [
+      80,
+      80.25,
+      480,
+      879.75,
+      880
+    ],
+    "runtimePixelAnchors": [
+      0,
+      0.0025,
+      4,
+      7.9975,
+      8
+    ],
+    "ownershipModes": [
+      "mask-intersect-pixel-bounds",
+      "mask-intersect-polygons"
+    ],
+    "rejectedAnchors": [
+      "79.75",
+      "-1",
+      "880.25",
+      "NaN",
+      "Infinity",
+      "-Infinity",
+      "JSON 1e400",
+      "missing",
+      "string"
+    ],
+    "arrayChecks": [
+      "actual runtime ClampedArray acceptance",
+      "equal ownership counts",
+      "subarray byte offset",
+      "input immutability",
+      "midgray rejection",
+      "length rejection",
+      "nonbyte array rejection"
+    ]
+  },
+  "commands": [
+    {
+      "command": "node --check tools/campaign-production-gate.mjs",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "node --check tests/tools/campaign-production-gate.test.mjs",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "protectedChecks": [
+    {
+      "path": "src/gameplay/level/campaign-occlusion.ts",
+      "expectedSha256": "1ca29a1e8d2d3f3442d3f6e606b8720ff9936e7107f67fad9ba7ae41dafa0e39",
+      "actualSha256": "1ca29a1e8d2d3f3442d3f6e606b8720ff9936e7107f67fad9ba7ae41dafa0e39",
+      "unchanged": true
+    },
+    {
+      "path": "tools/map-pipeline.mjs",
+      "expectedSha256": "409d6529393926730ab8b264400a1adc877d4334abbec5149e9ea46903453118",
+      "actualSha256": "409d6529393926730ab8b264400a1adc877d4334abbec5149e9ea46903453118",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/audit-candidate.mjs",
+      "expectedSha256": "917e8f8d6bbcc1aa78dc5e6830950a866f618f2aca5bf13604b7fda5fdf1e3ee",
+      "actualSha256": "917e8f8d6bbcc1aa78dc5e6830950a866f618f2aca5bf13604b7fda5fdf1e3ee",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/candidate-audit.execution.json",
+      "expectedSha256": "a2e4b948eee2b360168fc2947e21e142d39b19bd844af61bf99d6686d80ba2da",
+      "actualSha256": "a2e4b948eee2b360168fc2947e21e142d39b19bd844af61bf99d6686d80ba2da",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/candidate-audit.json",
+      "expectedSha256": "bf5b078b616d9ece2fa61c2f3870797d7b725ace5fca60bfb446e20c61f64cc2",
+      "actualSha256": "bf5b078b616d9ece2fa61c2f3870797d7b725ace5fca60bfb446e20c61f64cc2",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/candidate-audit.stderr.txt",
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actualSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/final-verification.json",
+      "expectedSha256": "0423582482223d01a9033a7d36e841df6a845c2ca82cdc643e59c59765c363b3",
+      "actualSha256": "0423582482223d01a9033a7d36e841df6a845c2ca82cdc643e59c59765c363b3",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/green.execution.json",
+      "expectedSha256": "21ca984126beb9ab09ad45de470926c8e61f7516f24e801b1295658fe9656551",
+      "actualSha256": "21ca984126beb9ab09ad45de470926c8e61f7516f24e801b1295658fe9656551",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/green.stderr.txt",
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actualSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/green.stdout.txt",
+      "expectedSha256": "4e12dfec10055157ba4b1267cc8fa4fcffca51557207fc319225a1e83f7bdace",
+      "actualSha256": "4e12dfec10055157ba4b1267cc8fa4fcffca51557207fc319225a1e83f7bdace",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/independent-review.md",
+      "expectedSha256": "ddb1adeaccf2792b29a48dc0e03cc6e7db4683a3201635cf3536f6522c56a4d3",
+      "actualSha256": "ddb1adeaccf2792b29a48dc0e03cc6e7db4683a3201635cf3536f6522c56a4d3",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/README.md",
+      "expectedSha256": "a31cfa0ad15e39c90125887a53a764e7fdba6d884127c9056dc560aa0becf384",
+      "actualSha256": "a31cfa0ad15e39c90125887a53a764e7fdba6d884127c9056dc560aa0becf384",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/red.execution.json",
+      "expectedSha256": "bea34a1f1982be6bb13818fe5dada6eccaaefb136de8585d4c0fd5a431ec8414",
+      "actualSha256": "bea34a1f1982be6bb13818fe5dada6eccaaefb136de8585d4c0fd5a431ec8414",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/red.stderr.txt",
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actualSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/red.stdout.txt",
+      "expectedSha256": "23a0e8bfd09a96376a89ddea3650532da69d4257de9c3baf03a0718c36a5ef22",
+      "actualSha256": "23a0e8bfd09a96376a89ddea3650532da69d4257de9c3baf03a0718c36a5ef22",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/continuation-03-report.json",
+      "expectedSha256": "cc2a3a4c605984f2c113cf34ff92746f695b70a98bb193aade4548aeb0915679",
+      "actualSha256": "cc2a3a4c605984f2c113cf34ff92746f695b70a98bb193aade4548aeb0915679",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/continuation-03.exit.txt",
+      "expectedSha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "actualSha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/final-check.execution.json",
+      "expectedSha256": "5bee0baf0322bbbbc71ae1c94d2b5183fd367591c80dd2718e68dc57587886e7",
+      "actualSha256": "5bee0baf0322bbbbc71ae1c94d2b5183fd367591c80dd2718e68dc57587886e7",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/final-check.stderr.txt",
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actualSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/final-report.json",
+      "expectedSha256": "cc2a3a4c605984f2c113cf34ff92746f695b70a98bb193aade4548aeb0915679",
+      "actualSha256": "cc2a3a4c605984f2c113cf34ff92746f695b70a98bb193aade4548aeb0915679",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/final-verification.json",
+      "expectedSha256": "5b56e6a5385392375075c05c182cb7a39cecf3d6d01b9ee7fbd797a9fc1c9e0c",
+      "actualSha256": "5b56e6a5385392375075c05c182cb7a39cecf3d6d01b9ee7fbd797a9fc1c9e0c",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/independent-review.md",
+      "expectedSha256": "3391f512bdedbfefe14ba8a6f0788b8898027538f3e8e5b0af60f36faad1cb9f",
+      "actualSha256": "3391f512bdedbfefe14ba8a6f0788b8898027538f3e8e5b0af60f36faad1cb9f",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-check.execution.json",
+      "expectedSha256": "924fc1a7673918907579c0fd1374ad9ee40fa39e325e0c1bbdbb589c95b2a0a3",
+      "actualSha256": "924fc1a7673918907579c0fd1374ad9ee40fa39e325e0c1bbdbb589c95b2a0a3",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-check.stderr.txt",
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actualSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-manifest.json",
+      "expectedSha256": "9ff2d80dc7487c4853fff7fe799fd1d9602663c54c605c864827dbe1b178a8b2",
+      "actualSha256": "9ff2d80dc7487c4853fff7fe799fd1d9602663c54c605c864827dbe1b178a8b2",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-report.json",
+      "expectedSha256": "97b8260d8a5bc2c21bebcff0c514a99caffe93bc6d86b6bb007a77f99d2e5b7a",
+      "actualSha256": "97b8260d8a5bc2c21bebcff0c514a99caffe93bc6d86b6bb007a77f99d2e5b7a",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/README.md",
+      "expectedSha256": "f7a18343d56c9a0a506a52e08cbe159c4364055d5a0c5959f1bc941106d8e1aa",
+      "actualSha256": "f7a18343d56c9a0a506a52e08cbe159c4364055d5a0c5959f1bc941106d8e1aa",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/review-green.execution.json",
+      "expectedSha256": "60580eb2866abf961c467fd76c396e0c82fe252b842e132b8cf5526f67cd8ecc",
+      "actualSha256": "60580eb2866abf961c467fd76c396e0c82fe252b842e132b8cf5526f67cd8ecc",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/review-green.stderr.txt",
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actualSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/review-green.stdout.txt",
+      "expectedSha256": "0803b67c65f5790f31a1ec82d6de17262f14bc6d41e0437816d0ec04f0a00644",
+      "actualSha256": "0803b67c65f5790f31a1ec82d6de17262f14bc6d41e0437816d0ec04f0a00644",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/review-red.execution.json",
+      "expectedSha256": "f7d383f5f2b9e5b0f1505dc5374f7e4c80a4309e2d9bfa3af300506f5a2410fd",
+      "actualSha256": "f7d383f5f2b9e5b0f1505dc5374f7e4c80a4309e2d9bfa3af300506f5a2410fd",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/review-red.stderr.txt",
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actualSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/review-red.stdout.txt",
+      "expectedSha256": "84c556ecd2a46f97068d37c743fbc5ee6cebf429050724ead4c56b4719ad0fa9",
+      "actualSha256": "84c556ecd2a46f97068d37c743fbc5ee6cebf429050724ead4c56b4719ad0fa9",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/tests-first.execution.json",
+      "expectedSha256": "2a60b620e31f0318f22c909d2659dbd152039b2f69374193377307295f557a3d",
+      "actualSha256": "2a60b620e31f0318f22c909d2659dbd152039b2f69374193377307295f557a3d",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/tests-first.stderr.txt",
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actualSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/tests-first.stdout.txt",
+      "expectedSha256": "689ff705cf286c069655be2a203ee4cdf16d45eda58ec65ffd6e2b0c994ead17",
+      "actualSha256": "689ff705cf286c069655be2a203ee4cdf16d45eda58ec65ffd6e2b0c994ead17",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/verification.json",
+      "expectedSha256": "e0f3de744b02356a901ae7d2edc7b6c925378826379a5b5ad68ebaedea463bef",
+      "actualSha256": "e0f3de744b02356a901ae7d2edc7b6c925378826379a5b5ad68ebaedea463bef",
+      "unchanged": true
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/chapter-one-layout.json",
+      "expectedSha256": "c9cc4ac91a71a6eb2ad0793d258cd65fc0caf96a51f7a68e14a688792507274c",
+      "actualSha256": "c9cc4ac91a71a6eb2ad0793d258cd65fc0caf96a51f7a68e14a688792507274c",
+      "unchanged": true
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/candidates-2026-11-21/chapter-one-4096-tiles/manifest.json",
+      "expectedSha256": "d7e9359d09ec8b860c599f96f356cababaf3d3d59a67fa182eeff7024a3886ad",
+      "actualSha256": "d7e9359d09ec8b860c599f96f356cababaf3d3d59a67fa182eeff7024a3886ad",
+      "unchanged": true
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/candidates-2026-11-21/01-blood-night_x4-occlusion-candidate.png",
+      "expectedSha256": "9b6e95c5803721652edefbe66097a528178c77e55d1d27fdc9c3ec5b61580b81",
+      "actualSha256": "9b6e95c5803721652edefbe66097a528178c77e55d1d27fdc9c3ec5b61580b81",
+      "unchanged": true
+    }
+  ],
+  "fixtureDirectories": [],
+  "whitespace": [],
+  "files": [
+    {
+      "path": "tools/campaign-production-gate.mjs",
+      "bytes": 30640,
+      "sha256": "041c8af633ed7a2deb097cf877a2c083df2bdda21b1fc98dd31d5894deff0852"
+    },
+    {
+      "path": "tests/tools/campaign-production-gate.test.mjs",
+      "bytes": 45069,
+      "sha256": "810548df67f9961983d1334aa2d963427f4f3e4d42edf9571402b227dbcd5094"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/review-fix/green.execution.json",
+      "bytes": 681,
+      "sha256": "9cf2281bd6e8511e047c63f29bf3faed21d657651e7eba2d34382a6fad087068"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/review-fix/green.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/review-fix/green.stdout.txt",
+      "bytes": 8916,
+      "sha256": "c8f0d60115307a4fe0c439c255d388ecb8dbd913e7e9d9139d1f9407862b813b"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/review-fix/README.md",
+      "bytes": 3664,
+      "sha256": "ac0e07f495f6b89e5bc88f62f911c1eb9f3100415adc027b547c0e25b6aea16a"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/review-fix/red.execution.json",
+      "bytes": 9290,
+      "sha256": "670770dee1cfec96d45dba13f862600a38f04f9f8e59e05c2854bd76a275622a"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/review-fix/red.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/review-fix/red.stdout.txt",
+      "bytes": 2596,
+      "sha256": "a920f70253cc8ccd1722015851ae9fa22812173e03efe1e9705b57866100e5d1"
+    }
+  ],
+  "limitations": [
+    "Complete tool suite only; repository-wide Jest/build not rerun",
+    "4K candidate audit not rerun or expanded",
+    "No assets, approvals, runtime source, prior evidence, or main documents modified",
+    "No browser, desktop, commit or agents"
+  ]
+}

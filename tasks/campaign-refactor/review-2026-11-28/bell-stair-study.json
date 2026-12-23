@@ -1,0 +1,2499 @@
+{
+  "kind": "unapproved-continuous-stair-study",
+  "proposal": {
+    "schemaVersion": 1,
+    "status": "proposal-not-approved",
+    "source": {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "width": 1254,
+      "height": 1254
+    },
+    "worldWidthHypothesis": 6144,
+    "actorHalfSizeWorld": 22,
+    "userReview": "pending",
+    "artReview": "pending",
+    "productionApproved": false,
+    "units": [
+      {
+        "id": "gate-south",
+        "label": "南山门：外阶—低槛—门洞—院侧落地",
+        "viewBounds": [
+          560,
+          960,
+          130,
+          168
+        ],
+        "layers": [
+          {
+            "id": "ground",
+            "label": "南门底层候选",
+            "floors": [
+              {
+                "id": "south-gate-room",
+                "bounds": [
+                  573,
+                  991,
+                  103,
+                  75
+                ]
+              },
+              {
+                "id": "south-gate-court-landing",
+                "bounds": [
+                  598,
+                  974,
+                  50,
+                  24
+                ]
+              },
+              {
+                "id": "south-gate-stair-and-landing",
+                "bounds": [
+                  598,
+                  1057,
+                  50,
+                  60
+                ]
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "south-west-wall-foot",
+                "kind": "wall-foot",
+                "bounds": [
+                  573,
+                  993,
+                  10,
+                  73
+                ],
+                "basis": "visible-feature",
+                "note": "西侧门楼墙脚，不按外伸檐影扩大；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "south-east-wall-foot",
+                "kind": "wall-foot",
+                "bounds": [
+                  665,
+                  993,
+                  11,
+                  73
+                ],
+                "basis": "visible-feature",
+                "note": "东侧门楼墙脚；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "south-north-wall-west",
+                "kind": "wall-foot",
+                "bounds": [
+                  573,
+                  991,
+                  34,
+                  6
+                ],
+                "basis": "visible-feature",
+                "note": "北边框西肩，中央留34px开口；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "south-north-wall-east",
+                "kind": "wall-foot",
+                "bounds": [
+                  641,
+                  991,
+                  35,
+                  6
+                ],
+                "basis": "visible-feature",
+                "note": "北边框东肩；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "south-south-wall-west",
+                "kind": "wall-foot",
+                "bounds": [
+                  573,
+                  1057,
+                  25,
+                  9
+                ],
+                "basis": "visible-feature",
+                "note": "南边框西肩，中央留50px开口；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "south-south-wall-east",
+                "kind": "wall-foot",
+                "bounds": [
+                  648,
+                  1057,
+                  28,
+                  9
+                ],
+                "basis": "visible-feature",
+                "note": "南边框东肩；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "south-column-nw",
+                "kind": "column-base",
+                "bounds": [
+                  584,
+                  995,
+                  14,
+                  14
+                ],
+                "basis": "visible-feature",
+                "note": "西北圆柱顶对应拟议柱基；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "south-column-ne",
+                "kind": "column-base",
+                "bounds": [
+                  650,
+                  995,
+                  14,
+                  14
+                ],
+                "basis": "visible-feature",
+                "note": "东北柱基；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "south-column-sw",
+                "kind": "column-base",
+                "bounds": [
+                  584,
+                  1036,
+                  14,
+                  14
+                ],
+                "basis": "visible-feature",
+                "note": "西南柱基；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "south-column-se",
+                "kind": "column-base",
+                "bounds": [
+                  650,
+                  1036,
+                  14,
+                  14
+                ],
+                "basis": "visible-feature",
+                "note": "东南柱基；人工近似包络，非像素分割或已验证碰撞。"
+              }
+            ],
+            "thresholds": [
+              {
+                "id": "south-north-low-sill",
+                "bounds": [
+                  607,
+                  991,
+                  34,
+                  6
+                ],
+                "meaning": "walkable-low-threshold-proposal",
+                "note": "把贯通横线的中央段解释为可跨低槛，是Agent结构选择；图像未证实高度。两肩仍为墙脚。"
+              },
+              {
+                "id": "south-south-low-sill",
+                "bounds": [
+                  598,
+                  1057,
+                  50,
+                  7
+                ],
+                "meaning": "walkable-low-threshold-proposal",
+                "note": "连接室内和既有南阶的低槛候选；不得将整条深边框一概当墙或一概删除。"
+              }
+            ],
+            "start": [
+              623,
+              1105
+            ],
+            "route": [
+              {
+                "x": 623,
+                "y": 1105
+              },
+              {
+                "x": 623,
+                "y": 1024
+              },
+              {
+                "x": 605,
+                "y": 1024
+              },
+              {
+                "x": 605,
+                "y": 1018
+              },
+              {
+                "x": 623,
+                "y": 1018
+              },
+              {
+                "x": 623,
+                "y": 982
+              },
+              {
+                "x": 623,
+                "y": 1018
+              },
+              {
+                "x": 641,
+                "y": 1018
+              },
+              {
+                "x": 641,
+                "y": 1024
+              },
+              {
+                "x": 623,
+                "y": 1024
+              },
+              {
+                "x": 623,
+                "y": 1105
+              }
+            ],
+            "notes": [
+              "本层只显示本层地面、静态障碍与候选路线；v14仅作结构对照，不能把其他层或屋顶当可走地面。",
+              "可走包络为floors矩形并集减obstacles；完整脚部AABB必须留在该集合中。thresholds只是可跨低槛语义，不可覆盖墙柱，也不添加隐含地面。",
+              "start为局部量尺初始点，不是生产出生；route首尾回到start，给出双向进出及返程见证；并非全章路线。",
+              "地面是门洞与阶上落地连续底层候选，跨槛不切层、不使用图外传送。floor到y1117包含少量阶下接缝补地，属于新设计。",
+              "南门保留四柱与墙肩，路线在两柱内侧作侧移后穿门再返回；没有验证门扇摆动或贴柱破招。",
+              "拟将可动门铰放在内侧西门肩一带以便讨论内摆；方向是Agent选择，尚无精确门扇尺寸、扫掠或碰撞。"
+            ]
+          }
+        ],
+        "transitions": [],
+        "requiredDynamicProps": [
+          "单扇内摆门、门铰与门闩：独立资产及状态，当前未设置阻挡或扫掠。",
+          "封条、低提灯、活动墙砖与疏散沟口：正文所需，位置与外部接线另审。"
+        ],
+        "knownConflicts": [
+          "v14南北横线高度不明；低槛解释不是从图里证实的物理属性。",
+          "柱顶只提供目视定位，不证明柱脚直径和净空；未来门扇及人物加入后必须重查。",
+          "本单元止于局部门外落地与院侧；未连接整条南阶、北门或药圃，未关闭历史gap。",
+          "南院西北/东北两组杂物保留在原图，本单元不删除、不移动；与全院路线的净空未知。"
+        ]
+      },
+      {
+        "id": "gate-north",
+        "label": "北山门：院侧—门洞—北阶",
+        "viewBounds": [
+          558,
+          802,
+          135,
+          126
+        ],
+        "layers": [
+          {
+            "id": "ground",
+            "label": "北门底层候选",
+            "floors": [
+              {
+                "id": "north-gate-room",
+                "bounds": [
+                  578,
+                  842,
+                  94,
+                  64
+                ]
+              },
+              {
+                "id": "north-gate-north-stair",
+                "bounds": [
+                  598,
+                  820,
+                  56,
+                  28
+                ]
+              },
+              {
+                "id": "north-gate-south-landing",
+                "bounds": [
+                  578,
+                  897,
+                  94,
+                  27
+                ]
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "north-west-wall-foot",
+                "kind": "wall-foot",
+                "bounds": [
+                  578,
+                  845,
+                  9,
+                  52
+                ],
+                "basis": "visible-feature",
+                "note": "门楼西侧墙脚；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "north-east-wall-foot",
+                "kind": "wall-foot",
+                "bounds": [
+                  663,
+                  845,
+                  9,
+                  52
+                ],
+                "basis": "visible-feature",
+                "note": "门楼东侧墙脚；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "north-north-wall-west",
+                "kind": "wall-foot",
+                "bounds": [
+                  580,
+                  842,
+                  17,
+                  8
+                ],
+                "basis": "visible-feature",
+                "note": "北阶口西肩；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "north-north-wall-east",
+                "kind": "wall-foot",
+                "bounds": [
+                  655,
+                  842,
+                  15,
+                  8
+                ],
+                "basis": "visible-feature",
+                "note": "北阶口东肩；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "north-column-nw",
+                "kind": "column-base",
+                "bounds": [
+                  588,
+                  863,
+                  12,
+                  13
+                ],
+                "basis": "visible-feature",
+                "note": "西北内柱基；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "north-column-ne",
+                "kind": "column-base",
+                "bounds": [
+                  650,
+                  863,
+                  12,
+                  13
+                ],
+                "basis": "visible-feature",
+                "note": "东北内柱基；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "north-column-sw",
+                "kind": "column-base",
+                "bounds": [
+                  580,
+                  894,
+                  12,
+                  12
+                ],
+                "basis": "visible-feature",
+                "note": "西南外柱基；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "north-column-se",
+                "kind": "column-base",
+                "bounds": [
+                  658,
+                  894,
+                  12,
+                  12
+                ],
+                "basis": "visible-feature",
+                "note": "东南外柱基；人工近似包络，非像素分割或已验证碰撞。"
+              }
+            ],
+            "thresholds": [
+              {
+                "id": "north-upper-low-sill",
+                "bounds": [
+                  598,
+                  842,
+                  56,
+                  8
+                ],
+                "meaning": "walkable-low-threshold-proposal",
+                "note": "原北阶与门内地面的可跨低槛提案；墙肩仍阻挡。"
+              },
+              {
+                "id": "north-lower-low-sill",
+                "bounds": [
+                  592,
+                  891,
+                  66,
+                  6
+                ],
+                "meaning": "walkable-low-threshold-proposal",
+                "note": "南侧完整横线中央段解释为低槛，柱基不随槛降低而消失。"
+              }
+            ],
+            "start": [
+              624,
+              914
+            ],
+            "route": [
+              {
+                "x": 624,
+                "y": 914
+              },
+              {
+                "x": 624,
+                "y": 886
+              },
+              {
+                "x": 608,
+                "y": 886
+              },
+              {
+                "x": 608,
+                "y": 861
+              },
+              {
+                "x": 624,
+                "y": 861
+              },
+              {
+                "x": 624,
+                "y": 829
+              },
+              {
+                "x": 624,
+                "y": 861
+              },
+              {
+                "x": 640,
+                "y": 861
+              },
+              {
+                "x": 640,
+                "y": 886
+              },
+              {
+                "x": 624,
+                "y": 886
+              },
+              {
+                "x": 624,
+                "y": 914
+              }
+            ],
+            "notes": [
+              "本层只显示本层地面、静态障碍与候选路线；v14仅作结构对照，不能把其他层或屋顶当可走地面。",
+              "可走包络为floors矩形并集减obstacles；完整脚部AABB必须留在该集合中。thresholds只是可跨低槛语义，不可覆盖墙柱，也不添加隐含地面。",
+              "start为局部量尺初始点，不是生产出生；route首尾回到start，给出双向进出及返程见证；并非全章路线。",
+              "只承担北门双向通行，不增加第二场门扇战或无形锁门；门下至北阶为连续局部底层。",
+              "北阶与南侧地面各留完整脚框落点；这些落点不构成对外路线或剧情触发。"
+            ]
+          }
+        ],
+        "transitions": [],
+        "requiredDynamicProps": [],
+        "knownConflicts": [
+          "v14门道横边可能被看成高横梁/墙；本提案选低槛而非自动认定图面已可走。",
+          "局部北阶止于y820附近，通往藏经楼的外路未建；南侧未与gate-south自动连接。",
+          "此处没有任何额外战斗、门锁或章序机制；M01主路与旧gap均未因此通过。"
+        ]
+      },
+      {
+        "id": "archive",
+        "label": "藏经楼：东院入口—新增东墙门—室内案架",
+        "viewBounds": [
+          108,
+          457,
+          255,
+          270
+        ],
+        "layers": [
+          {
+            "id": "ground",
+            "label": "藏经楼室内与东廊底层候选",
+            "floors": [
+              {
+                "id": "archive-room",
+                "bounds": [
+                  128,
+                  479,
+                  103,
+                  221
+                ]
+              },
+              {
+                "id": "archive-east-vestibule",
+                "bounds": [
+                  224,
+                  479,
+                  108,
+                  221
+                ]
+              },
+              {
+                "id": "archive-east-entry-landing",
+                "bounds": [
+                  329,
+                  560,
+                  25,
+                  57
+                ]
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "archive-outer-west",
+                "kind": "wall-foot",
+                "bounds": [
+                  119,
+                  470,
+                  10,
+                  238
+                ],
+                "basis": "visible-feature",
+                "note": "原西外墙脚；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "archive-outer-north",
+                "kind": "wall-foot",
+                "bounds": [
+                  120,
+                  467,
+                  218,
+                  10
+                ],
+                "basis": "visible-feature",
+                "note": "原北外墙脚；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "archive-outer-south",
+                "kind": "wall-foot",
+                "bounds": [
+                  120,
+                  701,
+                  218,
+                  10
+                ],
+                "basis": "visible-feature",
+                "note": "原南外墙脚；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "archive-outer-east-north",
+                "kind": "wall-foot",
+                "bounds": [
+                  329,
+                  470,
+                  10,
+                  94
+                ],
+                "basis": "visible-feature",
+                "note": "东院阶口北段外墙；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "archive-outer-east-south",
+                "kind": "wall-foot",
+                "bounds": [
+                  329,
+                  613,
+                  10,
+                  96
+                ],
+                "basis": "visible-feature",
+                "note": "东院阶口南段外墙；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "archive-north-annex-footprint",
+                "kind": "retained-structure",
+                "bounds": [
+                  228,
+                  477,
+                  67,
+                  40
+                ],
+                "basis": "visible-feature",
+                "note": "北端保留深色附属构筑物，不借屋面补走区；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "archive-south-annex-footprint",
+                "kind": "retained-structure",
+                "bounds": [
+                  228,
+                  660,
+                  67,
+                  44
+                ],
+                "basis": "visible-feature",
+                "note": "南端保留深色附属构筑物；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "archive-shelf-north",
+                "kind": "bookshelf-footprint",
+                "bounds": [
+                  134,
+                  491,
+                  25,
+                  80
+                ],
+                "basis": "visible-feature",
+                "note": "按v14北段书架长度保留，不沿用v16缩短架体；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "archive-shelf-south",
+                "kind": "bookshelf-footprint",
+                "bounds": [
+                  134,
+                  585,
+                  25,
+                  96
+                ],
+                "basis": "visible-feature",
+                "note": "按v14南段架体保留，不沿用v15/v16缩架；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "archive-desk",
+                "kind": "desk-footprint",
+                "bounds": [
+                  170,
+                  520,
+                  27,
+                  49
+                ],
+                "basis": "visible-feature",
+                "note": "偏北书桌整体包络，暂不只留桌脚让人穿桌底；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "archive-column-nw",
+                "kind": "column-base",
+                "bounds": [
+                  134,
+                  479,
+                  12,
+                  12
+                ],
+                "basis": "visible-feature",
+                "note": "v14西北柱，保留其约140,485的定位；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "archive-column-sw",
+                "kind": "column-base",
+                "bounds": [
+                  134,
+                  683,
+                  12,
+                  12
+                ],
+                "basis": "visible-feature",
+                "note": "v14西南柱，保留其约140,689的定位；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "archive-column-ne",
+                "kind": "column-base",
+                "bounds": [
+                  210,
+                  479,
+                  13,
+                  12
+                ],
+                "basis": "visible-feature",
+                "note": "东侧北柱；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "archive-column-mid",
+                "kind": "column-base",
+                "bounds": [
+                  210,
+                  587,
+                  13,
+                  13
+                ],
+                "basis": "visible-feature",
+                "note": "东侧中柱，保留在新增室门内侧，路线从其北侧绕行；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "archive-column-se",
+                "kind": "column-base",
+                "bounds": [
+                  210,
+                  683,
+                  13,
+                  13
+                ],
+                "basis": "visible-feature",
+                "note": "东侧南柱；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "archive-new-east-wall-north",
+                "kind": "new-room-wall",
+                "bounds": [
+                  224,
+                  479,
+                  7,
+                  91
+                ],
+                "basis": "new-design",
+                "note": "新增室内/东廊分隔墙北段；v14整边敞开，本墙并非图已画好的事实。门洞留在y570–612。"
+              },
+              {
+                "id": "archive-new-east-wall-south-window",
+                "kind": "new-room-wall-with-window",
+                "bounds": [
+                  224,
+                  612,
+                  7,
+                  88
+                ],
+                "basis": "new-design",
+                "note": "新增南段墙；拟在约y634开可关窗，但窗下墙脚保持阻挡，不是通道。窗高与窗外视线待审。"
+              },
+              {
+                "id": "archive-new-window-drain",
+                "kind": "new-open-drain",
+                "bounds": [
+                  232,
+                  622,
+                  12,
+                  32
+                ],
+                "basis": "new-design",
+                "note": "新增窗外局部明沟占地候选，作为不可站立空缺/沟沿包络；不是图中已存在的沟，也未连接药圃或疏散系统。"
+              }
+            ],
+            "thresholds": [
+              {
+                "id": "archive-east-court-low-sill",
+                "bounds": [
+                  329,
+                  564,
+                  10,
+                  49
+                ],
+                "meaning": "walkable-low-threshold-proposal",
+                "note": "外院东入口的低槛提案，通往局部东廊；尚未验证外路与台阶高差。"
+              },
+              {
+                "id": "archive-new-room-door",
+                "bounds": [
+                  224,
+                  570,
+                  7,
+                  42
+                ],
+                "meaning": "walkable-low-threshold-proposal",
+                "note": "新增东墙门洞，明确为可跨低槛且当前开启；图上原来没有这段墙门。中柱压缩门内南侧净空，路线从北侧通过。"
+              }
+            ],
+            "start": [
+              348,
+              589
+            ],
+            "route": [
+              {
+                "x": 348,
+                "y": 589
+              },
+              {
+                "x": 310,
+                "y": 589
+              },
+              {
+                "x": 240,
+                "y": 589
+              },
+              {
+                "x": 240,
+                "y": 579
+              },
+              {
+                "x": 205,
+                "y": 579
+              },
+              {
+                "x": 205,
+                "y": 498
+              },
+              {
+                "x": 180,
+                "y": 498
+              },
+              {
+                "x": 180,
+                "y": 508
+              },
+              {
+                "x": 205,
+                "y": 508
+              },
+              {
+                "x": 205,
+                "y": 579
+              },
+              {
+                "x": 181,
+                "y": 579
+              },
+              {
+                "x": 181,
+                "y": 640
+              },
+              {
+                "x": 201,
+                "y": 640
+              },
+              {
+                "x": 201,
+                "y": 579
+              },
+              {
+                "x": 240,
+                "y": 579
+              },
+              {
+                "x": 240,
+                "y": 589
+              },
+              {
+                "x": 310,
+                "y": 589
+              },
+              {
+                "x": 348,
+                "y": 589
+              }
+            ],
+            "notes": [
+              "本层只显示本层地面、静态障碍与候选路线；v14仅作结构对照，不能把其他层或屋顶当可走地面。",
+              "可走包络为floors矩形并集减obstacles；完整脚部AABB必须留在该集合中。thresholds只是可跨低槛语义，不可覆盖墙柱，也不添加隐含地面。",
+              "start为局部量尺初始点，不是生产出生；route首尾回到start，给出双向进出及返程见证；并非全章路线。",
+              "西室与东廊均为局部连续底层；外院入口和新增室门是两个不同开口，不能把东外墙入口直接称作室内门。",
+              "v14的书架、书桌、五柱与南北附属结构保持为障碍包络；新增东墙不要求删柱。",
+              "窗及窗外小沟只为正文关窗/望沟关系提供待审局部设计；墙脚仍完整，不能经窗或沟穿出。",
+              "正文的两口炭盆和灰带未落具体范围；当前净空检查不等于装入机关后仍可交战。",
+              "v14室地南北扩展是已知待审变化，本文不以屋顶脚印恢复原建筑，也不将新室墙接到远处药圃。"
+            ]
+          }
+        ],
+        "transitions": [],
+        "requiredDynamicProps": [
+          "东室门可开闭扇与门框表现：当前只取开启状态，不实施锁门或门扇碰撞。",
+          "两口可倾炭盆、灰带/纸灰、案面纸张和可关窗：独立动态道具，未布置危险或Boss出生。"
+        ],
+        "knownConflicts": [
+          "新增x224–231东墙、室门与窗/沟改变v14敞廊设计，原PNG没有画出，预览须醒目标作new-design。",
+          "药圃在全图位置较远，正文隔一堵墙听见咳声的邻接矛盾未解决；此处短沟不能自动充当疏散沟。",
+          "v14架内伪字与密网格仍待修；v15丢西柱/缩南架、v16移柱并缩两架的回退保留，不据新版静默删改这些包络。",
+          "东侧中柱与门/案形成较窄局部路径，几何容纳脚框不证明战斗、双人交错或灰带后净空。",
+          "夹层/侧间、未寄信支路及完整外部回路没有制作。"
+        ]
+      },
+      {
+        "id": "bell",
+        "label": "钟楼：底层—连续短梯—半层（空间候选）",
+        "viewBounds": [
+          846,
+          492,
+          245,
+          226
+        ],
+        "layers": [
+          {
+            "id": "ground",
+            "label": "钟楼入口层（含新增平台下底层）",
+            "floors": [
+              {
+                "id": "bell-under-platform-ground",
+                "bounds": [
+                  870,
+                  517,
+                  153,
+                  94
+                ]
+              },
+              {
+                "id": "bell-ground-west-passage",
+                "bounds": [
+                  870,
+                  605,
+                  54,
+                  80
+                ]
+              },
+              {
+                "id": "bell-ground-east-passage",
+                "bounds": [
+                  974,
+                  605,
+                  49,
+                  80
+                ]
+              },
+              {
+                "id": "bell-ground-south-court",
+                "bounds": [
+                  870,
+                  641,
+                  153,
+                  44
+                ]
+              },
+              {
+                "id": "bell-stair-lower-landing",
+                "bounds": [
+                  932,
+                  639,
+                  34,
+                  24
+                ]
+              },
+              {
+                "id": "bell-south-entry",
+                "bounds": [
+                  923,
+                  680,
+                  54,
+                  30
+                ]
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "bell-ground-west-wall-north",
+                "kind": "wall-foot",
+                "bounds": [
+                  858,
+                  503,
+                  12,
+                  82
+                ],
+                "basis": "visible-feature",
+                "note": "西围墙上段；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "bell-ground-west-wall-south",
+                "kind": "wall-foot",
+                "bounds": [
+                  858,
+                  620,
+                  12,
+                  74
+                ],
+                "basis": "visible-feature",
+                "note": "西围墙下段；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "bell-ground-east-wall-north",
+                "kind": "wall-foot",
+                "bounds": [
+                  1023,
+                  503,
+                  12,
+                  82
+                ],
+                "basis": "visible-feature",
+                "note": "东围墙上段；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "bell-ground-east-wall-south",
+                "kind": "wall-foot",
+                "bounds": [
+                  1023,
+                  620,
+                  12,
+                  74
+                ],
+                "basis": "visible-feature",
+                "note": "东围墙下段；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "bell-ground-north-wall-west",
+                "kind": "wall-foot",
+                "bounds": [
+                  858,
+                  503,
+                  74,
+                  12
+                ],
+                "basis": "visible-feature",
+                "note": "北围墙西段；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "bell-ground-north-wall-east",
+                "kind": "wall-foot",
+                "bounds": [
+                  965,
+                  503,
+                  70,
+                  12
+                ],
+                "basis": "visible-feature",
+                "note": "北围墙东段；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "bell-ground-south-wall-west",
+                "kind": "wall-foot",
+                "bounds": [
+                  858,
+                  681,
+                  62,
+                  13
+                ],
+                "basis": "visible-feature",
+                "note": "南入口西肩；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "bell-ground-south-wall-east",
+                "kind": "wall-foot",
+                "bounds": [
+                  979,
+                  681,
+                  56,
+                  13
+                ],
+                "basis": "visible-feature",
+                "note": "南入口东肩；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "bell-ground-support-nw",
+                "kind": "support-column-base",
+                "bounds": [
+                  898,
+                  528,
+                  13,
+                  13
+                ],
+                "basis": "new-design",
+                "note": "在v14上层西北柱投影处新增落地支撑；落地柱基不是从上层柱顶直接证实。"
+              },
+              {
+                "id": "bell-ground-support-ne",
+                "kind": "support-column-base",
+                "bounds": [
+                  984,
+                  528,
+                  13,
+                  13
+                ],
+                "basis": "new-design",
+                "note": "新增东北落地支撑。"
+              },
+              {
+                "id": "bell-ground-support-sw",
+                "kind": "support-column-base",
+                "bounds": [
+                  898,
+                  608,
+                  13,
+                  13
+                ],
+                "basis": "new-design",
+                "note": "新增西南落地支撑。"
+              },
+              {
+                "id": "bell-ground-support-se",
+                "kind": "support-column-base",
+                "bounds": [
+                  984,
+                  608,
+                  13,
+                  13
+                ],
+                "basis": "new-design",
+                "note": "新增东南落地支撑。"
+              },
+              {
+                "id": "bell-stair-west-rail-foot",
+                "kind": "stair-rail-foot",
+                "bounds": [
+                  924,
+                  611,
+                  7,
+                  53
+                ],
+                "basis": "visible-feature",
+                "note": "南短梯西侧边构件拟议包络；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "bell-stair-east-rail-foot",
+                "kind": "stair-rail-foot",
+                "bounds": [
+                  967,
+                  611,
+                  7,
+                  53
+                ],
+                "basis": "visible-feature",
+                "note": "南短梯东侧边构件拟议包络；人工近似包络，非像素分割或已验证碰撞。"
+              }
+            ],
+            "thresholds": [
+              {
+                "id": "bell-south-entry-low-sill",
+                "bounds": [
+                  923,
+                  681,
+                  54,
+                  4
+                ],
+                "meaning": "walkable-low-threshold-proposal",
+                "note": "南院入口低槛候选；外部南路未连接。"
+              }
+            ],
+            "start": [
+              949,
+              699
+            ],
+            "route": [
+              {
+                "x": 949,
+                "y": 699
+              },
+              {
+                "x": 949,
+                "y": 673
+              },
+              {
+                "x": 1012,
+                "y": 673
+              },
+              {
+                "x": 1012,
+                "y": 560
+              },
+              {
+                "x": 949,
+                "y": 560
+              },
+              {
+                "x": 880,
+                "y": 560
+              },
+              {
+                "x": 880,
+                "y": 673
+              },
+              {
+                "x": 949,
+                "y": 673
+              },
+              {
+                "x": 949,
+                "y": 652
+              },
+              {
+                "x": 949,
+                "y": 673
+              },
+              {
+                "x": 949,
+                "y": 699
+              }
+            ],
+            "notes": [
+              "所有原图以外的空间语义为Agent设计假设；这次用v14可见短梯位置补连续层，没有改图。原F版JSON/page/evidence保留。",
+              "接缝跨度为完整通口而非中心范围；切层时角色左右边必须都在span内，接缝完整脚框须在两层均合法。",
+              "底层平台下(949,560)/(949,602)仍属于ground；没有走到下接缝就不会进入stair或half。",
+              "末级前(949,608)只是可以站立的候选，是否躲过两高一低还需实际槌体/投影/时序；不能叫安全点。",
+              "新增梯段覆盖部分平台下层投影，layer身份保持独立；不是统一合并地面，也没有跨层伤害规则。",
+              "独立stair层新增连续地面，底层和半层原有floor/墙柱不变。完整44²脚框在地面并集内才能走。",
+              "y652为底层接缝、y602为半层接缝，通口x933–966。只有跨越对应接缝的步行才切层，XY保持连续，不按F映射位置。",
+              "stair.start只供构造合法性检查；真实预览从ground外口进入，不提供任意选层/放置角色。",
+              "楼梯按平面投影200世界单位/秒试走；实际层高、斜长、升降动画和行走速度调节仍未定义。"
+            ]
+          },
+          {
+            "id": "half",
+            "label": "钟楼半层（有边界的楼板与梯顶落地）",
+            "floors": [
+              {
+                "id": "bell-half-deck",
+                "bounds": [
+                  910,
+                  540,
+                  74,
+                  68
+                ]
+              },
+              {
+                "id": "bell-half-stair-head",
+                "bounds": [
+                  933,
+                  602,
+                  33,
+                  14
+                ]
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "bell-half-north-edge-rail",
+                "kind": "edge-rail",
+                "bounds": [
+                  905,
+                  530,
+                  85,
+                  9
+                ],
+                "basis": "visible-feature",
+                "note": "平台北边界拟议栏沿，当前不向北借地；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "bell-half-west-rail",
+                "kind": "edge-rail",
+                "bounds": [
+                  900,
+                  540,
+                  10,
+                  70
+                ],
+                "basis": "visible-feature",
+                "note": "西侧边构件，栏外无half地面；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "bell-half-east-rail",
+                "kind": "edge-rail",
+                "bounds": [
+                  984,
+                  540,
+                  10,
+                  70
+                ],
+                "basis": "visible-feature",
+                "note": "东侧边构件，栏外无half地面；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "bell-half-south-edge-west",
+                "kind": "edge-rail",
+                "bounds": [
+                  905,
+                  608,
+                  27,
+                  10
+                ],
+                "basis": "visible-feature",
+                "note": "南边楼板西肩，不延伸到下层院地；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "bell-half-south-edge-east",
+                "kind": "edge-rail",
+                "bounds": [
+                  967,
+                  608,
+                  27,
+                  10
+                ],
+                "basis": "visible-feature",
+                "note": "南边楼板东肩，中央仅保留梯顶落地；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "bell-half-column-nw",
+                "kind": "column-base",
+                "bounds": [
+                  898,
+                  528,
+                  13,
+                  13
+                ],
+                "basis": "visible-feature",
+                "note": "v14平台西北柱顶保留；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "bell-half-column-ne",
+                "kind": "column-base",
+                "bounds": [
+                  984,
+                  528,
+                  13,
+                  13
+                ],
+                "basis": "visible-feature",
+                "note": "东北柱顶保留；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "bell-half-column-sw",
+                "kind": "column-base",
+                "bounds": [
+                  898,
+                  608,
+                  13,
+                  13
+                ],
+                "basis": "visible-feature",
+                "note": "西南柱顶保留；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "bell-half-column-se",
+                "kind": "column-base",
+                "bounds": [
+                  984,
+                  608,
+                  13,
+                  13
+                ],
+                "basis": "visible-feature",
+                "note": "东南柱顶保留；人工近似包络，非像素分割或已验证碰撞。"
+              }
+            ],
+            "thresholds": [
+              {
+                "id": "bell-half-stair-top-sill",
+                "bounds": [
+                  933,
+                  602,
+                  33,
+                  6
+                ],
+                "meaning": "walkable-low-threshold-proposal",
+                "note": "梯顶与楼板之间低接缝候选；不是侧向越层入口。"
+              }
+            ],
+            "start": [
+              949,
+              602
+            ],
+            "route": [
+              {
+                "x": 949,
+                "y": 602
+              },
+              {
+                "x": 949,
+                "y": 585
+              },
+              {
+                "x": 926,
+                "y": 585
+              },
+              {
+                "x": 926,
+                "y": 555
+              },
+              {
+                "x": 970,
+                "y": 555
+              },
+              {
+                "x": 970,
+                "y": 585
+              },
+              {
+                "x": 949,
+                "y": 585
+              },
+              {
+                "x": 949,
+                "y": 602
+              }
+            ],
+            "notes": [
+              "所有原图以外的空间语义为Agent设计假设；这次用v14可见短梯位置补连续层，没有改图。原F版JSON/page/evidence保留。",
+              "接缝跨度为完整通口而非中心范围；切层时角色左右边必须都在span内，接缝完整脚框须在两层均合法。",
+              "底层平台下(949,560)/(949,602)仍属于ground；没有走到下接缝就不会进入stair或half。",
+              "末级前(949,608)只是可以站立的候选，是否躲过两高一低还需实际槌体/投影/时序；不能叫安全点。",
+              "新增梯段覆盖部分平台下层投影，layer身份保持独立；不是统一合并地面，也没有跨层伤害规则。",
+              "独立stair层新增连续地面，底层和半层原有floor/墙柱不变。完整44²脚框在地面并集内才能走。",
+              "y652为底层接缝、y602为半层接缝，通口x933–966。只有跨越对应接缝的步行才切层，XY保持连续，不按F映射位置。",
+              "stair.start只供构造合法性检查；真实预览从ground外口进入，不提供任意选层/放置角色。",
+              "楼梯按平面投影200世界单位/秒试走；实际层高、斜长、升降动画和行走速度调节仍未定义。"
+            ]
+          },
+          {
+            "id": "stair",
+            "label": "钟楼短梯（连续步行的候选连接层）",
+            "floors": [
+              {
+                "id": "bell-continuous-stair",
+                "bounds": [
+                  933,
+                  596,
+                  33,
+                  70
+                ]
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "stair-west-edge",
+                "kind": "stair-rail",
+                "bounds": [
+                  924,
+                  611,
+                  7,
+                  53
+                ],
+                "basis": "visible-feature",
+                "note": "依据v14短梯边构件的人工矩形包络；不声称栏高或承载已验证。"
+              },
+              {
+                "id": "stair-east-edge",
+                "kind": "stair-rail",
+                "bounds": [
+                  967,
+                  611,
+                  7,
+                  53
+                ],
+                "basis": "visible-feature",
+                "note": "保留短梯东边构件；梯侧的floor补集仍阻挡。"
+              }
+            ],
+            "thresholds": [],
+            "start": [
+              949,
+              625
+            ],
+            "route": [
+              {
+                "x": 949,
+                "y": 625
+              },
+              {
+                "x": 949,
+                "y": 646
+              },
+              {
+                "x": 949,
+                "y": 608
+              },
+              {
+                "x": 949,
+                "y": 625
+              }
+            ],
+            "notes": [
+              "所有原图以外的空间语义为Agent设计假设；这次用v14可见短梯位置补连续层，没有改图。原F版JSON/page/evidence保留。",
+              "接缝跨度为完整通口而非中心范围；切层时角色左右边必须都在span内，接缝完整脚框须在两层均合法。",
+              "底层平台下(949,560)/(949,602)仍属于ground；没有走到下接缝就不会进入stair或half。",
+              "末级前(949,608)只是可以站立的候选，是否躲过两高一低还需实际槌体/投影/时序；不能叫安全点。",
+              "新增梯段覆盖部分平台下层投影，layer身份保持独立；不是统一合并地面，也没有跨层伤害规则。",
+              "独立stair层新增连续地面，底层和半层原有floor/墙柱不变。完整44²脚框在地面并集内才能走。",
+              "y652为底层接缝、y602为半层接缝，通口x933–966。只有跨越对应接缝的步行才切层，XY保持连续，不按F映射位置。",
+              "stair.start只供构造合法性检查；真实预览从ground外口进入，不提供任意选层/放置角色。",
+              "楼梯按平面投影200世界单位/秒试走；实际层高、斜长、升降动画和行走速度调节仍未定义。"
+            ]
+          }
+        ],
+        "transitions": [],
+        "requiredDynamicProps": [
+          "钟体、钟槌、转轴/绳、可下沉横木及卡槽、滑槽：保持独立层身份；本轮不提供扫掠、危险或Boss出生。",
+          "断绳堆、三声钟及层内地纹：未来装配；上层攻击不能因同XY命中楼下。"
+        ],
+        "knownConflicts": [
+          "横木、卡槽、钟槌及滑槽的真实几何/动态资产",
+          "两高一低的三段可读地纹、扫掠/等待时序和末摆退净窗口",
+          "阿阙脚边空地、扶柱、下楼取钥的双人路径",
+          "真实层高、连续爬梯表现及正确上下层遮挡",
+          "外部长阶/东崖/药圃灯/疏散沟的全章关系",
+          "用户/美术批准、世界尺度、高清16+16和生产接线"
+        ],
+        "walkConnections": [
+          {
+            "id": "ground-enter-stair",
+            "fromLayer": "ground",
+            "toLayer": "stair",
+            "axis": "y",
+            "at": 652,
+            "direction": -1,
+            "span": [
+              933,
+              966
+            ]
+          },
+          {
+            "id": "stair-return-ground",
+            "fromLayer": "stair",
+            "toLayer": "ground",
+            "axis": "y",
+            "at": 652,
+            "direction": 1,
+            "span": [
+              933,
+              966
+            ]
+          },
+          {
+            "id": "stair-enter-half",
+            "fromLayer": "stair",
+            "toLayer": "half",
+            "axis": "y",
+            "at": 602,
+            "direction": -1,
+            "span": [
+              933,
+              966
+            ]
+          },
+          {
+            "id": "half-return-stair",
+            "fromLayer": "half",
+            "toLayer": "stair",
+            "axis": "y",
+            "at": 602,
+            "direction": 1,
+            "span": [
+              933,
+              966
+            ]
+          }
+        ]
+      },
+      {
+        "id": "temple",
+        "label": "正殿：南阶—低槛—供桌与柱间内场",
+        "viewBounds": [
+          496,
+          147,
+          260,
+          228
+        ],
+        "layers": [
+          {
+            "id": "ground",
+            "label": "正殿室内与南阶底层候选",
+            "floors": [
+              {
+                "id": "temple-interior",
+                "bounds": [
+                  519,
+                  169,
+                  213,
+                  140
+                ]
+              },
+              {
+                "id": "temple-door-sill-floor",
+                "bounds": [
+                  594,
+                  303,
+                  63,
+                  13
+                ]
+              },
+              {
+                "id": "temple-south-stair",
+                "bounds": [
+                  600,
+                  311,
+                  51,
+                  39
+                ]
+              },
+              {
+                "id": "temple-south-landing",
+                "bounds": [
+                  589,
+                  346,
+                  74,
+                  20
+                ]
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "temple-west-wall-foot",
+                "kind": "wall-foot",
+                "bounds": [
+                  509,
+                  158,
+                  11,
+                  158
+                ],
+                "basis": "visible-feature",
+                "note": "西墙脚；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "temple-east-wall-foot",
+                "kind": "wall-foot",
+                "bounds": [
+                  731,
+                  158,
+                  12,
+                  158
+                ],
+                "basis": "visible-feature",
+                "note": "东墙脚；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "temple-north-wall-foot",
+                "kind": "wall-foot",
+                "bounds": [
+                  509,
+                  157,
+                  234,
+                  12
+                ],
+                "basis": "visible-feature",
+                "note": "北墙脚；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "temple-south-wall-west",
+                "kind": "wall-foot",
+                "bounds": [
+                  510,
+                  303,
+                  84,
+                  13
+                ],
+                "basis": "visible-feature",
+                "note": "南门西肩保留；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "temple-south-wall-east",
+                "kind": "wall-foot",
+                "bounds": [
+                  657,
+                  303,
+                  86,
+                  13
+                ],
+                "basis": "visible-feature",
+                "note": "南门东肩保留；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "temple-altar-and-plinth",
+                "kind": "altar-plinth-footprint",
+                "bounds": [
+                  570,
+                  168,
+                  111,
+                  43
+                ],
+                "basis": "visible-feature",
+                "note": "供桌连台座整体保留，不把桌下/台座留白算可走；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "temple-north-west-furnishing",
+                "kind": "fixed-furnishing",
+                "bounds": [
+                  520,
+                  169,
+                  45,
+                  16
+                ],
+                "basis": "visible-feature",
+                "note": "北墙西侧小陈设/台边保留；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "temple-north-east-furnishing",
+                "kind": "fixed-furnishing",
+                "bounds": [
+                  686,
+                  169,
+                  45,
+                  16
+                ],
+                "basis": "visible-feature",
+                "note": "北墙东侧小陈设/台边保留；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "temple-column-nw",
+                "kind": "column-base",
+                "bounds": [
+                  528,
+                  208,
+                  14,
+                  14
+                ],
+                "basis": "visible-feature",
+                "note": "西北柱基；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "temple-column-sw",
+                "kind": "column-base",
+                "bounds": [
+                  528,
+                  272,
+                  14,
+                  14
+                ],
+                "basis": "visible-feature",
+                "note": "西南柱基；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "temple-column-ne",
+                "kind": "column-base",
+                "bounds": [
+                  710,
+                  208,
+                  14,
+                  14
+                ],
+                "basis": "visible-feature",
+                "note": "东北柱基；人工近似包络，非像素分割或已验证碰撞。"
+              },
+              {
+                "id": "temple-column-se",
+                "kind": "column-base",
+                "bounds": [
+                  710,
+                  272,
+                  14,
+                  14
+                ],
+                "basis": "visible-feature",
+                "note": "东南柱基；人工近似包络，非像素分割或已验证碰撞。"
+              }
+            ],
+            "thresholds": [
+              {
+                "id": "temple-south-low-threshold",
+                "bounds": [
+                  594,
+                  303,
+                  63,
+                  13
+                ],
+                "meaning": "walkable-low-threshold-proposal",
+                "note": "保留正文门槛，提议为可跨低槛；两侧墙脚不开放，中央接原南阶。高度、门板及灯位未验证。"
+              }
+            ],
+            "start": [
+              625,
+              358
+            ],
+            "route": [
+              {
+                "x": 625,
+                "y": 358
+              },
+              {
+                "x": 625,
+                "y": 292
+              },
+              {
+                "x": 552,
+                "y": 292
+              },
+              {
+                "x": 552,
+                "y": 236
+              },
+              {
+                "x": 625,
+                "y": 236
+              },
+              {
+                "x": 625,
+                "y": 221
+              },
+              {
+                "x": 625,
+                "y": 236
+              },
+              {
+                "x": 698,
+                "y": 236
+              },
+              {
+                "x": 698,
+                "y": 292
+              },
+              {
+                "x": 625,
+                "y": 292
+              },
+              {
+                "x": 625,
+                "y": 358
+              }
+            ],
+            "notes": [
+              "本层只显示本层地面、静态障碍与候选路线；v14仅作结构对照，不能把其他层或屋顶当可走地面。",
+              "可走包络为floors矩形并集减obstacles；完整脚部AABB必须留在该集合中。thresholds只是可跨低槛语义，不可覆盖墙柱，也不添加隐含地面。",
+              "start为局部量尺初始点，不是生产出生；route首尾回到start，给出双向进出及返程见证；并非全章路线。",
+              "主活动空间位于正殿内，路线保留供桌/台座、四柱和南门槛，再沿同一南阶回程；不使用r2殿前院替代殿内。",
+              "地板、槛和南阶按可见线索手工矩形化；南落地是局部接缝设计，不宣称已接通东围墙侧钥路线。",
+              "桌前与两列柱之间留路线，不移动供桌或柱来制造通过；二锋回身、灯与双角色仍需后续动作包络复核。"
+            ]
+          }
+        ],
+        "transitions": [],
+        "requiredDynamicProps": [
+          "可搬灯及灯影：供桌→阶前→柱脚的状态独立，不能替代柱脚阻挡。",
+          "殿门/侧钥门的可见门扇及开闭状态：确切控制哪处门尚待审；本轮南门按开启低槛试走，不实施剧情门控。"
+        ],
+        "knownConflicts": [
+          "供桌含台座及北侧陈设的包络为保守目测设计，不是脚印精密测绘。",
+          "正文侧钥与正殿南门/外院东开口的关系未落实，局部能回门口不证明章序控制。",
+          "南阶高度、门槛可跨性与屋顶揭开/柱上部遮挡未实现。",
+          "未装灯、人物或两刀攻击；静态柱间路线通过不等于决战空间或M01/M04通过。"
+        ]
+      }
+    ],
+    "limits": [
+      "创建于2026-11-29（Asia/Shanghai）。本文件是Agent自行设计的结构候选，非人类user/art审批；productionApproved始终false。",
+      "实际view_image查看v14，依据正文与interior-grounding-review.md手工选包络；未用亮度、颜色阈值、alpha、遮罩、屋顶脚印或旧灰盒坐标提取碰撞。visible-feature仅表示目视线索，不表示实测物理属性。",
+      "地面floors按每层矩形并集；只有完整脚框都在并集内且不与本层obstacles正重叠才是本候选允许的位置。不能要求跨接缝时脚框必须落在单一floor矩形，也不能仅检测脚点。",
+      "thresholds只是现有地面上的低槛提议，不生成额外地面，不删除重合墙柱。未列为floor的区域全部不可走，尤其half楼板之外。",
+      "局部路线由人工设点，采用轴向折线与完整往返，不是寻路输出；静态脚框包络检查不验证实际运行resolver、动作用时、闪避/冲刺、战斗、碰撞资源或生产出生。",
+      "五单元是独立局部预览设计，不隐含单元之间传送、全图连通、外部入口、侧钥门控或旧gap关闭。全部未知外部连接继续ambiguous。",
+      "v14是本案唯一结构图源；v15/v16回退资料及图像保持原样，不因版本更新替换柱/架位置；本案没有修改任何图片、builder、包或历史审阅。",
+      "requiredDynamicProps只是后续所需物件清单，没有危险、Boss具体出生、攻击几何或动态物理。道具装配后必须重查可走包络。",
+      "6144只用于候选比较，不批准世界大小、场地、屋顶分层、高清/遮罩或生产。不得宣布M01或M04通过。",
+      "所有原图以外的空间语义为Agent设计假设；这次用v14可见短梯位置补连续层，没有改图。原F版JSON/page/evidence保留。",
+      "接缝跨度为完整通口而非中心范围；切层时角色左右边必须都在span内，接缝完整脚框须在两层均合法。",
+      "底层平台下(949,560)/(949,602)仍属于ground；没有走到下接缝就不会进入stair或half。",
+      "末级前(949,608)只是可以站立的候选，是否躲过两高一低还需实际槌体/投影/时序；不能叫安全点。",
+      "新增梯段覆盖部分平台下层投影，layer身份保持独立；不是统一合并地面，也没有跨层伤害规则。"
+    ]
+  },
+  "proposalPath": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+  "stairPlan": {
+    "schemaVersion": 1,
+    "status": "proposal-not-approved",
+    "userReview": "pending",
+    "artReview": "pending",
+    "productionApproved": false,
+    "baseProposal": {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    "source": {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "width": 1254,
+      "height": 1254
+    },
+    "unitId": "bell",
+    "coordinateUnits": "v14-source-image-pixels",
+    "worldWidthHypothesis": 6144,
+    "actorHalfSizeWorld": 22,
+    "newLayer": {
+      "id": "stair",
+      "label": "钟楼短梯（连续步行的候选连接层）",
+      "floors": [
+        {
+          "id": "bell-continuous-stair",
+          "bounds": [
+            933,
+            596,
+            33,
+            70
+          ]
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "stair-west-edge",
+          "kind": "stair-rail",
+          "bounds": [
+            924,
+            611,
+            7,
+            53
+          ],
+          "basis": "visible-feature",
+          "note": "依据v14短梯边构件的人工矩形包络；不声称栏高或承载已验证。"
+        },
+        {
+          "id": "stair-east-edge",
+          "kind": "stair-rail",
+          "bounds": [
+            967,
+            611,
+            7,
+            53
+          ],
+          "basis": "visible-feature",
+          "note": "保留短梯东边构件；梯侧的floor补集仍阻挡。"
+        }
+      ],
+      "thresholds": [],
+      "start": [
+        949,
+        625
+      ],
+      "route": [
+        {
+          "x": 949,
+          "y": 625
+        },
+        {
+          "x": 949,
+          "y": 646
+        },
+        {
+          "x": 949,
+          "y": 608
+        },
+        {
+          "x": 949,
+          "y": 625
+        }
+      ],
+      "notes": [
+        "独立stair层新增连续地面，底层和半层原有floor/墙柱不变。完整44²脚框在地面并集内才能走。",
+        "y652为底层接缝、y602为半层接缝，通口x933–966。只有跨越对应接缝的步行才切层，XY保持连续，不按F映射位置。",
+        "stair.start只供构造合法性检查；真实预览从ground外口进入，不提供任意选层/放置角色。",
+        "楼梯按平面投影200世界单位/秒试走；实际层高、斜长、升降动画和行走速度调节仍未定义。"
+      ]
+    },
+    "walkConnections": [
+      {
+        "id": "ground-enter-stair",
+        "fromLayer": "ground",
+        "toLayer": "stair",
+        "axis": "y",
+        "at": 652,
+        "direction": -1,
+        "span": [
+          933,
+          966
+        ]
+      },
+      {
+        "id": "stair-return-ground",
+        "fromLayer": "stair",
+        "toLayer": "ground",
+        "axis": "y",
+        "at": 652,
+        "direction": 1,
+        "span": [
+          933,
+          966
+        ]
+      },
+      {
+        "id": "stair-enter-half",
+        "fromLayer": "stair",
+        "toLayer": "half",
+        "axis": "y",
+        "at": 602,
+        "direction": -1,
+        "span": [
+          933,
+          966
+        ]
+      },
+      {
+        "id": "half-return-stair",
+        "fromLayer": "half",
+        "toLayer": "stair",
+        "axis": "y",
+        "at": 602,
+        "direction": 1,
+        "span": [
+          933,
+          966
+        ]
+      }
+    ],
+    "routeWitness": [
+      {
+        "x": 949,
+        "y": 699,
+        "layerId": "ground",
+        "meaning": "南侧局部入口"
+      },
+      {
+        "x": 949,
+        "y": 673,
+        "layerId": "ground",
+        "meaning": "底层回退"
+      },
+      {
+        "x": 949,
+        "y": 660,
+        "layerId": "ground",
+        "meaning": "上梯前"
+      },
+      {
+        "x": 949,
+        "y": 646,
+        "layerId": "stair",
+        "meaning": "下段可停位"
+      },
+      {
+        "x": 949,
+        "y": 625,
+        "layerId": "stair",
+        "meaning": "此前被F跳过的梯中段"
+      },
+      {
+        "x": 949,
+        "y": 608,
+        "layerId": "stair",
+        "meaning": "末级前等待候选"
+      },
+      {
+        "x": 949,
+        "y": 590,
+        "layerId": "half",
+        "meaning": "跨入半层；未放阿阙/横木"
+      },
+      {
+        "x": 926,
+        "y": 590,
+        "layerId": "half",
+        "meaning": "西侧回旋"
+      },
+      {
+        "x": 926,
+        "y": 555,
+        "layerId": "half",
+        "meaning": "西北"
+      },
+      {
+        "x": 970,
+        "y": 555,
+        "layerId": "half",
+        "meaning": "东北"
+      },
+      {
+        "x": 970,
+        "y": 585,
+        "layerId": "half",
+        "meaning": "东侧"
+      },
+      {
+        "x": 949,
+        "y": 585,
+        "layerId": "half",
+        "meaning": "下梯前"
+      },
+      {
+        "x": 949,
+        "y": 608,
+        "layerId": "stair",
+        "meaning": "原路下梯"
+      },
+      {
+        "x": 949,
+        "y": 625,
+        "layerId": "stair",
+        "meaning": "中段返程"
+      },
+      {
+        "x": 949,
+        "y": 646,
+        "layerId": "stair",
+        "meaning": "下段返程"
+      },
+      {
+        "x": 949,
+        "y": 660,
+        "layerId": "ground",
+        "meaning": "回底层"
+      },
+      {
+        "x": 949,
+        "y": 699,
+        "layerId": "ground",
+        "meaning": "回局部起点"
+      }
+    ],
+    "notes": [
+      "所有原图以外的空间语义为Agent设计假设；这次用v14可见短梯位置补连续层，没有改图。原F版JSON/page/evidence保留。",
+      "接缝跨度为完整通口而非中心范围；切层时角色左右边必须都在span内，接缝完整脚框须在两层均合法。",
+      "底层平台下(949,560)/(949,602)仍属于ground；没有走到下接缝就不会进入stair或half。",
+      "末级前(949,608)只是可以站立的候选，是否躲过两高一低还需实际槌体/投影/时序；不能叫安全点。",
+      "新增梯段覆盖部分平台下层投影，layer身份保持独立；不是统一合并地面，也没有跨层伤害规则。"
+    ],
+    "remaining": [
+      "横木、卡槽、钟槌及滑槽的真实几何/动态资产",
+      "两高一低的三段可读地纹、扫掠/等待时序和末摆退净窗口",
+      "阿阙脚边空地、扶柱、下楼取钥的双人路径",
+      "真实层高、连续爬梯表现及正确上下层遮挡",
+      "外部长阶/东崖/药圃灯/疏散沟的全章关系",
+      "用户/美术批准、世界尺度、高清16+16和生产接线"
+    ]
+  },
+  "spacePlan": {
+    "schemaVersion": 1,
+    "status": "proposal-not-approved",
+    "productionApproved": false,
+    "userReview": "pending",
+    "artReview": "pending",
+    "coordinateUnits": "v14-source-image-pixels",
+    "worldWidthHypothesis": 6144,
+    "source": {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "width": 1254,
+      "height": 1254
+    },
+    "structurePlan": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+    "unitId": "bell",
+    "designBasis": "Agent-authored occupancy and timing hypotheses to test whether the local structure can host the narrative; no AI, damage, victory, production spawn or image changes.",
+    "actors": [
+      {
+        "id": "player-reference",
+        "role": "player",
+        "halfSizeWorld": 22,
+        "basis": "existing-movement-AABB"
+      },
+      {
+        "id": "a-que-reference",
+        "role": "stationary-spacing-reference",
+        "layerId": "half",
+        "position": [
+          949,
+          579
+        ],
+        "halfSizeWorld": 20,
+        "basis": "old-enemy-reference-not-approved-spawn"
+      }
+    ],
+    "props": [
+      {
+        "id": "depressing-crossbeam",
+        "layerId": "half",
+        "bounds": [
+          939,
+          576,
+          19,
+          7
+        ],
+        "kind": "walkable-low-trigger-plank",
+        "collision": false,
+        "basis": "new-design",
+        "note": "阿阙踩踏的低横木，按可踩触发板提案而非高墙。矩形在半层内；其宽厚/下沉行程尚未获得物理或美术验证。"
+      },
+      {
+        "id": "sheath-slot",
+        "layerId": "half",
+        "bounds": [
+          939,
+          579,
+          3,
+          4
+        ],
+        "kind": "interaction-marker",
+        "collision": false,
+        "basis": "new-design",
+        "note": "横木西端卡槽候选，预留从西南脚边靠近。这里只留作用位置，不执行卡住/战果。"
+      },
+      {
+        "id": "hammer-pivot-projection",
+        "layerId": "half",
+        "position": [
+          949,
+          563
+        ],
+        "kind": "unvalidated-anchor",
+        "collision": false,
+        "basis": "new-design",
+        "note": "槌绳/转轴的投影参照；下列矩形是所需扫掠占地，不由该点反推真实摆长或转动轨迹。不能称为已验证钟槌物理。"
+      }
+    ],
+    "phases": [
+      {
+        "id": "first-high",
+        "label": "第一高摆的占地提案",
+        "durationHypothesisMs": 450,
+        "sweep": {
+          "layerIds": [
+            "stair"
+          ],
+          "bounds": [
+            933,
+            630,
+            33,
+            8
+          ],
+          "heightLabel": "high",
+          "kind": "required-projected-envelope-not-live-hazard"
+        },
+        "playerWait": {
+          "layerId": "stair",
+          "position": [
+            949,
+            646
+          ]
+        },
+        "note": "在下段读横木及第一摆。高位未赋真实高度，不能以标签让人穿过其投影。"
+      },
+      {
+        "id": "first-cleared",
+        "label": "第一摆离开，向上换位",
+        "durationHypothesisMs": 500,
+        "playerRoute": [
+          {
+            "layerId": "stair",
+            "position": [
+              949,
+              646
+            ]
+          },
+          {
+            "layerId": "stair",
+            "position": [
+              949,
+              632
+            ]
+          }
+        ],
+        "note": "只有上一条扫掠投影全部撤离才按此候选换位，不把静态空白当作正在摆动时安全。"
+      },
+      {
+        "id": "second-high",
+        "label": "第二高摆的占地提案",
+        "durationHypothesisMs": 350,
+        "sweep": {
+          "layerIds": [
+            "stair"
+          ],
+          "bounds": [
+            933,
+            616,
+            33,
+            8
+          ],
+          "heightLabel": "high",
+          "kind": "required-projected-envelope-not-live-hazard"
+        },
+        "playerWait": {
+          "layerId": "stair",
+          "position": [
+            949,
+            632
+          ]
+        },
+        "note": "350ms只是快回摆的测试初值，不是已验证动作节拍。"
+      },
+      {
+        "id": "second-cleared",
+        "label": "第二摆离开，走到末级前",
+        "durationHypothesisMs": 700,
+        "playerRoute": [
+          {
+            "layerId": "stair",
+            "position": [
+              949,
+              632
+            ]
+          },
+          {
+            "layerId": "stair",
+            "position": [
+              949,
+              612
+            ]
+          }
+        ],
+        "note": "末级前改为y612；不是原y608量尺点。该点需要第三摆完整脚框余量检查。"
+      },
+      {
+        "id": "third-low",
+        "label": "第三低摆的占地提案",
+        "durationHypothesisMs": 450,
+        "sweep": {
+          "layerIds": [
+            "stair",
+            "half"
+          ],
+          "bounds": [
+            933,
+            598,
+            33,
+            8
+          ],
+          "heightLabel": "low-knee",
+          "kind": "required-projected-envelope-not-live-hazard"
+        },
+        "playerWait": {
+          "layerId": "stair",
+          "position": [
+            949,
+            612
+          ]
+        },
+        "note": "接缝两侧明确属stair/half，不影响同XY的ground。低至膝盖的真实姿态/高度仍待制作，当前只查投影占地。"
+      },
+      {
+        "id": "last-cleared",
+        "label": "末摆退净，跨入脚边卡槽侧",
+        "durationHypothesisMs": 1200,
+        "playerRoute": [
+          {
+            "layerId": "stair",
+            "position": [
+              949,
+              612
+            ]
+          },
+          {
+            "layerId": "half",
+            "position": [
+              949,
+              590
+            ]
+          },
+          {
+            "layerId": "half",
+            "position": [
+              939,
+              590
+            ]
+          },
+          {
+            "layerId": "half",
+            "position": [
+              939,
+              591
+            ]
+          }
+        ],
+        "note": "全扫掠撤除后才走此路线；终点保留与阿阙参照体的距离。1200ms是行走预算假设，不能当Boss窗口已验收。"
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "old-y608-wait-conflicts",
+        "layerId": "stair",
+        "position": [
+          949,
+          608
+        ],
+        "againstPhase": "third-low",
+        "expected": "full-footbox-overlaps-envelope",
+        "note": "上轮y608只是可站位置；若采用本次第三摆投影，它会重叠，不能叫安全位。保留失败点，不缩小44脚框。"
+      },
+      {
+        "id": "ground-same-xy-not-targeted",
+        "layerId": "ground",
+        "position": [
+          949,
+          602
+        ],
+        "againstPhase": "third-low",
+        "expected": "different-layer-not-targeted",
+        "note": "底层点合法且与上层扫掠同XY，但候选作用层不包含ground；不是所有同XY物件都受影响。"
+      }
+    ],
+    "limits": [
+      "全部新增道具/参照位/扫掠/相位用时属于待审设计；不是正文给出的数值，也不是从v14恢复出的现成机关。",
+      "矩形扫掠只提出必须容纳的动态占地，没有真实槌体、旋转/滑槽/绳长/高度求解；尚未证明这三条投影可以由同一机构产生。",
+      "Player移动仍使用无卡200世界单位/秒，不使用闪避无敌或F跳跃绕过规则。时间预算只含路径长度，不含读招/输入延迟/动作或剧情。",
+      "旧enemy40框只是双体参考；最终阿阙身体、动画、朝向、卡槽作用距离与玩家武器须在B阶段按批准地图另验。",
+      "不执行伤害/胜负/推进/奖励、生产出生或关卡触发。M01-M04与所有人工门槛保持未通过。"
+    ]
+  },
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21"
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-bell-v1.json",
+      "sha256": "0ee0af967209fa28b711c4f49b4dc0750d8529b282ef26b3d145a983477bc848"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488"
+    },
+    {
+      "path": "src/config/animation-config.ts",
+      "sha256": "62e07333ad4b16042363119c1fbb4ad8052b654e697f8e328e9dd1ff76cd580d"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"
+    },
+    {
+      "path": "src/scenes/battle-scene.ts",
+      "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"
+    },
+    {
+      "path": "public/art/actors/player/sheet-transparent.png",
+      "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e"
+    }
+  ],
+  "imageUrl": "../../../design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+  "spriteUrl": "../../../public/art/actors/player/sheet-transparent.png",
+  "values": {
+    "baseMoveSpeed": 200,
+    "avatar": {
+      "frameSizePx": 128,
+      "feetYPx": 114,
+      "displayScale": 1.16,
+      "shadowWidthPx": 76,
+      "walkCyclePerFrame": 0.34,
+      "idleCyclePerFrame": 0.065,
+      "weaponLengthPx": 72,
+      "afterimageCount": 3,
+      "afterimageSpacingPx": 13,
+      "attack": {
+        "light": {
+          "windBackPx": 9,
+          "lungePx": 30,
+          "windDeg": 126,
+          "sweepDeg": 92,
+          "bodyWindDeg": 8,
+          "bodyFollowDeg": 13,
+          "trailPx": 30
+        },
+        "heavy": {
+          "windBackPx": 15,
+          "lungePx": 42,
+          "windDeg": 164,
+          "sweepDeg": 116,
+          "bodyWindDeg": 13,
+          "bodyFollowDeg": 19,
+          "trailPx": 42
+        },
+        "dash": {
+          "windBackPx": 5,
+          "lungePx": 58,
+          "windDeg": 105,
+          "sweepDeg": 78,
+          "bodyWindDeg": 6,
+          "bodyFollowDeg": 10,
+          "trailPx": 58
+        }
+      },
+      "dodge": {
+        "liftPx": 8,
+        "squashX": 1.16,
+        "squashY": 0.78,
+        "trailPx": 54,
+        "rollTurns": 1
+      },
+      "guard": {
+        "crouchPx": 4,
+        "weaponDeg": -88,
+        "weaponRadiusPx": 9
+      },
+      "death": {
+        "frames": 24,
+        "rotationDeg": 82,
+        "sinkPx": 14
+      }
+    }
+  },
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending",
+  "limits": [
+    "Local candidate geometry only; no whole-chapter connectivity, production spawn or collision.",
+    "Only current-layer structure is rendered in the walking panel. v14 is a separate composite reference.",
+    "Walking crosses explicit seams at unchanged XY. No physical height, climbing animation, combat, props or occlusion.",
+    "Fit-to-panel display is not the game camera. 6144 remains an unapproved world-size hypothesis."
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "status": "GEOMETRIC_CONTACT_SUPPORTED_CONDITIONAL_INTEGRATION_PENDING",
+  "frozenSha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c",
+  "shellClearances": [
+    {
+      "section": "lowerBand",
+      "clearanceWorld": 0
+    },
+    {
+      "section": "shoulder",
+      "clearanceWorld": 1.1009228013241277
+    },
+    {
+      "section": "crown",
+      "clearanceWorld": 20.440219431845662
+    }
+  ],
+  "nonHeadSeparation": {
+    "componentId": "permanent-handle-0",
+    "minimumYSeparationWorld": 10
+  },
+  "oldWitnessChecks": {
+    "braceNpcYClearanceWorld": 4.457416267942584,
+    "guideCradleYClearanceWorld": 1.91961722488016,
+    "ropeYokeCrossbarYClearanceWorld": 46.5,
+    "guideBellShellYClearanceWorld": 44.45741626794259,
+    "boundary": "These positive separations address previous witnesses in the held/send interval only. They do not erase old RED, prove all pre/core assembly paths, or certify whole NPC/arms/static geometry."
+  },
+  "interfaces": [
+    {
+      "postMs": 7600,
+      "displacementWorld": 0,
+      "headY": 588,
+      "velocityWorldPerSecondAlongDisplacement": 0,
+      "legacySmoothstepHeadY": 588,
+      "legacyVsOverrideDeltaWorld": 0
+    },
+    {
+      "postMs": 8000,
+      "displacementWorld": 5.819138755980916,
+      "headY": 586.8123046875,
+      "velocityWorldPerSecondAlongDisplacement": 25.571770334928434,
+      "legacySmoothstepHeadY": 586.2,
+      "legacyVsOverrideDeltaWorld": -3
+    },
+    {
+      "postMs": 8400,
+      "displacementWorld": 17.63827751196183,
+      "headY": 584.4,
+      "velocityWorldPerSecondAlongDisplacement": -7.5,
+      "legacySmoothstepHeadY": 584.4,
+      "legacyVsOverrideDeltaWorld": 0
+    },
+    {
+      "postMs": 8600,
+      "displacementWorld": 14.038546650717795,
+      "headY": 585.1347106933594,
+      "velocityWorldPerSecondAlongDisplacement": -26.210077751196323,
+      "legacySmoothstepHeadY": 584.4,
+      "legacyVsOverrideDeltaWorld": -3.599730861244019
+    },
+    {
+      "postMs": 9200,
+      "displacementWorld": 0,
+      "headY": 588,
+      "velocityWorldPerSecondAlongDisplacement": 0,
+      "legacySmoothstepHeadY": 587.4375,
+      "legacyVsOverrideDeltaWorld": -2.755980861244019
+    },
+    {
+      "postMs": 9400,
+      "displacementWorld": 0,
+      "headY": 588,
+      "velocityWorldPerSecondAlongDisplacement": 0,
+      "legacySmoothstepHeadY": 588,
+      "legacyVsOverrideDeltaWorld": 0
+    }
+  ],
+  "findings": [
+    {
+      "severity": "P2",
+      "id": "legacy-interface-drops-impact"
+    },
+    {
+      "severity": "P2",
+      "id": "frozen-description-conflict"
+    },
+    {
+      "severity": "P2",
+      "id": "clock-event-and-bindings-external"
+    },
+    {
+      "severity": "limit",
+      "id": "assembly-and-body-driven-not-physical-rebound"
+    }
+  ],
+  "sourcesUnchanged": true
+}

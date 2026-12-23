@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-28T03:12:24.440Z",
+  "dateInAsiaShanghai": "2026-11-28",
+  "node": "v24.21.0",
+  "pinnedPnpm": "11.15.1",
+  "goal": "active",
+  "git": {
+    "head": {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb",
+      "stderr": ""
+    },
+    "divergence": {
+      "command": [
+        "git",
+        "rev-list",
+        "--left-right",
+        "--count",
+        "HEAD...origin/codex/story-campaign"
+      ],
+      "exitCode": 0,
+      "stdout": "0\t0",
+      "stderr": ""
+    },
+    "retainedRuntimeAndLock": {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "--",
+        "src",
+        "public",
+        "package.json",
+        "pnpm-lock.yaml"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "whitespace": {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'tools/lib/browser-cdp.mjs', LF will be replaced by CRLF the next time Git touches it"
+    },
+    "workingTree": {
+      "command": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exitCode": 0,
+      "stdout": "M design/validation/ink-maps-2026-11-20/README.md\n M tasks/campaign-refactor/active-execution.md\n M tasks/campaign-refactor/plan.md\n M tasks/campaign-refactor/todo.md\n M tools/lib/browser-cdp.mjs\n M tools/verify-campaign-graybox.mjs\n M tools/verify-map-tile-lab.mjs\n?? tasks/campaign-refactor/evidence/2026-11-28/\n?? tasks/campaign-refactor/execution-2026-11-28.md\n?? tasks/campaign-refactor/review-2026-11-28/\n?? tests/tools/campaign-production-gate.test.mjs\n?? tests/tools/headless-runtime.test.mjs\n?? tools/build-campaign-review.mjs\n?? tools/campaign-production-gate.mjs\n?? tools/lib/headless-runtime.mjs\n?? tools/serve-acceptance.mjs",
+      "stderr": ""
+    }
+  },
+  "tests": [
+    {
+      "name": "jest",
+      "count": 499,
+      "exitCode": 0,
+      "log": "tasks/campaign-refactor/evidence/2026-11-28/jest.log"
+    },
+    {
+      "name": "typecheck",
+      "count": null,
+      "exitCode": 0,
+      "log": "tasks/campaign-refactor/evidence/2026-11-28/typecheck.log"
+    },
+    {
+      "name": "build",
+      "count": null,
+      "exitCode": 0,
+      "log": "tasks/campaign-refactor/evidence/2026-11-28/build.log"
+    },
+    {
+      "name": "map-pipeline",
+      "count": 27,
+      "exitCode": 0,
+      "log": "tasks/campaign-refactor/evidence/2026-11-28/map-pipeline.log"
+    },
+    {
+      "name": "native-tiles",
+      "count": 32,
+      "exitCode": 0,
+      "log": "tasks/campaign-refactor/evidence/2026-11-28/native-tiles.log"
+    },
+    {
+      "name": "4k-candidate-tiles",
+      "count": 32,
+      "exitCode": 0,
+      "log": "tasks/campaign-refactor/evidence/2026-11-28/4k-candidate-tiles.log"
+    }
+  ],
+  "runtime": [
+    {
+      "name": "graybox",
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/graybox/browser-verification.json",
+      "status": "PASS",
+      "checks": 17,
+      "diagnostics": [],
+      "exitCode": 0,
+      "productionApproval": false
+    },
+    {
+      "name": "tile-lab",
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/tile-lab/browser-verification.json",
+      "status": "PASS",
+      "checks": 6,
+      "diagnostics": [],
+      "exitCode": 0,
+      "productionApproval": false
+    },
+    {
+      "name": "legacy-regression",
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/legacy-regression/browser-verification.json",
+      "status": "PASS",
+      "checks": 20,
+      "diagnostics": [],
+      "exitCode": 0,
+      "productionApproval": false
+    }
+  ],
+  "productionJavaScript": {
+    "unexpectedDevelopmentSymbols": [],
+    "passed": true,
+    "isRuntimeTest": false
+  },
+  "newToolTests": {
+    "headless": {
+      "passed": 21,
+      "evidence": "tasks/campaign-refactor/evidence/2026-11-28/headless-portability/verification-16S4z3/summary.json"
+    },
+    "productionGate": {
+      "passed": 68,
+      "evidence": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/review-green.execution.json"
+    }
+  },
+  "reviewPage": {
+    "status": "PASS",
+    "checks": 2,
+    "evidence": "tasks/campaign-refactor/evidence/2026-11-28/review-page-file/review-page-qa.json",
+    "productionApproval": false
+  },
+  "productionGate": {
+    "technical": "passed",
+    "production": "waiting",
+    "milestones": {
+      "M01": "waiting",
+      "M02": "waiting",
+      "M03": "waiting",
+      "M04": "waiting"
+    },
+    "issues": 43
+  },
+  "firstTimePlayers": {
+    "minimum": 5,
+    "actual": 0,
+    "gate": "C03",
+    "status": "pending"
+  },
+  "imageGeneration": {
+    "status": "failed",
+    "httpStatus": 503,
+    "output": null,
+    "evidence": "tasks/campaign-refactor/evidence/2026-11-28/imagegen-blood-night-v2-attempt.json"
+  },
+  "limitations": [
+    "Human user/art approval pending",
+    "No approved production master or mask",
+    "Candidate collision/spawns not production verified",
+    "M01-M04 not accepted; B-G not implemented",
+    "Initial Vite inherited open:true; possible automatic desktop tab, not inspected or controlled; restarted open:false",
+    "All historical failures and current red checks retained",
+    "No commit or push in this continuation"
+  ],
+  "fileHashes": [
+    {
+      "path": "tools/campaign-production-gate.mjs",
+      "sha256": "28327ee5b8beb70474d77515378de1323421e0ba6c604e0f429748297155bc85"
+    },
+    {
+      "path": "tests/tools/campaign-production-gate.test.mjs",
+      "sha256": "3d960c90a09590a52998e18d9fc30051880c8a30a91815eba70b10c3c6303228"
+    },
+    {
+      "path": "tools/lib/headless-runtime.mjs",
+      "sha256": "bbf66a4c96c024aac71b17b9ae5b6c43dc869f3130e79e6e30172e6222523765"
+    },
+    {
+      "path": "tools/lib/browser-cdp.mjs",
+      "sha256": "0b989b828061a1409940f3d6151ac5488334087ee24d770086cebd1968c29eb1"
+    },
+    {
+      "path": "tests/tools/headless-runtime.test.mjs",
+      "sha256": "99fa508f05fe04dfba8407a09c4eafd6c4c6dd871c1ef7cac0b1bce848437d67"
+    },
+    {
+      "path": "tools/verify-campaign-graybox.mjs",
+      "sha256": "4ff896f605aa352cf3cac968eb212d38af9b66bf33a17a077ebebed04f832149"
+    },
+    {
+      "path": "tools/verify-map-tile-lab.mjs",
+      "sha256": "b662807ba85de9cec810873ba4d55ddd1061dab68def4b715994233b06af166a"
+    },
+    {
+      "path": "tools/build-campaign-review.mjs",
+      "sha256": "0b0178f39780afabd5e81add5166c9449b2970c161f2643b3dd3cb06c3087ed5"
+    },
+    {
+      "path": "tools/serve-acceptance.mjs",
+      "sha256": "1c8b1f0cda7b42489fbd0591f4635df2c0a5e1d63a0d8ceed03445b4ee17ebd8"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/index.html",
+      "sha256": "b5de8d53ad0190829d2b8aca97906ed919630b49872022548c1ee1320b5f5141"
+    }
+  ]
+}

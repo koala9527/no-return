@@ -1,0 +1,356 @@
+TAP version 13
+# Subtest: v3 preserves 44/40 bodies and the explicit 248/244 neutral plate with full stroke touching deck
+ok 1 - v3 preserves 44/40 bodies and the explicit 248/244 neutral plate with full stroke touching deck
+  ---
+  duration_ms: 2.0995
+  type: 'test'
+  ...
+# Subtest: sample preserves a rigid 44world centerline and rounded total length46; final physical tip meets stop
+ok 2 - sample preserves a rigid 44world centerline and rounded total length46; final physical tip meets stop
+  ---
+  duration_ms: 0.4306
+  type: 'test'
+  ...
+# Subtest: the current continuous path clears freshly assembled parked components and full actor volumes
+ok 3 - the current continuous path clears freshly assembled parked components and full actor volumes
+  ---
+  duration_ms: 15.5531
+  type: 'test'
+  ...
+# Subtest: continuous lowering catches a real mid-interval shaft obstacle absent at both endpoints
+ok 4 - continuous lowering catches a real mid-interval shaft obstacle absent at both endpoints
+  ---
+  duration_ms: 0.2426
+  type: 'test'
+  ...
+# Subtest: piecewise sweep includes an intermediate key excursion even with clear outer endpoints
+ok 5 - piecewise sweep includes an intermediate key excursion even with clear outer endpoints
+  ---
+  duration_ms: 0.2042
+  type: 'test'
+  ...
+# Subtest: bore subtraction never exempts a separate foreign solid inside the hole
+ok 6 - bore subtraction never exempts a separate foreign solid inside the hole
+  ---
+  duration_ms: 0.1716
+  type: 'test'
+  ...
+# Subtest: radius clearance applies to round cross-section, not independent rectangular Y/Z margins
+ok 7 - radius clearance applies to round cross-section, not independent rectangular Y/Z margins
+  ---
+  duration_ms: 0.3849
+  type: 'test'
+  ...
+# Subtest: radial clearance just inside fits, just outside rejects without exempting the plate
+ok 8 - radial clearance just inside fits, just outside rejects without exempting the plate
+  ---
+  duration_ms: 0.5193
+  type: 'test'
+  ...
+# Subtest: rigid tip beyond the blind stop hits beam material although final key returns to the stop
+ok 9 - rigid tip beyond the blind stop hits beam material although final key returns to the stop
+  ---
+  duration_ms: 0.398
+  type: 'test'
+  ...
+# Subtest: the rounded shaft below the deck is rejected
+ok 10 - the rounded shaft below the deck is rejected
+  ---
+  duration_ms: 0.3997
+  type: 'test'
+  ...
+# Subtest: external volumes, interval order, nonfinite times and positive shaft dimensions are validated
+ok 11 - external volumes, interval order, nonfinite times and positive shaft dimensions are validated
+  ---
+  duration_ms: 0.5675
+  type: 'test'
+  ...
+# Subtest: RED input: a declared +Y bore cannot be silently checked as a +X bore
+not ok 12 - RED input: a declared +Y bore cannot be silently checked as a +X bore
+  ---
+  duration_ms: 0.7135
+  type: 'test'
+  location: 'C:\\Code\\no-return\\tests\\tools\\bell-slot-study.test.mjs:135:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/bell-slot-study.test.mjs:136:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: RED input: a receiver with negative physical width must be rejected
+not ok 13 - RED input: a receiver with negative physical width must be rejected
+  ---
+  duration_ms: 0.3224
+  type: 'test'
+  location: 'C:\\Code\\no-return\\tests\\tools\\bell-slot-study.test.mjs:139:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/bell-slot-study.test.mjs:140:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: notready/outside-floor/outside-anchor/nonneutral begin rejects, then a valid retry can start
+ok 14 - notready/outside-floor/outside-anchor/nonneutral begin rejects, then a valid retry can start
+  ---
+  duration_ms: 0.406
+  type: 'test'
+  ...
+# Subtest: begin accepts the exact anchor tolerance boundary and ready time
+ok 15 - begin accepts the exact anchor tolerance boundary and ready time
+  ---
+  duration_ms: 0.1011
+  type: 'test'
+  ...
+# Subtest: RED input: begin must not accept string false as assemblyClear=true
+not ok 16 - RED input: begin must not accept string false as assemblyClear=true
+  ---
+  duration_ms: 0.5802
+  type: 'test'
+  location: 'C:\\Code\\no-return\\tests\\tools\\bell-slot-study.test.mjs:161:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'inserting'
+    - 'carried'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'carried'
+  actual: 'inserting'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/bell-slot-study.test.mjs:164:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: RED input: begin must not accept string false as neutralBeam=true
+not ok 17 - RED input: begin must not accept string false as neutralBeam=true
+  ---
+  duration_ms: 0.1628
+  type: 'test'
+  location: 'C:\\Code\\no-return\\tests\\tools\\bell-slot-study.test.mjs:161:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'inserting'
+    - 'carried'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'carried'
+  actual: 'inserting'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/bell-slot-study.test.mjs:164:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: cancel reverses the same rigid poses, retains hand ownership and permits a later retry
+ok 18 - cancel reverses the same rigid poses, retains hand ownership and permits a later retry
+  ---
+  duration_ms: 0.2716
+  type: 'test'
+  ...
+# Subtest: clearance loss before release reverses rather than committing
+ok 19 - clearance loss before release reverses rather than committing
+  ---
+  duration_ms: 0.1103
+  type: 'test'
+  ...
+# Subtest: positive stop still holds for150ms; release commits once and forbids repress/retrigger
+ok 20 - positive stop still holds for150ms; release commits once and forbids repress/retrigger
+  ---
+  duration_ms: 0.1984
+  type: 'test'
+  ...
+# Subtest: snapshot poses do not alias live state; reset returns the held tool with cleared latch count
+ok 21 - snapshot poses do not alias live state; reset returns the held tool with cleared latch count
+  ---
+  duration_ms: 0.1505
+  type: 'test'
+  ...
+# Subtest: negative/large/nonfinite deltas and an external-clock rewind do not mutate an engaged state
+ok 22 - negative/large/nonfinite deltas and an external-clock rewind do not mutate an engaged state
+  ---
+  duration_ms: 0.2732
+  type: 'test'
+  ...
+# Subtest: RED external clock: a frozen mechanism clock cannot complete a900ms insertion
+not ok 23 - RED external clock: a frozen mechanism clock cannot complete a900ms insertion
+  ---
+  duration_ms: 0.1636
+  type: 'test'
+  location: 'C:\\Code\\no-return\\tests\\tools\\bell-slot-study.test.mjs:224:1'
+  failureType: 'testCodeFailure'
+  error: 'unsafe progress 0 -> 250'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    refusedOrHeld (file:///C:/Code/no-return/tests/tools/bell-slot-study.test.mjs:35:10)
+    TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/bell-slot-study.test.mjs:227:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: RED external clock: insertion progress cannot exceed positive external time elapsed
+not ok 24 - RED external clock: insertion progress cannot exceed positive external time elapsed
+  ---
+  duration_ms: 0.1317
+  type: 'test'
+  location: 'C:\\Code\\no-return\\tests\\tools\\bell-slot-study.test.mjs:231:1'
+  failureType: 'testCodeFailure'
+  error: 'only1ms elapsed; got 250'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/bell-slot-study.test.mjs:234:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: RED clearance: omitted advance clearance cannot authorize progress or release
+not ok 25 - RED clearance: omitted advance clearance cannot authorize progress or release
+  ---
+  duration_ms: 0.1331
+  type: 'test'
+  location: 'C:\\Code\\no-return\\tests\\tools\\bell-slot-study.test.mjs:237:1'
+  failureType: 'testCodeFailure'
+  error: 'unsafe progress 0 -> 250'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    refusedOrHeld (file:///C:/Code/no-return/tests/tools/bell-slot-study.test.mjs:35:10)
+    TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/bell-slot-study.test.mjs:238:30)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: RED clearance: string false in advance cannot authorize progress
+not ok 26 - RED clearance: string false in advance cannot authorize progress
+  ---
+  duration_ms: 0.1289
+  type: 'test'
+  location: 'C:\\Code\\no-return\\tests\\tools\\bell-slot-study.test.mjs:241:1'
+  failureType: 'testCodeFailure'
+  error: 'unsafe progress 0 -> 250'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    refusedOrHeld (file:///C:/Code/no-return/tests/tools/bell-slot-study.test.mjs:35:10)
+    TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/bell-slot-study.test.mjs:242:30)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: RED neutral: loss of beam alignment while inserting must refuse progress or withdraw
+not ok 27 - RED neutral: loss of beam alignment while inserting must refuse progress or withdraw
+  ---
+  duration_ms: 0.1486
+  type: 'test'
+  location: 'C:\\Code\\no-return\\tests\\tools\\bell-slot-study.test.mjs:245:1'
+  failureType: 'testCodeFailure'
+  error: 'unsafe progress 250 -> 500'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    refusedOrHeld (file:///C:/Code/no-return/tests/tools/bell-slot-study.test.mjs:35:10)
+    TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/bell-slot-study.test.mjs:247:3)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: RED neutral: a held inserted shaft cannot authorize a full plate stroke through its bore
+not ok 28 - RED neutral: a held inserted shaft cannot authorize a full plate stroke through its bore
+  ---
+  duration_ms: 0.1913
+  type: 'test'
+  location: 'C:\\Code\\no-return\\tests\\tools\\bell-slot-study.test.mjs:250:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    4 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 4
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/bell-slot-study.test.mjs:256:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 18
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 110.5892

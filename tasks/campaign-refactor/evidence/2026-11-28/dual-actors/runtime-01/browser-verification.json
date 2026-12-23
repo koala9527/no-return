@@ -1,0 +1,292 @@
+{
+  "classification": "candidate dual-actor rendering; not production acceptance",
+  "status": "PASS",
+  "startedAt": "2026-11-28T05:18:16.955Z",
+  "url": "http://127.0.0.1:4179/?campaignTileLab=1",
+  "checks": [
+    {
+      "name": "two independent sprites are registered without production or NPC claims",
+      "result": "PASS",
+      "actual": {
+        "player": {
+          "position": {
+            "x": 4080,
+            "y": 7808
+          },
+          "feetWorldY": 7808,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 15
+        },
+        "companion": {
+          "id": "companion",
+          "role": "independent-rendering-probe-not-production-npc",
+          "position": {
+            "x": 4080,
+            "y": 7078
+          },
+          "feetWorldY": 7078,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 14
+        },
+        "group": {
+          "id": "south-gate-front-roof",
+          "depthAnchorY": 6968,
+          "polygonWorldBounds": {
+            "x": 3592,
+            "y": 6560,
+            "width": 1200,
+            "height": 256
+          },
+          "fragmentCount": 2,
+          "present": true
+        },
+        "candidateOnly": true
+      }
+    },
+    {
+      "name": "player moves independently while both actors sort in front of the roof",
+      "result": "PASS",
+      "actual": {
+        "player": {
+          "position": {
+            "x": 4080,
+            "y": 7036.043533334096
+          },
+          "feetWorldY": 7036.043533334096,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 14
+        },
+        "companion": {
+          "id": "companion",
+          "role": "independent-rendering-probe-not-production-npc",
+          "position": {
+            "x": 4080,
+            "y": 7078
+          },
+          "feetWorldY": 7078,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 15
+        }
+      }
+    },
+    {
+      "name": "same roof hides the rear actor while front actor retains later display depth",
+      "result": "PASS",
+      "actual": {
+        "player": {
+          "position": {
+            "x": 4080,
+            "y": 6754.3777333340795
+          },
+          "feetWorldY": 6754.3777333340795,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 12
+        },
+        "companion": {
+          "id": "companion",
+          "role": "independent-rendering-probe-not-production-npc",
+          "position": {
+            "x": 4080,
+            "y": 7078
+          },
+          "feetWorldY": 7078,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 15
+        }
+      }
+    },
+    {
+      "name": "Tab switches real keyboard control and the companion crosses behind the same roof",
+      "result": "PASS",
+      "actual": {
+        "player": {
+          "position": {
+            "x": 4080,
+            "y": 6754.3777333340795
+          },
+          "feetWorldY": 6754.3777333340795,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 12
+        },
+        "companion": {
+          "id": "companion",
+          "role": "independent-rendering-probe-not-production-npc",
+          "position": {
+            "x": 4080,
+            "y": 6870.002599999993
+          },
+          "feetWorldY": 6870.002599999993,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 13
+        }
+      }
+    },
+    {
+      "name": "actor-to-actor order reverses as the companion walks past the stationary player",
+      "result": "PASS",
+      "actual": {
+        "player": {
+          "position": {
+            "x": 4080,
+            "y": 6754.3777333340795
+          },
+          "feetWorldY": 6754.3777333340795,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 13
+        },
+        "companion": {
+          "id": "companion",
+          "role": "independent-rendering-probe-not-production-npc",
+          "position": {
+            "x": 4080,
+            "y": 6696.694399999987
+          },
+          "feetWorldY": 6696.694399999987,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 12
+        }
+      }
+    },
+    {
+      "name": "reverse companion traversal restores independent front and rear roof layers",
+      "result": "PASS",
+      "actual": {
+        "player": {
+          "position": {
+            "x": 4080,
+            "y": 6754.3777333340795
+          },
+          "feetWorldY": 6754.3777333340795,
+          "texture": "fighter_directional",
+          "frame": 12,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 12
+        },
+        "companion": {
+          "id": "companion",
+          "role": "independent-rendering-probe-not-production-npc",
+          "position": {
+            "x": 4080,
+            "y": 7073.6892
+          },
+          "feetWorldY": 7073.6892,
+          "texture": "fighter_directional",
+          "frame": 0,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 15
+        }
+      }
+    },
+    {
+      "name": "reverse player traversal restores front-side order and overtakes the companion",
+      "result": "PASS",
+      "actual": {
+        "player": {
+          "position": {
+            "x": 4080,
+            "y": 7131.375133334096
+          },
+          "feetWorldY": 7131.375133334096,
+          "texture": "fighter_directional",
+          "frame": 0,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 15
+        },
+        "companion": {
+          "id": "companion",
+          "role": "independent-rendering-probe-not-production-npc",
+          "position": {
+            "x": 4080,
+            "y": 7073.6892
+          },
+          "feetWorldY": 7073.6892,
+          "texture": "fighter_directional",
+          "frame": 0,
+          "originY": 0.890625,
+          "tint": 1775378,
+          "depth": 14
+        }
+      }
+    },
+    {
+      "name": "isolated browser diagnostics are empty",
+      "result": "PASS",
+      "actual": []
+    }
+  ],
+  "screenshots": [
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\dual-actors\\runtime-01\\01-both-front.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\dual-actors\\runtime-01\\02-player-behind-companion-front.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\dual-actors\\runtime-01\\03-companion-behind-player.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\dual-actors\\runtime-01\\04-companion-returned-front.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\dual-actors\\runtime-01\\05-player-returned-front.png"
+  ],
+  "diagnostics": [],
+  "launches": [
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-44HvUZ",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-44HvUZ",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 4444,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:55367/devtools/browser/0f3f8994-74dc-47f6-b118-4ee3e76d6a12\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 55367
+    }
+  ],
+  "finishedAt": "2026-11-28T05:18:31.755Z"
+}

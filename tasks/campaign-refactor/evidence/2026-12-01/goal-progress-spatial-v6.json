@@ -1,0 +1,1948 @@
+{
+  "kind": "spatial-v6-binding-preservation-audit-not-new-gameplay",
+  "status": "PASS",
+  "at": "2026-12-01T10:54:54.960Z",
+  "bindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/verification.json",
+      "sha256": "7fff815f2a57cdeba38b80ee5f0360c6ebdcbd483465453bd3229939c659b52f",
+      "bytes": 639015
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/chapter-route-study.html",
+      "sha256": "7620e21bd90a585e27a9bb0d18163e250c0257e5a6853cf104c74099d14ca7e6",
+      "bytes": 211511
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/chapter-route-study.json",
+      "sha256": "fdde79d4ed45b6050ccd0e71d6404f881e2ea71457d8a3e408a5d19af43c5336",
+      "bytes": 350365
+    },
+    {
+      "path": "tools/build-chapter-route-study.mjs",
+      "sha256": "eeaf53dc4941ff9bdabaa7bfdc09bec947f96624464a2e4f6016e0e91f89fcb2",
+      "bytes": 13494
+    },
+    {
+      "path": "tools/verify-chapter-route-study.mjs",
+      "sha256": "e839de9c89f9b2ffd5ab10b8eb75e88a47be8fca20d36d56ea2712924f9296f2",
+      "bytes": 9322
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1.json",
+      "sha256": "c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc",
+      "bytes": 239562
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+      "bytes": 57515
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21",
+      "bytes": 5085
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/gate-pillar-clearance-v2.json",
+      "sha256": "276e0ae62677e0de4a3b37e14062cea5d2bf5531672b70c77ea6c1ecb38319cb",
+      "bytes": 697991
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/blood-night-v11-layout-review-r2.json",
+      "sha256": "a42a2bfcfc609476e8c67b7b8c7a44d0bc51ebaa21d1214ee2c5647f124b35b5",
+      "bytes": 27384
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+      "bytes": 10084
+    },
+    {
+      "path": "design/gdd/campaign-ten-chapters.md",
+      "sha256": "adf8e3badc5ffa0972064cc617de6f831566e51deadd4ac0d6c318ff36b35db7",
+      "bytes": 31048
+    },
+    {
+      "path": "src/config/chapter-one-graybox.ts",
+      "sha256": "6ec381f6c69f953e759b362c4d5fa01432c36f0da6f7a753ad61daf9673d5a36",
+      "bytes": 9019
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602",
+      "bytes": 1856
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce",
+      "bytes": 1149
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488",
+      "bytes": 3993
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3",
+      "bytes": 9650
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb",
+      "bytes": 1228
+    },
+    {
+      "path": "tools/lib/bell-surface-walk.mjs",
+      "sha256": "98452817d338345bd37b06c57525081e01a60252139d23c3eb90bc7d7cc9f046",
+      "bytes": 10890
+    },
+    {
+      "path": "tools/lib/chapter-route-study.mjs",
+      "sha256": "ea108fcc86859695743a6074eeef151f6bda3e62fadc4331801ee53ba5ed89c5",
+      "bytes": 3902
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+      "bytes": 180695
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/red-return-route.txt",
+      "sha256": "da02bfd04621ab24acc029809c4c75cd24873d65a217f10c6caa995d7ef971f5",
+      "bytes": 2788
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/red-route-handoff.txt",
+      "sha256": "8012c7b16554ac61bf9d8b10d3f760ae81b76f3c7e05601655137c8d2453475f",
+      "bytes": 2851
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "bytes": 2121213
+    },
+    {
+      "path": "public/art/actors/player/sheet-transparent.png",
+      "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e",
+      "bytes": 187908
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/01-01-south-entry-to-court.png",
+      "sha256": "1080709e5a606a9e2bf423e6137e50d032335b4254ae661b5a53dc458ca16bdc",
+      "bytes": 933330
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/02-02-court-to-archive.png",
+      "sha256": "59123834927342e1aa22f64c7c3e54fa0de9f7698d89b137662387b6829eb39d",
+      "bytes": 804825
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/03-03-archive-to-bell.png",
+      "sha256": "74b8c314555d8dc679be09bd6ff461e244a99cab7e9b0cd4514285b32a209604",
+      "bytes": 872007
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/04-04-bell-3-ground.png",
+      "sha256": "cfe4dd3d7c390928ca1329bb64ac13bdfef63a52ed9650f40febcc64a370b914",
+      "bytes": 897815
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/05-04-bell-4-stair.png",
+      "sha256": "78000d78b97e210516db5c5363131d528fcbffd19ceb20f2ba624eea50fcdfc0",
+      "bytes": 884500
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/06-04-bell-5-half.png",
+      "sha256": "de5feb04c0e40cdb1447a0585c9c9d04a4337556594df6bdc279fd1d3b9e6366",
+      "bytes": 850279
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/07-04-bell-6-stair.png",
+      "sha256": "12e954a11f0459b8505fb7eb1970803dd37b4cb9effdfb1075a15b5c84c9d9b8",
+      "bytes": 928853
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/08-04-bell-7-ground.png",
+      "sha256": "57f74d50889cd5e27ede8853729c2f4ff33a0ee1e128dc7ce819132e600c8789",
+      "bytes": 872500
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/09-05-bell-to-side-key.png",
+      "sha256": "1a9f069739120ea996830c92860c1ac459938c342dca76fe75f7f393dbea09a8",
+      "bytes": 695407
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/10-06-open-side-gate.png",
+      "sha256": "2ee630cfc2a8df4258a8103b19b7220ae2566054106ac672951555d42352c4f4",
+      "bytes": 695118
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/11-06-side-gate-out-and-back.png",
+      "sha256": "0674676f4593d7438328a026a298960450b17e354b7aff6bdc51b09364d0795f",
+      "bytes": 695117
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/12-06-close-side-gate-from-east.png",
+      "sha256": "c18fccbb022a762298500ac4c9e2e5f804c12d270be2f3a6daa3e39eb959270b",
+      "bytes": 694967
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/13-06-reopen-side-gate.png",
+      "sha256": "0674676f4593d7438328a026a298960450b17e354b7aff6bdc51b09364d0795f",
+      "bytes": 695117
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/14-06-side-key-to-temple.png",
+      "sha256": "3962bdf089b0775b493d7c0e6a6a611173680840ec69cbab9b015ff88bed6694",
+      "bytes": 843262
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/15-07-temple-to-court.png",
+      "sha256": "4a9bfdc1fcb50c3cb914ca615476ea35b8292d026d560bfb65b9d8b1c8149ab1",
+      "bytes": 932256
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/16-08-herb-loop-to-south-landing.png",
+      "sha256": "8138997cd1b27205afd88985ea192b868ae155e859a7f559ee6b71005b2a0133",
+      "bytes": 866061
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/17-09-evacuation-exit.png",
+      "sha256": "57176b95bec8718bcf20338850a3ee12bb96ddd754be89bb896126b93ad89b6c",
+      "bytes": 669736
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/18-10-return-up-to-T-landing.png",
+      "sha256": "7c9e3416185229955d69f3ee8ce2c1f3ff8da7f35508f4eb1bbe4ac329aa2a5c",
+      "bytes": 865040
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/19-10-herb-return-to-court.png",
+      "sha256": "62675cd25f83e1d0412c313cd8fe1b1bd820db8ddef5213871ab57d270b2e90b",
+      "bytes": 932094
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/20-11-court-back-to-south-start.png",
+      "sha256": "3a36ca6a10fc7889f4116a1b6c742ece2a4a2a5401466fb6e63382d24a1882cb",
+      "bytes": 669726
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/90-whole-map.png",
+      "sha256": "fb64e4f4a1ded710eb98d6820476b8253673da38bd76d53daec9796f4f3016a4",
+      "bytes": 1058249
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/91-narrow-reset.png",
+      "sha256": "a9edd58658e571f8e349561628bc357fd8e6c9db1af603e1d7c0cfa52be2924b",
+      "bytes": 177580
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02.execution.json",
+      "sha256": "3692c91ca0933276668fcd2b999087b945723cebcb26d7b884bd4e940a711b2e",
+      "bytes": 781
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02.stdout.txt",
+      "sha256": "05a54ff844f2dbf0814bee3b49f5a107689e30bd5add911c5c1c6c34584d47c1",
+      "bytes": 2079
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-01/verification.json",
+      "sha256": "2cb95219b89100af0f636f8fbd811d9bff135186f5505e835eedd882f367a1e3",
+      "bytes": 399700
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-01/01-01-south-entry-to-court.png",
+      "sha256": "64351b7a7cb29e0a8914a742ff405c3904a7ee081def2d4c5694bc71d2c2a755",
+      "bytes": 933036
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-01/failure.png",
+      "sha256": "ac519cf83e6824afb17c9f061aca43aa3f8f916b4967aa24ad796061ebd4cb5f",
+      "bytes": 852191
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-review-runtime-01/verification.json",
+      "sha256": "bc350bfc926483251f99c7c6bdc29b485aa1238f3a0be8f61d96f468c4d97524",
+      "bytes": 108934
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-direct-release-review.html",
+      "sha256": "fbecc5bdf7270cedb0f1e375710fc8317bd1109a20db1b20482ba64c55b1de99",
+      "bytes": 107669
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-direct-release-review.json",
+      "sha256": "d37384272dd7a7bb655aa199f0028a78681370bbaede994c2e1ccd321d019991",
+      "bytes": 61495
+    },
+    {
+      "path": "tools/build-bell-direct-release-review.mjs",
+      "sha256": "aaea16bd28105aaed293141b756cd60614fbde0a5082e938824f79c166822243",
+      "bytes": 11280
+    },
+    {
+      "path": "tools/verify-bell-direct-release-review.mjs",
+      "sha256": "0c1aa48de77b9bbf38c6b81f8897ff77c3fe331ef6609b5f134200ea6f87755a",
+      "bytes": 6028
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-profile-v6.json",
+      "sha256": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2",
+      "bytes": 6441
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-v6.json",
+      "sha256": "beb7988ab715ebeabddf03b76edb1508dda78b67c9624da3bc31ae894d8c038a",
+      "bytes": 49776
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110",
+      "bytes": 10047
+    },
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa",
+      "bytes": 26239
+    },
+    {
+      "path": "tools/lib/bell-character-profile.mjs",
+      "sha256": "d906b219f7e9c4d9ae29f0520e4f9884baad1828e1dd35bb82478422a3edd0bc",
+      "bytes": 11945
+    },
+    {
+      "path": "tools/lib/bell-direct-release.mjs",
+      "sha256": "7d76fe92fd093313549a32d1374e288f4b2d7c4d04e36ad21cd38226b9589984",
+      "bytes": 9986
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-review-runtime-01/01-seated-lap.png",
+      "sha256": "734238e649474ba8f2050bf1dd9d1a6875af1bca16620c903a92d88f30c3526c",
+      "bytes": 149380
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-review-runtime-01/02-first-sweep-end.png",
+      "sha256": "3f14e516448b394f550c2c4b580c047fdd118b1c9dab218fb66d03df1086f8bf",
+      "bytes": 151392
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-review-runtime-01/03-narrow-review.png",
+      "sha256": "7951405cd5723a1bf6dd4db9f1f14b1a71236ec4ab2cf6a25a26771ec4c5d7f4",
+      "bytes": 53368
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-review-runtime-01.execution.json",
+      "sha256": "96e8995f5905cec0f86e1eb43fc7502eb17418dcde71ea019c1330a690f81520",
+      "bytes": 796
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-review-runtime-01.stdout.txt",
+      "sha256": "539b35e8eb24e0eb4d5fc59f3da0fb5ff77dd6f7c121268ed64abcf1a5cb4fc9",
+      "bytes": 483
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-review-runtime-01.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-final-verification.json",
+      "sha256": "0fe74b4f7c89152474eb8927bdee8d7e4fb15e3a610ae7d45b9ff8ea73c5c8ba",
+      "bytes": 13272
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-004.json",
+      "sha256": "51afd4b5b5180943187a78eb517d82ad0f5dc5bc799435de0b344ba649f0cda1",
+      "bytes": 64077
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-build.mjs",
+      "sha256": "ca14d21fabd2bf146ec41bf86b5ee5e2bc86d319523984a99c0fcef74b52740d",
+      "bytes": 20118
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-check.mjs",
+      "sha256": "780f60db09ff43ccd1353d26afed135c703f361a613e9bdc3cd7815fcab91a50",
+      "bytes": 16595
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-001-plan.json",
+      "sha256": "86956eb164ce3e46f96cf7318aad55a78b8a0c2c61d152cffdfbaa7e03f37783",
+      "bytes": 138996
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-001.json",
+      "sha256": "65f197757ae9fe9b779281ba3f60512d385cfcc34adc4845cbc68b0bc60839db",
+      "bytes": 43159
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-002-build.mjs",
+      "sha256": "68bbf42ca99d0f72d6df63843e1a65ca9c74cc4efa122889511e0b5d08229879",
+      "bytes": 19879
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-002-check.mjs",
+      "sha256": "4cb79e3d47a52718752a42b7ddedb30f47e92066e2fea18a0f251562a6c39c71",
+      "bytes": 13921
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-002-plan.json",
+      "sha256": "7d8d451a670fe78742b4e0d9ab3a0139a32b7f6c54a96fd198341ea4a5d46cf0",
+      "bytes": 239200
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-002.json",
+      "sha256": "0a4eaa0f7a36ea3fb784a8590e848b47e7b7ed177d5cd0314adf5c55b202be97",
+      "bytes": 62385
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-003-build.mjs",
+      "sha256": "68bbf42ca99d0f72d6df63843e1a65ca9c74cc4efa122889511e0b5d08229879",
+      "bytes": 19879
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-003-check.mjs",
+      "sha256": "57b0ebf19b001edfb7db10f3b6b9044f42035974dbfef8b2538d6c31961806fc",
+      "bytes": 16121
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-003-plan.json",
+      "sha256": "7d8d451a670fe78742b4e0d9ab3a0139a32b7f6c54a96fd198341ea4a5d46cf0",
+      "bytes": 239200
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-003.json",
+      "sha256": "db344fa313d7dc1cf0d3513ae818050bdfdc8275b5feaa8fa73862c316cc0a79",
+      "bytes": 63313
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-004-build.mjs",
+      "sha256": "ca14d21fabd2bf146ec41bf86b5ee5e2bc86d319523984a99c0fcef74b52740d",
+      "bytes": 20118
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-004-check.mjs",
+      "sha256": "780f60db09ff43ccd1353d26afed135c703f361a613e9bdc3cd7815fcab91a50",
+      "bytes": 16595
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-004-plan.json",
+      "sha256": "c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc",
+      "bytes": 239562
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1.md",
+      "sha256": "8e9e2ce504d9b60615d658957a5bd7f9139bf3fc258330d60c6e025f4ccd81de",
+      "bytes": 10005
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-final-verification.json",
+      "sha256": "47e18ddbef5e012985d48137cd09f8447a5d840b10a3c4ac62c7a7f76399f38a",
+      "bytes": 5168
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-proposal.json",
+      "sha256": "adca0febccf86c712f295af4b7c3c428edd6f36d6f3af4cf7dff1c457577e196",
+      "bytes": 24547
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-adjacency-build.mjs",
+      "sha256": "eefb395c8a1bd9326e436c08312bdcf93650f2f311ad96f671bb1c1f105b4feb",
+      "bytes": 18178
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-draft-001-adjacency-build.mjs",
+      "sha256": "686698eabafe9711ae4401d0f868c50da67f84b4b78cd53247fc3ece90aa6aaa",
+      "bytes": 15892
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-draft-001-proposal.json",
+      "sha256": "6cb725fe7af50148f54f13a5fa40235297fcecc81f837e14449c318455ed63ea",
+      "bytes": 23069
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-proposal.md",
+      "sha256": "8ba6587173e275bf07bbe155cfa70fe10019baccf7157395d0562e6fb15c856e",
+      "bytes": 6827
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-grounding-review.md",
+      "sha256": "c52caf6999b182016ce0a9c9aacc92e302249bb0b36c6d490503a260fc8d2565",
+      "bytes": 21094
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-independent.md",
+      "sha256": "4e21d403e01c5be4508efd889f8e63129957713acfbf52f53e41f39b91e5b264",
+      "bytes": 21270
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/manifest.json",
+      "sha256": "8ce4ab39801f463389fdfffc0884acd98d69bd2b49e56b4a0dad5c914ccb14bf",
+      "bytes": 8795
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-profile-v6.md",
+      "sha256": "1f7a8dc5cfb61219fa5cec35d85438faedd60c8c65d0661b21f977447c69252d",
+      "bytes": 3662
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-v6.md",
+      "sha256": "91e189955f0da0715633183b04a8c3579e780a647dc3671d2ef6958fa1f7c742",
+      "bytes": 7280
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/01-bell-character-profile-v6.json",
+      "sha256": "e4472deb9854093cbb30319dfcb9fc311d733e50394b5e8d482a993d9c5c5d13",
+      "bytes": 5741
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/01-direct-release-v6.json",
+      "sha256": "9fe9bd81a9cc700eb8d140163fc9cd1edab621ab52dc9ca5b965edf32e7cd19b",
+      "bytes": 46976
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/01-initial-samples.json",
+      "sha256": "9a8f10ae2d54940559fab07ca465f11a521784299cb91962d76404ff40495126",
+      "bytes": 11158
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/02-author.exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/02-author.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/02-author.stdout.json",
+      "sha256": "a7d1797a1a97e9753bc80f4bc481b759c7ac0719dcd33a9eacf962109e7c3f2c",
+      "bytes": 30149
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/02-before-metadata-cleanup.json",
+      "sha256": "5d30d455686f4ff5a3b36718430e2e230de4af197672b83097e176c9efa04a69",
+      "bytes": 47799
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/03-before-link-fix.json",
+      "sha256": "2a03e10faa4b538b99cb0072cefdbafaa25e3c08a2e9e530c490b168ae2fe334",
+      "bytes": 47693
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/04-before-seat-plate-fix.json",
+      "sha256": "c3bd636eafdd90a470facd1646b14a1478861ce1b15a8519d992326253a8f092",
+      "bytes": 49014
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/05-author-rerun-independent.exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/05-author-rerun-independent.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/05-author-rerun-independent.stdout.txt",
+      "sha256": "ad0e4839a545db14ae75fc88e160b8d4caa5b460cbea22e4d663d4f78b8f0e8a",
+      "bytes": 1775
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/05-author.exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/05-author.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/05-author.stdout.txt",
+      "sha256": "d8e90d17a224879e46be9b9dbf895ab8a193582e2aa72f7a8aec6c096c97afca",
+      "bytes": 30149
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/06-repairs.exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/06-repairs.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/06-repairs.stdout.json",
+      "sha256": "7b36af7f0d3bc3a05bb4980c799205f4673cb3745c801f8a5a03c0b5e007502a",
+      "bytes": 11785
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/verify-author.mjs",
+      "sha256": "53fbbba18973969cc94d7f9966f53bdec0e11b983918c5d28a8142ac064bf918",
+      "bytes": 8600
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/verify-repairs.mjs",
+      "sha256": "6556d47b72d849b6b30d13f123165a7362db20dba7cd762c56dfa596b713fab6",
+      "bytes": 6910
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/execution.json",
+      "sha256": "21b788ebb4f7e6a2744df7406205809d759faa67088defc3d2efb16b379b8a73",
+      "bytes": 5262
+    },
+    {
+      "path": "tests/tools/bell-direct-release.test.mjs",
+      "sha256": "a728af29014289b0ee1d71a3b3581c3d066f4e239425d51a00fd077bd7bb6bca",
+      "bytes": 20528
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/00-bell-direct-release.test.mjs",
+      "sha256": "a728af29014289b0ee1d71a3b3581c3d066f4e239425d51a00fd077bd7bb6bca",
+      "bytes": 20528
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/01-bell-character-profile.mjs",
+      "sha256": "d906b219f7e9c4d9ae29f0520e4f9884baad1828e1dd35bb82478422a3edd0bc",
+      "bytes": 11945
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/02-bell-direct-release.mjs",
+      "sha256": "7d76fe92fd093313549a32d1374e288f4b2d7c4d04e36ad21cd38226b9589984",
+      "bytes": 9986
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/03-bell-character-profile-v6.json",
+      "sha256": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2",
+      "bytes": 6441
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/04-direct-release-v6.json",
+      "sha256": "beb7988ab715ebeabddf03b76edb1508dda78b67c9624da3bc31ae894d8c038a",
+      "bytes": 49776
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/05-bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110",
+      "bytes": 10047
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/06-bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa",
+      "bytes": 26239
+    },
+    {
+      "path": "tools/lib/bell-held-geometry.mjs",
+      "sha256": "96b54ae526e18b276c96bc0fa2334aa9192604b47959c4cc59670e4e673c44b9",
+      "bytes": 22602
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/07-bell-held-geometry.mjs",
+      "sha256": "96b54ae526e18b276c96bc0fa2334aa9192604b47959c4cc59670e4e673c44b9",
+      "bytes": 22602
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+      "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c",
+      "bytes": 26574
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/08-bell-held-strike-v4.json",
+      "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c",
+      "bytes": 26574
+    },
+    {
+      "path": "tools/lib/bell-impact-law.mjs",
+      "sha256": "544659edebaf379ab82a34250ed5497ede8bcd1b672dfe56189bf398b79beaa9",
+      "bytes": 4716
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/09-bell-impact-law.mjs",
+      "sha256": "544659edebaf379ab82a34250ed5497ede8bcd1b672dfe56189bf398b79beaa9",
+      "bytes": 4716
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/10-bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+      "bytes": 180695
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5.json",
+      "sha256": "6a0da8e14ebac1e59b855d7242708fd74aa2bf7ffc457eaf63603ee5b9952237",
+      "bytes": 7772
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-proposal.json",
+      "sha256": "683f99f3d9d3038809988450071d750719a6286c8ffdeab81bf6c359006caec2",
+      "bytes": 9621
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-review.md",
+      "sha256": "294291a3cbd4b17cf66ef8d87f37d1368d877a4aa9ca078de3fcb6c54e5c9dd8",
+      "bytes": 8796
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/goal-progress-bell-v5.json",
+      "sha256": "1f2cf38f67aac0b374b1ccc2befe815fecab04d904010b1fbb9ceef8f0d92645",
+      "bytes": 43066
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/stdout.txt",
+      "sha256": "53b0933e730b634040470356b2c5582514df7f5b610854a08ee87132e5828064",
+      "bytes": 1777
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-01/execution.json",
+      "sha256": "3e276b1ec4a76eeb180fd6ab5511aa9887863d02cb1854010afd5d7db36addbe",
+      "bytes": 2409
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-01/00-bell-direct-release.test.mjs",
+      "sha256": "3876e54e98f2fc2425a30f362688ea66d25b98137e45b43835ee429bb4c289b8",
+      "bytes": 15641
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-01/01-bell-character-profile.mjs",
+      "sha256": "d906b219f7e9c4d9ae29f0520e4f9884baad1828e1dd35bb82478422a3edd0bc",
+      "bytes": 11945
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-01/02-bell-direct-release.mjs",
+      "sha256": "46b36274ace1dd64c3016dc5f41ee06587619c819b301dc435f63175779e6214",
+      "bytes": 9705
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-01/03-bell-character-profile-v6.json",
+      "sha256": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2",
+      "bytes": 6441
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-01/04-direct-release-v6.json",
+      "sha256": "5d30d455686f4ff5a3b36718430e2e230de4af197672b83097e176c9efa04a69",
+      "bytes": 47799
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-01/05-bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110",
+      "bytes": 10047
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-01/06-bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa",
+      "bytes": 26239
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-01/07-bell-held-geometry.mjs",
+      "sha256": "96b54ae526e18b276c96bc0fa2334aa9192604b47959c4cc59670e4e673c44b9",
+      "bytes": 22602
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-01/08-bell-held-strike-v4.json",
+      "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c",
+      "bytes": 26574
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-01/stdout.txt",
+      "sha256": "5a8f759d2569baaf879405afaecc8bda9dbe09c04bde0961389104694336cfee",
+      "bytes": 1439
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-01/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-01/command.json",
+      "sha256": "f0f9afdc4b014c14bd9d179dc17e8a0c00c63cc9f07c51d32c93dbf1435597dc",
+      "bytes": 2132
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-01/exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-02/execution.json",
+      "sha256": "2ac2a041d0b410acce80b42f977a9d19fb7ae6e1875a6b84f46d8aee3643ba24",
+      "bytes": 2409
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-02/00-bell-direct-release.test.mjs",
+      "sha256": "da073e19c1c25d1614ace127c7ff1d59edf87d69c8aca00b83cff839f4d79c20",
+      "bytes": 19194
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-02/01-bell-character-profile.mjs",
+      "sha256": "d906b219f7e9c4d9ae29f0520e4f9884baad1828e1dd35bb82478422a3edd0bc",
+      "bytes": 11945
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-02/02-bell-direct-release.mjs",
+      "sha256": "46b36274ace1dd64c3016dc5f41ee06587619c819b301dc435f63175779e6214",
+      "bytes": 9705
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-02/03-bell-character-profile-v6.json",
+      "sha256": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2",
+      "bytes": 6441
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-02/04-direct-release-v6.json",
+      "sha256": "2a03e10faa4b538b99cb0072cefdbafaa25e3c08a2e9e530c490b168ae2fe334",
+      "bytes": 47693
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-02/05-bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110",
+      "bytes": 10047
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-02/06-bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa",
+      "bytes": 26239
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-02/07-bell-held-geometry.mjs",
+      "sha256": "96b54ae526e18b276c96bc0fa2334aa9192604b47959c4cc59670e4e673c44b9",
+      "bytes": 22602
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-02/08-bell-held-strike-v4.json",
+      "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c",
+      "bytes": 26574
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-02/stdout.txt",
+      "sha256": "32d8474140a417dcbff006f026d4ab7d6c5426d0f55ff7d9b9a6b891f341094a",
+      "bytes": 3961
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-02/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-02/command.json",
+      "sha256": "4ed44fd3db3ec926c224eead347e90e28ee0281f07d1901a6bc746f842e3cad6",
+      "bytes": 2132
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-02/exit.txt",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-03/execution.json",
+      "sha256": "e4514ee1ca353b6b953b2c68ef2b90b11cdb2224b6960e971f361b07dfc90c9f",
+      "bytes": 2409
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-03/00-bell-direct-release.test.mjs",
+      "sha256": "53497809dac2deb0b9bb2062d2fe7d7e4259819620d605f061860dec7ee8aac1",
+      "bytes": 19851
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-03/01-bell-character-profile.mjs",
+      "sha256": "d906b219f7e9c4d9ae29f0520e4f9884baad1828e1dd35bb82478422a3edd0bc",
+      "bytes": 11945
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-03/02-bell-direct-release.mjs",
+      "sha256": "46b36274ace1dd64c3016dc5f41ee06587619c819b301dc435f63175779e6214",
+      "bytes": 9705
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-03/03-bell-character-profile-v6.json",
+      "sha256": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2",
+      "bytes": 6441
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-03/04-direct-release-v6.json",
+      "sha256": "c3bd636eafdd90a470facd1646b14a1478861ce1b15a8519d992326253a8f092",
+      "bytes": 49014
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-03/05-bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110",
+      "bytes": 10047
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-03/06-bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa",
+      "bytes": 26239
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-03/07-bell-held-geometry.mjs",
+      "sha256": "96b54ae526e18b276c96bc0fa2334aa9192604b47959c4cc59670e4e673c44b9",
+      "bytes": 22602
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-03/08-bell-held-strike-v4.json",
+      "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c",
+      "bytes": 26574
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-03/stdout.txt",
+      "sha256": "4d4574816dfe6057816cb7137d89e58c3b7de55281422e289125080d83646025",
+      "bytes": 2917
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-03/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-03/command.json",
+      "sha256": "9f7831c928e2cdb63e698f33d3c2f99413924011b00a744a3353b56f8e79ead4",
+      "bytes": 2132
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-03/exit.txt",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/command.json",
+      "sha256": "89cc4073bad5740902b2fdf9c54fee1d1bc729895e178afded10ac2c406e3a7f",
+      "bytes": 4968
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5-runtime-02/verification.json",
+      "sha256": "b65cf04a6d8b4b079657f75a60a5c52da5ad787911e8c35ceafc155ff886e181",
+      "bytes": 316165
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-slot-v5-study.html",
+      "sha256": "37ddafb8bcf23adf05c01b3341162dd517f8f07805ddba06076e8194001df541",
+      "bytes": 320449
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-slot-v5-study.json",
+      "sha256": "4352c43c536159789af058ca87df02abb6a7d0df2e38b1a5c20456145d1581a6",
+      "bytes": 299307
+    },
+    {
+      "path": "tools/build-bell-slot-v5-study.mjs",
+      "sha256": "c635e90fc6d8ccbbdc32110f11ce2590778d7ba66c90351ab15be315a3363335",
+      "bytes": 17817
+    },
+    {
+      "path": "tools/verify-bell-slot-v5-study.mjs",
+      "sha256": "1fd54b7792ace6ef33503562ddad8e4324cfd00af5477cd92f1201dfb6d08a1c",
+      "bytes": 9536
+    },
+    {
+      "path": "tools/lib/bell-held-exposure.mjs",
+      "sha256": "7758ec5ad9a3d20c0ee4cf142e0f67a435c8a99c08b49609c48b0d1eed847ae7",
+      "bytes": 7490
+    },
+    {
+      "path": "tools/lib/bell-motion-session.mjs",
+      "sha256": "e581f451812b14ed29e0658bf87a83b4d3e9d30e9ebf71a1626e5fb17fc9569d",
+      "bytes": 4930
+    },
+    {
+      "path": "tools/lib/bell-slot-study.mjs",
+      "sha256": "6c3653da98a60961b39c4213be0f47b11441d5006f7ea0ee21cef1c2af993504",
+      "bytes": 9951
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5-runtime-02/01-slot-arrival.png",
+      "sha256": "6a6af2bc4aaaf1579571916cd13f441dce37fa88c67914bb5880b930900230b2",
+      "bytes": 103495
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5-runtime-02/02-cancel-returned.png",
+      "sha256": "83833ffb39f9c59541c99dc27991bc2fb7c630b71117a6c2c538db63f5225944",
+      "bytes": 103723
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5-runtime-02/03-retained-after-pause.png",
+      "sha256": "b03bbb44ad791e8e0cf4bbd2a798c5c163496d55181c4f39a387ec7440f5ab74",
+      "bytes": 104060
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5-runtime-02/04-narrow-layout.png",
+      "sha256": "5386fd50e62385555966791ce692ca0e9e10daf64e1b129016831ce526ee0fde",
+      "bytes": 49826
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5-runtime-02.execution.json",
+      "sha256": "252c5cf4225cf32651bbe294b3b4e3429d0ad2d71c45c6fa409858ec134d081e",
+      "bytes": 393
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5-runtime-02.stdout.txt",
+      "sha256": "f24f9cb3d643b1d54af956fe85fe52f81b3bf2fdd205b166093d86f9389972ed",
+      "bytes": 766
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5-runtime-02.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5-geometry.json",
+      "sha256": "d8c561aef793a8ff551547d108b163de4cac27d15259d540784e325520ab2cb8",
+      "bytes": 4242
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v3.json",
+      "sha256": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc",
+      "bytes": 9144
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/build-bell-slot-v5.mjs",
+      "sha256": "ebc49f1944839094c6a7e69a9f7e88f14730b3abcf100c7c9760becde083a775",
+      "bytes": 5090
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-exposure-01/01-run.json",
+      "sha256": "0a49523c7b0ce0f7bc406ee3140189ac601678cac4a60231218782df3697f744",
+      "bytes": 1279
+    },
+    {
+      "path": "tests/tools/bell-held-exposure.test.mjs",
+      "sha256": "23bbd96efdf6ffe4f0eb7caf247af5daf4f2f9374a5be2eaa1cf69404ac87580",
+      "bytes": 14603
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-exposure-01/01.stdout.txt",
+      "sha256": "1484913475e9324804a7000c12837ac5d0dcebd17a70361b12ae9d9ae2a7df7f",
+      "bytes": 1543
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-exposure-01/01.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-manifest.json",
+      "sha256": "cc9ba4c23fbc9c4665482676dbd1aa1a079c3689df360b22f493b27eee043e8a",
+      "bytes": 6355
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3.json",
+      "sha256": "104773dc73489b3aadac18df3bdf75dd7210685f344311db8979f249d879179f",
+      "bytes": 9725
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact-run-02.json",
+      "sha256": "dacbf660be62ba796f5bd242852bd7dc09735f7dde30b600ebd24b2b08111032",
+      "bytes": 486581
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-audit.mjs",
+      "sha256": "6a3e046c6f4bba97d4f46f0ddcf7ab196a88b88ff5021159445bfcaa589a31fb",
+      "bytes": 12046
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-final-exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-final-result.json",
+      "sha256": "ea24c5a61d23a9904d98ff709cc02aa08f868ce3800ed9e9cfc43d9945271641",
+      "bytes": 105415
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-final-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-final-verification.json",
+      "sha256": "bd13e102015fbd33e27bb163a89b3b483c25d0d040d67b0f3c603dfc08ce77c8",
+      "bytes": 105415
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-interface-final.json",
+      "sha256": "3a52e58922609117c3f0fd133e131c17eb89c17ea4ad05a466d4af1cb3765ca4",
+      "bytes": 74792
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-result.json",
+      "sha256": "fb41e98b67ae8189b655fea8472b661ea74da66ffe986c65ce0ff34e74870b5b",
+      "bytes": 101405
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-review.md",
+      "sha256": "e196fc5e10053d650f3a4862a71751e1d5d5c45fe4dd072ef8614e0684566582",
+      "bytes": 7437
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-root-support-interface.json",
+      "sha256": "394af939a4b0ec986edb917afd8de1fdeca0166bdc4bad643809f245cec8e67a",
+      "bytes": 74792
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-run-01.manifest.json",
+      "sha256": "5f41d59dc0caa70919299d58d213871a8398e3040c7a52d8c0f8d8a5b62b8a48",
+      "bytes": 624
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-audit.mjs",
+      "sha256": "1ca0ea8842bd4de2482e585894003526f1e145d5347ceae87b5490adcd89bce1",
+      "bytes": 15571
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-run-01.source.mjs",
+      "sha256": "1ca0ea8842bd4de2482e585894003526f1e145d5347ceae87b5490adcd89bce1",
+      "bytes": 15571
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-run-01.stdout.json",
+      "sha256": "52683197b00ad5169829056dd943ef8eea7b6f822f59002b74f72901be39c1fa",
+      "bytes": 1593020
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-run-01.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact.json",
+      "sha256": "be9b198629bf36f4a664075798ae807f4492b741fa2bb9be39dba87c04cabc14",
+      "bytes": 6604
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact-audit.mjs",
+      "sha256": "7e3d91b201d8087a17bf42a727b950948d03a7b987a8016a2506cc997a6cc04c",
+      "bytes": 27093
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-final-manifest.json",
+      "sha256": "ce8c610cae00a3758396f2b8ee37d4da6cd20efae9dec9530ac9b595dacf438e",
+      "bytes": 1708
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-run-01.command.json",
+      "sha256": "1a2102997353c4411e874f136b162a29969a6e515f24f6600a21343bc2912833",
+      "bytes": 346
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-run-01.exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-source-audit.json",
+      "sha256": "7acde6193a23a3e9b5ae0e008428896d78fedf4cb0943a77ddbc01275cd97b92",
+      "bytes": 54973
+    },
+    {
+      "path": "src/config/rig-config.ts",
+      "sha256": "af4f3638d04daca1c3fd61d4998c549a68754ece0c5f75467ab8245db2b50241",
+      "bytes": 6218
+    },
+    {
+      "path": "src/gameplay/animation/character-rig.ts",
+      "sha256": "8b82f79669b9ab2c5a647b4f5d7eb1acfee68867f61b02d7b1825e519f237213",
+      "bytes": 4978
+    },
+    {
+      "path": "src/gameplay/animation/pose-solver.ts",
+      "sha256": "23a8ceb3c3345e8003f3adab0f3385b438d97891a9dcbb0708c0a1982cad0e98",
+      "bytes": 8982
+    },
+    {
+      "path": "src/main.ts",
+      "sha256": "43433c1ec353a1ce98e3f60fe42f913435c8814d2701d44dabd5e2f6a2e96e3b",
+      "bytes": 3189
+    },
+    {
+      "path": "src/scenes/preload-scene.ts",
+      "sha256": "0d65e76f06a43008efaa428d06135b7456593016176c614a1f31322df62f1ce5",
+      "bytes": 7743
+    },
+    {
+      "path": "src/scenes/battle-scene.ts",
+      "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd",
+      "bytes": 88882
+    },
+    {
+      "path": "src/gameplay/animation/fighter-avatar.ts",
+      "sha256": "4d8b4f741f39b3de070b66d23395b177785eb272187ded9a8c3ca995fb30d480",
+      "bytes": 6078
+    },
+    {
+      "path": "src/gameplay/animation/action-choreography.ts",
+      "sha256": "deba79c8cd169b49f913c928b051dbdbef7d8e5cddf5201a4801b7a2e460c21b",
+      "bytes": 5973
+    },
+    {
+      "path": "src/config/animation-config.ts",
+      "sha256": "62e07333ad4b16042363119c1fbb4ad8052b654e697f8e328e9dd1ff76cd580d",
+      "bytes": 1404
+    },
+    {
+      "path": "src/config/enemy-config.ts",
+      "sha256": "e99a94153c937a70138a9f4a9a2b40ce7cfc3141f4a4db69d26cc8da0a4a6a7a",
+      "bytes": 3529
+    },
+    {
+      "path": "src/config/feel-config.ts",
+      "sha256": "6c52e12a1b1f2fd28a142eb8a0df073515f3bc09337f70f50239b025967e09f4",
+      "bytes": 5538
+    },
+    {
+      "path": "src/gameplay/collision/types.ts",
+      "sha256": "ac54b1d122cdf3fbc1fe9a310814f5117ae7717dab94678b49461807c50a0a15",
+      "bytes": 472
+    },
+    {
+      "path": "src/gameplay/collision/attack-sector.ts",
+      "sha256": "65b5bfcb89d004ad491ddf5dd8dc1b46272c38c07d83f148c8d05ccbb3bf6e05",
+      "bytes": 977
+    },
+    {
+      "path": "src/gameplay/combat/types.ts",
+      "sha256": "5de02195aeaafd45ad482eb779b27850355428a599ebf77e15a841840bb016fe",
+      "bytes": 2755
+    },
+    {
+      "path": "src/data/common.ts",
+      "sha256": "c28cf689c3b114049b5887a3a1dc2336ee93b68a9b36e2ee324c87dc756d1b24",
+      "bytes": 1212
+    },
+    {
+      "path": "src/data/common.json",
+      "sha256": "cde2c0e35581e7ad92e8cc1fd7cffa25b12bcfcab328681878d20b2414747ccd",
+      "bytes": 4090
+    },
+    {
+      "path": "src/data/char_wugui_armed.json",
+      "sha256": "b8788394a0f5c7599e065821efa993744916d68c768b11fb8b2d4ebc7abbe030",
+      "bytes": 564
+    },
+    {
+      "path": "src/data/char_grunt_armed.json",
+      "sha256": "5ac8d2bb6fa030daf9acb829cbe0159a9a0064814bafde7cfc1c465fd78262b9",
+      "bytes": 564
+    },
+    {
+      "path": "src/data/assets.md",
+      "sha256": "3c9e7bb37c53f2cbc38db70bd767229730391a90fd0002ecb30148758e79459c",
+      "bytes": 22034
+    },
+    {
+      "path": "src/scenes/campaign-map-lab-scene.ts",
+      "sha256": "2f479ad2fe362a2ce04faf98e4a38ab44854effa27f622023975c3aab552b838",
+      "bytes": 16806
+    },
+    {
+      "path": "public/art/actors/player/pipeline-meta.json",
+      "sha256": "662b56190ffeb1160a9fcf6b9b9ed5c26903cb1d911a6d03d01e81e2ef8651d4",
+      "bytes": 20780
+    },
+    {
+      "path": "public/art/actors/npc/clean.png",
+      "sha256": "7982b5a001a62b52a156ebbe5dc071c8e23a07a76e704cc7d106efb6071a7497",
+      "bytes": 19901
+    },
+    {
+      "path": "public/art/actors/npc/pipeline-meta.json",
+      "sha256": "8a347ee20da6908efce6a036813b1488d6d0d11073c225c08f3a2817eec6f4ff",
+      "bytes": 438
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.md",
+      "sha256": "0217ebf04fd11e4d440f9681321b785a9a3e22d03b08da08ba69ae4d53f63cbf",
+      "bytes": 19651
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3.json",
+      "sha256": "38bd5c7f8703a3724260427db036bd1d154a061ff04689dcd683e39a3b163bf7",
+      "bytes": 30260
+    },
+    {
+      "path": "node_modules/phaser/src/gameobjects/components/Crop.js",
+      "sha256": "083592b4574b50677e06bbbc1edea11cb24c7b874729fec5d6a0198dcb7433f8",
+      "bytes": 4552
+    },
+    {
+      "path": "node_modules/phaser/src/gameobjects/components/Origin.js",
+      "sha256": "c9c1966f72f16215e105d5594298be6dadc46d4a609facb01d2a865bda3cd3f9",
+      "bytes": 5942
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-review-qa-01/verification.json",
+      "sha256": "b83d76513e7f0ee561b6729a62659dae276ce2f73a0263a262feec0ba5561865",
+      "bytes": 3651
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-source-audit.md",
+      "sha256": "6ab382cf580924a3d382d2aaf300b54515dce202f542bb0bf81a6c591110d9a4",
+      "bytes": 15602
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-character-support-review.html",
+      "sha256": "db37ea8f8ae06733c55351ad1dfd3f24d4b81d52ae49576600fd0caea3f9bd03",
+      "bytes": 6345
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-character-support-review.json",
+      "sha256": "d3615389b9da0cec87658ea5e40fedc5631073c8fc73e574352f9a5a816b9d75",
+      "bytes": 2383
+    },
+    {
+      "path": "tools/build-bell-character-review.mjs",
+      "sha256": "a8e951e78edb0f36e1c5374e010d92cceef78845825ab6f47897b01a1069230f",
+      "bytes": 8255
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-review-qa-01/01-character-support.png",
+      "sha256": "5cd6e266ff1a8760df90e85c8ddc74bb26fd4b5b9985f6a79cc29079e58e1c42",
+      "bytes": 201737
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/goal-progress-bell-v4.json",
+      "sha256": "725166d47c4d6f500d6ef336625e5754672ad61a28222ad9dbbc0694490cc747",
+      "bytes": 22930
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-review-runtime-03/verification.json",
+      "sha256": "f198a71d4939e4c60ea4b16f8ef8274538a514812728df3dd8aeb6634534f583",
+      "bytes": 28275
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-held-v4-review.html",
+      "sha256": "5d89a4300938d3220ef0820a8715208e8f40e689201657367e9d4a40c4c61a0c",
+      "bytes": 218268
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-held-v4-review.json",
+      "sha256": "da8741d555defed0931a133926ab87c8223347f6adc63bc9ba9ba9fa4950e01b",
+      "bytes": 220958
+    },
+    {
+      "path": "tools/verify-bell-held-review.mjs",
+      "sha256": "c51054c8ae178bca3065754fb45f0ac7d8217a8cef33d40726270ddc1652e251",
+      "bytes": 5406
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-review-runtime-03/01-pre-three-views.png",
+      "sha256": "447bbc9d38910d1bb0c97573a615191371ef5b946ddced2207dd1f1d4daf19a4",
+      "bytes": 149527
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-review-runtime-03/02-send-return-three-views.png",
+      "sha256": "2d79080b2ec304ee1513bd9f64ff46e7d8f051a4b359c4b0389f4148fe046364",
+      "bytes": 153728
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-geometry-01/02-run.json",
+      "sha256": "d681f7b0be5af04f4c4579620d4c105a04471845318b93152e6603ba5f762420",
+      "bytes": 1541
+    },
+    {
+      "path": "tests/tools/bell-held-geometry.test.mjs",
+      "sha256": "d4292bfa876b05fe075d06e0755af7b9d48885a870ad596813a4e5a46f1623ab",
+      "bytes": 20365
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/01-proposal.json",
+      "sha256": "a10798c3f84e1c865bd0211212aeb673bfde58372805ddfc34af0510bd2c373e",
+      "bytes": 20677
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/02-proposal.json",
+      "sha256": "0e2ce04483fdd410b41c29e7c3e710cdb4aff2d0cf579db2a31726b0c108b76b",
+      "bytes": 22807
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-geometry-01/02.stdout.txt",
+      "sha256": "ff5a628b9e1a09876b91d07542eabd968dcec539bd20305f40f8cd2b61a81b10",
+      "bytes": 2315
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-impact-run-001.execution.json",
+      "sha256": "7d0013bd2805732a36073431db31d19e1d3f86bf0e3f4058272fed35d3256e44",
+      "bytes": 2283
+    },
+    {
+      "path": "tests/tools/bell-impact-law.test.mjs",
+      "sha256": "6dcc3c4834dd4e23c55ff800052c03d6af447218163ae4fadf957a80be808ae4",
+      "bytes": 7473
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-impact-run-001.stdout.txt",
+      "sha256": "32d817e8e4169c9cd04cc2d0a42c9e00ec513acd912545b8207a94a8c0101df7",
+      "bytes": 1371
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-v4-continuous-03.json",
+      "sha256": "97425dd5048059352cccd822da522d7d148d98cbb864f20996911704dc2ded3c",
+      "bytes": 4599
+    },
+    {
+      "path": "tools/verify-bell-held-geometry.mjs",
+      "sha256": "34cd76ac6a1d146c8aacbc259e6d58ff7c70cf630212b29e706f0ea13aaf56a1",
+      "bytes": 11526
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/03-exact-result.json",
+      "sha256": "dc9cfbbb8dd38e3530c9059fd1352300c459da0b8c69b81e99b099806e14c733",
+      "bytes": 4398
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact-manifest.json",
+      "sha256": "2177ee36c65e1f4a8a4cd86ac75660c51b43bc1a119be3eeef99e79a14d3d0a2",
+      "bytes": 5092
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3-final-verification.json",
+      "sha256": "418ed41a5eb46136bbb0a7860fdf52021d6fe88728c2b05cedae58209fa8e1f0",
+      "bytes": 61307
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact-roots.json",
+      "sha256": "ea0df0d9ed9c108217a044460d7e9f0fc55bff4031d167f8065b04d72479cd52",
+      "bytes": 9912
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact-run-01.exit.txt",
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "bytes": 2
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact-run-01.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact-run-01.stdout.json",
+      "sha256": "40fbb77f84c537095bce4fb384ba070ab5b36a88883ca45bf02b5d334cdb53ab",
+      "bytes": 476214
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact-run-02.exit.txt",
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "bytes": 2
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact-run-02.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact.md",
+      "sha256": "916be3e8fa0f6c85cc075043ba7955b9bb352a7dca0145266daccdaf955d5cb3",
+      "bytes": 10643
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-impact-review.json",
+      "sha256": "f9243168f46ee8c7b13c61417a158cd8c3b6a467a23ad4d346a0501f5373f140",
+      "bytes": 14114
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/goal-progress-bell-v3.json",
+      "sha256": "08d8243430ab9c8ac8f6436f973545d030cf1748cf2648615b168cbb9545f9fa",
+      "bytes": 22662
+    },
+    {
+      "path": "src/gameplay/player/player-controller.ts",
+      "sha256": "f9ab2bf85564c928c5fe7a56d3a84b9d9bd68d2ff71babb4b106249b3a2327fd",
+      "bytes": 17752
+    },
+    {
+      "path": "src/gameplay/player/movement.ts",
+      "sha256": "20e1120f303d4b6007fca6e0bc9863f3f8207112691bf8a0f213f724bb7972fd",
+      "bytes": 1666
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3-audit.mjs",
+      "sha256": "32ffe40ceea4403694ce2622c9f68bd9c8e67173d385170bf6d50ba45e214df3",
+      "bytes": 22012
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/manifest.json",
+      "sha256": "c23151a6ceca2e5fd2c2bb0fb292919c182f11406c5b59048359cee816996f8c",
+      "bytes": 8263
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3.md",
+      "sha256": "e0e1599f324760c996ea9e524e535cb1cd0aa1fd279a7d0ed9ae3d7406fb408b",
+      "bytes": 11321
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/01-audit-reconstructed.mjs",
+      "sha256": "0eed571fda61944f4c18d8e6334b38758f43e2113acdb5c36dbae4d2ec1e8e7a",
+      "bytes": 16787
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/01-result.json",
+      "sha256": "b800b9a8ff879c9fd7cdbf8ac6c145f451ed34f51795406acd865d9806276af0",
+      "bytes": 19778
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/01.stdout.txt",
+      "sha256": "5dbcbb24420e77bdad0a523c515d0fe2932a8576d44fafbe902039c5534b18a9",
+      "bytes": 17052
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/02-audit.mjs",
+      "sha256": "6f4b5492b24e93f552b7ae425b0b01c6c9e1b4ee8bd7b78d55e3c5c3628739de",
+      "bytes": 17191
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/02-result.json",
+      "sha256": "02f4fd7a052c9f07275bff873deb55c45c45287cf565490590ae5805e5c87742",
+      "bytes": 600452
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/02.stdout.txt",
+      "sha256": "1dafa607e7eebdbc7db4aee4e2f5b61d28bc2d1d755c737e6d55f237c2b7d0cd",
+      "bytes": 615525
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/03-exact.stdout.txt",
+      "sha256": "8b30c99cd116dd9eb3a92a74ec8267237d4db57ad1109c02e56b51fca4ca308b",
+      "bytes": 4606
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/04-final-exact-result.json",
+      "sha256": "7c32e9bf1efcfedcb3fc71d9e704de2a03667e18e6f943204b48d7f572afacfc",
+      "bytes": 4398
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/04-final-exact.stdout.txt",
+      "sha256": "7c32e9bf1efcfedcb3fc71d9e704de2a03667e18e6f943204b48d7f572afacfc",
+      "bytes": 4398
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/audit.mjs",
+      "sha256": "6f4b5492b24e93f552b7ae425b0b01c6c9e1b4ee8bd7b78d55e3c5c3628739de",
+      "bytes": 17191
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/author.mjs",
+      "sha256": "58cc25f4e3f98df4fa3befed94f714970989c05742212e5ddaebbb2ae017afe2",
+      "bytes": 12773
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/exact-witnesses.mjs",
+      "sha256": "bd462a7debfa2b5b7cfaa37ea11d0bb24b62b5b134c0519047ae8aa4542f66e1",
+      "bytes": 4654
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3.md",
+      "sha256": "c122aad846f2263ac62cc5a48872ea17656b7f2e0b275e17adf3eca5689463dd",
+      "bytes": 11840
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3-red.json",
+      "sha256": "6c0b4ee760a2093d2d3a68db9ed3fa72f4dddc58cb9aeb8b81dde54aae9b38ab",
+      "bytes": 7154
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3-green.json",
+      "sha256": "9d32e7b85feb52f9b50b0a1ac4bd0ac48f4095578b9debed07bba52cd9d0bf33",
+      "bytes": 61329
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3-manifest.json",
+      "sha256": "7449a94af178a9bab89ef5cc509614de3fbdad08b0369c34b7449150f4a61923",
+      "bytes": 1621
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.md",
+      "sha256": "8b275f7d9efbcd3f86bd534d24f3bef523f30ad60b32bd0c0a03dbc2a387e22d",
+      "bytes": 6785
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-impact-review.md",
+      "sha256": "e0551bd40241cf0bb77d430afd1ab3e0ccf2fb0355bc0367f349a81a88939f0d",
+      "bytes": 6031
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-continuous-review.md",
+      "sha256": "22a8323eeff9effa21e0f8cf544eae232e9b4b95bb5fec905c6da644ea598f9b",
+      "bytes": 7888
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-geometry-independent.md",
+      "sha256": "3bc5c7f83e8b8a862413cb6bc6e3e2dc2edd4139fccc1a5d3d9a99f2add8a875",
+      "bytes": 10830
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-review-runtime-01/verification.json",
+      "sha256": "c1950b9d60ff5523b2e7cbc2e2d6eeed62753602b8ed218e1a26fcfa38358ea8",
+      "bytes": 27131
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-v4-continuous-01.json",
+      "sha256": "26841f55a83c02180f68ba00afd6fc29b50b8e0207fb9af2e4e120534a261a18",
+      "bytes": 3748
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-geometry-01/01-run.json",
+      "sha256": "ea5ae108b4355900325130cf3153b84ace6a09df2e5e6b95fc31741e6ea96b24",
+      "bytes": 1353
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-v4-continuous-03.execution.json",
+      "sha256": "558edefc3408fedd5b1cea68de742399f50d1336bb42d68a08a3e2a9bc10f831",
+      "bytes": 396
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-v4-build-final-03.execution.json",
+      "sha256": "cc6edbfc26895307940d8717d7b22c781eeba0b3a98480278395222bc3ba1dd5",
+      "bytes": 451
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-review-runtime-03.execution.json",
+      "sha256": "4eba65ad99b33dc919756fd28e014c641dcce2cb80d33cb2f8b258b88e1750ca",
+      "bytes": 531
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/run-bell-v4-final-checks.mjs",
+      "sha256": "d800914a9ae0bff290acb24d0a67611dc1c6d2a68178d8aa33d221c483c3b6eb",
+      "bytes": 1452
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/verify-bell-v4-final.mjs",
+      "sha256": "cbcbd0930b68db276aabe24126e5b373f881fdb866054e3162d41defc3079ce0",
+      "bytes": 6181
+    },
+    {
+      "path": "tasks/campaign-refactor/active-execution.md",
+      "sha256": "d007dd096853986fd4ce573c7c82aba60bd9ba78f4db6c206472795952d0695b",
+      "bytes": 45154
+    },
+    {
+      "path": "tasks/campaign-refactor/plan.md",
+      "sha256": "19b7ecfd0997ddca559e9a9d507c625def472ce2ce43dfabbee238fc9bbac892",
+      "bytes": 26199
+    },
+    {
+      "path": "tasks/campaign-refactor/todo.md",
+      "sha256": "2606aab34fbf20cbcde97210415ec01fcad5a9783d5b54af6c5ebff8e527eca1",
+      "bytes": 27694
+    },
+    {
+      "path": "tasks/campaign-refactor/execution-2026-12-01.md",
+      "sha256": "1d25a08d87620b9644fbf7822f0c2ce31ce545bfac214e5781852bd63cf4aae6",
+      "bytes": 26330
+    },
+    {
+      "path": "tools/build-bell-held-review.mjs",
+      "sha256": "7c8538f20959db302b031d14c88572aa5e05c53e1b7bb2dce4c2c0d7b0357a83",
+      "bytes": 12588
+    },
+    {
+      "path": "tools/build-campaign-review.mjs",
+      "sha256": "973bddb1adc6e501ca77961e03f3ad604bda29d1e32431d13afe44465eeef86a",
+      "bytes": 34578
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/index.html",
+      "sha256": "2643710c2fb2f10d6809d6cd55c89dc0e2a53b1c961f6c4077fab60a91c19ace",
+      "bytes": 392434
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-12-01/01-blood-night-v20.png",
+      "sha256": "66b2a5e9b34683e8eacdfe299bc4bc7991d43cd13dbe8abf68e31a3973acf696",
+      "bytes": 2092464
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5.md",
+      "sha256": "ffd7b74b662bc2407b23caf1fdc5979b8e19bf2d6307c6d9f6e5c67bc1ebed87",
+      "bytes": 6092
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5-build-01.execution.json",
+      "sha256": "47ecd85ed8af8dd0a665446640804182f203c16fc2f5811363f9936782e2233c",
+      "bytes": 556
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5-page-build-02.execution.json",
+      "sha256": "cf9ed4cf443ea213534f1acd2d393eb4ed466f1ee52c33e08c33779cf5dc9e9a",
+      "bytes": 304
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5-runtime-01/verification.json",
+      "sha256": "f1c071da7eeca72d80878af9c1ba35ac4724d7cc377bddea7781ce2c8b5a6809",
+      "bytes": 206802
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-exposure-independent.md",
+      "sha256": "a1f785f16b4e04a97b3ed7218c2739e86f22d70264dcd2bf8d80416405f40904",
+      "bytes": 7691
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-exposure-review.md",
+      "sha256": "726e6ee7a02d013d26f5cb36bb5ef481ef6e45322e7be4f04ee8c639bd4150a0",
+      "bytes": 6087
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v5-closeout-independent.md",
+      "sha256": "c7be5d2ce4ac9d5fc9c40b37a0831d937508d58a093090c5502b78ad70b42091",
+      "bytes": 8119
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/verify-bell-v5-final.mjs",
+      "sha256": "3e63f55451bbcf9890d498e1c07c4ace2fe30607c0544d06adeb6475f5f647f0",
+      "bytes": 10705
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/run-bell-v5-final-checks.mjs",
+      "sha256": "50844a22a81c85bd68cdc0742fbd947fa34004da10e600baa0b409f5e10ee4a9",
+      "bytes": 1639
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/spatial-v6-progress.md",
+      "sha256": "6a006ff2f61bbc3664e98cf7ab49477c673924e883ff7eaeecfa54ebbccf5f2c",
+      "bytes": 6572
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-review.md",
+      "sha256": "177ef0320a6531d64a0a4510de3a0613bcb3be5e66cbbf0f04ec295ebb6abb65",
+      "bytes": 6503
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-brief-01.md",
+      "sha256": "b386b4657d2283c82b8fcef047a04b220d4691393859926962166a3a91b6724d",
+      "bytes": 2158
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-brief-02.md",
+      "sha256": "d15f0aa7b46a640736c5c2cc908aa5e314a651ce23592688500a0c4fe58c91a8",
+      "bytes": 2052
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-v1-independent-review.md",
+      "sha256": "a08134bab6ea88f2899b6b16a5495d696442c483270c3ad8606c671d3bfa79fd",
+      "bytes": 10573
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/verify-spatial-v6-final.mjs",
+      "sha256": "55a83cda96a3c8a4f6b9dfdff32403409ed7c2db11d8d392abf072b1a1d8a814",
+      "bytes": 9817
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/run-spatial-v6-command.mjs",
+      "sha256": "763872e06f2896e52ce67e83d911ef1e12f73a3226fda48abeb646efe856f0cc",
+      "bytes": 2078
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-build-01.execution.json",
+      "sha256": "5fe78c000f24f3a9031bd0f0e1884af6d549aeec05eb6fcc7df97c6ea29b3a67",
+      "bytes": 691
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-build-01.stdout.txt",
+      "sha256": "e8d0090c8f6b682db712654e400991d1f7c6cd2f8cd01182e33a892c5148658e",
+      "bytes": 183
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-build-01.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-build-02.execution.json",
+      "sha256": "d7a2aa08e43729fcaeb24d98125d8241a607f15beebcd38022893ec5bb0a605d",
+      "bytes": 691
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-build-02.stdout.txt",
+      "sha256": "aef25fe01489a4940e49321a3b6a7415fcb6e7582611390fbde330f564df606f",
+      "bytes": 183
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-build-02.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-review-build-01.execution.json",
+      "sha256": "9244b0fe643b87fb355bd3671956e3c1cc2c9ce34efbb69ecb3b1557157f4fd8",
+      "bytes": 698
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-review-build-01.stdout.txt",
+      "sha256": "2598e11782929a018d68367c525dc66f08974466ebfdb2d7c8b0c40c625b30de",
+      "bytes": 124
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-review-build-01.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/campaign-review-v6-build-01.execution.json",
+      "sha256": "4db4bf695c5d380a20cfd23ec020d7573098430ded85987b9face6e56370b347",
+      "bytes": 687
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/campaign-review-v6-build-01.stdout.txt",
+      "sha256": "f7612dd1c6e5c706cd1e1f05afb30fe7e6be38cffcee949e47e845d4ca50f8c6",
+      "bytes": 437
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/campaign-review-v6-build-01.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-01.execution.json",
+      "sha256": "44be430bd7d8c9b545cf8cf9daa8f7ff0e361d44d70e44fb30fb03a977d086ff",
+      "bytes": 781
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-01.stdout.txt",
+      "sha256": "6ab70ada431129868fb8dcc2a72422dd0b739b4ffbec59ef22dff2afa43b6bfd",
+      "bytes": 393
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-01.stderr.txt",
+      "sha256": "120aacd46306e3b6eb2618016dd957760e08a0c2777bdfeecfb26db18d3e6119",
+      "bytes": 241
+    }
+  ],
+  "preservedPreviousBindings": 174,
+  "intentionalUpdates": [
+    {
+      "path": "tasks/campaign-refactor/active-execution.md",
+      "then": "06f80e44b0bc55a9c95622c20591a76f3415bf0f1b3d4a77a572cf05aa3850ec",
+      "current": "d007dd096853986fd4ce573c7c82aba60bd9ba78f4db6c206472795952d0695b"
+    },
+    {
+      "path": "tasks/campaign-refactor/plan.md",
+      "then": "724c86af47a796a3a555eea1fbb0e9b92a9c04544b0d8c66b66ccf120b957a86",
+      "current": "19b7ecfd0997ddca559e9a9d507c625def472ce2ce43dfabbee238fc9bbac892"
+    },
+    {
+      "path": "tasks/campaign-refactor/todo.md",
+      "then": "21a5574d5d6570582546cd699fd4bd54814e7da01eb3405cab47072cb09517ab",
+      "current": "2606aab34fbf20cbcde97210415ec01fcad5a9783d5b54af6c5ebff8e527eca1"
+    },
+    {
+      "path": "tasks/campaign-refactor/execution-2026-12-01.md",
+      "then": "60315b3ca3b425eb0ad601fbe0c9894067fae50e31af9aacec4c36b9357a99fb",
+      "current": "1d25a08d87620b9644fbf7822f0c2ce31ce545bfac214e5781852bd63cf4aae6"
+    },
+    {
+      "path": "tools/build-campaign-review.mjs",
+      "then": "15747456a7319803b8ebc98b8690cdbf8f28742c9eec22448f6a7bfcdd570975",
+      "current": "973bddb1adc6e501ca77961e03f3ad604bda29d1e32431d13afe44465eeef86a"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/index.html",
+      "then": "ca307e5099cb3b956942109c468b949199e74aeef170e0f34cf95454fa0c3577",
+      "current": "2643710c2fb2f10d6809d6cd55c89dc0e2a53b1c961f6c4077fab60a91c19ace"
+    }
+  ],
+  "evidence": {
+    "wholeChapterRuntime": {
+      "checks": 25,
+      "observations": 1235,
+      "landmarks": 11,
+      "production": false
+    },
+    "exteriorScopedChecks": 25,
+    "directReleaseIndependentChecks": 15,
+    "directReleaseUI": 4,
+    "browserDiagnostics": 0,
+    "profilesRemoved": true,
+    "adjacencyV2BoundedChecks": 8,
+    "adjacencyV2RetainedStretcherRed": 1,
+    "preservedFailures": [
+      "exterior first run17/22",
+      "route first runtime waypoint oscillation",
+      "direct release thigh/link and seat-leg/plate"
+    ]
+  },
+  "git": {
+    "branch": {
+      "args": [
+        "branch",
+        "--show-current"
+      ],
+      "stdout": "codex/story-campaign\n",
+      "stderr": "",
+      "exitCode": 0
+    },
+    "head": {
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "stdout": "9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb\n",
+      "stderr": "",
+      "exitCode": 0
+    },
+    "remote": {
+      "args": [
+        "ls-remote",
+        "origin",
+        "refs/heads/codex/story-campaign"
+      ],
+      "stdout": "9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb\trefs/heads/codex/story-campaign\n",
+      "stderr": "",
+      "exitCode": 0
+    },
+    "status": {
+      "args": [
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "stdout": "## codex/story-campaign...origin/codex/story-campaign\n M design/validation/ink-maps-2026-11-20/README.md\n M src/scenes/campaign-map-tile-lab-scene.ts\n M tasks/campaign-refactor/active-execution.md\n M tasks/campaign-refactor/plan.md\n M tasks/campaign-refactor/todo.md\n M tools/lib/browser-cdp.mjs\n M tools/verify-campaign-graybox.mjs\n M tools/verify-map-tile-lab.mjs\n M vite.config.ts\n?? design/validation/ink-maps-2026-11-20/revisions-2026-11-28/\n?? design/validation/ink-maps-2026-11-20/revisions-2026-11-29/\n?? design/validation/ink-maps-2026-11-20/revisions-2026-12-01/\n?? tasks/campaign-refactor/evidence/2026-11-28/\n?? tasks/campaign-refactor/evidence/2026-11-29/\n?? tasks/campaign-refactor/evidence/2026-12-01/\n?? tasks/campaign-refactor/execution-2026-11-28.md\n?? tasks/campaign-refactor/execution-2026-11-29.md\n?? tasks/campaign-refactor/execution-2026-12-01.md\n?? tasks/campaign-refactor/review-2026-11-28/\n?? tests/tools/bell-direct-release.test.mjs\n?? tests/tools/bell-held-exposure.test.mjs\n?? tests/tools/bell-held-geometry.test.mjs\n?? tests/tools/bell-impact-law.test.mjs\n?? tests/tools/bell-mechanism-study.test.mjs\n?? tests/tools/bell-motion-session.test.mjs\n?? tests/tools/bell-slot-study.test.mjs\n?? tests/tools/bell-stair-study.test.mjs\n?? tests/tools/bell-surface-walk.test.mjs\n?? tests/tools/campaign-production-gate.test.mjs\n?? tests/tools/headless-runtime.test.mjs\n?? tests/tools/interior-study.test.mjs\n?? tools/build-bell-character-review.mjs\n?? tools/build-bell-direct-release-review.mjs\n?? tools/build-bell-held-review.mjs\n?? tools/build-bell-motion-study.mjs\n?? tools/build-bell-slot-study.mjs\n?? tools/build-bell-slot-v5-study.mjs\n?? tools/build-campaign-interior-study.mjs\n?? tools/build-campaign-review.mjs\n?? tools/build-campaign-scale-study.mjs\n?? tools/build-chapter-route-study.mjs\n?? tools/build-encounter-space-review.mjs\n?? tools/build-gate-clearance-review.mjs\n?? tools/build-temple-contact-review.mjs\n?? tools/campaign-production-gate.mjs\n?? tools/lib/bell-assembly-study.mjs\n?? tools/lib/bell-character-profile.mjs\n?? tools/lib/bell-direct-release.mjs\n?? tools/lib/bell-held-exposure.mjs\n?? tools/lib/bell-held-geometry.mjs\n?? tools/lib/bell-impact-law.mjs\n?? tools/lib/bell-mechanism-study.mjs\n?? tools/lib/bell-motion-session.mjs\n?? tools/lib/bell-slot-study.mjs\n?? tools/lib/bell-stair-study.mjs\n?? tools/lib/bell-surface-walk.mjs\n?? tools/lib/chapter-route-study.mjs\n?? tools/lib/headless-runtime.mjs\n?? tools/lib/interior-study.mjs\n?? tools/serve-acceptance.mjs\n?? tools/verify-bell-direct-release-review.mjs\n?? tools/verify-bell-held-geometry.mjs\n?? tools/verify-bell-held-review.mjs\n?? tools/verify-bell-motion-study.mjs\n?? tools/verify-bell-slot-study.mjs\n?? tools/verify-bell-slot-v5-study.mjs\n?? tools/verify-bell-space.mjs\n?? tools/verify-bell-stair-study.mjs\n?? tools/verify-campaign-interior-study.mjs\n?? tools/verify-chapter-route-study.mjs\n?? tools/verify-encounter-space-review.mjs\n?? tools/verify-gate-clearance-review.mjs\n?? tools/verify-map-dual-actors.mjs\n?? tools/verify-review-image-retry.mjs\n?? tools/verify-temple-contact-review.mjs\n",
+      "stderr": "",
+      "exitCode": 0
+    }
+  },
+  "goal": {
+    "classification": "progress",
+    "complete": false,
+    "fullScope": "A-G",
+    "firstIncomplete": "M01",
+    "M01throughM04Accepted": false,
+    "userReview": "pending",
+    "artReview": "pending",
+    "actualFirstPlayers": 0,
+    "requiredFirstPlayers": 5
+  },
+  "limitations": [
+    "Whole chapter candidate static topology, no boss victories, story keys, production spawn/collision/occlusion or art approval.",
+    "Archive/herb adjacency, stretcher drain, story gate bypass and non-bell terrain heights remain unresolved.",
+    "Unified profile first-swing slice only; new footplate is disconnected from old slot; fast return/low swing/pillar/send/return remain unstitched.",
+    "Finite geometry samples do not certify continuous full-assembly clearance or loads; true dynamics is not an added mandatory gate.",
+    "CLI, files, isolated headless only. No desktop/CUA/existing browser, commit or push."
+  ]
+}

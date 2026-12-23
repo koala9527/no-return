@@ -1,0 +1,439 @@
+TAP version 13
+# Subtest: composition is deeply immutable, clears F, preserves both old layers and all other units
+ok 1 - composition is deeply immutable, clears F, preserves both old layers and all other units
+  ---
+  duration_ms: 4.2217
+  type: 'test'
+  ...
+# Subtest: composer rejects approved status without mutating either argument
+ok 2 - composer rejects approved status without mutating either argument
+  ---
+  duration_ms: 1.2177
+  type: 'test'
+  ...
+# Subtest: composer rejects user approved without mutating either argument
+ok 3 - composer rejects user approved without mutating either argument
+  ---
+  duration_ms: 1.0556
+  type: 'test'
+  ...
+# Subtest: composer rejects art approved without mutating either argument
+ok 4 - composer rejects art approved without mutating either argument
+  ---
+  duration_ms: 0.9944
+  type: 'test'
+  ...
+# Subtest: composer rejects production approved without mutating either argument
+ok 5 - composer rejects production approved without mutating either argument
+  ---
+  duration_ms: 1.0872
+  type: 'test'
+  ...
+# Subtest: composer rejects source hash mismatch without mutating either argument
+ok 6 - composer rejects source hash mismatch without mutating either argument
+  ---
+  duration_ms: 0.9229
+  type: 'test'
+  ...
+# Subtest: composer rejects world scale mismatch without mutating either argument
+ok 7 - composer rejects world scale mismatch without mutating either argument
+  ---
+  duration_ms: 0.8812
+  type: 'test'
+  ...
+# Subtest: composer rejects actor size mismatch without mutating either argument
+ok 8 - composer rejects actor size mismatch without mutating either argument
+  ---
+  duration_ms: 0.865
+  type: 'test'
+  ...
+# Subtest: composer rejects missing unit without mutating either argument
+ok 9 - composer rejects missing unit without mutating either argument
+  ---
+  duration_ms: 1.2404
+  type: 'test'
+  ...
+# Subtest: composer rejects duplicate layer without mutating either argument
+ok 10 - composer rejects duplicate layer without mutating either argument
+  ---
+  duration_ms: 1.4385
+  type: 'test'
+  ...
+# Subtest: real candidate full ground699 -> stair625 -> half590 -> ground699 route, four continuous crossings
+ok 11 - real candidate full ground699 -> stair625 -> half590 -> ground699 route, four continuous crossings
+  ---
+  duration_ms: 32.8839
+  type: 'test'
+  ...
+# Subtest: long clamped frames still use <=4-world-unit resolver steps across a seam
+ok 12 - long clamped frames still use <=4-world-unit resolver steps across a seam
+  ---
+  duration_ms: 2.8719
+  type: 'test'
+  ...
+# Subtest: old two-layer F study and same-XY floor identity remain intact
+ok 13 - old two-layer F study and same-XY floor identity remain intact
+  ---
+  duration_ms: 22.2089
+  type: 'test'
+  ...
+# Subtest: stair middle supports idle, both side refusals, recovery and reversal to ground
+ok 14 - stair middle supports idle, both side refusals, recovery and reversal to ground
+  ---
+  duration_ms: 17.6243
+  type: 'test'
+  ...
+# Subtest: half west rail/void blocks full box without dropping into ground
+ok 15 - half west rail/void blocks full box without dropping into ground
+  ---
+  duration_ms: 9.1862
+  type: 'test'
+  ...
+# Subtest: half east rail/void blocks full box without dropping into ground
+ok 16 - half east rail/void blocks full box without dropping into ground
+  ---
+  duration_ms: 9.2194
+  type: 'test'
+  ...
+# Subtest: half north rail/void blocks full box without dropping into ground
+ok 17 - half north rail/void blocks full box without dropping into ground
+  ---
+  duration_ms: 7.8142
+  type: 'test'
+  ...
+# Subtest: half south-west shoulder rail/void blocks full box without dropping into ground
+ok 18 - half south-west shoulder rail/void blocks full box without dropping into ground
+  ---
+  duration_ms: 7.3267
+  type: 'test'
+  ...
+# Subtest: half south-east shoulder rail/void blocks full box without dropping into ground
+ok 19 - half south-east shoulder rail/void blocks full box without dropping into ground
+  ---
+  duration_ms: 6.9474
+  type: 'test'
+  ...
+# Subtest: ground-enter-stair: exact line, direction, wrong layer, full span and repeat crossings
+ok 20 - ground-enter-stair: exact line, direction, wrong layer, full span and repeat crossings
+  ---
+  duration_ms: 9.6242
+  type: 'test'
+  ...
+# Subtest: stair-return-ground: exact line, direction, wrong layer, full span and repeat crossings
+ok 21 - stair-return-ground: exact line, direction, wrong layer, full span and repeat crossings
+  ---
+  duration_ms: 8.209
+  type: 'test'
+  ...
+# Subtest: stair-enter-half: exact line, direction, wrong layer, full span and repeat crossings
+ok 22 - stair-enter-half: exact line, direction, wrong layer, full span and repeat crossings
+  ---
+  duration_ms: 8.4388
+  type: 'test'
+  ...
+# Subtest: half-return-stair: exact line, direction, wrong layer, full span and repeat crossings
+ok 23 - half-return-stair: exact line, direction, wrong layer, full span and repeat crossings
+  ---
+  duration_ms: 8.1699
+  type: 'test'
+  ...
+# Subtest: span tests the full body after real X resolution, not just center or pre-step X
+not ok 24 - span tests the full body after real X resolution, not just center or pre-step X
+  ---
+  duration_ms: 3.4894
+  type: 'test'
+  location: 'C:\\Code\\no-return\\tests\\tools\\bell-stair-study.test.mjs:346:1'
+  failureType: 'testCodeFailure'
+  error: ': expected 69, got 71.82842712474618'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    close (file:///C:/Code/no-return/tests/tools/bell-stair-study.test.mjs:27:56)
+    TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/bell-stair-study.test.mjs:362:3)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: horizontal movement at/near seams never changes layers
+ok 25 - horizontal movement at/near seams never changes layers
+  ---
+  duration_ms: 3.156
+  type: 'test'
+  ...
+# Subtest: model rejects missing return pair
+ok 26 - model rejects missing return pair
+  ---
+  duration_ms: 0.5583
+  type: 'test'
+  ...
+# Subtest: model rejects reverse direction mismatched
+ok 27 - model rejects reverse direction mismatched
+  ---
+  duration_ms: 0.4229
+  type: 'test'
+  ...
+# Subtest: model rejects reverse at mismatched
+ok 28 - model rejects reverse at mismatched
+  ---
+  duration_ms: 0.5377
+  type: 'test'
+  ...
+# Subtest: model rejects reverse span mismatched
+ok 29 - model rejects reverse span mismatched
+  ---
+  duration_ms: 0.4647
+  type: 'test'
+  ...
+# Subtest: model rejects zero-width span
+ok 30 - model rejects zero-width span
+  ---
+  duration_ms: 0.4437
+  type: 'test'
+  ...
+# Subtest: model rejects reversed span
+ok 31 - model rejects reversed span
+  ---
+  duration_ms: 0.4408
+  type: 'test'
+  ...
+# Subtest: model rejects span narrower than body
+ok 32 - model rejects span narrower than body
+  ---
+  duration_ms: 0.4398
+  type: 'test'
+  ...
+# Subtest: model rejects span exactly body width
+ok 33 - model rejects span exactly body width
+  ---
+  duration_ms: 0.4215
+  type: 'test'
+  ...
+# Subtest: model rejects nonfinite span
+ok 34 - model rejects nonfinite span
+  ---
+  duration_ms: 0.4116
+  type: 'test'
+  ...
+# Subtest: model rejects malformed span
+ok 35 - model rejects malformed span
+  ---
+  duration_ms: 0.4107
+  type: 'test'
+  ...
+# Subtest: model rejects invalid from layer
+ok 36 - model rejects invalid from layer
+  ---
+  duration_ms: 0.4112
+  type: 'test'
+  ...
+# Subtest: model rejects invalid target layer
+ok 37 - model rejects invalid target layer
+  ---
+  duration_ms: 0.4075
+  type: 'test'
+  ...
+# Subtest: model rejects same layer
+ok 38 - model rejects same layer
+  ---
+  duration_ms: 0.4036
+  type: 'test'
+  ...
+# Subtest: model rejects unsupported axis
+ok 39 - model rejects unsupported axis
+  ---
+  duration_ms: 0.4139
+  type: 'test'
+  ...
+# Subtest: model rejects zero direction
+ok 40 - model rejects zero direction
+  ---
+  duration_ms: 0.426
+  type: 'test'
+  ...
+# Subtest: model rejects invalid direction
+ok 41 - model rejects invalid direction
+  ---
+  duration_ms: 0.4423
+  type: 'test'
+  ...
+# Subtest: model rejects nonfinite seam
+ok 42 - model rejects nonfinite seam
+  ---
+  duration_ms: 0.513
+  type: 'test'
+  ...
+# Subtest: model rejects seam outside image
+ok 43 - model rejects seam outside image
+  ---
+  duration_ms: 0.4893
+  type: 'test'
+  ...
+# Subtest: model rejects span outside image
+ok 44 - model rejects span outside image
+  ---
+  duration_ms: 0.4489
+  type: 'test'
+  ...
+# Subtest: model rejects duplicate connection id
+ok 45 - model rejects duplicate connection id
+  ---
+  duration_ms: 0.4144
+  type: 'test'
+  ...
+# Subtest: model rejects overlapping seam apertures
+ok 46 - model rejects overlapping seam apertures
+  ---
+  duration_ms: 0.4919
+  type: 'test'
+  ...
+# Subtest: model rejects mixed F and walking connections
+ok 47 - model rejects mixed F and walking connections
+  ---
+  duration_ms: 0.4796
+  type: 'test'
+  ...
+# Subtest: model rejects unsupported destination seam
+ok 48 - model rejects unsupported destination seam
+  ---
+  duration_ms: 0.4512
+  type: 'test'
+  ...
+# Subtest: model rejects unsupported source seam
+ok 49 - model rejects unsupported source seam
+  ---
+  duration_ms: 0.4282
+  type: 'test'
+  ...
+# Subtest: model rejects destination interior obstacle missed by seam corners
+ok 50 - model rejects destination interior obstacle missed by seam corners
+  ---
+  duration_ms: 0.4408
+  type: 'test'
+  ...
+# Subtest: model rejects invalid unselected layer start
+ok 51 - model rejects invalid unselected layer start
+  ---
+  duration_ms: 0.4025
+  type: 'test'
+  ...
+# Subtest: model rejects duplicate layer
+ok 52 - model rejects duplicate layer
+  ---
+  duration_ms: 0.3971
+  type: 'test'
+  ...
+# Subtest: seam validation finds a tiny interior floor gap even when its center and corners are supported
+ok 53 - seam validation finds a tiny interior floor gap even when its center and corners are supported
+  ---
+  duration_ms: 0.4889
+  type: 'test'
+  ...
+# Subtest: unsupported target endpoint blocks crossing and preserves source identity
+ok 54 - unsupported target endpoint blocks crossing and preserves source identity
+  ---
+  duration_ms: 0.5314
+  type: 'test'
+  ...
+# Subtest: faulty resolver NaN cannot commit a bad position or crossing
+ok 55 - faulty resolver NaN cannot commit a bad position or crossing
+  ---
+  duration_ms: 1.0922
+  type: 'test'
+  ...
+# Subtest: faulty resolver Infinity cannot commit a bad position or crossing
+ok 56 - faulty resolver Infinity cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.8213
+  type: 'test'
+  ...
+# Subtest: faulty resolver missing component cannot commit a bad position or crossing
+ok 57 - faulty resolver missing component cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.8678
+  type: 'test'
+  ...
+# Subtest: faulty resolver null result cannot commit a bad position or crossing
+ok 58 - faulty resolver null result cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.9429
+  type: 'test'
+  ...
+# Subtest: faulty resolver throw cannot commit a bad position or crossing
+ok 59 - faulty resolver throw cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.7869
+  type: 'test'
+  ...
+# Subtest: faulty resolver outside current floor cannot commit a bad position or crossing
+ok 60 - faulty resolver outside current floor cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.7227
+  type: 'test'
+  ...
+# Subtest: faulty resolver oversized legal displacement cannot commit a bad position or crossing
+not ok 61 - faulty resolver oversized legal displacement cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.5024
+  type: 'test'
+  location: 'C:\\Code\\no-return\\tests\\tools\\bell-stair-study.test.mjs:441:4'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception: Reject resolver contract violations before committing'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/bell-stair-study.test.mjs:451:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: faulty resolver opposite legal displacement cannot commit a bad position or crossing
+not ok 62 - faulty resolver opposite legal displacement cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.4304
+  type: 'test'
+  location: 'C:\\Code\\no-return\\tests\\tools\\bell-stair-study.test.mjs:441:4'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception: Reject resolver contract violations before committing'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/bell-stair-study.test.mjs:451:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: crossings and position snapshots are deep copies; reset/selectUnit clear crossing history
+ok 63 - crossings and position snapshots are deep copies; reset/selectUnit clear crossing history
+  ---
+  duration_ms: 7.0904
+  type: 'test'
+  ...
+# Subtest: disk proposal/plan bytes, pending reviews and original two-layer data remain unchanged
+ok 64 - disk proposal/plan bytes, pending reviews and original two-layer data remain unchanged
+  ---
+  duration_ms: 0.4861
+  type: 'test'
+  ...
+1..64
+# tests 64
+# suites 0
+# pass 61
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 549.3177

@@ -1,0 +1,17 @@
+✔ frozen proposal and full44 actual resolver configuration remain bound (8.5656ms)
+✔ omitted layer/state default to ground/closed; the declared gate actually blocks full44 (21.4114ms)
+✔ explicit open starts with empty extras, permits passage and reset restores declared open (9.8985ms)
+✔ explicit invalid gate layer/state and landmark layer reject, including null rather than absence (20.5217ms)
+✔ bad gate geometry, interaction and IDs reject even when initially open (44.1324ms)
+✔ closing on the full foot rejects atomically, then succeeds after walking clear (16.4059ms)
+✔ pause freezes movement/clock/gate; resume works and reset clears state for either initial value (8.1979ms)
+✔ half-layer gate is absent on ground, operates only on half and blocks there; sameXY visits stay separate (278.9408ms)
+✔ invalid frames and snapshot mutation cannot change state or frozen v1 data (4.9407ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 834.6137

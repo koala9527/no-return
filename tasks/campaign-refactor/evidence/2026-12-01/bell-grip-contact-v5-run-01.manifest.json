@@ -1,0 +1,16 @@
+{
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "argv": [
+    "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-audit.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return",
+  "nodeVersion": "v24.21.0",
+  "startedAt": "2026-12-01T07:47:19.863Z",
+  "scriptSha256": "1ca0ea8842bd4de2482e585894003526f1e145d5347ceae87b5490adcd89bce1",
+  "finishedAt": "2026-12-01T07:47:19.995Z",
+  "exitCode": 0,
+  "signal": null,
+  "sourceUnchanged": true,
+  "stdoutSha256": "52683197b00ad5169829056dd943ef8eea7b6f822f59002b74f72901be39c1fa",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

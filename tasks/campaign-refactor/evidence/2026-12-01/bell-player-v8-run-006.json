@@ -1,0 +1,98 @@
+{
+  "frames": 451,
+  "failedFrames": 11,
+  "first": {
+    "body-component/player-v8-character-head/head/": {
+      "t": 2600,
+      "kind": "body-component",
+      "body": "player-v8-character-head",
+      "other": "head",
+      "shape": "sphere-bound",
+      "gap": -1.1814782591200164
+    },
+    "body-component/player-v8-torso/head/": {
+      "t": 2620,
+      "kind": "body-component",
+      "body": "player-v8-torso",
+      "other": "head",
+      "shape": "sphere-bound",
+      "gap": -0.6743391178696214
+    },
+    "body-component/player-v8-clavicle/head/": {
+      "t": 2620,
+      "kind": "body-component",
+      "body": "player-v8-clavicle",
+      "other": "head",
+      "shape": "sphere-bound",
+      "gap": -0.4388336688819905
+    },
+    "body-component/player-v8-upper-arm-0/head/": {
+      "t": 2640,
+      "kind": "body-component",
+      "body": "player-v8-upper-arm-0",
+      "other": "head",
+      "shape": "sphere-bound",
+      "gap": -2.758920725419941
+    },
+    "body-component/player-v8-forearm-0/head/": {
+      "t": 2720,
+      "kind": "body-component",
+      "body": "player-v8-forearm-0",
+      "other": "head",
+      "shape": "sphere-bound",
+      "gap": -2.46403261567286
+    }
+  },
+  "minima": {
+    "body-component/player-v8-character-head/head/": {
+      "t": 2640,
+      "kind": "body-component",
+      "body": "player-v8-character-head",
+      "other": "head",
+      "shape": "sphere-bound",
+      "gap": -2.8813459350005566
+    },
+    "body-component/player-v8-torso/head/": {
+      "t": 2660,
+      "kind": "body-component",
+      "body": "player-v8-torso",
+      "other": "head",
+      "shape": "sphere-bound",
+      "gap": -3.215912133612953
+    },
+    "body-component/player-v8-clavicle/head/": {
+      "t": 2680,
+      "kind": "body-component",
+      "body": "player-v8-clavicle",
+      "other": "head",
+      "shape": "sphere-bound",
+      "gap": -6.630851674600777
+    },
+    "body-component/player-v8-upper-arm-0/head/": {
+      "t": 2700,
+      "kind": "body-component",
+      "body": "player-v8-upper-arm-0",
+      "other": "head",
+      "shape": "sphere-bound",
+      "gap": -6.055895949151555
+    },
+    "body-component/player-v8-forearm-0/head/": {
+      "t": 2760,
+      "kind": "body-component",
+      "body": "player-v8-forearm-0",
+      "other": "head",
+      "shape": "sphere-bound",
+      "gap": -3.966792892207412
+    }
+  },
+  "counts": {
+    "body-component/player-v8-character-head/head/": 5,
+    "body-component/player-v8-torso/head/": 6,
+    "body-component/player-v8-clavicle/head/": 7,
+    "body-component/player-v8-upper-arm-0/head/": 9,
+    "body-component/player-v8-forearm-0/head/": 5
+  },
+  "boundaryJumps": [],
+  "sourceHash": "aa372c1e8b6a46516ffdd97f65470c5c8c6aee856a450805582649293deb8d04",
+  "productionApproved": false
+}

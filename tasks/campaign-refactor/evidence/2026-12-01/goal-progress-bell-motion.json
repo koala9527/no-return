@@ -1,0 +1,374 @@
+{
+  "status": "PASS",
+  "recordedAt": "2026-12-01T04:58:17.496Z",
+  "kind": "bell-motion-final-binding-audit-not-rerun",
+  "units": {
+    "passed": 67,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "assemblyChecks": {
+    "passed": 13,
+    "failed": 0,
+    "firstRedPreserved": true
+  },
+  "runtime": {
+    "passed": 9,
+    "observations": 224,
+    "browserDiagnostics": 0,
+    "profileRemoved": true
+  },
+  "bindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-runtime-03/verification.json",
+      "sha256": "43acb7bde99ffe2abdb1a3c092e6e0a976a73f1ad6b0a66f8e32485654f309da",
+      "bytes": 337911
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+      "bytes": 57515
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21",
+      "bytes": 5085
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+      "bytes": 180695
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "bytes": 2121213
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb",
+      "bytes": 1228
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce",
+      "bytes": 1149
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602",
+      "bytes": 1856
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488",
+      "bytes": 3993
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3",
+      "bytes": 9650
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110",
+      "bytes": 10047
+    },
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa",
+      "bytes": 26239
+    },
+    {
+      "path": "tools/lib/bell-motion-session.mjs",
+      "sha256": "e581f451812b14ed29e0658bf87a83b4d3e9d30e9ebf71a1626e5fb17fc9569d",
+      "bytes": 4930
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-motion-study.html",
+      "sha256": "270c304c43de1b624f8c5d1136319272e3a8f08b3bedc6b21b7819bb4ca09bed",
+      "bytes": 235527
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-motion-study.json",
+      "sha256": "91fbba2dfa3c8f9439be563162c47bdb8fa2f015f59747d79b279f2b9e774f2c",
+      "bytes": 263335
+    },
+    {
+      "path": "tools/verify-bell-motion-study.mjs",
+      "sha256": "4939e1dcf3c80f2a4122a3a9f9bfe45ab9232835d1aa40b15fddd5f80894c140",
+      "bytes": 12804
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/run-002.execution.json",
+      "sha256": "fa279414b111f4f2432fa60b7f12dff2160481c9af2fc48a2957846318984870",
+      "bytes": 7985
+    },
+    {
+      "path": "tests/tools/bell-mechanism-study.test.mjs",
+      "sha256": "456eae06e0aa6f5ef001a28ecc9e6a9159201d4edce0f53e9ccc1bc919f3ecf4",
+      "bytes": 23076
+    },
+    {
+      "path": "tests/tools/bell-motion-session.test.mjs",
+      "sha256": "424d2f7b7deb416325cf4ebc1421c1b5b9754b7476131acc1dbe12d84b8e40f8",
+      "bytes": 19393
+    },
+    {
+      "path": "src/gameplay/collision/types.ts",
+      "sha256": "ac54b1d122cdf3fbc1fe9a310814f5117ae7717dab94678b49461807c50a0a15",
+      "bytes": 472
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/run-002.stdout.txt",
+      "sha256": "fc815c2cb24a05a6cf7f660e1c45538e970db4895a23069865791a626df95edc",
+      "bytes": 14267
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/run-002.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/brief-002.md",
+      "sha256": "2333a5a4e297514438f850c05e6ec3933d003eafa2d3fc3878587e5a5ecbe10b",
+      "bytes": 2841
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-pre-integration/bell-mechanism-study.before.mjs",
+      "sha256": "7151e5a0cd9ca8a978cfc8cb4b4a2755c35df9d8c03198450e1c6883b80eda9e",
+      "bytes": 8074
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-pre-integration/verification.json",
+      "sha256": "221214be1dfc894642a5439794f96615ba9740744d7e1132b0a78579df7eaa01",
+      "bytes": 822
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-assembly-study-01/manifest.json",
+      "sha256": "77d119973ea6ce399be17782efadbc2c2b3253000a452a444d7485fc319d54a3",
+      "bytes": 3009
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.md",
+      "sha256": "0217ebf04fd11e4d440f9681321b785a9a3e22d03b08da08ba69ae4d53f63cbf",
+      "bytes": 19651
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-contact-v2.json",
+      "sha256": "269fec5790b6deb66e174dd7ca8f9829db2d5fc063b2629e43cb6bf881b54c17",
+      "bytes": 211144
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-assembly-study-01/verify.mjs",
+      "sha256": "c1a00f0cd472d36a78fc3da4bde90a7a5d34598e4b390a9732a316006ee3a4d2",
+      "bytes": 13315
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-assembly-study-01/01.stdout.txt",
+      "sha256": "cb554d28207985bf259df962aa3f9857ff8317ded86bbaf60990163ebe732ab7",
+      "bytes": 6318
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-assembly-study-01/02.stdout.txt",
+      "sha256": "dd6aaea0ee2ededb64b798c9426e63c1416ff3bdd260ea1bee759e8a9839e41c",
+      "bytes": 5041
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-assembly-study-01/README.md",
+      "sha256": "808233ae69d86ec034eb4c94704b6878d7d0b2d7e3ec88001bf28fd544ef0f75",
+      "bytes": 10355
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-bell-v1.json",
+      "sha256": "0ee0af967209fa28b711c4f49b4dc0750d8529b282ef26b3d145a983477bc848",
+      "bytes": 5814
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-temple-bell-review-v1.json",
+      "sha256": "57d7e5705c5ab23f43f5ef1404c9d5bc1cf8143da58cb6df2d3a9b3279428740",
+      "bytes": 41009
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+      "bytes": 10084
+    },
+    {
+      "path": "design/gdd/campaign-ten-chapters.md",
+      "sha256": "adf8e3badc5ffa0972064cc617de6f831566e51deadd4ac0d6c318ff36b35db7",
+      "bytes": 31048
+    },
+    {
+      "path": "src/gameplay/player/player-controller.ts",
+      "sha256": "f9ab2bf85564c928c5fe7a56d3a84b9d9bd68d2ff71babb4b106249b3a2327fd",
+      "bytes": 17752
+    },
+    {
+      "path": "src/scenes/battle-scene.ts",
+      "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd",
+      "bytes": 88882
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-12-01/01-blood-night-v20.png",
+      "sha256": "66b2a5e9b34683e8eacdfe299bc4bc7991d43cd13dbe8abf68e31a3973acf696",
+      "bytes": 2092464
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-runtime-01/verification.json",
+      "sha256": "1a07840b83d7383fd60cea8a4474dda3299b6a7c8c7d51bd87eee39a2c8ab341",
+      "bytes": 183405
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-runtime-02/verification.json",
+      "sha256": "940656b510d9e17b7757ffbbe96dd51b59a55cbbea411094b5e4b04f92936393",
+      "bytes": 239519
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/run-001.execution.json",
+      "sha256": "7d3b92ebaae0d919b832e7019a69089ba12cdd6d55f0e9478fcc3c31d68c5258",
+      "bytes": 5385
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/brief-001.md",
+      "sha256": "9d6c02a5250f3b0a703e764c18c42ed346ade02d3982f6bd5ae902e71588c70c",
+      "bytes": 6267
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-contact-v2.md",
+      "sha256": "d5cf1be1fa60e848dbb502d62d5db93b3c626438195c35b4a49f7c7d0954e837",
+      "bytes": 19838
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-design-review.md",
+      "sha256": "f407027435d0ae9b90557a77f9cf1f8aec520c758680b687a3c8801b2bdabfde",
+      "bytes": 16493
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-runtime-03/01-lower-wait.png",
+      "sha256": "00325f38bd49805290e802c903233b66cde4d7a8c269b16e6da0bf139405a736",
+      "bytes": 170802
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-runtime-03/02-slot-side-no-action.png",
+      "sha256": "1d07b579a574e52db97523facae9611d73a2ec8ac58142eb98fdc8fce8490bf2",
+      "bytes": 161380
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-runtime-03/03-half-third-contact.png",
+      "sha256": "f54b5afc3747b1c46a01e2ff78e99c7f4673d6780fa8a23d16a23f07419e9423",
+      "bytes": 161133
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-runtime-03/04-ground-under-same-sweep.png",
+      "sha256": "b9d2cbc4039900c92e8988e8b590816f84c6160b57ad8c789fd8536d2d83e037",
+      "bytes": 153050
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-runtime-03/05-narrow-layout.png",
+      "sha256": "2588fcb967248e8e4219636276c51dfa312cf66489c284ae5dfea2ee602bc969",
+      "bytes": 53585
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-runtime-03/06-head-clear-guide-blocked.png",
+      "sha256": "978add8e926b8da507b9169026ec99accaeefdd084d6b055af7e97dedb530510",
+      "bytes": 169537
+    },
+    {
+      "path": "tools/build-bell-motion-study.mjs",
+      "sha256": "02506406f7532abd142f9f8a23eeb41162838849cb33bc7a785abe93a2316816",
+      "bytes": 16349
+    },
+    {
+      "path": "tools/build-campaign-review.mjs",
+      "sha256": "ba5832c6eebe101a4053455d75af11b237988614512ba5964b575672242f0338",
+      "bytes": 34177
+    },
+    {
+      "path": "tasks/campaign-refactor/active-execution.md",
+      "sha256": "5db13aef0a01c20aa4c17518f5ba8a5895c57d29c6c436b0f54723df64cba7da",
+      "bytes": 38388
+    },
+    {
+      "path": "tasks/campaign-refactor/plan.md",
+      "sha256": "1077eeae1ca895b879ac975839ecbb0d4132e85bfcb10616c5f0c5c8d19c8bad",
+      "bytes": 23704
+    },
+    {
+      "path": "tasks/campaign-refactor/todo.md",
+      "sha256": "9ab0586013e25c48b2d52904480c1c8b24acf7d29e7b69d5a167aab2305a0833",
+      "bytes": 24202
+    },
+    {
+      "path": "tasks/campaign-refactor/execution-2026-12-01.md",
+      "sha256": "0b9b1714282736702582a46df90d88b598f0aa67e008151e730182cebe7ec4fe",
+      "bytes": 15450
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/index.html",
+      "sha256": "adb6c18daf2706d1682c2b3914eeafcd4432d0e183c002db18b336151747ffdf",
+      "bytes": 392033
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/verify-bell-motion-final.mjs",
+      "sha256": "74fe0b41408ea7dcce7e75182c0e390d2daabc4990f61329a57932db8d13a1f1",
+      "bytes": 7073
+    }
+  ],
+  "git": {
+    "branch": {
+      "args": [
+        "branch",
+        "--show-current"
+      ],
+      "exitCode": 0,
+      "stdout": "codex/story-campaign\n",
+      "stderr": ""
+    },
+    "head": {
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb\n",
+      "stderr": ""
+    },
+    "remote": {
+      "args": [
+        "ls-remote",
+        "origin",
+        "refs/heads/codex/story-campaign"
+      ],
+      "exitCode": 0,
+      "stdout": "9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb\trefs/heads/codex/story-campaign\n",
+      "stderr": ""
+    },
+    "status": {
+      "args": [
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "exitCode": 0,
+      "stdout": "## codex/story-campaign...origin/codex/story-campaign\n M design/validation/ink-maps-2026-11-20/README.md\n M src/scenes/campaign-map-tile-lab-scene.ts\n M tasks/campaign-refactor/active-execution.md\n M tasks/campaign-refactor/plan.md\n M tasks/campaign-refactor/todo.md\n M tools/lib/browser-cdp.mjs\n M tools/verify-campaign-graybox.mjs\n M tools/verify-map-tile-lab.mjs\n M vite.config.ts\n?? design/validation/ink-maps-2026-11-20/revisions-2026-11-28/\n?? design/validation/ink-maps-2026-11-20/revisions-2026-11-29/\n?? design/validation/ink-maps-2026-11-20/revisions-2026-12-01/\n?? tasks/campaign-refactor/evidence/2026-11-28/\n?? tasks/campaign-refactor/evidence/2026-11-29/\n?? tasks/campaign-refactor/evidence/2026-12-01/\n?? tasks/campaign-refactor/execution-2026-11-28.md\n?? tasks/campaign-refactor/execution-2026-11-29.md\n?? tasks/campaign-refactor/execution-2026-12-01.md\n?? tasks/campaign-refactor/review-2026-11-28/\n?? tests/tools/bell-mechanism-study.test.mjs\n?? tests/tools/bell-motion-session.test.mjs\n?? tests/tools/bell-stair-study.test.mjs\n?? tests/tools/campaign-production-gate.test.mjs\n?? tests/tools/headless-runtime.test.mjs\n?? tests/tools/interior-study.test.mjs\n?? tools/build-bell-motion-study.mjs\n?? tools/build-campaign-interior-study.mjs\n?? tools/build-campaign-review.mjs\n?? tools/build-campaign-scale-study.mjs\n?? tools/build-encounter-space-review.mjs\n?? tools/build-gate-clearance-review.mjs\n?? tools/build-temple-contact-review.mjs\n?? tools/campaign-production-gate.mjs\n?? tools/lib/bell-assembly-study.mjs\n?? tools/lib/bell-mechanism-study.mjs\n?? tools/lib/bell-motion-session.mjs\n?? tools/lib/bell-stair-study.mjs\n?? tools/lib/headless-runtime.mjs\n?? tools/lib/interior-study.mjs\n?? tools/serve-acceptance.mjs\n?? tools/verify-bell-motion-study.mjs\n?? tools/verify-bell-space.mjs\n?? tools/verify-bell-stair-study.mjs\n?? tools/verify-campaign-interior-study.mjs\n?? tools/verify-encounter-space-review.mjs\n?? tools/verify-gate-clearance-review.mjs\n?? tools/verify-map-dual-actors.mjs\n?? tools/verify-review-image-retry.mjs\n?? tools/verify-temple-contact-review.mjs\n",
+      "stderr": ""
+    }
+  },
+  "goal": {
+    "classification": "progress",
+    "complete": false,
+    "firstIncomplete": "M01",
+    "userReview": "pending",
+    "artReview": "pending",
+    "firstTimePlayers": 0,
+    "requiredFirstTimePlayers": 5
+  },
+  "productionApproved": false,
+  "limitations": [
+    "Candidate actor-to-modeled-components diagnostic only; supports/self-collision/dynamics are separate.",
+    "Contact layouts remain incompatible; held release, pillar hand path, sheath latch, bell strike and subsequent key return remain open.",
+    "No M01-M04 or B-G acceptance, HD production master or formal16+16 delivered in this increment.",
+    "All edits remain local and uncommitted; no desktop, Computer Use or existing browser control."
+  ]
+}

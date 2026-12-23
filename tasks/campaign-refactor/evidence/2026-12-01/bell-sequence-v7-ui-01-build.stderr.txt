@@ -1,0 +1,29 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: tools/lib/interior-study.mjs
++ actual - expected
+
++ 'a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3'
+- 'e52af35d9f5906e07294071760ff5f249823ad1157342a31c93f454373bd2efa'
+
+    at bindReferences (file:///C:/Code/no-return/tools/build-bell-sequence-v7-review.mjs:27:12)
+    at bindReferences (file:///C:/Code/no-return/tools/build-bell-sequence-v7-review.mjs:30:85)
+    at bindReferences (file:///C:/Code/no-return/tools/build-bell-sequence-v7-review.mjs:30:85)
+    at bindReferences (file:///C:/Code/no-return/tools/build-bell-sequence-v7-review.mjs:28:94)
+    at bindReferences (file:///C:/Code/no-return/tools/build-bell-sequence-v7-review.mjs:30:85)
+    at bindReferences (file:///C:/Code/no-return/tools/build-bell-sequence-v7-review.mjs:30:85)
+    at bindReferences (file:///C:/Code/no-return/tools/build-bell-sequence-v7-review.mjs:28:94)
+    at bindReferences (file:///C:/Code/no-return/tools/build-bell-sequence-v7-review.mjs:30:85)
+    at bindReferences (file:///C:/Code/no-return/tools/build-bell-sequence-v7-review.mjs:30:85)
+    at bindReferences (file:///C:/Code/no-return/tools/build-bell-sequence-v7-review.mjs:28:94) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3',
+  expected: 'e52af35d9f5906e07294071760ff5f249823ad1157342a31c93f454373bd2efa',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.21.0

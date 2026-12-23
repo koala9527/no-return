@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5.json",
+      "sha256": "6a0da8e14ebac1e59b855d7242708fd74aa2bf7ffc457eaf63603ee5b9952237"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-proposal.json",
+      "sha256": "683f99f3d9d3038809988450071d750719a6286c8ffdeab81bf6c359006caec2"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-source-audit.json",
+      "sha256": "7acde6193a23a3e9b5ae0e008428896d78fedf4cb0943a77ddbc01275cd97b92"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-source-audit.md",
+      "sha256": "6ab382cf580924a3d382d2aaf300b54515dce202f542bb0bf81a6c591110d9a4"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-final-verification.json",
+      "sha256": "bd13e102015fbd33e27bb163a89b3b483c25d0d040d67b0f3c603dfc08ce77c8"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-review.md",
+      "sha256": "e196fc5e10053d650f3a4862a71751e1d5d5c45fe4dd072ef8614e0684566582"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-review.md",
+      "sha256": "294291a3cbd4b17cf66ef8d87f37d1368d877a4aa9ca078de3fcb6c54e5c9dd8"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-run-01.stdout.json",
+      "sha256": "52683197b00ad5169829056dd943ef8eea7b6f822f59002b74f72901be39c1fa"
+    },
+    {
+      "path": "public/art/actors/player/sheet-transparent.png",
+      "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-character-support-review.html",
+      "sha256": "db37ea8f8ae06733c55351ad1dfd3f24d4b81d52ae49576600fd0caea3f9bd03"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-character-support-review.json",
+      "sha256": "d3615389b9da0cec87658ea5e40fedc5631073c8fc73e574352f9a5a816b9d75"
+    },
+    {
+      "path": "tools/build-bell-character-review.mjs",
+      "sha256": "a8e951e78edb0f36e1c5374e010d92cceef78845825ab6f47897b01a1069230f"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Source image and two geometry diagrams with pending limits",
+      "pass": true
+    },
+    {
+      "name": "Narrow layout and zero diagnostics",
+      "pass": true
+    }
+  ],
+  "productionApproved": false,
+  "diagnostics": [],
+  "launchInfo": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-bhqyRW",
+    "args": [
+      "--headless=new",
+      "--disable-background-networking",
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding",
+      "--disable-component-update",
+      "--disable-extensions",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--hide-scrollbars",
+      "--mute-audio",
+      "--autoplay-policy=no-user-gesture-required",
+      "--enable-unsafe-swiftshader",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=0",
+      "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-bhqyRW",
+      "--window-size=1440,1600",
+      "about:blank"
+    ],
+    "pid": 31520,
+    "stdout": "",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:59969/devtools/browser/494c3a78-a786-4c29-8bf7-775b6a332bee\r\n",
+    "exitCode": 0,
+    "signal": null,
+    "profileRemoved": true,
+    "port": 59969
+  }
+}

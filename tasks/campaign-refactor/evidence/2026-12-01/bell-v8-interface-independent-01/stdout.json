@@ -1,0 +1,289 @@
+{
+  "kind": "v8-preflight-witnesses-not-new-module-RED",
+  "sources": [
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+    },
+    {
+      "path": "tools/lib/bell-character-profile.mjs",
+      "sha256": "d906b219f7e9c4d9ae29f0520e4f9884baad1828e1dd35bb82478422a3edd0bc"
+    },
+    {
+      "path": "tools/lib/bell-sequence-v7.mjs",
+      "sha256": "4b30e29ca8f061f62721ddc0bb401b62a32255ab267dd581ec393fee0d13898e"
+    },
+    {
+      "path": "tools/lib/bell-direct-release.mjs",
+      "sha256": "7d76fe92fd093313549a32d1374e288f4b2d7c4d04e36ad21cd38226b9589984"
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110"
+    },
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-profile-v6.json",
+      "sha256": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-sequence-v7.json",
+      "sha256": "c3f45d508e326f49c9fbe0014671eed17e9fb1da19c1a81af3c12bd20274e59d"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-v6.json",
+      "sha256": "beb7988ab715ebeabddf03b76edb1508dda78b67c9624da3bc31ae894d8c038a"
+    }
+  ],
+  "changedDuringRun": [],
+  "v7End": {
+    "timeMs": 9000,
+    "head": {
+      "x": 949,
+      "y": 627.2050238452327,
+      "z": 321.00505063388334
+    },
+    "pivot": {
+      "x": 949,
+      "y": 607,
+      "z": 420
+    },
+    "npcRoot": [
+      948.9999999999999,
+      585.5061963380336,
+      248
+    ],
+    "npcJoints": {
+      "pelvis": [
+        948.9999999999999,
+        583.8733838380336,
+        284
+      ],
+      "chest": [
+        948.9999999999999,
+        583.8733838380336,
+        308
+      ],
+      "head": [
+        948.9999999999999,
+        583.8733838380336,
+        319
+      ],
+      "shoulder-0": [
+        951.2451171874999,
+        583.8733838380336,
+        308
+      ],
+      "elbow-0": [
+        954.3521694192485,
+        582.2571849833902,
+        297.7260563715848
+      ],
+      "wrist-0": [
+        952.6738281249999,
+        585.5061963380336,
+        296
+      ],
+      "hip-0": [
+        950.4287109374999,
+        583.8733838380336,
+        284
+      ],
+      "knee-0": [
+        950.4287109374999,
+        588.7718213380336,
+        284
+      ],
+      "ankle-0": [
+        950.4287109374999,
+        588.7718213380336,
+        252
+      ],
+      "shoulder-1": [
+        946.7548828124999,
+        583.8733838380336,
+        308
+      ],
+      "elbow-1": [
+        943.6478305807512,
+        582.2571849833902,
+        297.7260563715848
+      ],
+      "wrist-1": [
+        945.3261718749999,
+        585.5061963380336,
+        296
+      ],
+      "hip-1": [
+        947.5712890624999,
+        583.8733838380336,
+        284
+      ],
+      "knee-1": [
+        947.5712890624999,
+        588.7718213380336,
+        284
+      ],
+      "ankle-1": [
+        947.5712890624999,
+        588.7718213380336,
+        252
+      ]
+    },
+    "soles": [
+      [
+        950.4287109374999,
+        588.7718213380336,
+        248
+      ],
+      [
+        947.5712890624999,
+        588.7718213380336,
+        248
+      ]
+    ],
+    "player": {
+      "active": true,
+      "position": [
+        965,
+        601.5,
+        240
+      ],
+      "bounds": {
+        "min": [
+          960.509765625,
+          597.009765625,
+          240
+        ],
+        "max": [
+          969.490234375,
+          605.990234375,
+          342
+        ]
+      },
+      "fullSizeWorld": 44,
+      "shape": "conservative-upright-envelope",
+      "scriptedOnly": true,
+      "collisionApproved": false
+    },
+    "sheath": {
+      "id": "v7-retained-sheath",
+      "tip": [
+        954.5,
+        595.5,
+        246
+      ],
+      "grip": [
+        963.48046875,
+        595.5,
+        246
+      ]
+    },
+    "counts": [
+      111,
+      151,
+      73
+    ]
+  },
+  "witnesses": {
+    "stationaryShoulderCannotReachParkedHandles": [
+      {
+        "id": "permanent-handle-0",
+        "shoulder": [
+          951.2451171874999,
+          583.8733838380336,
+          308
+        ],
+        "grip": [
+          950.6328125,
+          623.4526622739752,
+          302.62027432303313
+        ],
+        "distanceWorld": 194.0173300368317,
+        "availableWorld": 38
+      },
+      {
+        "id": "permanent-handle-1",
+        "shoulder": [
+          946.7548828124999,
+          583.8733838380336,
+          308
+        ],
+        "grip": [
+          947.3671875,
+          623.4526622739752,
+          302.62027432303313
+        ],
+        "distanceWorld": 194.0173300368317,
+        "availableWorld": 38
+      }
+    ],
+    "sameRootStandDoesNotInheritPlateSupport": [
+      {
+        "id": "foot-0",
+        "bounds": {
+          "min": [
+            949.7143554687499,
+            584.0774854005336,
+            248
+          ],
+          "max": [
+            951.1430664062499,
+            586.9349072755336,
+            252
+          ]
+        },
+        "plateNorthGapWorld": 0.3189232050408899
+      },
+      {
+        "id": "foot-1",
+        "bounds": {
+          "min": [
+            946.8569335937499,
+            584.0774854005336,
+            248
+          ],
+          "max": [
+            948.2856445312499,
+            586.9349072755336,
+            252
+          ]
+        },
+        "plateNorthGapWorld": 0.3189232050408899
+      }
+    ],
+    "thirdSwingVersusUprightFull44": {
+      "timeMs": 4006.9462403704556,
+      "rootXY": [
+        949,
+        612
+      ],
+      "bounds": {
+        "min": [
+          944.509765625,
+          607.509765625,
+          193.6896306818182
+        ],
+        "max": [
+          953.490234375,
+          616.490234375,
+          342
+        ]
+      },
+      "head": [
+        949,
+        607,
+        268
+      ],
+      "headRadiusWorld": 20,
+      "distanceToBoxWorld": 2.4976076555023923,
+      "clearanceWorld": -17.502392344497608,
+      "scope": "Exact sphere-versus-conservative-upright-box counterexample, not a claim about new leaning finite anatomy."
+    }
+  },
+  "humanReview": "pending",
+  "productionApproved": false
+}

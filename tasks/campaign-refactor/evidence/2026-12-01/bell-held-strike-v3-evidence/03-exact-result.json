@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-01T05:50:17.768Z",
+  "status": "EXACT_RED_CONFIRMED_NOT_APPROVED",
+  "sha256": "0e2ce04483fdd410b41c29e7c3e710cdb4aff2d0cf579db2a31726b0c108b76b",
+  "exactFailures": [
+    {
+      "id": "north-send-brace-enters-NPC",
+      "iteration": 1,
+      "timeMs": 8400,
+      "solidPoint": [
+        976,
+        589.8,
+        320
+      ],
+      "npcBox": {
+        "min": [
+          970.91796875,
+          583.91796875,
+          240
+        ],
+        "max": [
+          979.08203125,
+          592.08203125,
+          336
+        ]
+      }
+    },
+    {
+      "id": "north-send-guide-enters-cradle",
+      "iteration": 1,
+      "timeMs": 8400,
+      "solidPoint": [
+        962.3655090848218,
+        589.8,
+        280.9191813195413
+      ],
+      "cradlePlate": {
+        "bounds": [
+          961,
+          586,
+          6,
+          4
+        ],
+        "zWorld": [
+          277.27326653810036,
+          281.27326653810036
+        ]
+      }
+    },
+    {
+      "id": "west-bell-yoke-crosses-rope",
+      "iteration": 2,
+      "timeMs": 0,
+      "ropeRadiusParameterWorld": 77.82577462189836,
+      "ropeCenterlinePoint": [
+        957.4174295314817,
+        588,
+        354
+      ],
+      "crossbarCenterlineZ": 354,
+      "crossbarRadiusWorld": 4,
+      "ropeRadiusWorld": 1.5,
+      "centerlineDistanceWorld": 0,
+      "finiteRadiiPenetrationWorld": 5.5
+    },
+    {
+      "id": "west-bell-shell-crossed-by-guide",
+      "iteration": 2,
+      "timeMs": 1550,
+      "guideRadialWorld": 171,
+      "guideAngleDegrees": 0,
+      "solidPoint": [
+        949,
+        593.4,
+        283.09438775510205
+      ],
+      "radialDistanceFromBellAxisWorld": 29.80601394684132,
+      "bellSolidRadiusWorld": [
+        28,
+        32
+      ],
+      "bellSolidZWorld": [
+        280,
+        316
+      ]
+    }
+  ],
+  "endpoints": {
+    "preJoinOldT0Exact": true,
+    "postJoinOld13300Exact": true
+  },
+  "bellTouch": {
+    "timePostMs": 9000,
+    "headCenter": {
+      "x": 962.4147831319484,
+      "y": 588,
+      "z": 304.38733699975023
+    },
+    "headSphereRadiusWorld": 20,
+    "bellRadiusWorld": 32,
+    "axisDistanceWorld": 52,
+    "headSphereTangent": true,
+    "normalVelocityWorldPerSecond": 0,
+    "impulseOrSoundVerified": false
+  },
+  "handRefs": [
+    {
+      "timeMs": 0,
+      "hand": [
+        968.6423154550563,
+        586.3671875,
+        315.0511674081637
+      ],
+      "shoulder": [
+        975,
+        585.55078125,
+        308
+      ],
+      "distanceWorld": 32.187222763832814,
+      "headSurfaceGapWorld": 4.202941017470888
+    },
+    {
+      "timeMs": 0,
+      "hand": [
+        968.6423154550563,
+        589.6328125,
+        315.0511674081637
+      ],
+      "shoulder": [
+        975,
+        590.44921875,
+        308
+      ],
+      "distanceWorld": 32.187222763832814,
+      "headSurfaceGapWorld": 4.202941017470888
+    },
+    {
+      "timeMs": 500,
+      "hand": [
+        968.6423154550563,
+        586.3671875,
+        315.0511674081637
+      ],
+      "shoulder": [
+        975,
+        585.55078125,
+        308
+      ],
+      "distanceWorld": 32.187222763832814,
+      "headSurfaceGapWorld": 4.202941017470888
+    },
+    {
+      "timeMs": 500,
+      "hand": [
+        968.6423154550563,
+        589.6328125,
+        315.0511674081637
+      ],
+      "shoulder": [
+        975,
+        590.44921875,
+        308
+      ],
+      "distanceWorld": 32.187222763832814,
+      "headSurfaceGapWorld": 4.202941017470888
+    },
+    {
+      "timeMs": 1100,
+      "hand": [
+        968.6423154550563,
+        586.3671875,
+        315.0511674081637
+      ],
+      "shoulder": [
+        975,
+        585.55078125,
+        308
+      ],
+      "distanceWorld": 32.187222763832814,
+      "headSurfaceGapWorld": 4.202941017470888
+    },
+    {
+      "timeMs": 1100,
+      "hand": [
+        968.6423154550563,
+        589.6328125,
+        315.0511674081637
+      ],
+      "shoulder": [
+        975,
+        590.44921875,
+        308
+      ],
+      "distanceWorld": 32.187222763832814,
+      "headSurfaceGapWorld": 4.202941017470888
+    }
+  ],
+  "fullPlayerCheekGapWorld": 1.5177033492826308,
+  "commandSpeeds": {
+    "playerPreparationMaxWorldPerSecond": 168.42105263157896,
+    "npcPreparationMaxWorldPerSecond": 79.61722488038278
+  },
+  "physicsVerified": false,
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending"
+}

@@ -1,0 +1,366 @@
+{
+  "kind": "isolated-headless-gate-clearance-page-qa-not-gameplay",
+  "startedAt": "2026-11-29T13:54:39.738Z",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Source bindings, full proposal data, pending flags, 19 phases and separate original image",
+      "status": "PASS"
+    },
+    {
+      "name": "Real CDP slider at 50%, door rotation, NPC arc, full AABBs and 360 independent sweep subpaths",
+      "status": "PASS",
+      "state": {
+        "variant": "v2-33px-landing",
+        "phase": "g2-first-open-retreat",
+        "fraction": 0.5,
+        "player": [
+          620,
+          1069.5
+        ],
+        "npc": [
+          620.7938524157182,
+          1027.1595971334866
+        ],
+        "doorAngle": 45,
+        "doorPolygon": [
+          [
+            601.2928932188134,
+            1033.2928932188136
+          ],
+          [
+            626.0416305603426,
+            1008.5441558772843
+          ],
+          [
+            627.4558441227157,
+            1009.9583694396574
+          ],
+          [
+            602.7071067811866,
+            1034.7071067811864
+          ]
+        ],
+        "attack": null,
+        "guardShown": false,
+        "obstacles": [
+          {
+            "id": "south-west-wall-foot",
+            "bounds": [
+              573,
+              993,
+              10,
+              73
+            ]
+          },
+          {
+            "id": "south-east-wall-foot",
+            "bounds": [
+              665,
+              993,
+              11,
+              73
+            ]
+          },
+          {
+            "id": "south-north-wall-west",
+            "bounds": [
+              573,
+              991,
+              34,
+              6
+            ]
+          },
+          {
+            "id": "south-north-wall-east",
+            "bounds": [
+              641,
+              991,
+              35,
+              6
+            ]
+          },
+          {
+            "id": "south-south-wall-east",
+            "bounds": [
+              648,
+              1057,
+              28,
+              9
+            ]
+          },
+          {
+            "id": "south-column-nw",
+            "bounds": [
+              584,
+              995,
+              14,
+              14
+            ]
+          },
+          {
+            "id": "south-column-ne",
+            "bounds": [
+              650,
+              995,
+              14,
+              14
+            ]
+          },
+          {
+            "id": "south-column-sw",
+            "bounds": [
+              584,
+              1036,
+              14,
+              14
+            ]
+          },
+          {
+            "id": "south-column-se",
+            "bounds": [
+              650,
+              1036,
+              14,
+              14
+            ]
+          },
+          {
+            "id": "v2-south-west-shoulder",
+            "bounds": [
+              573,
+              1083,
+              25,
+              9
+            ]
+          },
+          {
+            "id": "v2-west-wall-extension",
+            "bounds": [
+              573,
+              1066,
+              10,
+              26
+            ]
+          }
+        ],
+        "floors": [
+          {
+            "id": "south-gate-room",
+            "bounds": [
+              573,
+              991,
+              103,
+              75
+            ]
+          },
+          {
+            "id": "south-gate-court-landing",
+            "bounds": [
+              598,
+              974,
+              50,
+              24
+            ]
+          },
+          {
+            "id": "south-gate-stair-and-landing",
+            "bounds": [
+              598,
+              1057,
+              50,
+              60
+            ]
+          },
+          {
+            "id": "v2-southwest-landing-extension",
+            "bounds": [
+              573,
+              1066,
+              25,
+              26
+            ]
+          }
+        ],
+        "frameIds": [
+          "v2-hinge-stub",
+          "v2-hinge-knee",
+          "v2-east-latch-panel"
+        ],
+        "phaseCount": 19,
+        "productionApproved": false,
+        "userReview": "pending",
+        "artReview": "pending",
+        "scriptedOnly": true,
+        "autoPlay": false
+      }
+    },
+    {
+      "name": "Arc-length path across unequal segments and real endpoint button",
+      "status": "PASS"
+    },
+    {
+      "name": "170 versus source 60, angle-event contours, slab first-hit oracle and whole guard in pillar shadow",
+      "status": "PASS",
+      "rays": 348,
+      "shadowCells": 225,
+      "guard": [
+        583.6490885416666,
+        1054.1490885416667,
+        11.701822916666668,
+        11.701822916666668
+      ],
+      "limitation": "Renderer geometry only; current attack-sector has no occlusion. Full-box convex argument applies only at this fixed phase."
+    },
+    {
+      "name": "Both attack phases bind independently; recovery/window/return clear every attack visual",
+      "status": "PASS"
+    },
+    {
+      "name": "All three branches rebuild exact floors/walls; no new door, actor, attack or phase leakage into old failures",
+      "status": "PASS"
+    },
+    {
+      "name": "No automatic playback; 390px controls, real narrow selection/slider and reset remain usable",
+      "status": "PASS"
+    },
+    {
+      "name": "No browser errors, no remote requests and all bound inputs unchanged during QA",
+      "status": "PASS"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tools/build-gate-clearance-review.mjs",
+      "sha256": "980e0d8cb18e1bce785a8c1ea6f89f8bab8de5813785f342c29e8ad49476e1fd"
+    },
+    {
+      "path": "tools/verify-gate-clearance-review.mjs",
+      "sha256": "8cc92af696f145db771b978e19eb9e51e2348f673146e1cef623722dd8c126f8"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/gate-clearance-review.html",
+      "sha256": "a3687a63381a01be00b0a861143adf7b2461e93c03b5cda294030c2893010ed0"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/gate-clearance-review.json",
+      "sha256": "70c54b2eab5848005aa104cd72c7c09f68916598a0826b62d9f8daf2b5c130ea"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/gate-pillar-clearance-v2.json",
+      "sha256": "276e0ae62677e0de4a3b37e14062cea5d2bf5531672b70c77ea6c1ecb38319cb"
+    },
+    {
+      "path": "tools/lib/browser-cdp.mjs",
+      "sha256": "0b989b828061a1409940f3d6151ac5488334087ee24d770086cebd1968c29eb1"
+    },
+    {
+      "path": "tools/lib/headless-runtime.mjs",
+      "sha256": "bbf66a4c96c024aac71b17b9ae5b6c43dc869f3130e79e6e30172e6222523765"
+    }
+  ],
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending",
+  "scope": "CLI file URL, fresh owned profile, actual CDP mouse/keyboard controls; no existing browser, full game regression, collision acceptance or art approval.",
+  "node": "v24.21.0",
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/gate-pillar-clearance-v2.json",
+      "sha256": "276e0ae62677e0de4a3b37e14062cea5d2bf5531672b70c77ea6c1ecb38319cb"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-gate-archive-v1.json",
+      "sha256": "785e343e1e212a7989441dc450188f8abff5487db06965b337da5a52fdc1a062"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-gate-archive-v1.md",
+      "sha256": "5bb286d5a59777b2b32642e196314f6df4179e31e23fea0dd41853e2e4f7f972"
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+    },
+    {
+      "path": "design/gdd/campaign-ten-chapters.md",
+      "sha256": "adf8e3badc5ffa0972064cc617de6f831566e51deadd4ac0d6c318ff36b35db7"
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488"
+    },
+    {
+      "path": "src/gameplay/player/player-controller.ts",
+      "sha256": "f9ab2bf85564c928c5fe7a56d3a84b9d9bd68d2ff71babb4b106249b3a2327fd"
+    },
+    {
+      "path": "src/gameplay/player/movement.ts",
+      "sha256": "20e1120f303d4b6007fca6e0bc9863f3f8207112691bf8a0f213f724bb7972fd"
+    },
+    {
+      "path": "src/gameplay/collision/attack-sector.ts",
+      "sha256": "65b5bfcb89d004ad491ddf5dd8dc1b46272c38c07d83f148c8d05ccbb3bf6e05"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/scenes/battle-scene.ts",
+      "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"
+    },
+    {
+      "path": "src/config/weapon-config.ts",
+      "sha256": "d257b6dfa7c704b61ae416414bf3bf83ec0a8ccc2d7a4f0a96821e39dd152b2b"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    }
+  ],
+  "browserErrors": [],
+  "requests": [
+    "file:///C:/Code/no-return/tasks/campaign-refactor/review-2026-11-28/gate-clearance-review.html",
+    "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png"
+  ],
+  "launchInfo": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-WR5w3o",
+    "args": [
+      "--headless=new",
+      "--disable-background-networking",
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding",
+      "--disable-component-update",
+      "--disable-extensions",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--hide-scrollbars",
+      "--mute-audio",
+      "--autoplay-policy=no-user-gesture-required",
+      "--enable-unsafe-swiftshader",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=0",
+      "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-WR5w3o",
+      "--window-size=1440,1100",
+      "about:blank"
+    ],
+    "pid": 14644,
+    "stdout": "",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:59580/devtools/browser/ed7a210e-75f1-4882-b313-bcec6fe8c51d\r\n",
+    "exitCode": 0,
+    "signal": null,
+    "profileRemoved": true,
+    "port": 59580
+  },
+  "endedAt": "2026-11-29T13:54:42.202Z"
+}

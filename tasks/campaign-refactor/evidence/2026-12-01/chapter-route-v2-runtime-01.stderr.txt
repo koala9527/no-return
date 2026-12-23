@@ -1,0 +1,7 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 631.9316604263972
+- 627.1692906347308
+
+    at file:///C:/Code/no-return/tools/verify-chapter-route-v2-study.mjs:138:60

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "chapterId": "01",
+  "title": "血夜",
+  "version": "v14",
+  "outputStem": "01-blood-night-v14",
+  "artifactRole": "roof-open-interior-ground-study-not-approved-master",
+  "prompt": "Edit target: this full overhead Chinese ink mountain monastery map. Create a roof-open gameplay interior study at the SAME building positions and SAME overall framing. This is a cutaway floor design, not a ruin or demolition: remove only roof coverings over the following FIVE spaces, revealing their intact floors, wall-top boundaries and small round column-top footprints. (1) The large northern main hall, footprint approximately x510–740 y158–310 in the 1254-square image: pale stone floor, a narrow fixed altar along the north wall, a few small column tops toward the side walls, a large uncluttered central room, an open central south threshold connected to the EXISTING central stairs. Its interior is the largest of these rooms. (2) The long western archive roof, approximately x120–220 y510–670: reveal a pale floor with sparse shelves against the west wall and one small reading desk toward the northwest, leave the east side open to its EXISTING eastern courtyard; leave that courtyard's east entrance untouched. (3) The small central bell-tower roof, approximately x907–991 y531–612: reveal a wooden half-storey landing with a short south-facing stair leading from the EXISTING south court up to it, two narrow side rails, and clear light floor at the stair top. Show only overhead stair treads and floor surfaces, no vertical sides, no hanging bell or hammer, no people; the moving crossbeam, bell, hammer and actors will be independent assets later. (4,5) The two roofs spanning the southern gate courtyard, approximately x577–674 y837–895 and x572–680 y990–1060: reveal light stone passage floors through both gatehouses from south to north, with paired column-top footprints beside each passage, clear central thresholds connecting the existing stairs and courtyard. Do NOT paint closed doors, swinging leaves, bars, seals, lamps, braziers, ash clouds, or any other moving story objects into this ground study. Preserve every other roof, including the east/west pavilions beside the main court, the northeast compound, archive annex roofs and herb shelter. Preserve all terrain, bamboo, rocks, stairs, paths, walls and openings outside those five roof footprints; especially retain the two restored loose-object clusters inside the southern courtyard, widened east main-court opening, herb-garden loop, and open bottom T-shaped stair landing. Do not enlarge courts, move buildings, invent entrances through outer walls, or move the four encounters into outside courtyards. Keep strict 90-degree overhead, warm rice paper, light irregular ink floor marks and restrained black-gray brush edges; no dense tile grids. Deliver one full square map, no inset, labels, coordinates, arrows, text, people, UI or comparison panels. Coordinates are locating aids only and must not appear in the image.",
+  "referenced_image_paths": [
+    "C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v13.png"
+  ],
+  "transparent_background": false,
+  "generatedSource": "C:/Users/lzorz/.codex/generated_images/01a21fd1-1e8a-74a0-9fa3-f344213eb2b8/call_4aecac04d5024abbbebbf6f0292a3dcf.png",
+  "serviceResult": "SUCCEEDED",
+  "agentVisualResult": "roof-open-interior-study-requires-independent-review",
+  "observations": [
+    "Five targeted roof areas are replaced with proposed interior or passage floors: main hall, archive, bell platform and two gatehouses.",
+    "Main-hall columns and altar, archive desk/shelves and bell stair/platform are now visible; these are authored design proposals, not recovered hidden ground or verified collision.",
+    "Archive shelf marks may resemble pseudo-writing; paving has dense regular grid lines despite the request for sparse marks. Ground and roof footprints need independent comparison.",
+    "The restored courtyard object clusters, east main-court opening and southern T landing appear retained. Gate threshold cross-lines still need semantic review; no two unresolved route gaps are automatically closed.",
+    "No dynamic doors, bell/hammer/crossbeam or moving braziers are authored here. This study is not a replacement production master, approved HD asset or mask."
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "recordedAt": "2026-11-29T05:36:56.233Z",
+  "inputs": [
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v13.png",
+      "sha256": "44c9057cfe6f58a5c032e7feff12d701e2c2000232812ee441e678f761cd7bda"
+    }
+  ],
+  "original": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+  "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+  "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+  "originalSha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+  "originalFormat": "png",
+  "width": 1254,
+  "height": 1254,
+  "decodedRgbSha256": "70db7ff91e8fb2c2d53fa671b21ac2f9413c241797a22acafa03a429509b2ad7",
+  "pngConversionPixelIdentical": true,
+  "highResolutionApproved": false,
+  "collisionVerified": false,
+  "maskVerified": false
+}

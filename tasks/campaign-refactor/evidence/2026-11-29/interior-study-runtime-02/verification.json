@@ -1,0 +1,1459 @@
+{
+  "kind": "isolated-headless-local-structure-study",
+  "startedAt": "2026-11-29T09:11:55.870Z",
+  "sources": [
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "cc11b7dbd5e8eb263857923894534681e3c35a6a78024e7a0d253d4fb41c47d6"
+    },
+    {
+      "path": "tools/build-campaign-interior-study.mjs",
+      "sha256": "d3e02831e417939928aaee3e315b2e60a483e8e2b00e214e6c28863517452196"
+    },
+    {
+      "path": "tools/verify-campaign-interior-study.mjs",
+      "sha256": "f6004493cc88e73ff797bb252b231fb3ae2cd30ba62eba8c7ec9b9d40bd8030e"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/interior-study.html",
+      "sha256": "ae8a3875251357a811aa15551bfe89f63e2ed5414235c4345f2698f72a1e8e4e"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/interior-study.json",
+      "sha256": "7408a50a0d27691ca340eeca22d96392d1c0e89affb12cf47830b1545db604a7"
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488"
+    },
+    {
+      "path": "src/config/animation-config.ts",
+      "sha256": "62e07333ad4b16042363119c1fbb4ad8052b654e697f8e328e9dd1ff76cd580d"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "cc11b7dbd5e8eb263857923894534681e3c35a6a78024e7a0d253d4fb41c47d6"
+    },
+    {
+      "path": "src/scenes/battle-scene.ts",
+      "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"
+    },
+    {
+      "path": "public/art/actors/player/sheet-transparent.png",
+      "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Bound source files, actual images, initial full footbox and pending status",
+      "status": "PASS"
+    },
+    {
+      "name": "gate-south: complete keyboard route and return",
+      "status": "PASS",
+      "waypoints": 11,
+      "final": {
+        "unitId": "gate-south",
+        "layerId": "ground",
+        "position": {
+          "x": 622.3223828125003,
+          "y": 1104.9877539062525
+        },
+        "legal": true,
+        "transitionsTaken": [],
+        "blockedSteps": 0,
+        "simulationMs": 7883.1,
+        "ready": true,
+        "frameCount": 491,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+        "world": 6144,
+        "halfImage": 4.490234375,
+        "speedWorld": 200,
+        "renderedLayer": "ground",
+        "renderedFloorIds": [
+          "south-gate-room",
+          "south-gate-court-landing",
+          "south-gate-stair-and-landing"
+        ],
+        "transform": {
+          "z": 4.166666666666667,
+          "ox": -2124.166666666667,
+          "oy": -3950.0000000000005
+        },
+        "productionApproved": false
+      }
+    },
+    {
+      "name": "gate-north: complete keyboard route and return",
+      "status": "PASS",
+      "waypoints": 11,
+      "final": {
+        "unitId": "gate-north",
+        "layerId": "ground",
+        "position": {
+          "x": 623.9999999999998,
+          "y": 913.3223828124992
+        },
+        "legal": true,
+        "transitionsTaken": [],
+        "blockedSteps": 0,
+        "simulationMs": 5750.000000000002,
+        "ready": true,
+        "frameCount": 860,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+        "world": 6144,
+        "halfImage": 4.490234375,
+        "speedWorld": 200,
+        "renderedLayer": "ground",
+        "renderedFloorIds": [
+          "north-gate-room",
+          "north-gate-north-stair",
+          "north-gate-south-landing"
+        ],
+        "transform": {
+          "z": 5.555555555555555,
+          "ox": -2995,
+          "oy": -4405.555555555556
+        },
+        "productionApproved": false
+      }
+    },
+    {
+      "name": "archive: complete keyboard route and return",
+      "status": "PASS",
+      "waypoints": 18,
+      "final": {
+        "unitId": "archive",
+        "layerId": "ground",
+        "position": {
+          "x": 348.67761718750035,
+          "y": 589.6490429687492
+        },
+        "legal": true,
+        "transitionsTaken": [],
+        "blockedSteps": 0,
+        "simulationMs": 16966.100000000002,
+        "ready": true,
+        "frameCount": 1911,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+        "world": 6144,
+        "halfImage": 4.490234375,
+        "speedWorld": 200,
+        "renderedLayer": "ground",
+        "renderedFloorIds": [
+          "archive-room",
+          "archive-east-vestibule",
+          "archive-east-entry-landing"
+        ],
+        "transform": {
+          "z": 2.5925925925925926,
+          "ox": -130.55555555555554,
+          "oy": -1134.8148148148148
+        },
+        "productionApproved": false
+      }
+    },
+    {
+      "name": "temple: complete keyboard route and return",
+      "status": "PASS",
+      "waypoints": 11,
+      "final": {
+        "unitId": "temple",
+        "layerId": "ground",
+        "position": {
+          "x": 624.3264648437505,
+          "y": 358.0122460937498
+        },
+        "legal": true,
+        "transitionsTaken": [],
+        "blockedSteps": 0,
+        "simulationMs": 13916.8,
+        "ready": true,
+        "frameCount": 2785,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+        "world": 6144,
+        "halfImage": 4.490234375,
+        "speedWorld": 200,
+        "renderedLayer": "ground",
+        "renderedFloorIds": [
+          "temple-interior",
+          "temple-door-sill-floor",
+          "temple-south-stair",
+          "temple-south-landing"
+        ],
+        "transform": {
+          "z": 3.0701754385964914,
+          "ox": -1441.9298245614036,
+          "oy": -401.3157894736842
+        },
+        "productionApproved": false
+      }
+    },
+    {
+      "name": "Bell ground loop and F refusal under overlapping upper floor",
+      "status": "PASS"
+    },
+    {
+      "name": "Bell explicit upstairs, held/repeated F refused, upper loop and layer-specific rendering",
+      "status": "PASS"
+    },
+    {
+      "name": "Bell half cannot walk onto lower-floor courtyard or change layer at the edge",
+      "status": "PASS",
+      "atEdge": {
+        "unitId": "bell",
+        "layerId": "half",
+        "position": {
+          "x": 978.9457812499987,
+          "y": 560.4979882812523
+        },
+        "legal": true,
+        "transitionsTaken": [
+          "bell-ground-to-half"
+        ],
+        "blockedSteps": 86,
+        "simulationMs": 23199.799999999996,
+        "ready": true,
+        "frameCount": 4246,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+        "world": 6144,
+        "halfImage": 4.490234375,
+        "speedWorld": 200,
+        "renderedLayer": "half",
+        "renderedFloorIds": [
+          "bell-half-deck",
+          "bell-half-stair-head"
+        ],
+        "transform": {
+          "z": 3.0973451327433628,
+          "ox": -2519.778761061947,
+          "oy": -1473.8938053097345
+        },
+        "productionApproved": false
+      }
+    },
+    {
+      "name": "Bell downstairs and return to the original external study start",
+      "status": "PASS",
+      "final": {
+        "unitId": "bell",
+        "layerId": "ground",
+        "position": {
+          "x": 949,
+          "y": 699.6250585937485
+        },
+        "legal": true,
+        "transitionsTaken": [
+          "bell-ground-to-half",
+          "bell-half-to-ground"
+        ],
+        "blockedSteps": 86,
+        "simulationMs": 26116.799999999996,
+        "ready": true,
+        "frameCount": 4441,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+        "world": 6144,
+        "halfImage": 4.490234375,
+        "speedWorld": 200,
+        "renderedLayer": "ground",
+        "renderedFloorIds": [
+          "bell-under-platform-ground",
+          "bell-ground-west-passage",
+          "bell-ground-east-passage",
+          "bell-ground-south-court",
+          "bell-stair-lower-landing",
+          "bell-south-entry"
+        ],
+        "transform": {
+          "z": 3.0973451327433628,
+          "ox": -2519.778761061947,
+          "oy": -1473.8938053097345
+        },
+        "productionApproved": false
+      }
+    },
+    {
+      "name": "South gate wall and retained column block real input",
+      "status": "PASS",
+      "wall": {
+        "unitId": "gate-south",
+        "layerId": "ground",
+        "position": {
+          "x": 587.6210351562509,
+          "y": 1024.0329101562486
+        },
+        "legal": true,
+        "transitionsTaken": [],
+        "blockedSteps": 39,
+        "simulationMs": 3500.0999999999913,
+        "ready": true,
+        "frameCount": 4658,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+        "world": 6144,
+        "halfImage": 4.490234375,
+        "speedWorld": 200,
+        "renderedLayer": "ground",
+        "renderedFloorIds": [
+          "south-gate-room",
+          "south-gate-court-landing",
+          "south-gate-stair-and-landing"
+        ],
+        "transform": {
+          "z": 4.166666666666667,
+          "ox": -2124.166666666667,
+          "oy": -3950.0000000000005
+        },
+        "productionApproved": false
+      },
+      "column": {
+        "unitId": "gate-south",
+        "layerId": "ground",
+        "position": {
+          "x": 645.4470898437497,
+          "y": 1046.4799999999982
+        },
+        "legal": true,
+        "transitionsTaken": [],
+        "blockedSteps": 107,
+        "simulationMs": 6599.800000000003,
+        "ready": true,
+        "frameCount": 4845,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+        "world": 6144,
+        "halfImage": 4.490234375,
+        "speedWorld": 200,
+        "renderedLayer": "ground",
+        "renderedFloorIds": [
+          "south-gate-room",
+          "south-gate-court-landing",
+          "south-gate-stair-and-landing"
+        ],
+        "transform": {
+          "z": 4.166666666666667,
+          "ox": -2124.166666666667,
+          "oy": -3950.0000000000005
+        },
+        "productionApproved": false
+      }
+    },
+    {
+      "name": "W plus ArrowUp plus D preserves equal diagonal direction",
+      "status": "PASS",
+      "aliasBefore": {
+        "unitId": "temple",
+        "layerId": "ground",
+        "position": {
+          "x": 626.4432159889452,
+          "y": 259.26565119855496
+        },
+        "legal": true,
+        "transitionsTaken": [],
+        "blockedSteps": 0,
+        "simulationMs": 2433.399999999994,
+        "ready": true,
+        "frameCount": 5013,
+        "keys": [
+          "KeyW",
+          "ArrowUp",
+          "KeyD"
+        ],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+        "world": 6144,
+        "halfImage": 4.490234375,
+        "speedWorld": 200,
+        "renderedLayer": "ground",
+        "renderedFloorIds": [
+          "temple-interior",
+          "temple-door-sill-floor",
+          "temple-south-stair",
+          "temple-south-landing"
+        ],
+        "transform": {
+          "z": 3.0701754385964914,
+          "ox": -1441.9298245614036,
+          "oy": -401.3157894736842
+        },
+        "productionApproved": false
+      },
+      "aliasAfter": {
+        "unitId": "temple",
+        "layerId": "ground",
+        "position": {
+          "x": 631.2520116641108,
+          "y": 254.4568555233895
+        },
+        "legal": true,
+        "transitionsTaken": [],
+        "blockedSteps": 0,
+        "simulationMs": 2600,
+        "ready": true,
+        "frameCount": 5023,
+        "keys": [
+          "KeyW",
+          "ArrowUp",
+          "KeyD"
+        ],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+        "world": 6144,
+        "halfImage": 4.490234375,
+        "speedWorld": 200,
+        "renderedLayer": "ground",
+        "renderedFloorIds": [
+          "temple-interior",
+          "temple-door-sill-floor",
+          "temple-south-stair",
+          "temple-south-landing"
+        ],
+        "transform": {
+          "z": 3.0701754385964914,
+          "ox": -1441.9298245614036,
+          "oy": -401.3157894736842
+        },
+        "productionApproved": false
+      }
+    },
+    {
+      "name": "Focus loss releases input, reset/reload clears study state and narrow page fits",
+      "status": "PASS"
+    },
+    {
+      "name": "Zero browser diagnostics",
+      "status": "PASS"
+    }
+  ],
+  "routeWitnesses": [
+    {
+      "unitId": "gate-south",
+      "layerId": "ground",
+      "input": "CDP native keyDown/keyUp only",
+      "trace": [
+        {
+          "target": {
+            "x": 623,
+            "y": 1105
+          },
+          "actual": {
+            "x": 623,
+            "y": 1105
+          },
+          "simulationMs": 0,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 623,
+            "y": 1024
+          },
+          "actual": {
+            "x": 623,
+            "y": 1024.041074218748
+          },
+          "simulationMs": 1983.3,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 605,
+            "y": 1024
+          },
+          "actual": {
+            "x": 604.6308593750005,
+            "y": 1024.041074218748
+          },
+          "simulationMs": 2433.3,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 605,
+            "y": 1018
+          },
+          "actual": {
+            "x": 604.6308593750005,
+            "y": 1017.918027343748
+          },
+          "simulationMs": 2649.9000000000005,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 623,
+            "y": 1018
+          },
+          "actual": {
+            "x": 623.6816992187504,
+            "y": 1017.918027343748
+          },
+          "simulationMs": 3116.6000000000004,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 623,
+            "y": 982
+          },
+          "actual": {
+            "x": 623.6816992187504,
+            "y": 981.8573632812491
+          },
+          "simulationMs": 4000,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 623,
+            "y": 1018
+          },
+          "actual": {
+            "x": 623.6816992187504,
+            "y": 1017.2322460937478
+          },
+          "simulationMs": 4866.6,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 641,
+            "y": 1018
+          },
+          "actual": {
+            "x": 640.6915234374998,
+            "y": 1017.2322460937478
+          },
+          "simulationMs": 5283.3,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 641,
+            "y": 1024
+          },
+          "actual": {
+            "x": 640.6915234374998,
+            "y": 1024.0369921874978
+          },
+          "simulationMs": 5450,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 623,
+            "y": 1024
+          },
+          "actual": {
+            "x": 622.3223828125003,
+            "y": 1024.0369921874978
+          },
+          "simulationMs": 5900,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 623,
+            "y": 1105
+          },
+          "actual": {
+            "x": 622.3223828125003,
+            "y": 1104.9877539062525
+          },
+          "simulationMs": 7883.1,
+          "blockedSteps": 0
+        }
+      ]
+    },
+    {
+      "unitId": "gate-north",
+      "layerId": "ground",
+      "input": "CDP native keyDown/keyUp only",
+      "trace": [
+        {
+          "target": {
+            "x": 624,
+            "y": 914
+          },
+          "actual": {
+            "x": 624,
+            "y": 914
+          },
+          "simulationMs": 0,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 624,
+            "y": 886
+          },
+          "actual": {
+            "x": 624,
+            "y": 886.1074804687502
+          },
+          "simulationMs": 683.3000000000011,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 608,
+            "y": 886
+          },
+          "actual": {
+            "x": 607.6718750000001,
+            "y": 886.1074804687502
+          },
+          "simulationMs": 1083.300000000001,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 608,
+            "y": 861
+          },
+          "actual": {
+            "x": 607.6718750000001,
+            "y": 860.2559765625002
+          },
+          "simulationMs": 1716.6000000000004,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 624,
+            "y": 861
+          },
+          "actual": {
+            "x": 624.6816992187498,
+            "y": 860.2559765625002
+          },
+          "simulationMs": 2133.2999999999993,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 624,
+            "y": 829
+          },
+          "actual": {
+            "x": 624.6816992187498,
+            "y": 828.9631250000002
+          },
+          "simulationMs": 2899.8999999999996,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 624,
+            "y": 861
+          },
+          "actual": {
+            "x": 624.6816992187498,
+            "y": 860.9417578124998
+          },
+          "simulationMs": 3683.300000000001,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 640,
+            "y": 861
+          },
+          "actual": {
+            "x": 640.3322070312496,
+            "y": 860.9417578124998
+          },
+          "simulationMs": 4066.7000000000007,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 640,
+            "y": 886
+          },
+          "actual": {
+            "x": 640.3322070312496,
+            "y": 886.1074804687494
+          },
+          "simulationMs": 4683.200000000001,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 624,
+            "y": 886
+          },
+          "actual": {
+            "x": 623.9999999999998,
+            "y": 886.1074804687494
+          },
+          "simulationMs": 5083.300000000001,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 624,
+            "y": 914
+          },
+          "actual": {
+            "x": 623.9999999999998,
+            "y": 913.3223828124992
+          },
+          "simulationMs": 5750.000000000002,
+          "blockedSteps": 0
+        }
+      ]
+    },
+    {
+      "unitId": "archive",
+      "layerId": "ground",
+      "input": "CDP native keyDown/keyUp only",
+      "trace": [
+        {
+          "target": {
+            "x": 348,
+            "y": 589
+          },
+          "actual": {
+            "x": 348,
+            "y": 589
+          },
+          "simulationMs": 0,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 310,
+            "y": 589
+          },
+          "actual": {
+            "x": 309.2247851562498,
+            "y": 589
+          },
+          "simulationMs": 949.8999999999996,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 240,
+            "y": 589
+          },
+          "actual": {
+            "x": 239.8343359374993,
+            "y": 589
+          },
+          "simulationMs": 2649.7999999999993,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 240,
+            "y": 579
+          },
+          "actual": {
+            "x": 239.8343359374993,
+            "y": 578.794921875
+          },
+          "simulationMs": 2899.7999999999993,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 205,
+            "y": 579
+          },
+          "actual": {
+            "x": 205.14523437499932,
+            "y": 578.794921875
+          },
+          "simulationMs": 3749.5999999999985,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 205,
+            "y": 498
+          },
+          "actual": {
+            "x": 205.14523437499932,
+            "y": 497.8278320312497
+          },
+          "simulationMs": 5733.100000000002,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 180,
+            "y": 498
+          },
+          "actual": {
+            "x": 179.9672656249992,
+            "y": 497.8278320312497
+          },
+          "simulationMs": 6349.900000000005,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 180,
+            "y": 508
+          },
+          "actual": {
+            "x": 179.9672656249992,
+            "y": 508.7023632812498
+          },
+          "simulationMs": 6616.300000000003,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 205,
+            "y": 508
+          },
+          "actual": {
+            "x": 205.14523437499932,
+            "y": 508.7023632812498
+          },
+          "simulationMs": 7233.100000000006,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 205,
+            "y": 579
+          },
+          "actual": {
+            "x": 205.14523437499932,
+            "y": 578.7704296874992
+          },
+          "simulationMs": 8949.600000000006,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 181,
+            "y": 579
+          },
+          "actual": {
+            "x": 180.6489648437492,
+            "y": 578.7704296874992
+          },
+          "simulationMs": 9549.700000000008,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 181,
+            "y": 640
+          },
+          "actual": {
+            "x": 180.6489648437492,
+            "y": 639.9968164062493
+          },
+          "simulationMs": 11049.60000000001,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 201,
+            "y": 640
+          },
+          "actual": {
+            "x": 201.0591210937492,
+            "y": 639.9968164062493
+          },
+          "simulationMs": 11549.60000000001,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 201,
+            "y": 579
+          },
+          "actual": {
+            "x": 201.0591210937492,
+            "y": 578.7581835937492
+          },
+          "simulationMs": 13083.000000000007,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 240,
+            "y": 579
+          },
+          "actual": {
+            "x": 240.5160351562492,
+            "y": 578.7581835937492
+          },
+          "simulationMs": 14049.600000000006,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 240,
+            "y": 589
+          },
+          "actual": {
+            "x": 240.5160351562492,
+            "y": 589.6490429687492
+          },
+          "simulationMs": 14316.400000000009,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 310,
+            "y": 589
+          },
+          "actual": {
+            "x": 309.2207031249998,
+            "y": 589.6490429687492
+          },
+          "simulationMs": 15999.500000000004,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 348,
+            "y": 589
+          },
+          "actual": {
+            "x": 348.67761718750035,
+            "y": 589.6490429687492
+          },
+          "simulationMs": 16966.100000000002,
+          "blockedSteps": 0
+        }
+      ]
+    },
+    {
+      "unitId": "temple",
+      "layerId": "ground",
+      "input": "CDP native keyDown/keyUp only",
+      "trace": [
+        {
+          "target": {
+            "x": 625,
+            "y": 358
+          },
+          "actual": {
+            "x": 625,
+            "y": 358
+          },
+          "simulationMs": 0,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 625,
+            "y": 292
+          },
+          "actual": {
+            "x": 625,
+            "y": 291.3322656250001
+          },
+          "simulationMs": 1633.1999999999935,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 552,
+            "y": 292
+          },
+          "actual": {
+            "x": 551.5193554687535,
+            "y": 291.3322656250001
+          },
+          "simulationMs": 3433.299999999992,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 552,
+            "y": 236
+          },
+          "actual": {
+            "x": 551.5193554687535,
+            "y": 235.54314453124994
+          },
+          "simulationMs": 4799.999999999996,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 625,
+            "y": 236
+          },
+          "actual": {
+            "x": 625.6776171874999,
+            "y": 235.54314453124994
+          },
+          "simulationMs": 6616.700000000001,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 625,
+            "y": 221
+          },
+          "actual": {
+            "x": 625.6776171874999,
+            "y": 220.57841796874996
+          },
+          "simulationMs": 6983.299999999999,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 625,
+            "y": 236
+          },
+          "actual": {
+            "x": 625.6776171874999,
+            "y": 235.55130859374978
+          },
+          "simulationMs": 7350.099999999995,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 698,
+            "y": 236
+          },
+          "actual": {
+            "x": 697.7989453124968,
+            "y": 235.55130859374978
+          },
+          "simulationMs": 9116.899999999998,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 698,
+            "y": 292
+          },
+          "actual": {
+            "x": 697.7989453124968,
+            "y": 292.0262109374995
+          },
+          "simulationMs": 10500.39999999999,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 625,
+            "y": 292
+          },
+          "actual": {
+            "x": 624.3264648437505,
+            "y": 292.0262109374995
+          },
+          "simulationMs": 12300.299999999992,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 625,
+            "y": 358
+          },
+          "actual": {
+            "x": 624.3264648437505,
+            "y": 358.0122460937498
+          },
+          "simulationMs": 13916.8,
+          "blockedSteps": 0
+        }
+      ]
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "input": "CDP native keyDown/keyUp only",
+      "trace": [
+        {
+          "target": {
+            "x": 949,
+            "y": 699
+          },
+          "actual": {
+            "x": 949,
+            "y": 699
+          },
+          "simulationMs": 0,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 673
+          },
+          "actual": {
+            "x": 949,
+            "y": 673.1484960937515
+          },
+          "simulationMs": 633.2999999999956,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 1012,
+            "y": 673
+          },
+          "actual": {
+            "x": 1011.5857031249973,
+            "y": 673.1484960937515
+          },
+          "simulationMs": 2166.5,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 1012,
+            "y": 560
+          },
+          "actual": {
+            "x": 1011.5857031249973,
+            "y": 559.529238281257
+          },
+          "simulationMs": 4949.899999999994,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 560
+          },
+          "actual": {
+            "x": 949.0000000000001,
+            "y": 559.529238281257
+          },
+          "simulationMs": 6483.0999999999985,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 880,
+            "y": 560
+          },
+          "actual": {
+            "x": 880.2871679687539,
+            "y": 559.529238281257
+          },
+          "simulationMs": 8166.399999999994,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 880,
+            "y": 673
+          },
+          "actual": {
+            "x": 880.2871679687539,
+            "y": 673.1484960937514
+          },
+          "simulationMs": 10949.799999999988,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 673
+          },
+          "actual": {
+            "x": 949.0040820312508,
+            "y": 673.1484960937514
+          },
+          "simulationMs": 12633.199999999997,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 652
+          },
+          "actual": {
+            "x": 949.0040820312508,
+            "y": 652.0648046875026
+          },
+          "simulationMs": 13149.699999999997,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 673
+          },
+          "actual": {
+            "x": 949.0040820312508,
+            "y": 673.1607421875015
+          },
+          "simulationMs": 13666.499999999993,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 699
+          },
+          "actual": {
+            "x": 949.0040820312508,
+            "y": 699.0122460937504
+          },
+          "simulationMs": 14299.799999999996,
+          "blockedSteps": 0
+        }
+      ]
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "input": "CDP native keyDown/keyUp only",
+      "trace": [
+        {
+          "target": {
+            "x": 949,
+            "y": 602
+          },
+          "actual": {
+            "x": 949,
+            "y": 602
+          },
+          "simulationMs": 15449.700000000004,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 585
+          },
+          "actual": {
+            "x": 949,
+            "y": 584.9860937500009
+          },
+          "simulationMs": 15866.5,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 926,
+            "y": 585
+          },
+          "actual": {
+            "x": 925.8752929687511,
+            "y": 584.9860937500009
+          },
+          "simulationMs": 16466.600000000006,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 926,
+            "y": 555
+          },
+          "actual": {
+            "x": 925.8752929687511,
+            "y": 554.3749414062522
+          },
+          "simulationMs": 17216.500000000007,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 970,
+            "y": 555
+          },
+          "actual": {
+            "x": 970.0959374999996,
+            "y": 554.3749414062522
+          },
+          "simulationMs": 18299.80000000001,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 970,
+            "y": 585
+          },
+          "actual": {
+            "x": 970.0959374999996,
+            "y": 585.667792968751
+          },
+          "simulationMs": 19066.4,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 585
+          },
+          "actual": {
+            "x": 949.0081640624998,
+            "y": 585.667792968751
+          },
+          "simulationMs": 19583.000000000007,
+          "blockedSteps": 0
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 602
+          },
+          "actual": {
+            "x": 949.0081640624998,
+            "y": 602.6776171875002
+          },
+          "simulationMs": 19999.700000000004,
+          "blockedSteps": 0
+        }
+      ]
+    }
+  ],
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending",
+  "firstTimePlayers": 0,
+  "limits": [
+    "Real browser keyboard input in a separate local structural study, not the Phaser chapter.",
+    "No gameplay position mutation, teleport test hook, human approval, production spawn, combat or occlusion.",
+    "F is explicit stair endpoint mapping, not continuous climbing. World6144 remains hypothetical."
+  ],
+  "sameXYGround": {
+    "before": {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949.0000000000001,
+        "y": 559.529238281257
+      },
+      "legal": true,
+      "transitionsTaken": [],
+      "blockedSteps": 0,
+      "simulationMs": 6483.0999999999985,
+      "ready": true,
+      "frameCount": 3191,
+      "keys": [],
+      "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+      "world": 6144,
+      "halfImage": 4.490234375,
+      "speedWorld": 200,
+      "renderedLayer": "ground",
+      "renderedFloorIds": [
+        "bell-under-platform-ground",
+        "bell-ground-west-passage",
+        "bell-ground-east-passage",
+        "bell-ground-south-court",
+        "bell-stair-lower-landing",
+        "bell-south-entry"
+      ],
+      "transform": {
+        "z": 3.0973451327433628,
+        "ox": -2519.778761061947,
+        "oy": -1473.8938053097345
+      },
+      "productionApproved": false
+    },
+    "after": {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949.0000000000001,
+        "y": 559.529238281257
+      },
+      "legal": true,
+      "transitionsTaken": [],
+      "blockedSteps": 0,
+      "simulationMs": 6483.0999999999985,
+      "ready": true,
+      "frameCount": 3194,
+      "keys": [],
+      "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+      "world": 6144,
+      "halfImage": 4.490234375,
+      "speedWorld": 200,
+      "renderedLayer": "ground",
+      "renderedFloorIds": [
+        "bell-under-platform-ground",
+        "bell-ground-west-passage",
+        "bell-ground-east-passage",
+        "bell-ground-south-court",
+        "bell-stair-lower-landing",
+        "bell-south-entry"
+      ],
+      "transform": {
+        "z": 3.0973451327433628,
+        "ox": -2519.778761061947,
+        "oy": -1473.8938053097345
+      },
+      "productionApproved": false
+    }
+  },
+  "status": "PASS",
+  "browserErrors": [],
+  "launchInfo": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-jHsJXv",
+    "args": [
+      "--headless=new",
+      "--disable-background-networking",
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding",
+      "--disable-component-update",
+      "--disable-extensions",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--hide-scrollbars",
+      "--mute-audio",
+      "--autoplay-policy=no-user-gesture-required",
+      "--enable-unsafe-swiftshader",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=0",
+      "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-jHsJXv",
+      "--window-size=1440,1100",
+      "about:blank"
+    ],
+    "pid": 26708,
+    "stdout": "",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:58074/devtools/browser/b34004d2-3f0e-4cc7-8964-8ed06b03212f\r\nCreated TensorFlow Lite XNNPACK delegate for CPU.\r\n",
+    "exitCode": 0,
+    "signal": null,
+    "profileRemoved": true,
+    "port": 58074
+  },
+  "endedAt": "2026-11-29T09:13:21.260Z"
+}

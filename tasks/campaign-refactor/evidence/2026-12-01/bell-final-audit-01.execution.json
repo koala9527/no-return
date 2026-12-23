@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "tasks/campaign-refactor/evidence/2026-12-01/verify-bell-motion-final.mjs",
+    "goal-progress-bell-motion.json"
+  ],
+  "sourceSha256": "c9b6ba0e9e910553a4fa0a809377b1fec1cf1528653f41f6f569a276a4a45b40",
+  "recordedAt": "2026-12-01T04:56:01.290Z",
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "node:fs:621\r\n  return binding.open(\r\n                 ^\r\n\r\nError: ENOENT: no such file or directory, open 'C:\\Code\\tasks\\campaign-refactor\\evidence\\2026-12-01\\bell-motion-runtime-03\\verification.json'\r\n    at Object.openSync (node:fs:621:18)\r\n    at Object.readFileSync (node:fs:487:35)\r\n    at bind (file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-12-01/verify-bell-motion-final.mjs:17:16)\r\n    at json (file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-12-01/verify-bell-motion-final.mjs:22:33)\r\n    at file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-12-01/verify-bell-motion-final.mjs:23:17\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\r\n    at async node:internal/modules/esm/loader:647:26\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {\r\n  errno: -4058,\r\n  code: 'ENOENT',\r\n  syscall: 'open',\r\n  path: 'C:\\\\Code\\\\tasks\\\\campaign-refactor\\\\evidence\\\\2026-12-01\\\\bell-motion-runtime-03\\\\verification.json'\r\n}\r\n\r\nNode.js v24.21.0\r\n"
+}

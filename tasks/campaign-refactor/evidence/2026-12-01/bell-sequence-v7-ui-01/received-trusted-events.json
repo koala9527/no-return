@@ -1,0 +1,255 @@
+{
+  "events": [
+    {
+      "timeMs": 0,
+      "receivedAt": 712.3000000119209,
+      "generation": 0,
+      "type": "pointerdown",
+      "isTrusted": true,
+      "target": "zoom",
+      "code": null,
+      "key": null,
+      "repeat": false,
+      "value": null
+    },
+    {
+      "timeMs": 0,
+      "receivedAt": 712.5,
+      "generation": 0,
+      "type": "focusin",
+      "isTrusted": true,
+      "target": "zoom",
+      "code": null,
+      "key": null,
+      "repeat": false,
+      "value": null
+    },
+    {
+      "timeMs": 0,
+      "receivedAt": 713.8000000119209,
+      "generation": 0,
+      "type": "pointerup",
+      "isTrusted": true,
+      "target": "zoom",
+      "code": null,
+      "key": null,
+      "repeat": false,
+      "value": null
+    },
+    {
+      "timeMs": 0,
+      "receivedAt": 713.8000000119209,
+      "generation": 0,
+      "type": "click",
+      "isTrusted": true,
+      "target": "zoom",
+      "code": null,
+      "key": null,
+      "repeat": false,
+      "value": null
+    },
+    {
+      "timeMs": 0,
+      "receivedAt": 725.8999999761581,
+      "generation": 0,
+      "type": "pointerdown",
+      "isTrusted": true,
+      "target": "third",
+      "code": null,
+      "key": null,
+      "repeat": false,
+      "value": null
+    },
+    {
+      "timeMs": 0,
+      "receivedAt": 726,
+      "generation": 0,
+      "type": "focusout",
+      "isTrusted": true,
+      "target": "zoom",
+      "code": null,
+      "key": null,
+      "repeat": false,
+      "value": null
+    },
+    {
+      "timeMs": 0,
+      "receivedAt": 726,
+      "generation": 0,
+      "type": "focusin",
+      "isTrusted": true,
+      "target": "third",
+      "code": null,
+      "key": null,
+      "repeat": false,
+      "value": null
+    },
+    {
+      "timeMs": 0,
+      "receivedAt": 726.3999999761581,
+      "generation": 0,
+      "type": "pointerup",
+      "isTrusted": true,
+      "target": "third",
+      "code": null,
+      "key": null,
+      "repeat": false,
+      "value": null
+    },
+    {
+      "timeMs": 0,
+      "receivedAt": 726.5999999642372,
+      "generation": 0,
+      "type": "click",
+      "isTrusted": true,
+      "target": "third",
+      "code": null,
+      "key": null,
+      "repeat": false,
+      "value": null
+    },
+    {
+      "timeMs": 3500,
+      "receivedAt": 729,
+      "generation": 0,
+      "type": "focusout",
+      "isTrusted": true,
+      "target": "third",
+      "code": null,
+      "key": null,
+      "repeat": false,
+      "value": null
+    },
+    {
+      "timeMs": 3500,
+      "receivedAt": 730.5,
+      "generation": 0,
+      "type": "focusin",
+      "isTrusted": true,
+      "target": "viewer",
+      "code": null,
+      "key": null,
+      "repeat": false,
+      "value": null
+    },
+    {
+      "timeMs": 3500,
+      "receivedAt": 840.5999999642372,
+      "generation": 0,
+      "type": "pointerdown",
+      "isTrusted": true,
+      "target": "blocked",
+      "code": null,
+      "key": null,
+      "repeat": false,
+      "value": null
+    },
+    {
+      "timeMs": 3500,
+      "receivedAt": 843.3000000119209,
+      "generation": 0,
+      "type": "focusout",
+      "isTrusted": true,
+      "target": "viewer",
+      "code": null,
+      "key": null,
+      "repeat": false,
+      "value": null
+    },
+    {
+      "timeMs": 3500,
+      "receivedAt": 843.5,
+      "generation": 0,
+      "type": "focusin",
+      "isTrusted": true,
+      "target": "blocked",
+      "code": null,
+      "key": null,
+      "repeat": false,
+      "value": null
+    },
+    {
+      "timeMs": 3500,
+      "receivedAt": 844.1999999880791,
+      "generation": 0,
+      "type": "pointerup",
+      "isTrusted": true,
+      "target": "blocked",
+      "code": null,
+      "key": null,
+      "repeat": false,
+      "value": null
+    },
+    {
+      "timeMs": 3500,
+      "receivedAt": 844.1999999880791,
+      "generation": 0,
+      "type": "click",
+      "isTrusted": true,
+      "target": "blocked",
+      "code": null,
+      "key": null,
+      "repeat": false,
+      "value": null
+    },
+    {
+      "timeMs": 8000,
+      "receivedAt": 848,
+      "generation": 0,
+      "type": "focusout",
+      "isTrusted": true,
+      "target": "blocked",
+      "code": null,
+      "key": null,
+      "repeat": false,
+      "value": null
+    },
+    {
+      "timeMs": 8000,
+      "receivedAt": 850,
+      "generation": 0,
+      "type": "focusin",
+      "isTrusted": true,
+      "target": "viewer",
+      "code": null,
+      "key": null,
+      "repeat": false,
+      "value": null
+    }
+  ],
+  "controls": [
+    {
+      "timeMs": 0,
+      "receivedAt": 713.8999999761581,
+      "generation": 0,
+      "action": "view-mode",
+      "isTrusted": true,
+      "detail": true
+    },
+    {
+      "timeMs": 3500,
+      "receivedAt": 726.5999999642372,
+      "generation": 0,
+      "action": "third",
+      "isTrusted": true,
+      "targetTimeMs": 3500
+    },
+    {
+      "timeMs": 3500,
+      "receivedAt": 840.6999999880791,
+      "generation": 0,
+      "action": "viewer-blur",
+      "isTrusted": true
+    },
+    {
+      "timeMs": 8000,
+      "receivedAt": 844.1999999880791,
+      "generation": 0,
+      "action": "blocked",
+      "isTrusted": true,
+      "targetTimeMs": 8000
+    }
+  ],
+  "transitions": [],
+  "interpretation": "Received DOM events with native isTrusted values; CDP sent inputs separately recorded. Manual seeks never count as native-clock traversal."
+}

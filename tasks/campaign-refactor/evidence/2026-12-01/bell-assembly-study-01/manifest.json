@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-01T04:23:27.711Z",
+  "timezone": "Asia/Shanghai",
+  "scope": "standalone-assembly-module-and-independent-evidence-only",
+  "sources": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+      "bytes": 180695
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.md",
+      "sha256": "0217ebf04fd11e4d440f9681321b785a9a3e22d03b08da08ba69ae4d53f63cbf",
+      "bytes": 19651
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-contact-v2.json",
+      "sha256": "269fec5790b6deb66e174dd7ca8f9829db2d5fc063b2629e43cb6bf881b54c17",
+      "bytes": 211144
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110",
+      "bytes": 10047
+    },
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa",
+      "bytes": 26239
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "bytes": 2121213
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-assembly-study-01/verify.mjs",
+      "sha256": "c1a00f0cd472d36a78fc3da4bde90a7a5d34598e4b390a9732a316006ee3a4d2",
+      "bytes": 13315
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-assembly-study-01/01.stdout.txt",
+      "sha256": "cb554d28207985bf259df962aa3f9857ff8317ded86bbaf60990163ebe732ab7",
+      "bytes": 6318
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-assembly-study-01/02.stdout.txt",
+      "sha256": "dd6aaea0ee2ededb64b798c9426e63c1416ff3bdd260ea1bee759e8a9839e41c",
+      "bytes": 5041
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-assembly-study-01/README.md",
+      "sha256": "808233ae69d86ec034eb4c94704b6878d7d0b2d7e3ec88001bf28fd544ef0f75",
+      "bytes": 10355
+    }
+  ],
+  "imageVerified": {
+    "width": 1254,
+    "height": 1254,
+    "sha256Matches": true
+  },
+  "runs": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-assembly-study-01/01.stdout.txt",
+      "passed": 12,
+      "failed": 1,
+      "reason": "finite tiny keyframe duration overflow was not rejected"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-assembly-study-01/02.stdout.txt",
+      "passed": 13,
+      "failed": 0,
+      "reason": "compile rejects nonfinite derivatives and padding; same test expectations"
+    }
+  ],
+  "frozenPlanRetained": {
+    "failures": 9,
+    "validationHistory": 3
+  },
+  "storyAndContactIssuesClosed": false,
+  "physicsVerified": false,
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending"
+}

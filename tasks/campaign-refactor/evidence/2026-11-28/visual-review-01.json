@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "reviewerType": "agent",
+  "chapterId": "01",
+  "title": "血夜",
+  "source": "design/validation/ink-maps-2026-11-20/01-blood-night.png",
+  "sourceSha256": "b12235d8dea8def2dcdbf00aac96cfd109be7b813211a6b019d21db8d55231f9",
+  "sourcePixels": { "width": 1024, "height": 1024 },
+  "status": "changes-required-before-layout-approval",
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "observations": [
+    "原图已实际打开检查。暖纸、淡墨地面、深墨建筑和大面积留白可继续作为风格候选；没有发现文字、箭头、人物或UI。门檐下支柱和右侧山缘仍有侧面感，严格顶视需美术复核。",
+    "南门、左藏经楼、右钟楼、北正殿可辨，但钟楼屋顶占据大部分围墙内面积。旧阿阙出生(786,540)紧邻南墙笔画，不能从可见空白推出实战场地足够。",
+    "与8192²灰盒并非同一布局：沈既明相对位置差约1309世界单位，阿阙差约841；不能直接将灰盒碰撞缩放贴到彩图。",
+    "既有4K输出是实际Real-ESRGAN结果，可复用供细节审阅；不修复母图的空间问题。原推理退出码缺失仍为未知。"
+  ],
+  "requestedEdits": [
+    { "id": "temple-side-door", "bounds": [640, 375, 34, 44], "label": "正殿侧门", "reason": "东墙目前连续。须在侧钥对应处明确预留门洞，门扇另绘；不能仅关闭碰撞后穿画面实墙。" },
+    { "id": "evacuation-drain", "bounds": [535, 655, 215, 223], "label": "排水沟与药圃", "reason": "山门至药圃的担架疏散路线需要连续、足宽的可见通道及回流。现有山路不等同已开排水沟。" },
+    { "id": "bell-arena", "bounds": [725, 408, 124, 141], "label": "钟楼场地", "reason": "确认绕钟槌及横木两侧的安全地面；将阿阙出生点移离门洞。钟槌、横木及交互提示独立绘制。" },
+    { "id": "southern-exit", "bounds": [470, 890, 93, 134], "label": "战后下山", "reason": "出口应回到南侧山阶；原北侧出口与正文不符。右侧路线不能跨过连续岩壁接入台阶。" }
+  ],
+  "routeWitnesses": [
+    { "id": "gate-wall", "points": [[513,795],[384,732]], "reason": "旧标注穿山门西墙；应经过北门再绕外路。" },
+    { "id": "archive-wall", "points": [[319,546],[263,535]], "reason": "旧标注穿藏经楼东侧门洞下方实墙；门洞在约y462–498。" },
+    { "id": "temple-wall", "points": [[386,418],[315,405]], "reason": "旧标注穿正殿西墙；现图可见出口在南墙中央。" }
+  ],
+  "worldBoundsProposal": { "x": 0, "y": 0, "width": 8192, "height": 8192, "status": "provisional-not-approved" },
+  "nextAction": "先按已有可玩灰盒和上述空间问题修订母图候选并审阅，再锁定世界范围；随后按批准图重标独立碰撞、出生、动态机关与像素级遮挡。",
+  "historicalEvidence": "tasks/campaign-refactor/evidence/2026-11-21/spatial-audit/observations.json",
+  "claims": { "collisionVerified": false, "spawnVerified": false, "runtimeProductionVerified": false, "firstTimeHumanPlayers": 0 }
+}

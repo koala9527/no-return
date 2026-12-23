@@ -1,0 +1,45 @@
+{
+  "kind": "independent-static-free-shaft-two-bore-clearance-witness",
+  "recordedAt": "2026-12-01T11:29:15.488Z",
+  "planSha256": "cdb5d9e9f814fca5ce22987348807d4d208079415c624eef155a6eea6f8eba62",
+  "scope": "Conditional on shaft retained axially but no extra vertical positioning constraint. Not a dynamics/load/force claim; original data unchanged.",
+  "declaredCompressionWorld": 0.4,
+  "witnessCompressionWorld": 0.7999999999999998,
+  "shaftCenterZ": 245.6,
+  "plateBottomZ": 243.2,
+  "deckZ": 240,
+  "shaftLengthWorld": 44,
+  "parts": [
+    {
+      "id": "receiver",
+      "radialOffsetWorld": 0.4000000000000057,
+      "radialEnvelopeWorld": 1.4000000000000057,
+      "boreRadiusWorld": 1.4,
+      "wholeCrossSectionFits": true,
+      "axialMaterialIntersection": [
+        956.8,
+        958
+      ],
+      "boreX": [
+        954.2958984375,
+        958.2
+      ]
+    },
+    {
+      "id": "plate",
+      "radialOffsetWorld": 0.4000000000000057,
+      "radialEnvelopeWorld": 1.4000000000000057,
+      "boreRadiusWorld": 1.4,
+      "wholeCrossSectionFits": true,
+      "axialMaterialIntersection": [
+        954.2958984375,
+        956
+      ],
+      "boreX": [
+        954.2958984375,
+        958.2
+      ]
+    }
+  ],
+  "conclusion": "Both full shaft cross sections fit at twice single-hole radial slack. 0.4 as geometric maximum requires an additional explicit Z constraint; a prescribed fixed-Z animation alone is a separate assumption."
+}

@@ -1,0 +1,28 @@
+{
+  "classification": "launch configuration only; no browser or game checks executed",
+  "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "url": "http://127.0.0.1:4179/?campaignLab=1",
+  "output": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\headless-portability\\verification-16S4z3\\graybox-chrome-not-created",
+  "outputPolicy": "new directory only; existing evidence is never overwritten",
+  "args": [
+    "--headless=new",
+    "--disable-background-networking",
+    "--disable-background-timer-throttling",
+    "--disable-backgrounding-occluded-windows",
+    "--disable-renderer-backgrounding",
+    "--disable-component-update",
+    "--disable-extensions",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--hide-scrollbars",
+    "--mute-audio",
+    "--autoplay-policy=no-user-gesture-required",
+    "--enable-unsafe-swiftshader",
+    "--remote-debugging-address=127.0.0.1",
+    "--remote-debugging-port=0",
+    "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-<unique>",
+    "--window-size=1280,720",
+    "about:blank"
+  ],
+  "node": "v24.21.0"
+}

@@ -1,0 +1,445 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>血夜 · 救伤转运候选</title>
+<style>*{box-sizing:border-box}body{max-width:1480px;margin:auto;padding:20px;background:#e8e1cf;color:#2b332b;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}a{color:#39645b}h1{font-size:28px}.notice{padding:12px 16px;border-left:4px solid #af6d32;background:#fbf1dc}.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}button{font:inherit;background:#385147;color:#fbf6e8;border:0;padding:9px 14px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}canvas{width:100%;height:auto;display:block;border:1px solid #97866b}input{width:100%}pre{font:13px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#faf2de;padding:12px}#stage:focus{outline:2px solid #417b68}.legend{display:flex;flex-wrap:wrap;gap:16px}@media(max-width:850px){body{padding:12px}.layout{grid-template-columns:minmax(0,1fr)}}</style>
+<a href="index.html">十章审阅包</a><h1>血夜 · 救伤转运与转弯台</h1><p class="notice">A案探索候选：新增分圃／救护点、转弯台和盖沟面均未获得用户／美术批准。此页按编排路线播放担架和两名抬持者的平面占位，检查完整包络，不是人物搬运成品、手部接触、真实负重或生产地形。</p>
+<p>空格播放／暂停，R从分圃重新开始。运输按原速连续经过转角，不跳点；时间轴仅供单独审阅。图像仍是v14，绿色新增地面与盖板需要实际补画。</p>
+<div class="controls"><button id="play">空格 播放／暂停</button><button id="retry">R 重试</button><button id="overview">全图／跟随</button><button id="layers">结构边界</button><span id="phase"></span></div>
+<label>单独审阅定位（拖动后暂停，不算走完路径）<input id="scrub" type="range" min="0" max="98222.009569378" step="1" value="0"></label>
+<div class="layout"><canvas id="stage" width="1100" height="820" tabindex="0" aria-label="担架转运候选播放"></canvas><aside><canvas id="minimap" width="280" height="280"></canvas><pre id="state"></pre><pre id="limits"></pre></aside></div>
+<p class="legend"><span>黄：180×44运输预留</span><span>白：100×36担架本体</span><span>紫：两个完整40脚框</span><span>绿：新增地面/转弯台/盖板</span><span>红：独立障碍/未盖沟</span></p>
+<p><a href="../evidence/2026-12-01/exterior-rescue-v3.json">转运候选数据</a> · <a href="stretcher-route-review.json">来源与几何检查</a> · <a href="chapter-route-study.html">保留原单人路线</a></p>
+<script>const interior=(()=>{const exports={};const deps={};const require=id=>{if(!(id in deps))throw Error(id);return deps[id]};"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.floorComplement = floorComplement;
+exports.legalPosition = legalPosition;
+exports.buildInteriorModel = buildInteriorModel;
+exports.createInteriorStudy = createInteriorStudy;
+// Candidate-only local walking study. No pixels, masks, saves or production data.
+const rect = ([x, y, width, height]) => ({ x, y, width, height });
+const overlap = (a, b) => a.x < b.x + b.width && a.x + a.width > b.x
+    && a.y < b.y + b.height && a.y + a.height > b.y;
+const pointIn = (p, r) => p.x >= r.x && p.x <= r.x + r.width
+    && p.y >= r.y && p.y <= r.y + r.height;
+const boxAt = (p, half) => ({ x: p.x - half, y: p.y - half, width: 2 * half, height: 2 * half });
+// Partition on every floor edge. Unlike a corner or center test, this retains
+// small interior holes, and unlike single-rectangle containment it allows seams.
+function floorComplement(floors, width, height) {
+    const xs = [...new Set([0, width, ...floors.flatMap(r => [r.x, r.x + r.width])])].sort((a, b) => a - b);
+    const ys = [...new Set([0, height, ...floors.flatMap(r => [r.y, r.y + r.height])])].sort((a, b) => a - b);
+    const result = [];
+    for (let y = 0; y < ys.length - 1; y++) {
+        let run = null;
+        for (let x = 0; x < xs.length - 1; x++) {
+            const covered = floors.some(r => pointIn({ x: (xs[x] + xs[x + 1]) / 2, y: (ys[y] + ys[y + 1]) / 2 }, r));
+            if (!covered) {
+                if (run)
+                    run.width = xs[x + 1] - run.x;
+                else
+                    run = { x: xs[x], y: ys[y], width: xs[x + 1] - xs[x], height: ys[y + 1] - ys[y] };
+            }
+            else if (run) {
+                result.push(run);
+                run = null;
+            }
+        }
+        if (run)
+            result.push(run);
+    }
+    return result;
+}
+function legalPosition(model, layer, position) {
+    if (![position.x, position.y].every(Number.isFinite))
+        return false;
+    const box = boxAt(position, model.half);
+    return box.x >= 0 && box.y >= 0 && box.x + box.width <= model.width && box.y + box.height <= model.height
+        && !layer.colliders.some(r => overlap(box, r));
+}
+function buildInteriorModel(proposal, { resolveMove, baseMoveSpeed }) {
+    if (proposal.status !== 'proposal-not-approved' || proposal.productionApproved !== false
+        || proposal.userReview !== 'pending' || proposal.artReview !== 'pending')
+        throw new Error('This viewer only accepts unapproved proposals');
+    const { width, height } = proposal.source;
+    const scale = proposal.worldWidthHypothesis / width, half = proposal.actorHalfSizeWorld / scale;
+    if (![width, height, scale, half, baseMoveSpeed].every(n => Number.isFinite(n) && n > 0)
+        || typeof resolveMove !== 'function')
+        throw new Error('Invalid scale, actor or resolver');
+    const checkedRect = bounds => {
+        if (!Array.isArray(bounds) || bounds.length !== 4 || !bounds.every(Number.isFinite))
+            throw new Error('Invalid bounds');
+        const r = rect(bounds);
+        if (r.x < 0 || r.y < 0 || r.width <= 0 || r.height <= 0 || r.x + r.width > width || r.y + r.height > height)
+            throw new Error('Bounds outside source');
+        return r;
+    };
+    const units = structuredClone(proposal.units);
+    const model = { width, height, scale, half, baseMoveSpeed, resolveMove, units };
+    const unique = list => new Set(list.map(x => x.id)).size === list.length;
+    if (!units.length || !unique(units))
+        throw new Error('Empty or duplicate units');
+    for (const unit of units) {
+        checkedRect(unit.viewBounds);
+        if (!unit.layers.length || !unique(unit.layers))
+            throw new Error('Empty or duplicate layers');
+        for (const layer of unit.layers) {
+            if (!layer.floors.length)
+                throw new Error('No floor');
+            const floors = layer.floors.map(f => checkedRect(f.bounds));
+            layer.voids = floorComplement(floors, width, height);
+            layer.colliders = [...layer.obstacles.map(o => checkedRect(o.bounds)), ...layer.voids];
+            if (!legalPosition(model, layer, { x: layer.start[0], y: layer.start[1] }))
+                throw new Error(`Illegal study start: ${unit.id}/${layer.id}`);
+        }
+        for (const t of unit.transitions) {
+            const from = unit.layers.find(l => l.id === t.fromLayer), to = unit.layers.find(l => l.id === t.toLayer);
+            checkedRect(t.from);
+            if (!from || !to || from === to || !legalPosition(model, to, { x: t.to[0], y: t.to[1] }))
+                throw new Error(`Invalid stair connection: ${t.id}`);
+        }
+        const seams = unit.walkConnections ?? [];
+        if (!unique(seams) || (seams.length && unit.transitions.length))
+            throw new Error('Ambiguous walking / interaction connections');
+        for (const t of seams) {
+            const from = unit.layers.find(l => l.id === t.fromLayer), to = unit.layers.find(l => l.id === t.toLayer);
+            if (!from || !to || from === to || t.axis !== 'y' || ![-1, 1].includes(t.direction)
+                || !Number.isFinite(t.at) || !Array.isArray(t.span) || t.span.length !== 2
+                || !t.span.every(Number.isFinite) || t.span[1] - t.span[0] <= 2 * half)
+                throw new Error(`Invalid walking seam: ${t.id}`);
+            // Every center along the opening must fit on BOTH layers at the seam.
+            const envelope = checkedRect([t.span[0], t.at - half, t.span[1] - t.span[0], 2 * half]);
+            if ([from, to].some(l => l.colliders.some(r => overlap(envelope, r))))
+                throw new Error(`Unsupported walking seam: ${t.id}`);
+            if (!seams.some(r => r.fromLayer === t.toLayer && r.toLayer === t.fromLayer && r.direction === -t.direction
+                && r.axis === t.axis && r.at === t.at && r.span[0] === t.span[0] && r.span[1] === t.span[1]))
+                throw new Error(`Missing return seam: ${t.id}`);
+            if (seams.some(r => r !== t && r.fromLayer === t.fromLayer && r.direction === t.direction && r.at === t.at
+                && r.span[0] < t.span[1] && r.span[1] > t.span[0]))
+                throw new Error(`Overlapping walking seams: ${t.id}`);
+        }
+    }
+    return model;
+}
+function createInteriorStudy(model, unitId = model.units[0].id) {
+    let unit, layer, position, transitionsTaken, crossings, blockedSteps, simulationMs;
+    const snapshot = () => ({ unitId: unit.id, layerId: layer.id, position: { ...position },
+        legal: legalPosition(model, layer, position), transitionsTaken: [...transitionsTaken], crossings: structuredClone(crossings), blockedSteps, simulationMs });
+    const reset = () => {
+        layer = unit.layers[0];
+        position = { x: layer.start[0], y: layer.start[1] };
+        transitionsTaken = [];
+        crossings = [];
+        blockedSteps = 0;
+        simulationMs = 0;
+        return snapshot();
+    };
+    const selectUnit = id => {
+        const selected = model.units.find(u => u.id === id);
+        if (!selected)
+            throw new Error(`Unknown unit: ${id}`);
+        unit = selected;
+        return reset();
+    };
+    const move = (direction, dtMs) => {
+        if (![direction.x, direction.y, dtMs].every(Number.isFinite))
+            throw new Error('Nonfinite movement');
+        if (!legalPosition(model, layer, position))
+            throw new Error('Illegal initial position');
+        const dt = Math.max(0, Math.min(250, dtMs));
+        simulationMs += dt;
+        const length = Math.hypot(direction.x, direction.y);
+        if (length === 0 || dt === 0)
+            return snapshot();
+        const distanceWorld = model.baseMoveSpeed * dt / 1000;
+        const steps = Math.ceil(distanceWorld / 4);
+        const desired = { x: direction.x / length * distanceWorld / model.scale / steps,
+            y: direction.y / length * distanceWorld / model.scale / steps };
+        for (let i = 0; i < steps; i++) {
+            const bounded = {
+                x: Math.max(model.half - position.x, Math.min(desired.x, model.width - model.half - position.x)),
+                y: Math.max(model.half - position.y, Math.min(desired.y, model.height - model.half - position.y)),
+            };
+            const allowed = model.resolveMove(boxAt(position, model.half), bounded, layer.colliders);
+            if (!allowed || !['x', 'y'].every(axis => Number.isFinite(allowed[axis])
+                && allowed[axis] >= Math.min(0, bounded[axis]) && allowed[axis] <= Math.max(0, bounded[axis]))) {
+                throw new Error('Resolver returned a displacement outside the requested segment');
+            }
+            let next = { x: position.x + allowed.x, y: position.y + allowed.y };
+            let nextLayer = layer, crossing = null;
+            // Y is resolved after X in the real movement resolver. Crossing keeps XY;
+            // it changes only the layer when the full body passes a named stair end.
+            const t = (unit.walkConnections ?? []).find(t => t.fromLayer === layer.id
+                && (t.direction < 0 ? position.y >= t.at && next.y < t.at : position.y <= t.at && next.y > t.at)
+                && next.x - model.half >= t.span[0] && next.x + model.half <= t.span[1]);
+            if (t) {
+                const targetLayer = unit.layers.find(l => l.id === t.toLayer), seamPosition = { x: next.x, y: t.at };
+                if (legalPosition(model, layer, seamPosition) && legalPosition(model, targetLayer, seamPosition)
+                    && legalPosition(model, targetLayer, next)) {
+                    nextLayer = targetLayer;
+                    crossing = { id: t.id, fromLayer: layer.id, toLayer: targetLayer.id,
+                        fromPosition: { ...position }, seamPosition, toPosition: { ...next } };
+                }
+                else {
+                    allowed.y = 0;
+                    next = { x: next.x, y: position.y };
+                }
+            }
+            if (allowed.x !== desired.x || allowed.y !== desired.y)
+                blockedSteps++;
+            if (!legalPosition(model, layer, next))
+                throw new Error('Resolver escaped the current floor');
+            position = next;
+            layer = nextLayer;
+            if (crossing) {
+                crossings.push(crossing);
+                transitionsTaken.push(crossing.id);
+            }
+        }
+        return snapshot();
+    };
+    const interact = () => {
+        if (!legalPosition(model, layer, position))
+            return null;
+        const t = unit.transitions.find(t => t.fromLayer === layer.id && pointIn(position, rect(t.from)));
+        if (!t)
+            return null;
+        const targetLayer = unit.layers.find(l => l.id === t.toLayer), target = { x: t.to[0], y: t.to[1] };
+        if (!legalPosition(model, targetLayer, target))
+            return null;
+        layer = targetLayer;
+        position = target;
+        transitionsTaken.push(t.id);
+        return t.id;
+    };
+    selectUnit(unitId);
+    return { snapshot, selectUnit, reset, move, interact };
+}
+;return exports})();
+const transport=(()=>{const exports={};const deps={"./interior-study.mjs":interior};const require=id=>{if(!(id in deps))throw Error(id);return deps[id]};"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.polygonIntersectsRectangle = polygonIntersectsRectangle;
+exports.sampleStretcherRoute = sampleStretcherRoute;
+exports.validateStretcherRoute = validateStretcherRoute;
+exports.createStretcherRouteSession = createStretcherRouteSession;
+const interior_study_mjs_1 = require("./interior-study.mjs");
+// Unapproved, deterministic transport preview. Coordinates are source-image
+// pixels; world sizes are converted once. This does not move game actors.
+const cache = new WeakMap();
+const EPS = 1e-9;
+const rect = ([x, y, width, height]) => ({ x, y, width, height });
+const corners = r => [[r.x, r.y], [r.x + r.width, r.y], [r.x + r.width, r.y + r.height], [r.x, r.y + r.height]];
+const finite = a => Array.isArray(a) && a.every(Number.isFinite);
+const ease = u => u * u * (3 - 2 * u);
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+function hull(points) {
+    const p = points.map(v => [...v]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cross = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    const half = list => { const r = []; for (const v of list) {
+        while (r.length > 1 && cross(r.at(-2), r.at(-1), v) <= 0)
+            r.pop();
+        r.push(v);
+    } return r; };
+    const a = half(p), b = half(p.slice().reverse());
+    return [...a.slice(0, -1), ...b.slice(0, -1)];
+}
+// SAT tests the real convex polygon, never its bounding box as collision.
+// inflation is an outward disk bound used ONLY for a conservative certificate.
+function polygonIntersectsRectangle(poly, bounds, inflation = 0) {
+    if (!Array.isArray(poly) || poly.length < 3 || !poly.every(p => finite(p) && p.length === 2)
+        || !finite(bounds) || bounds.length !== 4 || bounds[2] <= 0 || bounds[3] <= 0 || !Number.isFinite(inflation) || inflation < 0)
+        throw Error('Invalid convex geometry');
+    const r = rect(bounds), q = corners(r);
+    const axes = [[1, 0], [0, 1], ...poly.map((p, i) => { const n = poly[(i + 1) % poly.length]; return [p[1] - n[1], n[0] - p[0]]; })];
+    for (const [x, y] of axes) {
+        const n = Math.hypot(x, y);
+        if (n < EPS)
+            continue;
+        const a = poly.map(p => p[0] * x + p[1] * y), b = q.map(p => p[0] * x + p[1] * y), pad = inflation * n;
+        if (Math.max(...a) + pad <= Math.min(...b) + EPS || Math.max(...b) <= Math.min(...a) - pad + EPS)
+            return false;
+    }
+    return true;
+}
+function compile(plan) {
+    // A reviewer may edit a candidate in memory. Object identity alone would
+    // reuse old obstacles after such an edit and falsely pass new geometry.
+    const signature = JSON.stringify(plan);
+    if (cache.get(plan)?.signature === signature)
+        return cache.get(plan);
+    if (!plan || plan.status !== 'proposal-not-approved' || plan.productionApproved !== false || plan.userReview !== 'pending' || plan.artReview !== 'pending')
+        throw Error('Unapproved candidate required');
+    if (!plan.source || ![plan.source.width, plan.source.height, plan.worldWidthHypothesis].every(v => Number.isFinite(v) && v > 0))
+        throw Error('Finite source dimensions required');
+    const scale = plan.worldWidthHypothesis / plan.source.width, g = plan.geometry;
+    if (!Number.isFinite(scale) || scale <= 0 || !g || !finite(g.transportEnvelopeWorld) || g.transportEnvelopeWorld[0] !== 180 || g.transportEnvelopeWorld[1] !== 44
+        || !finite(g.litterBodyWorld) || g.litterBodyWorld.length !== 2 || g.litterBodyWorld.some(v => v <= 0)
+        || g.carrierFootWorld !== 40 || !Number.isFinite(g.carrierOffsetWorld) || g.carrierOffsetWorld <= 0)
+        throw Error('Required full180x44 / full40 geometry');
+    if (!plan.ground?.floors?.length || !Array.isArray(plan.ground.obstacles) || !plan.timeline?.length)
+        throw Error('Ground and timeline required');
+    for (const o of [...plan.ground.floors, ...plan.ground.obstacles]) {
+        const b = o.bounds;
+        if (!finite(b) || b.length !== 4 || b[0] < 0 || b[1] < 0 || b[2] <= 0 || b[3] <= 0 || b[0] + b[2] > plan.source.width || b[1] + b[3] > plan.source.height)
+            throw Error('Invalid ground bounds');
+    }
+    let end = 0, previous = null;
+    for (const s of plan.timeline) {
+        if (typeof s.id !== 'string' || !finite(s.fromCenter) || s.fromCenter.length !== 2 || !finite(s.toCenter) || s.toCenter.length !== 2
+            || ![s.startMs, s.durationMs, s.fromAngle, s.toAngle].every(Number.isFinite) || s.durationMs <= 0 || s.startMs !== end)
+            throw Error('Non-contiguous finite timeline');
+        if (previous && (s.fromCenter.some((v, i) => v !== previous.toCenter[i]) || s.fromAngle !== previous.toAngle))
+            throw Error('Pose discontinuity');
+        end += s.durationMs;
+        previous = s;
+    }
+    if (plan.durationMs !== end)
+        throw Error('Duration mismatch');
+    const voids = (0, interior_study_mjs_1.floorComplement)(plan.ground.floors.map(o => rect(o.bounds)), plan.source.width, plan.source.height)
+        .map((v, i) => ({ id: `floor-void-${i}`, bounds: [v.x, v.y, v.width, v.height], kind: 'unsupported-ground' }));
+    const c = { signature, scale, g, durationMs: end, blockers: [...plan.ground.obstacles.map(o => ({ ...o, kind: 'obstacle' })), ...voids] };
+    cache.set(plan, c);
+    return c;
+}
+function pose(plan, tMs) {
+    const c = compile(plan);
+    if (!Number.isFinite(tMs))
+        throw Error('Finite time in milliseconds required');
+    const t = clamp(tMs, 0, c.durationMs), phase = plan.timeline.find(s => t < s.startMs + s.durationMs) ?? plan.timeline.at(-1);
+    const u = ease(clamp((t - phase.startMs) / phase.durationMs, 0, 1));
+    const center = phase.fromCenter.map((v, i) => v + (phase.toCenter[i] - v) * u), angle = phase.fromAngle + (phase.toAngle - phase.fromAngle) * u;
+    const rotated = (size) => {
+        const [hx, hy] = size.map(v => v / c.scale / 2), co = Math.cos(angle), si = Math.sin(angle);
+        return [[-hx, -hy], [hx, -hy], [hx, hy], [-hx, hy]].map(([x, y]) => [center[0] + x * co - y * si, center[1] + x * si + y * co]);
+    };
+    const carriers = [-1, 1].map((sign, i) => {
+        const distance = sign * c.g.carrierOffsetWorld / c.scale;
+        const p = [center[0] + distance * Math.cos(angle), center[1] + distance * Math.sin(angle)], h = 20 / c.scale;
+        return { id: i ? 'front-carrier' : 'rear-carrier', center: p, footWorld: 40, polygon: corners({ x: p[0] - h, y: p[1] - h, width: 2 * h, height: 2 * h }),
+            note: 'World-axis full40 foot AABB retained during rotation; not rotated/shrunk into nominal transport rectangle.' };
+    });
+    return { timeMs: t, durationMs: c.durationMs, phaseId: phase.id, phaseProgress: u, center, angleRadians: angle, angleDegrees: angle * 180 / Math.PI,
+        transportEnvelope: { sizeWorld: [180, 44], polygon: rotated(c.g.transportEnvelopeWorld) },
+        vehicle: { sizeWorld: [...c.g.litterBodyWorld], polygon: rotated(c.g.litterBodyWorld), heightWorld: plan.geometry.carryHeightWorld },
+        carriers, layerId: 'rescue-ground', floorHeightWorld: 0, productionApproved: false };
+}
+function shapes(s) { return [{ id: 'transport-envelope', polygon: s.transportEnvelope.polygon }, { id: 'litter-body', polygon: s.vehicle.polygon }, ...s.carriers.map(c => ({ id: c.id, polygon: c.polygon }))]; }
+function failuresFor(plan, ss, inflation = 0, limit = 12) {
+    const c = compile(plan), failures = [];
+    for (const shape of ss) {
+        const xs = shape.polygon.map(p => p[0]), ys = shape.polygon.map(p => p[1]);
+        const minX = Math.min(...xs) - inflation, maxX = Math.max(...xs) + inflation, minY = Math.min(...ys) - inflation, maxY = Math.max(...ys) + inflation;
+        if (minX < 0 || minY < 0 || maxX > plan.source.width || maxY > plan.source.height)
+            failures.push({ shapeId: shape.id, kind: 'source-boundary' });
+        for (const o of c.blockers) {
+            const [x, y, w, h] = o.bounds;
+            if (maxX <= x || minX >= x + w || maxY <= y || minY >= y + h)
+                continue;
+            if (polygonIntersectsRectangle(shape.polygon, o.bounds, inflation))
+                failures.push({ shapeId: shape.id, kind: o.kind, blockerId: o.id, bounds: o.bounds });
+            if (failures.length >= limit)
+                return failures;
+        }
+    }
+    return failures;
+}
+function sampleStretcherRoute(plan, tMs) {
+    const s = pose(plan, tMs), failures = failuresFor(plan, shapes(s));
+    return { ...s, legal: failures.length === 0, failures, support: {
+            carrierFeetFullySupported: !failures.some(f => f.shapeId.endsWith('carrier') && f.kind !== 'obstacle'),
+            entireProjectionOnRegisteredGround: !failures.some(f => f.kind !== 'obstacle'),
+            meaning: 'Full polygons against floor-union complement; planar support only, no load or limb physics.'
+        } };
+}
+// Whole-interval proof: translation = exact convex swept polygon. Rotation is
+// subdivided with a rigorous midpoint displacement disk (radius*angle bound).
+// An unresolved interval FAILS; clear endpoints or many samples cannot PASS it.
+function validateStretcherRoute(plan, { maxDepth = 20, minIntervalMs = .001 } = {}) {
+    const c = compile(plan);
+    if (!Number.isInteger(maxDepth) || maxDepth < 0 || maxDepth > 30 || !Number.isFinite(minIntervalMs) || minIntervalMs <= 0)
+        throw Error('Invalid proof bounds');
+    const certificates = [], failures = [];
+    let intervals = 0;
+    for (const phase of plan.timeline) {
+        let phaseIntervals = 0;
+        const start = phase.startMs, end = start + phase.durationMs;
+        const check = (a, b, depth) => {
+            intervals++;
+            phaseIntervals++;
+            const pa = pose(plan, a), pb = pose(plan, b), mid = (a + b) / 2, pm = pose(plan, mid);
+            const exact = failuresFor(plan, shapes(pm));
+            if (exact.length) {
+                failures.push({ phaseId: phase.id, timeMs: mid, center: pm.center, angle: pm.angleRadians, kind: 'actual-intersection', witnesses: exact });
+                return false;
+            }
+            if (Math.abs(pb.angleRadians - pa.angleRadians) < 1e-14) {
+                const sb = shapes(pb), swept = shapes(pa).map((s, i) => ({ id: s.id, polygon: hull([...s.polygon, ...sb[i].polygon]) }));
+                const f = failuresFor(plan, swept);
+                if (!f.length)
+                    return true;
+                // Exact swept translation hit is a true continuous-path failure.
+                failures.push({ phaseId: phase.id, intervalMs: [a, b], kind: 'translation-sweep-intersection', witnesses: f });
+                return false;
+            }
+            const radius = Math.max(Math.hypot(...c.g.transportEnvelopeWorld.map(v => v / 2)), Math.hypot(...c.g.litterBodyWorld.map(v => v / 2)), c.g.carrierOffsetWorld) / c.scale;
+            const angle = Math.max(Math.abs(pm.angleRadians - pa.angleRadians), Math.abs(pb.angleRadians - pm.angleRadians));
+            const shift = Math.max(Math.hypot(...pm.center.map((v, i) => v - pa.center[i])), Math.hypot(...pb.center.map((v, i) => v - pm.center[i])));
+            if (!failuresFor(plan, shapes(pm), shift + radius * angle).length)
+                return true;
+            if (depth >= maxDepth || b - a <= minIntervalMs) {
+                failures.push({ phaseId: phase.id, intervalMs: [a, b], kind: 'unresolved-conservative-bound' });
+                return false;
+            }
+            const left = check(a, mid, depth + 1), right = check(mid, b, depth + 1);
+            return left && right;
+        };
+        const endpoints = [sampleStretcherRoute(plan, start), sampleStretcherRoute(plan, end)];
+        for (const s of endpoints)
+            if (!s.legal)
+                failures.push({ phaseId: phase.id, timeMs: s.timeMs, kind: 'endpoint-intersection', witnesses: s.failures });
+        const clear = check(start, end, 0) && endpoints.every(s => s.legal);
+        certificates.push({ phaseId: phase.id, clear, intervals: phaseIntervals, method: phase.fromAngle === phase.toAngle ? 'exact-translation-sweep' : 'bounded-continuous-rotation' });
+    }
+    return { status: failures.length ? 'FAIL' : 'PASS-CANDIDATE-GEOMETRY', clear: failures.length === 0, intervals, certificates, failures,
+        productionApproved: false, physicsVerified: false };
+}
+function createStretcherRouteSession(inputPlan) {
+    const plan = structuredClone(inputPlan), certificate = validateStretcherRoute(plan);
+    let timeMs = 0, playing = false;
+    const snapshot = () => ({ ...sampleStretcherRoute(plan, timeMs), playing, finished: timeMs === plan.durationMs, certificateStatus: certificate.status,
+        canPlay: certificate.clear, storyFactsWritten: false });
+    return {
+        snapshot,
+        play() { if (!certificate.clear)
+            return snapshot(); playing = true; return snapshot(); },
+        pause() { playing = false; return snapshot(); },
+        retry() { timeMs = 0; playing = false; return snapshot(); },
+        advance(dtMs) {
+            if (!Number.isFinite(dtMs) || dtMs < 0 || dtMs > 250)
+                throw Error('Finite delta 0..250ms; subdivide longer frames');
+            if (playing) {
+                timeMs = Math.min(plan.durationMs, timeMs + dtMs);
+                if (timeMs === plan.durationMs)
+                    playing = false;
+            }
+            return snapshot();
+        },
+        // Review slider only: does not pretend the skipped path was walked.
+        seek(tMs) { if (!Number.isFinite(tMs) || tMs < 0 || tMs > plan.durationMs)
+            throw Error('Seek inside timeline'); playing = false; timeMs = tMs; return { ...snapshot(), manualReviewSeek: true }; },
+    };
+}
+;return exports})();
+const data={"plan":{"schemaVersion":1,"id":"exterior-rescue-v3","status":"proposal-not-approved","userReview":"pending","artReview":"pending","productionApproved":false,"source":{"path":"design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png","sha256":"390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8","width":1254,"height":1254},"worldWidthHypothesis":6144,"actorHalfSizeWorld":22,"coordinateUnits":"original-v14-image-pixels","premise":"A is main-agent exploration hypothesis, not human approval; source imagery unchanged.","frozenInputs":[{"path":"tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1.json","sha256":"c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc"},{"path":"tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-proposal.json","sha256":"adca0febccf86c712f295af4b7c3c428edd6f36d6f3af4cf7dff1c457577e196"}],"sourceBindings":[{"path":"tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1.json","sha256":"c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc"},{"path":"tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-proposal.json","sha256":"adca0febccf86c712f295af4b7c3c428edd6f36d6f3af4cf7dff1c457577e196"},{"path":"design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png","sha256":"390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8","width":1254,"height":1254},{"path":"design/narrative/01-blood-night.md","sha256":"775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"},{"path":"tools/lib/interior-study.mjs","sha256":"a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"},{"path":"tools/lib/stretcher-route-study.mjs","sha256":"4481d549dc5e073ce114ffc3c2bbf368d5b89252478994013a90e83c489909c6"}],"geometry":{"transportEnvelopeWorld":[180,44],"litterBodyWorld":[100,36],"carrierFootWorld":40,"carrierOffsetWorld":70,"carryHeightWorld":40,"definition":"180x44 retains v2 total transport reservation, NOT a claimed 180-long bed. Body remains100x36; two axis-aligned40 feet are tested independently and may protrude while rotating.","assumptions":"All limb/grip, height and dimensions are unapproved design assumptions; no load physics, skeleton or hand-contact certification.","changedFromV2":{"oldCarrierFeet":[[250,634],[290,634]],"oldOffsetWorld":97.99043062200957,"newInitialCarrierFeet":[[255.712890625,634],[284.287109375,634]],"reason":"旧静态两脚间距40图像px已超过180总包络；本轮明确改提握持根间距140world，脚框仍40，不悄悄声称v2姿态已接上。"}},"durationMs":98222.009569378,"timeline":[{"id":"turn-0","startMs":0,"durationMs":3000,"fromCenter":[270,634],"toCenter":[270,634],"fromAngle":0,"toAngle":-1.5707963267948966,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"carry-0","startMs":3000,"durationMs":2755.980861244019,"fromCenter":[270,634],"toCenter":[270,589],"fromAngle":-1.5707963267948966,"toAngle":-1.5707963267948966,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"turn-1","startMs":5755.980861244019,"durationMs":3000,"fromCenter":[270,589],"toCenter":[270,589],"fromAngle":-1.5707963267948966,"toAngle":0,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"carry-1","startMs":8755.98086124402,"durationMs":6736.8421052631575,"fromCenter":[270,589],"toCenter":[380,589],"fromAngle":0,"toAngle":0,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"turn-2","startMs":15492.822966507178,"durationMs":3000,"fromCenter":[380,589],"toCenter":[380,589],"fromAngle":0,"toAngle":1.5707963267948966,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"carry-2","startMs":18492.822966507178,"durationMs":1592.3444976076555,"fromCenter":[380,589],"toCenter":[380,615],"fromAngle":1.5707963267948966,"toAngle":1.5707963267948966,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"turn-3","startMs":20085.167464114835,"durationMs":3000,"fromCenter":[380,615],"toCenter":[380,615],"fromAngle":1.5707963267948966,"toAngle":0,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"carry-3","startMs":23085.167464114835,"durationMs":2449.7607655502393,"fromCenter":[380,615],"toCenter":[420,615],"fromAngle":0,"toAngle":0,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"turn-4","startMs":25534.928229665074,"durationMs":3000,"fromCenter":[420,615],"toCenter":[420,615],"fromAngle":0,"toAngle":1.5707963267948966,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"carry-4","startMs":28534.928229665074,"durationMs":5450.717703349282,"fromCenter":[420,615],"toCenter":[420,704],"fromAngle":1.5707963267948966,"toAngle":1.5707963267948966,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"turn-5","startMs":33985.645933014355,"durationMs":3000,"fromCenter":[420,704],"toCenter":[420,704],"fromAngle":1.5707963267948966,"toAngle":3.141592653589793,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"carry-5","startMs":36985.645933014355,"durationMs":367.4641148325358,"fromCenter":[420,704],"toCenter":[414,704],"fromAngle":3.141592653589793,"toAngle":3.141592653589793,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"turn-6","startMs":37353.110047846894,"durationMs":3000,"fromCenter":[414,704],"toCenter":[414,704],"fromAngle":3.141592653589793,"toAngle":1.5707963267948966,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"carry-6","startMs":40353.110047846894,"durationMs":2694.736842105263,"fromCenter":[414,704],"toCenter":[414,748],"fromAngle":1.5707963267948966,"toAngle":1.5707963267948966,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"turn-7","startMs":43047.846889952154,"durationMs":3000,"fromCenter":[414,748],"toCenter":[414,748],"fromAngle":1.5707963267948966,"toAngle":0,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"carry-7","startMs":46047.846889952154,"durationMs":1469.8564593301433,"fromCenter":[414,748],"toCenter":[438,748],"fromAngle":0,"toAngle":0,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"turn-8","startMs":47517.703349282296,"durationMs":3000,"fromCenter":[438,748],"toCenter":[438,748],"fromAngle":0,"toAngle":1.5707963267948966,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"carry-8","startMs":50517.703349282296,"durationMs":857.4162679425838,"fromCenter":[438,748],"toCenter":[438,762],"fromAngle":1.5707963267948966,"toAngle":1.5707963267948966,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"turn-9","startMs":51375.11961722488,"durationMs":3000,"fromCenter":[438,762],"toCenter":[438,762],"fromAngle":1.5707963267948966,"toAngle":0,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"carry-9","startMs":54375.11961722488,"durationMs":8696.650717703349,"fromCenter":[438,762],"toCenter":[580,762],"fromAngle":0,"toAngle":0,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"turn-10","startMs":63071.77033492823,"durationMs":3000,"fromCenter":[580,762],"toCenter":[580,762],"fromAngle":0,"toAngle":1.5707963267948966,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"carry-10","startMs":66071.77033492824,"durationMs":1469.8564593301433,"fromCenter":[580,762],"toCenter":[580,786],"fromAngle":1.5707963267948966,"toAngle":1.5707963267948966,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"turn-11","startMs":67541.62679425838,"durationMs":3000,"fromCenter":[580,786],"toCenter":[580,786],"fromAngle":1.5707963267948966,"toAngle":0,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"carry-11","startMs":70541.62679425838,"durationMs":2694.736842105263,"fromCenter":[580,786],"toCenter":[624,786],"fromAngle":0,"toAngle":0,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"turn-12","startMs":73236.36363636365,"durationMs":3000,"fromCenter":[624,786],"toCenter":[624,786],"fromAngle":0,"toAngle":1.5707963267948966,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"carry-12","startMs":76236.36363636365,"durationMs":9431.57894736842,"fromCenter":[624,786],"toCenter":[624,940],"fromAngle":1.5707963267948966,"toAngle":1.5707963267948966,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"turn-13","startMs":85667.94258373207,"durationMs":3000,"fromCenter":[624,940],"toCenter":[624,940],"fromAngle":1.5707963267948966,"toAngle":0,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"carry-13","startMs":88667.94258373207,"durationMs":7716.746411483253,"fromCenter":[624,940],"toCenter":[750,940],"fromAngle":0,"toAngle":0,"interpolation":"smoothstep","layerId":"rescue-ground"},{"id":"carry-14","startMs":96384.68899521533,"durationMs":1837.3205741626796,"fromCenter":[750,940],"toCenter":[780,940],"fromAngle":0,"toAngle":0,"interpolation":"smoothstep","layerId":"rescue-ground"}],"routeWaypoints":[[270,634],[270,589],[380,589],[380,615],[420,615],[420,704],[414,704],[414,748],[438,748],[438,762],[580,762],[580,786],[624,786],[624,940],[750,940],[780,940]],"start":{"center":[270,634],"angleRadians":0},"end":{"center":[780,940],"angleRadians":0},"speedHypotheses":{"translationAverageWorldPerSecond":80,"rotationAverageDegreesPerSecond":30,"interpolation":"smoothstep, zero endpoint velocity; peaks are1.5x averages"},"ground":{"floors":[{"id":"south-gate-room","bounds":[573,991,103,75]},{"id":"south-gate-court-landing","bounds":[598,974,50,24]},{"id":"south-gate-stair-and-landing","bounds":[598,1057,50,60]},{"id":"v2-southwest-landing-extension","bounds":[573,1066,25,26],"basis":"new-design","note":"西南局部补地，接既有室地和南阶；图未画，非从白区认地。"},{"id":"north-gate-room","bounds":[578,842,94,64]},{"id":"north-gate-north-stair","bounds":[598,820,56,28]},{"id":"north-gate-south-landing","bounds":[578,897,94,27]},{"id":"archive-room","bounds":[128,479,103,221]},{"id":"archive-east-vestibule","bounds":[224,479,108,221]},{"id":"archive-east-entry-landing","bounds":[329,560,25,57]},{"id":"bell-under-platform-ground","bounds":[870,517,153,94]},{"id":"bell-ground-west-passage","bounds":[870,605,54,80]},{"id":"bell-ground-east-passage","bounds":[974,605,49,80]},{"id":"bell-ground-south-court","bounds":[870,641,153,44]},{"id":"bell-stair-lower-landing","bounds":[932,639,34,24]},{"id":"bell-south-entry","bounds":[923,680,54,30]},{"id":"temple-interior","bounds":[519,169,213,140]},{"id":"temple-door-sill-floor","bounds":[594,303,63,13]},{"id":"temple-south-stair","bounds":[600,311,51,39]},{"id":"temple-south-landing","bounds":[589,346,74,20]},{"id":"ex-south-lower-stairs","bounds":[598,1186,50,48],"basis":"visible-stairs-manual-ground-proposal","note":"沿既有下梯；高度和坡速尚未映射。"},{"id":"ex-south-middle-landing","bounds":[600,1108,44,86],"basis":"visible-landing-manual-ground-proposal","note":"接既有南阶并保留东向T连接；不是高度测量。"},{"id":"ex-gate-court","bounds":[513,901,224,87],"basis":"visible-courtyard-manual-ground-proposal","note":"连接两门下层；两组杂物、墙体独立保留。"},{"id":"ex-north-approach-1","bounds":[612,774,24,70],"basis":"manually-authored-visible-road-candidate","note":"既有北阶外可见山路，矩形带是候选净地。"},{"id":"ex-archive-road-1","bounds":[569,775,66,22],"basis":"manually-authored-visible-road-candidate","note":"沿西侧山路绕开藏经楼南岩块，不穿墙或屋顶。"},{"id":"ex-archive-road-2","bounds":[569,763,22,34],"basis":"manually-authored-visible-road-candidate","note":"沿西侧山路绕开藏经楼南岩块，不穿墙或屋顶。"},{"id":"ex-archive-road-3","bounds":[519,763,72,22],"basis":"manually-authored-visible-road-candidate","note":"沿西侧山路绕开藏经楼南岩块，不穿墙或屋顶。"},{"id":"ex-archive-road-4","bounds":[519,751,22,34],"basis":"manually-authored-visible-road-candidate","note":"沿西侧山路绕开藏经楼南岩块，不穿墙或屋顶。"},{"id":"ex-archive-road-5","bounds":[427,751,114,22],"basis":"manually-authored-visible-road-candidate","note":"沿西侧山路绕开藏经楼南岩块，不穿墙或屋顶。"},{"id":"ex-archive-road-6","bounds":[427,737,22,36],"basis":"manually-authored-visible-road-candidate","note":"沿西侧山路绕开藏经楼南岩块，不穿墙或屋顶。"},{"id":"ex-archive-road-7","bounds":[403,737,46,22],"basis":"manually-authored-visible-road-candidate","note":"沿西侧山路绕开藏经楼南岩块，不穿墙或屋顶。"},{"id":"ex-archive-road-8","bounds":[403,693,22,66],"basis":"manually-authored-visible-road-candidate","note":"沿西侧山路绕开藏经楼南岩块，不穿墙或屋顶。"},{"id":"ex-archive-road-9","bounds":[403,693,28,22],"basis":"manually-authored-visible-road-candidate","note":"沿西侧山路绕开藏经楼南岩块，不穿墙或屋顶。"},{"id":"ex-archive-road-10","bounds":[409,633,22,82],"basis":"manually-authored-visible-road-candidate","note":"沿西侧山路绕开藏经楼南岩块，不穿墙或屋顶。"},{"id":"ex-archive-road-11","bounds":[389,633,42,22],"basis":"manually-authored-visible-road-candidate","note":"沿西侧山路绕开藏经楼南岩块，不穿墙或屋顶。"},{"id":"ex-archive-road-12","bounds":[389,604,22,51],"basis":"manually-authored-visible-road-candidate","note":"沿西侧山路绕开藏经楼南岩块，不穿墙或屋顶。"},{"id":"ex-archive-road-13","bounds":[369,604,42,22],"basis":"manually-authored-visible-road-candidate","note":"沿西侧山路绕开藏经楼南岩块，不穿墙或屋顶。"},{"id":"ex-archive-road-14","bounds":[369,578,22,48],"basis":"manually-authored-visible-road-candidate","note":"沿西侧山路绕开藏经楼南岩块，不穿墙或屋顶。"},{"id":"ex-archive-road-15","bounds":[337,578,54,22],"basis":"manually-authored-visible-road-candidate","note":"沿西侧山路绕开藏经楼南岩块，不穿墙或屋顶。"},{"id":"ex-bell-road-1","bounds":[612,774,50,24],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-road-2","bounds":[638,756,24,42],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-road-3","bounds":[638,756,82,24],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-road-4","bounds":[696,756,24,36],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-road-5","bounds":[696,768,56,24],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-road-6","bounds":[728,768,24,44],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-road-7","bounds":[728,788,64,24],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-road-8","bounds":[768,788,24,54],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-road-9","bounds":[768,818,59,24],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-road-10","bounds":[803,818,24,46],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-road-11","bounds":[803,840,59,24],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-road-12","bounds":[838,840,24,38],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-road-13","bounds":[838,854,68,24],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-road-14","bounds":[882,838,24,40],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-road-15","bounds":[882,838,50,24],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-road-16","bounds":[908,812,24,50],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-road-17","bounds":[908,812,40,24],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-road-18","bounds":[924,768,24,68],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-road-19","bounds":[924,768,37,24],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-road-20","bounds":[937,687,24,105],"basis":"manually-authored-visible-road-candidate","note":"沿岩竹群南侧绕行至钟楼南口。"},{"id":"ex-bell-north-connector-1","bounds":[938,477,22,58],"basis":"manually-authored-visible-road-candidate","note":"补接v14北墙开口。开口可见，脚下地面/高差仍是候选。"},{"id":"ex-bell-north-connector-2","bounds":[938,457,22,42],"basis":"manually-authored-visible-road-candidate","note":"补接v14北墙开口。开口可见，脚下地面/高差仍是候选。"},{"id":"ex-bell-to-side-1","bounds":[813,457,147,22],"basis":"manually-authored-visible-road-candidate","note":"绕北口、东门楼南侧露明开口入殿前，完全避开小门楼屋顶。"},{"id":"ex-bell-to-side-2","bounds":[769,457,66,22],"basis":"manually-authored-visible-road-candidate","note":"绕北口、东门楼南侧露明开口入殿前，完全避开小门楼屋顶。"},{"id":"ex-bell-to-side-3","bounds":[679,457,112,22],"basis":"manually-authored-visible-road-candidate","note":"绕北口、东门楼南侧露明开口入殿前，完全避开小门楼屋顶。"},{"id":"ex-bell-to-side-4","bounds":[679,409,22,70],"basis":"manually-authored-visible-road-candidate","note":"绕北口、东门楼南侧露明开口入殿前，完全避开小门楼屋顶。"},{"id":"ex-bell-to-side-5","bounds":[614,409,87,22],"basis":"manually-authored-visible-road-candidate","note":"绕北口、东门楼南侧露明开口入殿前，完全避开小门楼屋顶。"},{"id":"ex-bell-to-side-6","bounds":[614,347,22,84],"basis":"manually-authored-visible-road-candidate","note":"绕北口、东门楼南侧露明开口入殿前，完全避开小门楼屋顶。"},{"id":"ex-temple-return-1","bounds":[613,346,24,207],"basis":"manually-authored-visible-road-candidate","note":"正殿前院中央阶口接南侧主路；不借倒木/岩竹作地面。"},{"id":"ex-temple-return-2","bounds":[613,529,24,65],"basis":"manually-authored-visible-road-candidate","note":"正殿前院中央阶口接南侧主路；不借倒木/岩竹作地面。"},{"id":"ex-temple-return-3","bounds":[602,570,35,24],"basis":"manually-authored-visible-road-candidate","note":"正殿前院中央阶口接南侧主路；不借倒木/岩竹作地面。"},{"id":"ex-temple-return-4","bounds":[602,570,24,66],"basis":"manually-authored-visible-road-candidate","note":"正殿前院中央阶口接南侧主路；不借倒木/岩竹作地面。"},{"id":"ex-temple-return-5","bounds":[600,612,26,24],"basis":"manually-authored-visible-road-candidate","note":"正殿前院中央阶口接南侧主路；不借倒木/岩竹作地面。"},{"id":"ex-temple-return-6","bounds":[600,612,24,82],"basis":"manually-authored-visible-road-candidate","note":"正殿前院中央阶口接南侧主路；不借倒木/岩竹作地面。"},{"id":"ex-temple-return-7","bounds":[600,670,49,24],"basis":"manually-authored-visible-road-candidate","note":"正殿前院中央阶口接南侧主路；不借倒木/岩竹作地面。"},{"id":"ex-temple-return-8","bounds":[625,670,24,70],"basis":"manually-authored-visible-road-candidate","note":"正殿前院中央阶口接南侧主路；不借倒木/岩竹作地面。"},{"id":"ex-temple-return-9","bounds":[625,716,37,24],"basis":"manually-authored-visible-road-candidate","note":"正殿前院中央阶口接南侧主路；不借倒木/岩竹作地面。"},{"id":"ex-temple-return-10","bounds":[638,716,24,64],"basis":"manually-authored-visible-road-candidate","note":"正殿前院中央阶口接南侧主路；不借倒木/岩竹作地面。"},{"id":"ex-temple-return-11","bounds":[638,756,24,42],"basis":"manually-authored-visible-road-candidate","note":"正殿前院中央阶口接南侧主路；不借倒木/岩竹作地面。"},{"id":"ex-temple-return-12","bounds":[612,774,50,24],"basis":"manually-authored-visible-road-candidate","note":"正殿前院中央阶口接南侧主路；不借倒木/岩竹作地面。"},{"id":"ex-herb-loop-1","bounds":[613,940,87,20],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-2","bounds":[680,930,20,30],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-3","bounds":[680,930,80,20],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-4","bounds":[740,930,60,20],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-5","bounds":[780,920,20,30],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-6","bounds":[780,920,136,20],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-7","bounds":[896,920,20,37],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-8","bounds":[896,937,44,20],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-9","bounds":[920,937,20,38],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-10","bounds":[920,955,37,20],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-11","bounds":[937,955,20,85],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-12","bounds":[925,1020,32,20],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-13","bounds":[925,1020,20,62],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-14","bounds":[895,1062,50,20],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-15","bounds":[895,1062,20,48],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-16","bounds":[870,1090,45,20],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-17","bounds":[870,1090,20,38],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-18","bounds":[820,1108,70,20],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-19","bounds":[820,1108,20,38],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-20","bounds":[760,1126,80,20],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-21","bounds":[760,1126,20,36],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"ex-herb-loop-22","bounds":[613,1142,167,20],"basis":"manually-authored-visible-road-candidate","note":"走可见药圃外围弯路，不进入棚屋/种植畦。不是已证实的排水沟或担架通道。"},{"id":"rescue-turn-platform-2","bounds":[358,567,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-turn-platform-3","bounds":[358,593,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-turn-platform-4","bounds":[398,593,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-turn-platform-5","bounds":[398,682,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-turn-platform-6","bounds":[392,682,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-turn-platform-7","bounds":[392,726,44,44],"basis":"new-design-not-drawn","note":"414748转弯台，西缘392保留岩块东缘388，未删除岩。"},{"id":"rescue-turn-platform-8","bounds":[416,726,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-turn-platform-9","bounds":[416,740,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-turn-platform-10","bounds":[558,740,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-turn-platform-11","bounds":[558,764,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-turn-platform-12","bounds":[602,764,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-covered-lane-2","bounds":[368,577,24,50],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"},{"id":"rescue-covered-lane-3","bounds":[368,603,64,24],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"},{"id":"rescue-covered-lane-4","bounds":[408,603,24,113],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"},{"id":"rescue-covered-lane-5","bounds":[402,692,30,24],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"},{"id":"rescue-covered-lane-6","bounds":[402,692,24,68],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"},{"id":"rescue-covered-lane-7","bounds":[402,736,48,24],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"},{"id":"rescue-covered-lane-8","bounds":[426,736,24,38],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"},{"id":"rescue-covered-lane-9","bounds":[426,750,166,24],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"},{"id":"rescue-covered-lane-10","bounds":[568,750,24,48],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"},{"id":"rescue-covered-lane-11","bounds":[568,774,68,24],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"}],"obstacles":[{"id":"south-west-wall-foot","kind":"wall-foot","bounds":[573,993,10,73],"basis":"visible-feature","note":"西侧门楼墙脚，不按外伸檐影扩大；人工近似包络，非像素分割或已验证碰撞。"},{"id":"south-east-wall-foot","kind":"wall-foot","bounds":[665,993,11,73],"basis":"visible-feature","note":"东侧门楼墙脚；人工近似包络，非像素分割或已验证碰撞。"},{"id":"south-north-wall-west","kind":"wall-foot","bounds":[573,991,34,6],"basis":"visible-feature","note":"北边框西肩，中央留34px开口；人工近似包络，非像素分割或已验证碰撞。"},{"id":"south-north-wall-east","kind":"wall-foot","bounds":[641,991,35,6],"basis":"visible-feature","note":"北边框东肩；人工近似包络，非像素分割或已验证碰撞。"},{"id":"south-south-wall-east","kind":"wall-foot","bounds":[648,1057,28,9],"basis":"visible-feature","note":"南边框东肩；人工近似包络，非像素分割或已验证碰撞。"},{"id":"south-column-nw","kind":"column-base","bounds":[584,995,14,14],"basis":"visible-feature","note":"西北圆柱顶对应拟议柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"south-column-ne","kind":"column-base","bounds":[650,995,14,14],"basis":"visible-feature","note":"东北柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"south-column-sw","kind":"column-base","bounds":[584,1036,14,14],"basis":"visible-feature","note":"西南柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"south-column-se","kind":"column-base","bounds":[650,1036,14,14],"basis":"visible-feature","note":"东南柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"v2-south-west-shoulder","bounds":[573,1083,25,9],"basis":"new-design","note":"旧西南门肩向南整体移26px，厚度仍9；柱保留。"},{"id":"v2-west-wall-extension","bounds":[573,1066,10,26],"basis":"new-design","note":"西墙脚向南接新门肩；非删除西侧实体。"},{"id":"v2-hinge-stub","bounds":[598,1033,4,2],"basis":"new-design"},{"id":"v2-hinge-knee","bounds":[596,1033,2,3],"basis":"new-design","note":"与保留西南柱北面接合的短铰座；不许角色穿。"},{"id":"v2-east-latch-panel","bounds":[637,1033,28,2],"basis":"new-design","note":"门口东侧固定框板，闭门不留15px侧绕空口；其北/南侧路线需受完整实体约束。"},{"id":"south-door-parked-open","bounds":[601,999,2,35],"basis":"inherited-new-design","note":"v2门扇90度开启的精确轴向包络。只测开门后交通，不写罗回战果、不模拟门扇运动。"},{"id":"north-west-wall-foot","kind":"wall-foot","bounds":[578,845,9,52],"basis":"visible-feature","note":"门楼西侧墙脚；人工近似包络，非像素分割或已验证碰撞。"},{"id":"north-east-wall-foot","kind":"wall-foot","bounds":[663,845,9,52],"basis":"visible-feature","note":"门楼东侧墙脚；人工近似包络，非像素分割或已验证碰撞。"},{"id":"north-north-wall-west","kind":"wall-foot","bounds":[580,842,17,8],"basis":"visible-feature","note":"北阶口西肩；人工近似包络，非像素分割或已验证碰撞。"},{"id":"north-north-wall-east","kind":"wall-foot","bounds":[655,842,15,8],"basis":"visible-feature","note":"北阶口东肩；人工近似包络，非像素分割或已验证碰撞。"},{"id":"north-column-nw","kind":"column-base","bounds":[588,863,12,13],"basis":"visible-feature","note":"西北内柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"north-column-ne","kind":"column-base","bounds":[650,863,12,13],"basis":"visible-feature","note":"东北内柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"north-column-sw","kind":"column-base","bounds":[580,894,12,12],"basis":"visible-feature","note":"西南外柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"north-column-se","kind":"column-base","bounds":[658,894,12,12],"basis":"visible-feature","note":"东南外柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-outer-west","kind":"wall-foot","bounds":[119,470,10,238],"basis":"visible-feature","note":"原西外墙脚；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-outer-north","kind":"wall-foot","bounds":[120,467,218,10],"basis":"visible-feature","note":"原北外墙脚；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-outer-south","kind":"wall-foot","bounds":[120,701,218,10],"basis":"visible-feature","note":"原南外墙脚；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-outer-east-north","kind":"wall-foot","bounds":[329,470,10,94],"basis":"visible-feature","note":"东院阶口北段外墙；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-outer-east-south","kind":"wall-foot","bounds":[329,613,10,96],"basis":"visible-feature","note":"东院阶口南段外墙；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-north-annex-footprint","kind":"retained-structure","bounds":[228,477,67,40],"basis":"visible-feature","note":"北端保留深色附属构筑物，不借屋面补走区；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-south-annex-footprint","kind":"retained-structure","bounds":[228,660,67,44],"basis":"visible-feature","note":"南端保留深色附属构筑物；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-shelf-north","kind":"bookshelf-footprint","bounds":[134,491,25,80],"basis":"visible-feature","note":"按v14北段书架长度保留，不沿用v16缩短架体；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-shelf-south","kind":"bookshelf-footprint","bounds":[134,585,25,96],"basis":"visible-feature","note":"按v14南段架体保留，不沿用v15/v16缩架；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-desk","kind":"desk-footprint","bounds":[170,520,27,49],"basis":"visible-feature","note":"偏北书桌整体包络，暂不只留桌脚让人穿桌底；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-column-nw","kind":"column-base","bounds":[134,479,12,12],"basis":"visible-feature","note":"v14西北柱，保留其约140,485的定位；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-column-sw","kind":"column-base","bounds":[134,683,12,12],"basis":"visible-feature","note":"v14西南柱，保留其约140,689的定位；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-column-ne","kind":"column-base","bounds":[210,479,13,12],"basis":"visible-feature","note":"东侧北柱；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-column-mid","kind":"column-base","bounds":[210,587,13,13],"basis":"visible-feature","note":"东侧中柱，保留在新增室门内侧，路线从其北侧绕行；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-column-se","kind":"column-base","bounds":[210,683,13,13],"basis":"visible-feature","note":"东侧南柱；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-new-east-wall-north","kind":"new-room-wall","bounds":[224,479,7,91],"basis":"new-design","note":"新增室内/东廊分隔墙北段；v14整边敞开，本墙并非图已画好的事实。门洞留在y570–612。"},{"id":"archive-new-east-wall-south-window","kind":"new-room-wall-with-window","bounds":[224,612,7,88],"basis":"new-design","note":"新增南段墙；拟在约y634开可关窗，但窗下墙脚保持阻挡，不是通道。窗高与窗外视线待审。"},{"id":"archive-new-window-drain","kind":"new-open-drain","bounds":[232,622,12,32],"basis":"new-design","note":"新增窗外局部明沟占地候选，作为不可站立空缺/沟沿包络；不是图中已存在的沟，也未连接药圃或疏散系统。"},{"id":"bell-ground-west-wall-north","kind":"wall-foot","bounds":[858,503,12,82],"basis":"visible-feature","note":"西围墙上段；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-ground-west-wall-south","kind":"wall-foot","bounds":[858,620,12,74],"basis":"visible-feature","note":"西围墙下段；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-ground-east-wall-north","kind":"wall-foot","bounds":[1023,503,12,82],"basis":"visible-feature","note":"东围墙上段；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-ground-east-wall-south","kind":"wall-foot","bounds":[1023,620,12,74],"basis":"visible-feature","note":"东围墙下段；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-ground-north-wall-west","kind":"wall-foot","bounds":[858,503,74,12],"basis":"visible-feature","note":"北围墙西段；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-ground-north-wall-east","kind":"wall-foot","bounds":[965,503,70,12],"basis":"visible-feature","note":"北围墙东段；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-ground-south-wall-west","kind":"wall-foot","bounds":[858,681,62,13],"basis":"visible-feature","note":"南入口西肩；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-ground-south-wall-east","kind":"wall-foot","bounds":[979,681,56,13],"basis":"visible-feature","note":"南入口东肩；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-ground-support-nw","kind":"support-column-base","bounds":[898,528,13,13],"basis":"new-design","note":"在v14上层西北柱投影处新增落地支撑；落地柱基不是从上层柱顶直接证实。"},{"id":"bell-ground-support-ne","kind":"support-column-base","bounds":[984,528,13,13],"basis":"new-design","note":"新增东北落地支撑。"},{"id":"bell-ground-support-sw","kind":"support-column-base","bounds":[898,608,13,13],"basis":"new-design","note":"新增西南落地支撑。"},{"id":"bell-ground-support-se","kind":"support-column-base","bounds":[984,608,13,13],"basis":"new-design","note":"新增东南落地支撑。"},{"id":"bell-stair-west-rail-foot","kind":"stair-rail-foot","bounds":[924,611,7,53],"basis":"visible-feature","note":"南短梯西侧边构件拟议包络；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-stair-east-rail-foot","kind":"stair-rail-foot","bounds":[967,611,7,53],"basis":"visible-feature","note":"南短梯东侧边构件拟议包络；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-west-wall-foot","kind":"wall-foot","bounds":[509,158,11,158],"basis":"visible-feature","note":"西墙脚；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-east-wall-foot","kind":"wall-foot","bounds":[731,158,12,158],"basis":"visible-feature","note":"东墙脚；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-north-wall-foot","kind":"wall-foot","bounds":[509,157,234,12],"basis":"visible-feature","note":"北墙脚；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-south-wall-west","kind":"wall-foot","bounds":[510,303,84,13],"basis":"visible-feature","note":"南门西肩保留；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-south-wall-east","kind":"wall-foot","bounds":[657,303,86,13],"basis":"visible-feature","note":"南门东肩保留；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-altar-and-plinth","kind":"altar-plinth-footprint","bounds":[570,168,111,43],"basis":"visible-feature","note":"供桌连台座整体保留，不把桌下/台座留白算可走；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-north-west-furnishing","kind":"fixed-furnishing","bounds":[520,169,45,16],"basis":"visible-feature","note":"北墙西侧小陈设/台边保留；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-north-east-furnishing","kind":"fixed-furnishing","bounds":[686,169,45,16],"basis":"visible-feature","note":"北墙东侧小陈设/台边保留；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-column-nw","kind":"column-base","bounds":[528,208,14,14],"basis":"visible-feature","note":"西北柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-column-sw","kind":"column-base","bounds":[528,272,14,14],"basis":"visible-feature","note":"西南柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-column-ne","kind":"column-base","bounds":[710,208,14,14],"basis":"visible-feature","note":"东北柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-column-se","kind":"column-base","bounds":[710,272,14,14],"basis":"visible-feature","note":"东南柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"ex-court-west-wall","bounds":[491,856,22,183],"basis":"manual-visible-feature-envelope","note":"院墙/西檐足迹保守包络，门楼原墙仍保留。"},{"id":"ex-court-east-wall-north","bounds":[737,855,23,59],"basis":"manual-visible-feature-envelope","note":"东出口北肩。"},{"id":"ex-court-east-wall-south","bounds":[737,951,23,90],"basis":"manual-visible-feature-envelope","note":"东出口南肩；候选开口y914..951。"},{"id":"ex-court-south-west-wall","bounds":[491,1024,82,18],"basis":"manual-visible-feature-envelope","note":"院南墙西段。"},{"id":"ex-court-south-east-wall","bounds":[676,1024,84,18],"basis":"manual-visible-feature-envelope","note":"院南墙东段。"},{"id":"ex-court-north-west-clutter","bounds":[518,890,45,53],"basis":"manual-visible-feature-envelope","note":"保留西北杂物，不把空院矩形覆盖它。"},{"id":"ex-court-north-east-clutter","bounds":[703,888,33,47],"basis":"manual-visible-feature-envelope","note":"保留东北杂物；东缺口接近线从其南侧过。"},{"id":"ex-archive-south-rocks","bounds":[254,712,134,65],"basis":"manual-visible-feature-envelope","note":"藏经楼南岩群的保守矩形；路线在x414外侧。"},{"id":"ex-central-bamboo-rock-north","bounds":[688,592,136,95],"basis":"manual-visible-feature-envelope","note":"中央竹/石保守隔离，不从叶影生成碰撞。"},{"id":"ex-central-bamboo-rock-south","bounds":[728,677,108,87],"basis":"manual-visible-feature-envelope","note":"中央大石及竹根保守包络。"},{"id":"ex-central-rock-tail","bounds":[833,746,38,38],"basis":"manual-visible-feature-envelope","note":"中央岩群东南散石。"},{"id":"ex-bell-west-boulder","bounds":[798,524,55,47],"basis":"manual-visible-feature-envelope","note":"旧x851缝的保守石包络；需美术复核边界，不能称精密测量。"},{"id":"ex-temple-south-small-rock","bounds":[753,481,34,27],"basis":"manual-visible-feature-envelope","note":"殿前南墙内侧小石，北侧走线y468。"},{"id":"ex-temple-south-wall-west","bounds":[444,518,147,14],"basis":"manual-visible-feature-envelope","note":"正殿外院南墙，中央阶口x591..657留空。"},{"id":"ex-temple-south-wall-east","bounds":[657,518,153,14],"basis":"manual-visible-feature-envelope","note":"正殿外院南墙东段。"},{"id":"ex-temple-fallen-timber","bounds":[462,461,107,54],"basis":"manual-visible-feature-envelope","note":"保留倒木，不沿旧arena越过。"},{"id":"ex-temple-west-pavilion","bounds":[415,347,68,105],"basis":"manual-visible-feature-envelope","note":"未开顶小门楼：整体隔离，屋顶不作floor。"},{"id":"ex-temple-east-pavilion","bounds":[770,326,67,107],"basis":"manual-visible-feature-envelope","note":"东侧小门楼：从南面开口绕过，屋顶不作floor。"},{"id":"ex-herb-shelter-no-entry","bounds":[778,950,116,59],"basis":"manual-visible-feature-envelope","note":"棚屋仍有屋顶，没有内地面授权，不可穿越。"},{"id":"ex-herb-jars","bounds":[763,962,18,35],"basis":"manual-visible-feature-envelope","note":"棚屋西侧坛罐。"},{"id":"ex-herb-west-clutter","bounds":[764,1024,39,37],"basis":"manual-visible-feature-envelope","note":"棚南西侧小物件。"},{"id":"ex-herb-west-bed","bounds":[761,1063,65,49],"basis":"manual-visible-feature-envelope","note":"西侧种植畦/石圈。"},{"id":"ex-herb-east-bed","bounds":[837,1044,63,48],"basis":"manual-visible-feature-envelope","note":"东侧种植畦/石圈。"},{"id":"ex-herb-north-shrubs","bounds":[897,904,40,21],"basis":"manual-visible-feature-envelope","note":"北侧弯路草木；走线在其南侧。"},{"id":"ex-side-key-north-jamb","bounds":[800,430,10,16],"basis":"new-design","note":"新门北接小门楼南端；原图未画。"},{"id":"ex-side-key-south-jamb","bounds":[800,490,10,30],"basis":"new-design","note":"新门南接外院南墙端；原图未画。"},{"id":"v2A-herb-planters","bounds":[306,618,18,36],"basis":"new-design-not-drawn","note":"东廊南段盆栽药苗，不把既有地板改称药圃而不画。"},{"id":"rescue-uncovered-water-branch-0","bounds":[232,612,12,32],"basis":"new-open-water-blocker","note":"未盖水支沟，禁止脚框/运输占位跨入。"},{"id":"rescue-uncovered-water-branch-1","bounds":[232,612,14,12],"basis":"new-open-water-blocker","note":"未盖水支沟，禁止脚框/运输占位跨入。"}]},"additions":{"floors":[{"id":"rescue-turn-platform-2","bounds":[358,567,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-turn-platform-3","bounds":[358,593,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-turn-platform-4","bounds":[398,593,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-turn-platform-5","bounds":[398,682,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-turn-platform-6","bounds":[392,682,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-turn-platform-7","bounds":[392,726,44,44],"basis":"new-design-not-drawn","note":"414748转弯台，西缘392保留岩块东缘388，未删除岩。"},{"id":"rescue-turn-platform-8","bounds":[416,726,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-turn-platform-9","bounds":[416,740,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-turn-platform-10","bounds":[558,740,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-turn-platform-11","bounds":[558,764,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-turn-platform-12","bounds":[602,764,44,44],"basis":"new-design-not-drawn","note":"独立地面/盖沟转弯台，需补画边缘与支撑，原图没有44px方平台。"},{"id":"rescue-covered-lane-2","bounds":[368,577,24,50],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"},{"id":"rescue-covered-lane-3","bounds":[368,603,64,24],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"},{"id":"rescue-covered-lane-4","bounds":[408,603,24,113],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"},{"id":"rescue-covered-lane-5","bounds":[402,692,30,24],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"},{"id":"rescue-covered-lane-6","bounds":[402,692,24,68],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"},{"id":"rescue-covered-lane-7","bounds":[402,736,48,24],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"},{"id":"rescue-covered-lane-8","bounds":[426,736,24,38],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"},{"id":"rescue-covered-lane-9","bounds":[426,750,166,24],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"},{"id":"rescue-covered-lane-10","bounds":[568,750,24,48],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"},{"id":"rescue-covered-lane-11","bounds":[568,774,68,24],"basis":"new-design-not-drawn","note":"新增24px净宽盖沟通道，保持独立水道与人员支持面；不是把山路改名沟。"}],"obstacles":[{"id":"rescue-uncovered-water-branch-0","bounds":[232,612,12,32],"basis":"new-open-water-blocker","note":"未盖水支沟，禁止脚框/运输占位跨入。"},{"id":"rescue-uncovered-water-branch-1","bounds":[232,612,14,12],"basis":"new-open-water-blocker","note":"未盖水支沟，禁止脚框/运输占位跨入。"}],"removeObstacleIds":[],"v2Planters":[{"id":"v2A-herb-planters","bounds":[306,618,18,36],"basis":"new-design-not-drawn","note":"东廊南段盆栽药苗，不把既有地板改称药圃而不画。"}],"branchCovers":[{"id":"A-crossing-cover","bounds":[246,610,66,16],"meaning":"新增齐平盖板同时覆盖患者x270与接近线x300跨沟处，不只顾玩家。"},{"id":"A-east-under-walk-cover","bounds":[292,577,24,53],"meaning":"通向东门的排水支管在盖板下，地面通行保留；不是担架钻管。"},{"id":"A-east-mouth-cover","bounds":[292,577,68,24],"meaning":"东门下排水支管封盖，不能把y589通行线挖成未列碰撞的沟。"}]},"drain":{"waterBranch":{"widthImage":12,"depthWorldHypothesis":48,"centerline":[[238,638],[238,618],[304,618],[304,589],[348,589]],"remainingOpenObstacleIds":["rescue-uncovered-water-branch-0","rescue-uncovered-water-branch-1"],"humanPassage":false},"humanPassage":{"role":"people-walk-on-slab-or-dry-channel-floor; not inside12px-water-branch","route":[[380,589],[380,615],[420,615],[420,704],[414,704],[414,748],[438,748],[438,762],[580,762],[580,786],[624,786],[624,940],[750,940],[780,940]],"topSurface":"independent planar candidate ground, z0","crossSection":"24px covered strips and44px turning platforms; low sill/ramp over existing stairs still requires authored elevation","activeWallBrickMouth":[750,940],"exitCleared":[780,940],"state":"geometrically-open-study-only; LuoHui event not implemented"},"heightLimit":"No global terrain elevation is known. Floor support means planar full-foot support on specified surfaces, not proof of real mountain slope/steps."},"visualChangeReview":{"sourceInspected":"v14 actually viewed again with view_image during this v3 transport implementation","keep":["all original rocks","all archive shelves/desk/columns","all north-gate columns/walls","courtyard clutter","v1/v2 files"],"changes":["44px turning platforms along reviewed western road;44px≈215.58world, not an image-width criterion.","24px covered watercourse strips join physical turn platforms; do not imply source art already depicts them.","Replace short doglegs near530774 with direct438762→580762 then580786, north of lower bamboo; new pavement needs art review.","Court turns at624940 before approaching east opening horizontally; do not rotate through NE clutter at690940."],"pending":["terrain grade/retaining edges","small vegetation roots outside existing collision inventory","transport readable art","cover support construction"]},"api":{"module":"tools/lib/stretcher-route-study.mjs","sample":"sampleStretcherRoute(plan,tMs)","validate":"validateStretcherRoute(plan)","session":"createStretcherRouteSession(plan): snapshot/play/pause/retry/advance(dtMs0..250)/seek(review-only)","values":"center/angleRadians/vehicle.polygon/transportEnvelope.polygon/carriers[].polygon/support/legal/failures","integration":"independent slice only; do not merge into current chapter runtime or award rescue outcome"},"retainedFailures":[{"id":"v2-414748-rotation","center":[414,748],"angleRadians":0.7853981633974483,"source":"tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-proposal.json","note":"Saved v2 actual unsupported polygon remains RED; new platform is a new design."}],"limits":["A exploration only; user/art pending.","The whole route is authored deterministic transport, not manual steering, human play or physics.","Litter-body/hand contact/legs/loads not implemented; the two full40 moving roots and transport180x44 envelope are explicit geometry.","A planar support certificate does not close terrain-height, narrative timing, art or production gates."]},"certificate":{"status":"PASS-CANDIDATE-GEOMETRY","clear":true,"intervals":143,"certificates":[{"phaseId":"turn-0","clear":true,"intervals":7,"method":"bounded-continuous-rotation"},{"phaseId":"carry-0","clear":true,"intervals":1,"method":"exact-translation-sweep"},{"phaseId":"turn-1","clear":true,"intervals":3,"method":"bounded-continuous-rotation"},{"phaseId":"carry-1","clear":true,"intervals":1,"method":"exact-translation-sweep"},{"phaseId":"turn-2","clear":true,"intervals":11,"method":"bounded-continuous-rotation"},{"phaseId":"carry-2","clear":true,"intervals":1,"method":"exact-translation-sweep"},{"phaseId":"turn-3","clear":true,"intervals":11,"method":"bounded-continuous-rotation"},{"phaseId":"carry-3","clear":true,"intervals":1,"method":"exact-translation-sweep"},{"phaseId":"turn-4","clear":true,"intervals":11,"method":"bounded-continuous-rotation"},{"phaseId":"carry-4","clear":true,"intervals":1,"method":"exact-translation-sweep"},{"phaseId":"turn-5","clear":true,"intervals":11,"method":"bounded-continuous-rotation"},{"phaseId":"carry-5","clear":true,"intervals":1,"method":"exact-translation-sweep"},{"phaseId":"turn-6","clear":true,"intervals":9,"method":"bounded-continuous-rotation"},{"phaseId":"carry-6","clear":true,"intervals":1,"method":"exact-translation-sweep"},{"phaseId":"turn-7","clear":true,"intervals":11,"method":"bounded-continuous-rotation"},{"phaseId":"carry-7","clear":true,"intervals":1,"method":"exact-translation-sweep"},{"phaseId":"turn-8","clear":true,"intervals":9,"method":"bounded-continuous-rotation"},{"phaseId":"carry-8","clear":true,"intervals":1,"method":"exact-translation-sweep"},{"phaseId":"turn-9","clear":true,"intervals":11,"method":"bounded-continuous-rotation"},{"phaseId":"carry-9","clear":true,"intervals":1,"method":"exact-translation-sweep"},{"phaseId":"turn-10","clear":true,"intervals":11,"method":"bounded-continuous-rotation"},{"phaseId":"carry-10","clear":true,"intervals":1,"method":"exact-translation-sweep"},{"phaseId":"turn-11","clear":true,"intervals":11,"method":"bounded-continuous-rotation"},{"phaseId":"carry-11","clear":true,"intervals":1,"method":"exact-translation-sweep"},{"phaseId":"turn-12","clear":true,"intervals":11,"method":"bounded-continuous-rotation"},{"phaseId":"carry-12","clear":true,"intervals":1,"method":"exact-translation-sweep"},{"phaseId":"turn-13","clear":true,"intervals":1,"method":"bounded-continuous-rotation"},{"phaseId":"carry-13","clear":true,"intervals":1,"method":"exact-translation-sweep"},{"phaseId":"carry-14","clear":true,"intervals":1,"method":"exact-translation-sweep"}],"failures":[],"productionApproved":false,"physicsVerified":false},"sourceBindings":[{"path":"tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3.json","sha256":"9196654d9ac89faf7f63235f6389b13798b6f1658647f5a8f91a756ea6c0985e"},{"path":"tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1.json","sha256":"c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc"},{"path":"tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-proposal.json","sha256":"adca0febccf86c712f295af4b7c3c428edd6f36d6f3af4cf7dff1c457577e196"},{"path":"design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png","sha256":"390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"},{"path":"design/narrative/01-blood-night.md","sha256":"775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"},{"path":"tools/lib/interior-study.mjs","sha256":"a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"},{"path":"tools/lib/stretcher-route-study.mjs","sha256":"4481d549dc5e073ce114ffc3c2bbf368d5b89252478994013a90e83c489909c6"},{"path":"tools/lib/interior-study.mjs","sha256":"a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"},{"path":"tools/lib/stretcher-route-study.mjs","sha256":"4481d549dc5e073ce114ffc3c2bbf368d5b89252478994013a90e83c489909c6"}],"kind":"authored-stretcher-rescue-candidate-preview","userReview":"pending","artReview":"pending","productionApproved":false,"firstTimePlayers":0},session=transport.createStretcherRouteSession(data.plan),canvas=document.getElementById('stage'),ctx=canvas.getContext('2d'),mini=document.getElementById('minimap'),mx=mini.getContext('2d'),scrub=document.getElementById('scrub'),image=new Image();image.src="../../../design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png";
+let last=null,frames=0,overview=false,layers=true,ready=false,seeks=0,retries=0,playedMs=0;const visited=[],events=[],inputs=[];
+const record=(e,action)=>inputs.push({type:e.type,code:e.code??null,action,isTrusted:e.isTrusted,timeMs:session.snapshot().timeMs});
+function toggle(){const s=session.snapshot();s.playing?session.pause():session.play();last=null;draw()}
+function retry(){session.retry();last=null;visited.length=0;events.length=0;playedMs=0;seeks=0;retries++;draw()}
+function seek(value){session.seek(value);seeks++;last=null;draw()}
+for(const[id,fn]of [['play',toggle],['retry',retry],['overview',()=>{overview=!overview;draw()}],['layers',()=>{layers=!layers;draw()}]]){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('click',e=>{record(e,id);canvas.focus();fn()})}
+canvas.addEventListener('pointerdown',()=>canvas.focus());canvas.addEventListener('keydown',e=>{if(!['Space','KeyR'].includes(e.code))return;e.preventDefault();record(e,'keyboard');if(e.repeat)return;e.code==='Space'?toggle():retry()});scrub.addEventListener('input',e=>{record(e,'seek');seek(Number(scrub.value))});
+const blur=e=>{record(e,'blur-pause');session.pause();last=null;draw()};canvas.addEventListener('blur',blur);window.addEventListener('blur',blur);document.addEventListener('visibilitychange',e=>{if(document.hidden)blur(e)});
+function paint(c,W,H,s,full){const z=full?Math.min(W/data.plan.source.width,H/data.plan.source.height):3.4,ox=full?(W-data.plan.source.width*z)/2:W/2-s.center[0]*z,oy=full?(H-data.plan.source.height*z)/2:H/2-s.center[1]*z;c.fillStyle='#ded5bd';c.fillRect(0,0,W,H);c.save();c.translate(ox,oy);c.scale(z,z);if(image.complete&&image.naturalWidth)c.drawImage(image,0,0,data.plan.source.width,data.plan.source.height);
+ const added=new Set((data.plan.additions?.floors??[]).map(f=>f.id));if(layers){for(const f of data.plan.ground.floors){const isNew=added.has(f.id)||/rescue|turn|cover/.test(f.id);c.fillStyle=isNew?'#47986f26':'#71a58b0c';c.strokeStyle=isNew?'#347959':'#5a807133';c.lineWidth=1/z;c.fillRect(...f.bounds);c.strokeRect(...f.bounds)}for(const o of data.plan.ground.obstacles){c.fillStyle='#98473438';c.strokeStyle='#873929aa';c.fillRect(...o.bounds);c.strokeRect(...o.bounds)}}
+ c.strokeStyle='#ac712c';c.lineWidth=1.5/z;c.setLineDash([5/z,5/z]);c.beginPath();data.plan.routeWaypoints.forEach((p,i)=>c[i?'lineTo':'moveTo'](...p));c.stroke();c.setLineDash([]);
+ const polygon=(points,fill,stroke)=>{c.fillStyle=fill;c.strokeStyle=stroke;c.lineWidth=2/z;c.beginPath();points.forEach((p,i)=>c[i?'lineTo':'moveTo'](...p));c.closePath();c.fill();c.stroke()};polygon(s.transportEnvelope.polygon,'#e7b54b30','#b98928');polygon(s.vehicle.polygon,'#fcf0cbdc','#534b3b');for(const a of s.carriers)polygon(a.polygon,'#b386d4b0','#644b83');c.fillStyle=s.legal?'#246c4a':'#d72928';c.beginPath();c.arc(...s.center,2,0,Math.PI*2);c.fill();c.restore();}
+function draw(){const s=session.snapshot();paint(ctx,1100,820,s,overview);paint(mx,280,280,s,true);scrub.value=s.timeMs;document.getElementById('phase').textContent=s.phaseId+' · '+(s.timeMs/1000).toFixed(1)+' / '+(s.durationMs/1000).toFixed(1)+'s';document.getElementById('state').textContent='状态 '+(s.playing?'原速播放':s.finished?'已到终点':'暂停')+'\n中心 '+s.center.map(n=>n.toFixed(2)).join(', ')+'\n朝向 '+s.angleDegrees.toFixed(1)+'°\n完整占位合法 '+s.legal+'\n双脚平面支持 '+s.support.carrierFeetFullySupported+'\n已播放触及阶段 '+visited.length+'/'+data.plan.timeline.length+'\n审阅跳时次数 '+seeks+(seeks?'（记录含跳时，不连续）':'')+'\n剧情事实写入 '+s.storyFactsWritten;document.getElementById('limits').textContent=data.plan.limits.join('\n');}
+function frame(now){ready=image.complete&&image.naturalWidth===1254;if(last!==null&&ready){const before=session.snapshot();const dt=Math.min(100,Math.max(0,now-last));session.advance(dt);const after=session.snapshot();if(before.playing){playedMs+=after.timeMs-before.timeMs;for(const p of data.plan.timeline){if(p.startMs>=before.timeMs&&p.startMs<=after.timeMs&&!visited.includes(p.id)){visited.push(p.id);events.push({id:p.id,timeMs:p.startMs})}}}}last=now;frames++;draw();requestAnimationFrame(frame)}
+Object.defineProperty(window,'__STRETCHER_ROUTE_REVIEW__',{get:()=>({...session.snapshot(),ready,frames,overview,layers,seeks,retries,playedMs,visited:[...visited],events:structuredClone(events),inputEvents:structuredClone(inputs),imageLoaded:image.naturalWidth,productionApproved:false,userReview:'pending',artReview:'pending',firstTimePlayers:0})});draw();requestAnimationFrame(frame);
+</script></html>

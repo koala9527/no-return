@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "kind": "increment-static-integration-checks",
+  "recordedAt": "2026-11-28T06:15:51.550Z",
+  "status": "PASS",
+  "productionAcceptance": false,
+  "checks": [
+    {
+      "name": "production-runtime-js-excludes-dev-labs",
+      "passed": true,
+      "assets": [
+        {
+          "file": "index-BQImayIR.js",
+          "sha256": "755ef80220896a1f48ee35add03e675ec4362cb901d848894862507e7f9289fe",
+          "bytes": 1375397,
+          "forbiddenFound": []
+        }
+      ],
+      "excludesSourceMaps": true
+    },
+    {
+      "name": "only-dev-scene-changed-in-game-assets-and-dependencies",
+      "passed": true,
+      "stdout": "src/scenes/campaign-map-tile-lab-scene.ts\n",
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-sources-and-normal-isolated-cleanup",
+      "passed": true,
+      "reports": [
+        "dual-actors/single-actor-regression/browser-verification.json",
+        "dual-actors/runtime-02/browser-verification.json"
+      ],
+      "localSourceHashes": [
+        {
+          "path": "src/scenes/campaign-map-tile-lab-scene.ts",
+          "sha256": "4b0483c69d4ff4c49232d9a546ecf929ff2deec14d2e708ca739229d487236c8"
+        },
+        {
+          "path": "src/gameplay/level/campaign-occlusion.ts",
+          "sha256": "1ca29a1e8d2d3f3442d3f6e606b8720ff9936e7107f67fad9ba7ae41dafa0e39"
+        },
+        {
+          "path": "tools/verify-map-dual-actors.mjs",
+          "sha256": "a1c45522b3f4c2cd4594733f735d05c99362318733da36d3b967f541cbb58ece"
+        },
+        {
+          "path": "design/validation/ink-maps-2026-11-20/chapter-one-layout.json",
+          "sha256": "c9cc4ac91a71a6eb2ad0793d258cd65fc0caf96a51f7a68e14a688792507274c"
+        },
+        {
+          "path": "design/validation/ink-maps-2026-11-20/candidates-2026-11-21/chapter-one-4096-tiles/manifest.json",
+          "sha256": "d7e9359d09ec8b860c599f96f356cababaf3d3d59a67fa182eeff7024a3886ad"
+        }
+      ]
+    },
+    {
+      "name": "ten-original-candidates-unchanged-and-real-approvals-pending",
+      "passed": true,
+      "candidates": 10,
+      "firstTimePlayerRecords": 0
+    },
+    {
+      "name": "new-review-evidence-links-resolve",
+      "passed": true,
+      "hrefs": [
+        "../evidence/2026-11-28/polygon-audit/REPORT.md",
+        "../evidence/2026-11-28/polygon-gate/candidate-audit.json",
+        "../evidence/2026-11-28/dual-actors/runtime-02/browser-verification.json",
+        "../evidence/2026-11-28/dual-actors/runtime-02/02-player-behind-companion-front.png"
+      ]
+    }
+  ]
+}

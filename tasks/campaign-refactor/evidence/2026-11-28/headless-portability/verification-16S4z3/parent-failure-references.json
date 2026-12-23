@@ -1,0 +1,10 @@
+[
+  {
+    "path": "tasks/campaign-refactor/evidence/2026-11-28/headless-review-tests.log",
+    "sha256": "b26e0f003fd749b7db4dbadd121c9292ccca9a65f31d8ff1f340ba996ed0167b"
+  },
+  {
+    "path": "tasks/campaign-refactor/evidence/2026-11-28/headless-review-tests.exit.txt",
+    "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+  }
+]

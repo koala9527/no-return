@@ -1,0 +1,25 @@
+{
+  "kind": "image-file-lineage-verification-only",
+  "date": "2026-11-29",
+  "status": "PASS",
+  "entries": [
+    {
+      "chapterId": "01",
+      "version": "v15",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v15.png",
+      "sha256": "c983dc2023ac50f85334ded3ddbe8e6c9623591ae3a9960be4ddd4acf328e63f",
+      "width": 1254,
+      "height": 1254,
+      "originalFormat": "png",
+      "requestSha256": "18623c7268925425c74dc2c70f6328277a2431d2447608322f63213197ed545e",
+      "resultSha256": "c0222ad4f130f6e156ed6ce860c852e6aa9b3f7740f30bcddefaf33ad64f414a",
+      "inputHashesUnchanged": true,
+      "pngPixelsMatchOriginal": true,
+      "divisibleBy4": false
+    }
+  ],
+  "productionApproved": false,
+  "humanReview": "pending",
+  "visualReviewPassed": false,
+  "note": "File and pixel preservation only. No world size, art, HD, mask, collision, spawn or runtime approval."
+}

@@ -1,0 +1,36 @@
+{
+  "planSha256": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc",
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+      "currentSha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+      "matches": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-contact-v2.json",
+      "sha256": "269fec5790b6deb66e174dd7ca8f9829db2d5fc063b2629e43cb6bf881b54c17",
+      "currentSha256": "269fec5790b6deb66e174dd7ca8f9829db2d5fc063b2629e43cb6bf881b54c17",
+      "matches": true
+    },
+    {
+      "path": "tools/lib/bell-slot-study.mjs",
+      "sha256": "ac43e481ee6a314e9b25dd43b674b350f64157ec421fec7e36cd48e00bcd3c8d",
+      "currentSha256": "6c3653da98a60961b39c4213be0f47b11441d5006f7ea0ee21cef1c2af993504",
+      "matches": false
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110",
+      "currentSha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110",
+      "matches": true
+    },
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa",
+      "currentSha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa",
+      "matches": true
+    }
+  ],
+  "note": "Original JSON bindings retained unchanged; the revised core hash is separately recorded in run.json."
+}

@@ -1,0 +1,10 @@
+PASS Frozen candidate, full180x44 reservation and both full40 carriers are ready
+PASS Native pause freezes transport and retry restores exact starting pose
+TRANSPORT 250ms turn-0
+TRANSPORT 20133ms turn-3
+TRANSPORT 40232ms turn-6
+TRANSPORT 60198ms carry-9
+TRANSPORT 80081ms carry-12
+PASS Entire authored transfer plays at native time through all phases without seek or unsupported footprint
+PASS Focus loss, view controls and mobile layout preserve paused candidate state
+{"status":"PASS","checks":4,"observations":419,"out":"C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-01\\stretcher-route-review-runtime-01"}

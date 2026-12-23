@@ -1,0 +1,188 @@
+{
+  "recordedAt": "2026-11-28T03:11:10.379Z",
+  "node": "v24.21.0",
+  "cwd": "C:\\Code\\no-return",
+  "allowedWriteScope": [
+    "tools/campaign-production-gate.mjs",
+    "tests/tools/campaign-production-gate.test.mjs",
+    "tasks/campaign-refactor/evidence/2026-11-28/production-gate/"
+  ],
+  "fixes": [
+    "Parse runtime entrypoint URL and decoded query names/values using game URLSearchParams semantics",
+    "Decode actual binary PNG and compute coverage/unique ownership using explicit mask-intersect-pixel-bounds; unknown/polygon semantics wait",
+    "Bind human approvals to assets/world/collision/spawns; runtime reports retain complete build/plan binding; same human may cover both roles"
+  ],
+  "red": {
+    "record": "review-red.execution.json",
+    "exitCode": 1,
+    "tests": 3,
+    "passed": 0,
+    "failed": 3
+  },
+  "green": {
+    "record": "review-green.execution.json",
+    "exitCode": 0,
+    "tests": 68,
+    "passed": 68,
+    "failed": 0,
+    "originalTestsRetained": 53,
+    "newTests": 15,
+    "artifactsMatchTestRun": true
+  },
+  "actualCandidate": {
+    "record": "final-check.execution.json",
+    "report": "final-report.json",
+    "exitCode": 1,
+    "technical": "passed",
+    "production": "waiting",
+    "issues": 43,
+    "maskOwnership": {
+      "status": "not-run"
+    },
+    "c03": {
+      "status": "deferred",
+      "blocksM01M04": false,
+      "minimumRealFirstTimePlayers": 5,
+      "validation": "Not implemented here: require real first-time humans, unique participant identities, wall-clock and gameplay timings; agents/scripts are ineligible."
+    }
+  },
+  "historyChecks": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-check.execution.json",
+      "expected": "924fc1a7673918907579c0fd1374ad9ee40fa39e325e0c1bbdbb589c95b2a0a3",
+      "actual": "924fc1a7673918907579c0fd1374ad9ee40fa39e325e0c1bbdbb589c95b2a0a3",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-check.stderr.txt",
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-manifest.json",
+      "expected": "9ff2d80dc7487c4853fff7fe799fd1d9602663c54c605c864827dbe1b178a8b2",
+      "actual": "9ff2d80dc7487c4853fff7fe799fd1d9602663c54c605c864827dbe1b178a8b2",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-report.json",
+      "expected": "97b8260d8a5bc2c21bebcff0c514a99caffe93bc6d86b6bb007a77f99d2e5b7a",
+      "actual": "97b8260d8a5bc2c21bebcff0c514a99caffe93bc6d86b6bb007a77f99d2e5b7a",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/tests-first.execution.json",
+      "expected": "2a60b620e31f0318f22c909d2659dbd152039b2f69374193377307295f557a3d",
+      "actual": "2a60b620e31f0318f22c909d2659dbd152039b2f69374193377307295f557a3d",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/tests-first.stderr.txt",
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/tests-first.stdout.txt",
+      "expected": "689ff705cf286c069655be2a203ee4cdf16d45eda58ec65ffd6e2b0c994ead17",
+      "actual": "689ff705cf286c069655be2a203ee4cdf16d45eda58ec65ffd6e2b0c994ead17",
+      "unchanged": true
+    }
+  ],
+  "commands": [
+    {
+      "command": "node --check tools/campaign-production-gate.mjs",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "node --check tests/tools/campaign-production-gate.test.mjs",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "git diff --exit-code -- tools/map-pipeline.mjs",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "trailingWhitespace": [],
+  "fixtureDirectories": [],
+  "mapPipeline": {
+    "sha256": "409d6529393926730ab8b264400a1adc877d4334abbec5149e9ea46903453118",
+    "unchangedFromFirstVerification": true
+  },
+  "files": [
+    {
+      "path": "tools/campaign-production-gate.mjs",
+      "bytes": 25391,
+      "sha256": "28327ee5b8beb70474d77515378de1323421e0ba6c604e0f429748297155bc85"
+    },
+    {
+      "path": "tests/tools/campaign-production-gate.test.mjs",
+      "bytes": 29547,
+      "sha256": "3d960c90a09590a52998e18d9fc30051880c8a30a91815eba70b10c3c6303228"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/README.md",
+      "bytes": 16689,
+      "sha256": "f7a18343d56c9a0a506a52e08cbe159c4364055d5a0c5959f1bc941106d8e1aa"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/review-red.execution.json",
+      "bytes": 955,
+      "sha256": "f7d383f5f2b9e5b0f1505dc5374f7e4c80a4309e2d9bfa3af300506f5a2410fd"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/review-red.stdout.txt",
+      "bytes": 2692,
+      "sha256": "84c556ecd2a46f97068d37c743fbc5ee6cebf429050724ead4c56b4719ad0fa9"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/review-red.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/review-green.execution.json",
+      "bytes": 527,
+      "sha256": "60580eb2866abf961c467fd76c396e0c82fe252b842e132b8cf5526f67cd8ecc"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/review-green.stdout.txt",
+      "bytes": 4578,
+      "sha256": "0803b67c65f5790f31a1ec82d6de17262f14bc6d41e0437816d0ec04f0a00644"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/review-green.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/final-report.json",
+      "bytes": 19499,
+      "sha256": "cc2a3a4c605984f2c113cf34ff92746f695b70a98bb193aade4548aeb0915679"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/final-check.execution.json",
+      "bytes": 715,
+      "sha256": "5bee0baf0322bbbbc71ae1c94d2b5183fd367591c80dd2718e68dc57587886e7"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/final-check.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "limitations": [
+    "No real approvals or runtime observations created",
+    "Polygon/fragment ownership awaits matching rasterization semantics; bbox coverage alone cannot pass",
+    "Build digest cannot reveal whether visible content changed; actual visual changes require current asset approval",
+    "C03 remains independently deferred",
+    "Concurrent main-thread work outside allowed scope not modified by this task"
+  ]
+}

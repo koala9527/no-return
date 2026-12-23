@@ -1,0 +1,18 @@
+{
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "argv": [
+    "tasks/campaign-refactor/evidence/2026-12-01/bell-rescue-v8-foot-witness.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return\\",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T14:16:10.619Z",
+  "endedAt": "2026-12-01T14:16:10.777Z",
+  "exitCode": 1,
+  "signal": null,
+  "error": null,
+  "scriptSha256Before": "c311161a75103c5a2298644ce1853ec977797f48f0d97e12573899809cc59d86",
+  "scriptSha256After": "c311161a75103c5a2298644ce1853ec977797f48f0d97e12573899809cc59d86",
+  "sourceUnchanged": true,
+  "stdoutSha256": "ba257ee7740a9cdb22b6c9bb29c50b6a18c864b383ddf53bb7ac54387f9a7824",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

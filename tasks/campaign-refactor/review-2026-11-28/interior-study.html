@@ -1,0 +1,289 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>血夜 · 室内结构试走</title>
+<style>:root{font-family:system-ui,"Microsoft YaHei",sans-serif;line-height:1.6;color:#292a24;background:#ece5d4}body{max-width:1450px;margin:auto;padding:20px}h1{font-size:28px;margin:5px 0}a{color:#315c59}.warning{color:#874225;font-weight:650}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0}button,select{font:inherit;padding:8px;border:1px solid #9b927f;background:#faf5e8;color:inherit}.panels{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}canvas{width:100%;height:auto;display:block;background:#303935;outline:1px solid #8a8877}canvas:focus{outline:3px solid #277b68}figure{margin:0;min-width:0}figcaption{font-weight:650;margin:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#faf5e8;padding:12px;font-variant-numeric:tabular-nums}li{margin:6px 0}.legend{font-size:14px}.floor{color:#34725b}.wall{color:#713a31}.new{color:#9d6528}@media(max-width:750px){body{padding:14px}.panels{grid-template-columns:minmax(0,1fr)}h1{font-size:24px}}</style>
+<p><a href="index.html">十章审阅包</a> · <a href="scale-study.html">图像与角色量尺</a> · M01 局部空间研究</p><h1>走进门洞与室内，再按原路返回</h1>
+<p>用方向键或 WASD 试走，F 在钟楼梯端上下楼，R 回到当前单元起点。先点左侧试走区以接收键盘。切换单元会重新开始一次独立预览；五处尚未连成整章路线。</p>
+<p class="warning">未批准方案：6144 世界范围、墙柱包络与低门槛解释均待审。临时沿用旧角色；没有 Boss、机关、屋顶遮挡或正式出生。钟楼 F 只验证两端连接，未制作连续爬梯。</p>
+<div class="controls"><label for="unit">局部单元 </label><select id="unit"><option value="gate-south">南山门：外阶—低槛—门洞—院侧落地</option><option value="gate-north">北山门：院侧—门洞—北阶</option><option value="archive">藏经楼：东院入口—新增东墙门—室内案架</option><option value="bell">钟楼：楼下连续院地／短梯端点／半层楼板</option><option value="temple">正殿：南阶—低槛—供桌与柱间内场</option></select><button id="reset">回到本单元起点</button><span id="layer">正在加载…</span></div>
+<div class="panels"><figure><figcaption>当前楼层结构 · 只走有地面的部分</figcaption><canvas id="stage" width="960" height="800" tabindex="0" aria-label="室内结构试走，方向键移动，F上下楼，R重置"></canvas><p class="legend"><span class="floor">浅绿：候选地面</span>　<span class="wall">深褐：墙柱／家具</span>　<span class="new">赭黄：新增结构</span>　金线：低槛　虚线：建议往返　青框：本层 F 区。深背景无地面。</p></figure>
+<figure><figcaption>v14 原图局部 · 合成图对照</figcaption><canvas id="reference" width="960" height="800" aria-label="v14原图局部参考，不代表当前楼层渲染"></canvas><p class="legend">此图不参与碰撞计算。钟楼图中画的是半层平台，底层及新增室墙不在图里；黄色十字仅对应当前脚点。试走区按单元缩放适配画布，不是实际游戏相机。</p></figure></div>
+<pre id="status" aria-live="polite">加载中…</pre><details open><summary>本单元的设计选择与未完成部分</summary><ul id="notes"></ul></details>
+<p><a href="../evidence/2026-11-29/interior-structure-proposal.md">结构设计记录</a> · <a href="../evidence/2026-11-29/interior-structure-independent.md">独立复核</a> · <a href="interior-study.json">来源和参数指纹</a></p>
+<script id="data" type="application/json">{"kind":"unapproved-local-interior-walking-study","proposal":{"schemaVersion":1,"status":"proposal-not-approved","source":{"path":"design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png","sha256":"390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8","width":1254,"height":1254},"worldWidthHypothesis":6144,"actorHalfSizeWorld":22,"userReview":"pending","artReview":"pending","productionApproved":false,"units":[{"id":"gate-south","label":"南山门：外阶—低槛—门洞—院侧落地","viewBounds":[560,960,130,168],"layers":[{"id":"ground","label":"南门底层候选","floors":[{"id":"south-gate-room","bounds":[573,991,103,75]},{"id":"south-gate-court-landing","bounds":[598,974,50,24]},{"id":"south-gate-stair-and-landing","bounds":[598,1057,50,60]}],"obstacles":[{"id":"south-west-wall-foot","kind":"wall-foot","bounds":[573,993,10,73],"basis":"visible-feature","note":"西侧门楼墙脚，不按外伸檐影扩大；人工近似包络，非像素分割或已验证碰撞。"},{"id":"south-east-wall-foot","kind":"wall-foot","bounds":[665,993,11,73],"basis":"visible-feature","note":"东侧门楼墙脚；人工近似包络，非像素分割或已验证碰撞。"},{"id":"south-north-wall-west","kind":"wall-foot","bounds":[573,991,34,6],"basis":"visible-feature","note":"北边框西肩，中央留34px开口；人工近似包络，非像素分割或已验证碰撞。"},{"id":"south-north-wall-east","kind":"wall-foot","bounds":[641,991,35,6],"basis":"visible-feature","note":"北边框东肩；人工近似包络，非像素分割或已验证碰撞。"},{"id":"south-south-wall-west","kind":"wall-foot","bounds":[573,1057,25,9],"basis":"visible-feature","note":"南边框西肩，中央留50px开口；人工近似包络，非像素分割或已验证碰撞。"},{"id":"south-south-wall-east","kind":"wall-foot","bounds":[648,1057,28,9],"basis":"visible-feature","note":"南边框东肩；人工近似包络，非像素分割或已验证碰撞。"},{"id":"south-column-nw","kind":"column-base","bounds":[584,995,14,14],"basis":"visible-feature","note":"西北圆柱顶对应拟议柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"south-column-ne","kind":"column-base","bounds":[650,995,14,14],"basis":"visible-feature","note":"东北柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"south-column-sw","kind":"column-base","bounds":[584,1036,14,14],"basis":"visible-feature","note":"西南柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"south-column-se","kind":"column-base","bounds":[650,1036,14,14],"basis":"visible-feature","note":"东南柱基；人工近似包络，非像素分割或已验证碰撞。"}],"thresholds":[{"id":"south-north-low-sill","bounds":[607,991,34,6],"meaning":"walkable-low-threshold-proposal","note":"把贯通横线的中央段解释为可跨低槛，是Agent结构选择；图像未证实高度。两肩仍为墙脚。"},{"id":"south-south-low-sill","bounds":[598,1057,50,7],"meaning":"walkable-low-threshold-proposal","note":"连接室内和既有南阶的低槛候选；不得将整条深边框一概当墙或一概删除。"}],"start":[623,1105],"route":[{"x":623,"y":1105},{"x":623,"y":1024},{"x":605,"y":1024},{"x":605,"y":1018},{"x":623,"y":1018},{"x":623,"y":982},{"x":623,"y":1018},{"x":641,"y":1018},{"x":641,"y":1024},{"x":623,"y":1024},{"x":623,"y":1105}],"notes":["本层只显示本层地面、静态障碍与候选路线；v14仅作结构对照，不能把其他层或屋顶当可走地面。","可走包络为floors矩形并集减obstacles；完整脚部AABB必须留在该集合中。thresholds只是可跨低槛语义，不可覆盖墙柱，也不添加隐含地面。","start为局部量尺初始点，不是生产出生；route首尾回到start，给出双向进出及返程见证；并非全章路线。","地面是门洞与阶上落地连续底层候选，跨槛不切层、不使用图外传送。floor到y1117包含少量阶下接缝补地，属于新设计。","南门保留四柱与墙肩，路线在两柱内侧作侧移后穿门再返回；没有验证门扇摆动或贴柱破招。","拟将可动门铰放在内侧西门肩一带以便讨论内摆；方向是Agent选择，尚无精确门扇尺寸、扫掠或碰撞。"]}],"transitions":[],"requiredDynamicProps":["单扇内摆门、门铰与门闩：独立资产及状态，当前未设置阻挡或扫掠。","封条、低提灯、活动墙砖与疏散沟口：正文所需，位置与外部接线另审。"],"knownConflicts":["v14南北横线高度不明；低槛解释不是从图里证实的物理属性。","柱顶只提供目视定位，不证明柱脚直径和净空；未来门扇及人物加入后必须重查。","本单元止于局部门外落地与院侧；未连接整条南阶、北门或药圃，未关闭历史gap。","南院西北/东北两组杂物保留在原图，本单元不删除、不移动；与全院路线的净空未知。"]},{"id":"gate-north","label":"北山门：院侧—门洞—北阶","viewBounds":[558,802,135,126],"layers":[{"id":"ground","label":"北门底层候选","floors":[{"id":"north-gate-room","bounds":[578,842,94,64]},{"id":"north-gate-north-stair","bounds":[598,820,56,28]},{"id":"north-gate-south-landing","bounds":[578,897,94,27]}],"obstacles":[{"id":"north-west-wall-foot","kind":"wall-foot","bounds":[578,845,9,52],"basis":"visible-feature","note":"门楼西侧墙脚；人工近似包络，非像素分割或已验证碰撞。"},{"id":"north-east-wall-foot","kind":"wall-foot","bounds":[663,845,9,52],"basis":"visible-feature","note":"门楼东侧墙脚；人工近似包络，非像素分割或已验证碰撞。"},{"id":"north-north-wall-west","kind":"wall-foot","bounds":[580,842,17,8],"basis":"visible-feature","note":"北阶口西肩；人工近似包络，非像素分割或已验证碰撞。"},{"id":"north-north-wall-east","kind":"wall-foot","bounds":[655,842,15,8],"basis":"visible-feature","note":"北阶口东肩；人工近似包络，非像素分割或已验证碰撞。"},{"id":"north-column-nw","kind":"column-base","bounds":[588,863,12,13],"basis":"visible-feature","note":"西北内柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"north-column-ne","kind":"column-base","bounds":[650,863,12,13],"basis":"visible-feature","note":"东北内柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"north-column-sw","kind":"column-base","bounds":[580,894,12,12],"basis":"visible-feature","note":"西南外柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"north-column-se","kind":"column-base","bounds":[658,894,12,12],"basis":"visible-feature","note":"东南外柱基；人工近似包络，非像素分割或已验证碰撞。"}],"thresholds":[{"id":"north-upper-low-sill","bounds":[598,842,56,8],"meaning":"walkable-low-threshold-proposal","note":"原北阶与门内地面的可跨低槛提案；墙肩仍阻挡。"},{"id":"north-lower-low-sill","bounds":[592,891,66,6],"meaning":"walkable-low-threshold-proposal","note":"南侧完整横线中央段解释为低槛，柱基不随槛降低而消失。"}],"start":[624,914],"route":[{"x":624,"y":914},{"x":624,"y":886},{"x":608,"y":886},{"x":608,"y":861},{"x":624,"y":861},{"x":624,"y":829},{"x":624,"y":861},{"x":640,"y":861},{"x":640,"y":886},{"x":624,"y":886},{"x":624,"y":914}],"notes":["本层只显示本层地面、静态障碍与候选路线；v14仅作结构对照，不能把其他层或屋顶当可走地面。","可走包络为floors矩形并集减obstacles；完整脚部AABB必须留在该集合中。thresholds只是可跨低槛语义，不可覆盖墙柱，也不添加隐含地面。","start为局部量尺初始点，不是生产出生；route首尾回到start，给出双向进出及返程见证；并非全章路线。","只承担北门双向通行，不增加第二场门扇战或无形锁门；门下至北阶为连续局部底层。","北阶与南侧地面各留完整脚框落点；这些落点不构成对外路线或剧情触发。"]}],"transitions":[],"requiredDynamicProps":[],"knownConflicts":["v14门道横边可能被看成高横梁/墙；本提案选低槛而非自动认定图面已可走。","局部北阶止于y820附近，通往藏经楼的外路未建；南侧未与gate-south自动连接。","此处没有任何额外战斗、门锁或章序机制；M01主路与旧gap均未因此通过。"]},{"id":"archive","label":"藏经楼：东院入口—新增东墙门—室内案架","viewBounds":[108,457,255,270],"layers":[{"id":"ground","label":"藏经楼室内与东廊底层候选","floors":[{"id":"archive-room","bounds":[128,479,103,221]},{"id":"archive-east-vestibule","bounds":[224,479,108,221]},{"id":"archive-east-entry-landing","bounds":[329,560,25,57]}],"obstacles":[{"id":"archive-outer-west","kind":"wall-foot","bounds":[119,470,10,238],"basis":"visible-feature","note":"原西外墙脚；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-outer-north","kind":"wall-foot","bounds":[120,467,218,10],"basis":"visible-feature","note":"原北外墙脚；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-outer-south","kind":"wall-foot","bounds":[120,701,218,10],"basis":"visible-feature","note":"原南外墙脚；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-outer-east-north","kind":"wall-foot","bounds":[329,470,10,94],"basis":"visible-feature","note":"东院阶口北段外墙；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-outer-east-south","kind":"wall-foot","bounds":[329,613,10,96],"basis":"visible-feature","note":"东院阶口南段外墙；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-north-annex-footprint","kind":"retained-structure","bounds":[228,477,67,40],"basis":"visible-feature","note":"北端保留深色附属构筑物，不借屋面补走区；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-south-annex-footprint","kind":"retained-structure","bounds":[228,660,67,44],"basis":"visible-feature","note":"南端保留深色附属构筑物；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-shelf-north","kind":"bookshelf-footprint","bounds":[134,491,25,80],"basis":"visible-feature","note":"按v14北段书架长度保留，不沿用v16缩短架体；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-shelf-south","kind":"bookshelf-footprint","bounds":[134,585,25,96],"basis":"visible-feature","note":"按v14南段架体保留，不沿用v15/v16缩架；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-desk","kind":"desk-footprint","bounds":[170,520,27,49],"basis":"visible-feature","note":"偏北书桌整体包络，暂不只留桌脚让人穿桌底；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-column-nw","kind":"column-base","bounds":[134,479,12,12],"basis":"visible-feature","note":"v14西北柱，保留其约140,485的定位；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-column-sw","kind":"column-base","bounds":[134,683,12,12],"basis":"visible-feature","note":"v14西南柱，保留其约140,689的定位；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-column-ne","kind":"column-base","bounds":[210,479,13,12],"basis":"visible-feature","note":"东侧北柱；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-column-mid","kind":"column-base","bounds":[210,587,13,13],"basis":"visible-feature","note":"东侧中柱，保留在新增室门内侧，路线从其北侧绕行；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-column-se","kind":"column-base","bounds":[210,683,13,13],"basis":"visible-feature","note":"东侧南柱；人工近似包络，非像素分割或已验证碰撞。"},{"id":"archive-new-east-wall-north","kind":"new-room-wall","bounds":[224,479,7,91],"basis":"new-design","note":"新增室内/东廊分隔墙北段；v14整边敞开，本墙并非图已画好的事实。门洞留在y570–612。"},{"id":"archive-new-east-wall-south-window","kind":"new-room-wall-with-window","bounds":[224,612,7,88],"basis":"new-design","note":"新增南段墙；拟在约y634开可关窗，但窗下墙脚保持阻挡，不是通道。窗高与窗外视线待审。"},{"id":"archive-new-window-drain","kind":"new-open-drain","bounds":[232,622,12,32],"basis":"new-design","note":"新增窗外局部明沟占地候选，作为不可站立空缺/沟沿包络；不是图中已存在的沟，也未连接药圃或疏散系统。"}],"thresholds":[{"id":"archive-east-court-low-sill","bounds":[329,564,10,49],"meaning":"walkable-low-threshold-proposal","note":"外院东入口的低槛提案，通往局部东廊；尚未验证外路与台阶高差。"},{"id":"archive-new-room-door","bounds":[224,570,7,42],"meaning":"walkable-low-threshold-proposal","note":"新增东墙门洞，明确为可跨低槛且当前开启；图上原来没有这段墙门。中柱压缩门内南侧净空，路线从北侧通过。"}],"start":[348,589],"route":[{"x":348,"y":589},{"x":310,"y":589},{"x":240,"y":589},{"x":240,"y":579},{"x":205,"y":579},{"x":205,"y":498},{"x":180,"y":498},{"x":180,"y":508},{"x":205,"y":508},{"x":205,"y":579},{"x":181,"y":579},{"x":181,"y":640},{"x":201,"y":640},{"x":201,"y":579},{"x":240,"y":579},{"x":240,"y":589},{"x":310,"y":589},{"x":348,"y":589}],"notes":["本层只显示本层地面、静态障碍与候选路线；v14仅作结构对照，不能把其他层或屋顶当可走地面。","可走包络为floors矩形并集减obstacles；完整脚部AABB必须留在该集合中。thresholds只是可跨低槛语义，不可覆盖墙柱，也不添加隐含地面。","start为局部量尺初始点，不是生产出生；route首尾回到start，给出双向进出及返程见证；并非全章路线。","西室与东廊均为局部连续底层；外院入口和新增室门是两个不同开口，不能把东外墙入口直接称作室内门。","v14的书架、书桌、五柱与南北附属结构保持为障碍包络；新增东墙不要求删柱。","窗及窗外小沟只为正文关窗/望沟关系提供待审局部设计；墙脚仍完整，不能经窗或沟穿出。","正文的两口炭盆和灰带未落具体范围；当前净空检查不等于装入机关后仍可交战。","v14室地南北扩展是已知待审变化，本文不以屋顶脚印恢复原建筑，也不将新室墙接到远处药圃。"]}],"transitions":[],"requiredDynamicProps":["东室门可开闭扇与门框表现：当前只取开启状态，不实施锁门或门扇碰撞。","两口可倾炭盆、灰带/纸灰、案面纸张和可关窗：独立动态道具，未布置危险或Boss出生。"],"knownConflicts":["新增x224–231东墙、室门与窗/沟改变v14敞廊设计，原PNG没有画出，预览须醒目标作new-design。","药圃在全图位置较远，正文隔一堵墙听见咳声的邻接矛盾未解决；此处短沟不能自动充当疏散沟。","v14架内伪字与密网格仍待修；v15丢西柱/缩南架、v16移柱并缩两架的回退保留，不据新版静默删改这些包络。","东侧中柱与门/案形成较窄局部路径，几何容纳脚框不证明战斗、双人交错或灰带后净空。","夹层/侧间、未寄信支路及完整外部回路没有制作。"]},{"id":"bell","label":"钟楼：楼下连续院地／短梯端点／半层楼板","viewBounds":[846,492,245,226],"layers":[{"id":"ground","label":"钟楼入口层（含新增平台下底层）","floors":[{"id":"bell-under-platform-ground","bounds":[870,517,153,94]},{"id":"bell-ground-west-passage","bounds":[870,605,54,80]},{"id":"bell-ground-east-passage","bounds":[974,605,49,80]},{"id":"bell-ground-south-court","bounds":[870,641,153,44]},{"id":"bell-stair-lower-landing","bounds":[932,639,34,24]},{"id":"bell-south-entry","bounds":[923,680,54,30]}],"obstacles":[{"id":"bell-ground-west-wall-north","kind":"wall-foot","bounds":[858,503,12,82],"basis":"visible-feature","note":"西围墙上段；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-ground-west-wall-south","kind":"wall-foot","bounds":[858,620,12,74],"basis":"visible-feature","note":"西围墙下段；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-ground-east-wall-north","kind":"wall-foot","bounds":[1023,503,12,82],"basis":"visible-feature","note":"东围墙上段；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-ground-east-wall-south","kind":"wall-foot","bounds":[1023,620,12,74],"basis":"visible-feature","note":"东围墙下段；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-ground-north-wall-west","kind":"wall-foot","bounds":[858,503,74,12],"basis":"visible-feature","note":"北围墙西段；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-ground-north-wall-east","kind":"wall-foot","bounds":[965,503,70,12],"basis":"visible-feature","note":"北围墙东段；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-ground-south-wall-west","kind":"wall-foot","bounds":[858,681,62,13],"basis":"visible-feature","note":"南入口西肩；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-ground-south-wall-east","kind":"wall-foot","bounds":[979,681,56,13],"basis":"visible-feature","note":"南入口东肩；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-ground-support-nw","kind":"support-column-base","bounds":[898,528,13,13],"basis":"new-design","note":"在v14上层西北柱投影处新增落地支撑；落地柱基不是从上层柱顶直接证实。"},{"id":"bell-ground-support-ne","kind":"support-column-base","bounds":[984,528,13,13],"basis":"new-design","note":"新增东北落地支撑。"},{"id":"bell-ground-support-sw","kind":"support-column-base","bounds":[898,608,13,13],"basis":"new-design","note":"新增西南落地支撑。"},{"id":"bell-ground-support-se","kind":"support-column-base","bounds":[984,608,13,13],"basis":"new-design","note":"新增东南落地支撑。"},{"id":"bell-stair-west-rail-foot","kind":"stair-rail-foot","bounds":[924,611,7,53],"basis":"visible-feature","note":"南短梯西侧边构件拟议包络；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-stair-east-rail-foot","kind":"stair-rail-foot","bounds":[967,611,7,53],"basis":"visible-feature","note":"南短梯东侧边构件拟议包络；人工近似包络，非像素分割或已验证碰撞。"}],"thresholds":[{"id":"bell-south-entry-low-sill","bounds":[923,681,54,4],"meaning":"walkable-low-threshold-proposal","note":"南院入口低槛候选；外部南路未连接。"}],"start":[949,699],"route":[{"x":949,"y":699},{"x":949,"y":673},{"x":1012,"y":673},{"x":1012,"y":560},{"x":949,"y":560},{"x":880,"y":560},{"x":880,"y":673},{"x":949,"y":673},{"x":949,"y":652},{"x":949,"y":673},{"x":949,"y":699}],"notes":["本层只显示本层地面、静态障碍与候选路线；v14仅作结构对照，不能把其他层或屋顶当可走地面。","可走包络为floors矩形并集减obstacles；完整脚部AABB必须留在该集合中。thresholds只是可跨低槛语义，不可覆盖墙柱，也不添加隐含地面。","start为局部量尺初始点，不是生产出生；route首尾回到start，给出双向进出及返程见证；并非全章路线。","院地、两侧通廊与平台下底层构成局部连续回路；平台下铺地是new-design，因为v14合成图在那里画的是半层木板。","短梯中上段不提供ground地面；仅在下端F区域执行明确层连接，不可从侧面直接跨入梯中部。","同XY的楼下地面与half楼板可以重叠；layer身份不同，不因重叠、靠近、脚底Y或进区域自动切层。","显示ground时必须隐藏half木板、half栏边等结构；若仍叠完整v14对照图，应标为旁置参考，不能将上层板面当本层渲染结果。","route包含(949,560)楼板下点、南院返程和短梯下端(949,652)；这些点不代表半层或Boss出生。"]},{"id":"half","label":"钟楼半层（有边界的楼板与梯顶落地）","floors":[{"id":"bell-half-deck","bounds":[910,540,74,68]},{"id":"bell-half-stair-head","bounds":[933,602,33,14]}],"obstacles":[{"id":"bell-half-north-edge-rail","kind":"edge-rail","bounds":[905,530,85,9],"basis":"visible-feature","note":"平台北边界拟议栏沿，当前不向北借地；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-half-west-rail","kind":"edge-rail","bounds":[900,540,10,70],"basis":"visible-feature","note":"西侧边构件，栏外无half地面；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-half-east-rail","kind":"edge-rail","bounds":[984,540,10,70],"basis":"visible-feature","note":"东侧边构件，栏外无half地面；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-half-south-edge-west","kind":"edge-rail","bounds":[905,608,27,10],"basis":"visible-feature","note":"南边楼板西肩，不延伸到下层院地；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-half-south-edge-east","kind":"edge-rail","bounds":[967,608,27,10],"basis":"visible-feature","note":"南边楼板东肩，中央仅保留梯顶落地；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-half-column-nw","kind":"column-base","bounds":[898,528,13,13],"basis":"visible-feature","note":"v14平台西北柱顶保留；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-half-column-ne","kind":"column-base","bounds":[984,528,13,13],"basis":"visible-feature","note":"东北柱顶保留；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-half-column-sw","kind":"column-base","bounds":[898,608,13,13],"basis":"visible-feature","note":"西南柱顶保留；人工近似包络，非像素分割或已验证碰撞。"},{"id":"bell-half-column-se","kind":"column-base","bounds":[984,608,13,13],"basis":"visible-feature","note":"东南柱顶保留；人工近似包络，非像素分割或已验证碰撞。"}],"thresholds":[{"id":"bell-half-stair-top-sill","bounds":[933,602,33,6],"meaning":"walkable-low-threshold-proposal","note":"梯顶与楼板之间低接缝候选；不是侧向越层入口。"}],"start":[949,602],"route":[{"x":949,"y":602},{"x":949,"y":585},{"x":926,"y":585},{"x":926,"y":555},{"x":970,"y":555},{"x":970,"y":585},{"x":949,"y":585},{"x":949,"y":602}],"notes":["本层只显示本层地面、静态障碍与候选路线；v14仅作结构对照，不能把其他层或屋顶当可走地面。","可走包络为floors矩形并集减obstacles；完整脚部AABB必须留在该集合中。thresholds只是可跨低槛语义，不可覆盖墙柱，也不添加隐含地面。","start为局部量尺初始点，不是生产出生；route首尾回到start，给出双向进出及返程见证；并非全章路线。","half只允许完整脚框位于两块floor并集内；其外即使PNG为浅色、下方有ground地面也禁止站立或移动。","本层向下的唯一连接是梯顶F区域；按F才走显式half-to-ground连接，不能跌下/跨栏自动切层。","start就是梯顶连接落点；route在楼板内绕行并返回该点，保留回程，不借楼下庭院补半层面积。","半层地板外缘和梯顶小平台是人工结构提案，不承诺梁柱承载、实际高差或可放下横木/槌。","渲染只显示half地面/栏柱及本层标记；不以完整v14下层院地填补half空白。"]}],"transitions":[{"id":"bell-ground-to-half","fromLayer":"ground","toLayer":"half","from":[938,646,22,14],"to":[949,602],"note":"仅当前ground、逻辑脚点进入短梯下端from且完整脚框合法时，按F触发一次沿短梯至上端的局部候选层连接。目标是half梯顶；不自动切层、不在其他同XY触发。中间约50图像px梯段此轮用端点映射表达，不假称已有连续爬梯/高度/动画。"},{"id":"bell-half-to-ground","fromLayer":"half","toLayer":"ground","from":[939,596,20,12],"to":[949,652],"note":"仅当前half、脚点在梯顶from且脚框合法时按F返回ground短梯下端。与上行成对；新按键边沿触发，切层后须松开再按，避免落点位于反向区域导致连跳。禁止在半层边缘或其他重叠XY切层。"}],"requiredDynamicProps":["钟体、钟槌、转轴/绳、可下沉横木及卡槽、滑槽：保持独立层身份；本轮不提供扫掠、危险或Boss出生。","断绳堆、三声钟及层内地纹：未来装配；上层攻击不能因同XY命中楼下。"],"knownConflicts":["v14只是合成平台/短梯图，没有独立ground与half美术；平台下新增地面和支撑需另画，不能声称原图已有。","F是局部短梯端点拓扑提案；梯段高差、连续爬梯表现、真实楼板开洞/支承未验证，不能称为楼层运行完成。","半层无地面的区域禁止进入；底层地面不可被合并到half可走集，也不能将低庭院作为三摆主场。","原东侧外长阶未绑定任何transition或floor，西/北/东外开口也未接完整章路线。","未证明半层容纳两高一低、等待区、横木卡槽及末摆进身；这个局部往返只能证明自设静态包络有见证。"]},{"id":"temple","label":"正殿：南阶—低槛—供桌与柱间内场","viewBounds":[496,147,260,228],"layers":[{"id":"ground","label":"正殿室内与南阶底层候选","floors":[{"id":"temple-interior","bounds":[519,169,213,140]},{"id":"temple-door-sill-floor","bounds":[594,303,63,13]},{"id":"temple-south-stair","bounds":[600,311,51,39]},{"id":"temple-south-landing","bounds":[589,346,74,20]}],"obstacles":[{"id":"temple-west-wall-foot","kind":"wall-foot","bounds":[509,158,11,158],"basis":"visible-feature","note":"西墙脚；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-east-wall-foot","kind":"wall-foot","bounds":[731,158,12,158],"basis":"visible-feature","note":"东墙脚；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-north-wall-foot","kind":"wall-foot","bounds":[509,157,234,12],"basis":"visible-feature","note":"北墙脚；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-south-wall-west","kind":"wall-foot","bounds":[510,303,84,13],"basis":"visible-feature","note":"南门西肩保留；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-south-wall-east","kind":"wall-foot","bounds":[657,303,86,13],"basis":"visible-feature","note":"南门东肩保留；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-altar-and-plinth","kind":"altar-plinth-footprint","bounds":[570,168,111,43],"basis":"visible-feature","note":"供桌连台座整体保留，不把桌下/台座留白算可走；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-north-west-furnishing","kind":"fixed-furnishing","bounds":[520,169,45,16],"basis":"visible-feature","note":"北墙西侧小陈设/台边保留；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-north-east-furnishing","kind":"fixed-furnishing","bounds":[686,169,45,16],"basis":"visible-feature","note":"北墙东侧小陈设/台边保留；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-column-nw","kind":"column-base","bounds":[528,208,14,14],"basis":"visible-feature","note":"西北柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-column-sw","kind":"column-base","bounds":[528,272,14,14],"basis":"visible-feature","note":"西南柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-column-ne","kind":"column-base","bounds":[710,208,14,14],"basis":"visible-feature","note":"东北柱基；人工近似包络，非像素分割或已验证碰撞。"},{"id":"temple-column-se","kind":"column-base","bounds":[710,272,14,14],"basis":"visible-feature","note":"东南柱基；人工近似包络，非像素分割或已验证碰撞。"}],"thresholds":[{"id":"temple-south-low-threshold","bounds":[594,303,63,13],"meaning":"walkable-low-threshold-proposal","note":"保留正文门槛，提议为可跨低槛；两侧墙脚不开放，中央接原南阶。高度、门板及灯位未验证。"}],"start":[625,358],"route":[{"x":625,"y":358},{"x":625,"y":292},{"x":552,"y":292},{"x":552,"y":236},{"x":625,"y":236},{"x":625,"y":221},{"x":625,"y":236},{"x":698,"y":236},{"x":698,"y":292},{"x":625,"y":292},{"x":625,"y":358}],"notes":["本层只显示本层地面、静态障碍与候选路线；v14仅作结构对照，不能把其他层或屋顶当可走地面。","可走包络为floors矩形并集减obstacles；完整脚部AABB必须留在该集合中。thresholds只是可跨低槛语义，不可覆盖墙柱，也不添加隐含地面。","start为局部量尺初始点，不是生产出生；route首尾回到start，给出双向进出及返程见证；并非全章路线。","主活动空间位于正殿内，路线保留供桌/台座、四柱和南门槛，再沿同一南阶回程；不使用r2殿前院替代殿内。","地板、槛和南阶按可见线索手工矩形化；南落地是局部接缝设计，不宣称已接通东围墙侧钥路线。","桌前与两列柱之间留路线，不移动供桌或柱来制造通过；二锋回身、灯与双角色仍需后续动作包络复核。"]}],"transitions":[],"requiredDynamicProps":["可搬灯及灯影：供桌→阶前→柱脚的状态独立，不能替代柱脚阻挡。","殿门/侧钥门的可见门扇及开闭状态：确切控制哪处门尚待审；本轮南门按开启低槛试走，不实施剧情门控。"],"knownConflicts":["供桌含台座及北侧陈设的包络为保守目测设计，不是脚印精密测绘。","正文侧钥与正殿南门/外院东开口的关系未落实，局部能回门口不证明章序控制。","南阶高度、门槛可跨性与屋顶揭开/柱上部遮挡未实现。","未装灯、人物或两刀攻击；静态柱间路线通过不等于决战空间或M01/M04通过。"]}],"limits":["创建于2026-11-29（Asia/Shanghai）。本文件是Agent自行设计的结构候选，非人类user/art审批；productionApproved始终false。","全部viewBounds、bounds、start、route、transition坐标均是v14的1254原图像素；唯一世界尺度参数是worldWidthHypothesis=6144、actorHalfSizeWorld=22。图像半体宽22*1254/6144=4.490234375px，全宽8.98046875px。","实际view_image查看v14，依据正文与interior-grounding-review.md手工选包络；未用亮度、颜色阈值、alpha、遮罩、屋顶脚印或旧灰盒坐标提取碰撞。visible-feature仅表示目视线索，不表示实测物理属性。","地面floors按每层矩形并集；只有完整脚框都在并集内且不与本层obstacles正重叠才是本候选允许的位置。不能要求跨接缝时脚框必须落在单一floor矩形，也不能仅检测脚点。","thresholds只是现有地面上的低槛提议，不生成额外地面，不删除重合墙柱。未列为floor的区域全部不可走，尤其half楼板之外。","局部路线由人工设点，采用轴向折线与完整往返，不是寻路输出；静态脚框包络检查不验证实际运行resolver、动作用时、闪避/冲刺、战斗、碰撞资源或生产出生。","钟楼只显示当前layer；只有显式transition.from内的新F按键才切层，需合法目标脚框。上下行均有记录；任意其他同XY不得切层、跨层碰撞、跨层触发或用脚底Y替代层身份。","五单元是独立局部预览设计，不隐含单元之间传送、全图连通、外部入口、侧钥门控或旧gap关闭。全部未知外部连接继续ambiguous。","v14是本案唯一结构图源；v15/v16回退资料及图像保持原样，不因版本更新替换柱/架位置；本案没有修改任何图片、builder、包或历史审阅。","requiredDynamicProps只是后续所需物件清单，没有危险、Boss具体出生、攻击几何或动态物理。道具装配后必须重查可走包络。","6144只用于候选比较，不批准世界大小、场地、屋顶分层、高清/遮罩或生产。不得宣布M01或M04通过。"]},"proposalPath":"tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json","sourceBindings":[{"path":"tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json","sha256":"9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"},{"path":"design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png","sha256":"390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"},{"path":"src/gameplay/collision/overlap.ts","sha256":"917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"},{"path":"src/gameplay/collision/move-resolver.ts","sha256":"3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"},{"path":"src/config/player-config.ts","sha256":"827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488"},{"path":"src/config/animation-config.ts","sha256":"62e07333ad4b16042363119c1fbb4ad8052b654e697f8e328e9dd1ff76cd580d"},{"path":"tools/lib/interior-study.mjs","sha256":"cc11b7dbd5e8eb263857923894534681e3c35a6a78024e7a0d253d4fb41c47d6"},{"path":"src/scenes/battle-scene.ts","sha256":"3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"},{"path":"public/art/actors/player/sheet-transparent.png","sha256":"695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e"}],"imageUrl":"../../../design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png","spriteUrl":"../../../public/art/actors/player/sheet-transparent.png","values":{"baseMoveSpeed":200,"avatar":{"frameSizePx":128,"feetYPx":114,"displayScale":1.16,"shadowWidthPx":76,"walkCyclePerFrame":0.34,"idleCyclePerFrame":0.065,"weaponLengthPx":72,"afterimageCount":3,"afterimageSpacingPx":13,"attack":{"light":{"windBackPx":9,"lungePx":30,"windDeg":126,"sweepDeg":92,"bodyWindDeg":8,"bodyFollowDeg":13,"trailPx":30},"heavy":{"windBackPx":15,"lungePx":42,"windDeg":164,"sweepDeg":116,"bodyWindDeg":13,"bodyFollowDeg":19,"trailPx":42},"dash":{"windBackPx":5,"lungePx":58,"windDeg":105,"sweepDeg":78,"bodyWindDeg":6,"bodyFollowDeg":10,"trailPx":58}},"dodge":{"liftPx":8,"squashX":1.16,"squashY":0.78,"trailPx":54,"rollTurns":1},"guard":{"crouchPx":4,"weaponDeg":-88,"weaponRadiusPx":9},"death":{"frames":24,"rotationDeg":82,"sinkPx":14}}},"productionApproved":false,"userReview":"pending","artReview":"pending","limits":["Local candidate geometry only; no whole-chapter connectivity, production spawn or collision.","Only current-layer structure is rendered in the walking panel. v14 is a separate composite reference.","F maps stair endpoints; no continuous climb, height, combat, dynamic props, roof or occlusion.","Fit-to-panel display is not the game camera. 6144 remains an unapproved world-size hypothesis."]}</script><script>
+const overlapModule={};(function(exports,require){"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.aabbOverlap = aabbOverlap;
+exports.circleOverlap = circleOverlap;
+/**
+ * AABB 重叠检测(严格不等号)。
+ *
+ * 见 `design/gdd/collision-detection.md` Formula 1 与 AC-B1/AC-B2、ADR-001。
+ * 严格 `<`/`>`:两框恰好贴边(gap=0,如 `a.x + a.width === b.x`)判**不碰撞**;
+ * 贴入 1px(重叠 ≥1px)判**碰撞**——「一刀生一刀死」像素级公平的可测锚点。
+ *
+ * @returns true 表示两框重叠。
+ */
+function aabbOverlap(a, b) {
+    return (a.x < b.x + b.width &&
+        a.x + a.width > b.x &&
+        a.y < b.y + b.height &&
+        a.y + a.height > b.y);
+}
+/**
+ * 圆形重叠检测。
+ *
+ * 见 `design/gdd/collision-detection.md` Formula 2。距离 < 半径和 → 碰撞(严格 `<`)。
+ * 用距离平方比较避免开方(性能 + 精度);距离恰等于半径和判**不碰撞**。
+ *
+ * @returns true 表示两圆重叠。
+ */
+function circleOverlap(a, b) {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const distanceSq = dx * dx + dy * dy;
+    const radiusSum = a.radius + b.radius;
+    return distanceSq < radiusSum * radiusSum;
+}
+
+})(overlapModule,name=>{throw new Error('Unexpected dependency: '+name)});
+const resolverModule={};(function(exports,require){"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.resolveMove = resolveMove;
+exports.makeMoveResolver = makeMoveResolver;
+const overlap_1 = require("./overlap");
+/**
+ * 移动解算 —— 轴分离沿墙滑动(见 `design/gdd/player-control.md` Edge「斜向撞墙沿墙滑动」)。
+ *
+ * 复用 {@link aabbOverlap}。先试 X 分量(碰撞则钳 0),再在已应用 X 的基础上试 Y。
+ * 保留可通行分量 → 贴墙不卡死、斜撞墙沿墙滑。确定性、纯逻辑。
+ *
+ * @param moverBox 移动体当前 AABB(左上角 + 宽高)
+ * @param desired 期望位移(px)
+ * @param obstacles 静态阻挡 AABB 列表
+ * @returns 实际允许位移(被阻挡轴取 0)
+ */
+function resolveMove(moverBox, desired, obstacles) {
+    let allowedX = desired.x;
+    const afterX = { ...moverBox, x: moverBox.x + allowedX };
+    if (obstacles.some((o) => (0, overlap_1.aabbOverlap)(afterX, o))) {
+        allowedX = 0;
+    }
+    let allowedY = desired.y;
+    const afterY = { ...moverBox, x: moverBox.x + allowedX, y: moverBox.y + allowedY };
+    if (obstacles.some((o) => (0, overlap_1.aabbOverlap)(afterY, o))) {
+        allowedY = 0;
+    }
+    return { x: allowedX, y: allowedY };
+}
+/**
+ * 构造一个中心坐标制的移动解算器(注入 PlayerController 的 `MoveResolver`)。
+ *
+ * 玩家以中心点表示;此适配器按 `halfSize` 生成 AABB 并解算沿墙滑动。
+ *
+ * @param halfSize 移动体半宽/半高
+ * @param obstacles 静态阻挡
+ * @returns `(from, delta) => allowedDelta`
+ */
+function makeMoveResolver(halfSize, obstacles) {
+    return (from, delta) => {
+        const box = {
+            x: from.x - halfSize.x,
+            y: from.y - halfSize.y,
+            width: halfSize.x * 2,
+            height: halfSize.y * 2,
+        };
+        return resolveMove(box, delta, obstacles);
+    };
+}
+
+})(resolverModule,name=>{if(name==='./overlap')return overlapModule;throw new Error('Unexpected dependency: '+name)});
+const studyModule={};(function(exports,require){"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.floorComplement = floorComplement;
+exports.legalPosition = legalPosition;
+exports.buildInteriorModel = buildInteriorModel;
+exports.createInteriorStudy = createInteriorStudy;
+// Candidate-only local walking study. No pixels, masks, saves or production data.
+const rect = ([x, y, width, height]) => ({ x, y, width, height });
+const overlap = (a, b) => a.x < b.x + b.width && a.x + a.width > b.x
+    && a.y < b.y + b.height && a.y + a.height > b.y;
+const pointIn = (p, r) => p.x >= r.x && p.x <= r.x + r.width
+    && p.y >= r.y && p.y <= r.y + r.height;
+const boxAt = (p, half) => ({ x: p.x - half, y: p.y - half, width: 2 * half, height: 2 * half });
+// Partition on every floor edge. Unlike a corner or center test, this retains
+// small interior holes, and unlike single-rectangle containment it allows seams.
+function floorComplement(floors, width, height) {
+    const xs = [...new Set([0, width, ...floors.flatMap(r => [r.x, r.x + r.width])])].sort((a, b) => a - b);
+    const ys = [...new Set([0, height, ...floors.flatMap(r => [r.y, r.y + r.height])])].sort((a, b) => a - b);
+    const result = [];
+    for (let y = 0; y < ys.length - 1; y++) {
+        let run = null;
+        for (let x = 0; x < xs.length - 1; x++) {
+            const covered = floors.some(r => pointIn({ x: (xs[x] + xs[x + 1]) / 2, y: (ys[y] + ys[y + 1]) / 2 }, r));
+            if (!covered) {
+                if (run)
+                    run.width = xs[x + 1] - run.x;
+                else
+                    run = { x: xs[x], y: ys[y], width: xs[x + 1] - xs[x], height: ys[y + 1] - ys[y] };
+            }
+            else if (run) {
+                result.push(run);
+                run = null;
+            }
+        }
+        if (run)
+            result.push(run);
+    }
+    return result;
+}
+function legalPosition(model, layer, position) {
+    if (![position.x, position.y].every(Number.isFinite))
+        return false;
+    const box = boxAt(position, model.half);
+    return box.x >= 0 && box.y >= 0 && box.x + box.width <= model.width && box.y + box.height <= model.height
+        && !layer.colliders.some(r => overlap(box, r));
+}
+function buildInteriorModel(proposal, { resolveMove, baseMoveSpeed }) {
+    if (proposal.status !== 'proposal-not-approved' || proposal.productionApproved !== false
+        || proposal.userReview !== 'pending' || proposal.artReview !== 'pending')
+        throw new Error('This viewer only accepts unapproved proposals');
+    const { width, height } = proposal.source;
+    const scale = proposal.worldWidthHypothesis / width, half = proposal.actorHalfSizeWorld / scale;
+    if (![width, height, scale, half, baseMoveSpeed].every(n => Number.isFinite(n) && n > 0)
+        || typeof resolveMove !== 'function')
+        throw new Error('Invalid scale, actor or resolver');
+    const checkedRect = bounds => {
+        if (!Array.isArray(bounds) || bounds.length !== 4 || !bounds.every(Number.isFinite))
+            throw new Error('Invalid bounds');
+        const r = rect(bounds);
+        if (r.x < 0 || r.y < 0 || r.width <= 0 || r.height <= 0 || r.x + r.width > width || r.y + r.height > height)
+            throw new Error('Bounds outside source');
+        return r;
+    };
+    const units = structuredClone(proposal.units);
+    const model = { width, height, scale, half, baseMoveSpeed, resolveMove, units };
+    const unique = list => new Set(list.map(x => x.id)).size === list.length;
+    if (!units.length || !unique(units))
+        throw new Error('Empty or duplicate units');
+    for (const unit of units) {
+        checkedRect(unit.viewBounds);
+        if (!unit.layers.length || !unique(unit.layers))
+            throw new Error('Empty or duplicate layers');
+        for (const layer of unit.layers) {
+            if (!layer.floors.length)
+                throw new Error('No floor');
+            const floors = layer.floors.map(f => checkedRect(f.bounds));
+            layer.voids = floorComplement(floors, width, height);
+            layer.colliders = [...layer.obstacles.map(o => checkedRect(o.bounds)), ...layer.voids];
+            if (!legalPosition(model, layer, { x: layer.start[0], y: layer.start[1] }))
+                throw new Error(`Illegal study start: ${unit.id}/${layer.id}`);
+        }
+        for (const t of unit.transitions) {
+            const from = unit.layers.find(l => l.id === t.fromLayer), to = unit.layers.find(l => l.id === t.toLayer);
+            checkedRect(t.from);
+            if (!from || !to || from === to || !legalPosition(model, to, { x: t.to[0], y: t.to[1] }))
+                throw new Error(`Invalid stair connection: ${t.id}`);
+        }
+    }
+    return model;
+}
+function createInteriorStudy(model, unitId = model.units[0].id) {
+    let unit, layer, position, transitionsTaken, blockedSteps, simulationMs;
+    const snapshot = () => ({ unitId: unit.id, layerId: layer.id, position: { ...position },
+        legal: legalPosition(model, layer, position), transitionsTaken: [...transitionsTaken], blockedSteps, simulationMs });
+    const reset = () => {
+        layer = unit.layers[0];
+        position = { x: layer.start[0], y: layer.start[1] };
+        transitionsTaken = [];
+        blockedSteps = 0;
+        simulationMs = 0;
+        return snapshot();
+    };
+    const selectUnit = id => {
+        const selected = model.units.find(u => u.id === id);
+        if (!selected)
+            throw new Error(`Unknown unit: ${id}`);
+        unit = selected;
+        return reset();
+    };
+    const move = (direction, dtMs) => {
+        if (![direction.x, direction.y, dtMs].every(Number.isFinite))
+            throw new Error('Nonfinite movement');
+        if (!legalPosition(model, layer, position))
+            throw new Error('Illegal initial position');
+        const dt = Math.max(0, Math.min(250, dtMs));
+        simulationMs += dt;
+        const length = Math.hypot(direction.x, direction.y);
+        if (length === 0 || dt === 0)
+            return snapshot();
+        const distanceWorld = model.baseMoveSpeed * dt / 1000;
+        const steps = Math.ceil(distanceWorld / 4);
+        const desired = { x: direction.x / length * distanceWorld / model.scale / steps,
+            y: direction.y / length * distanceWorld / model.scale / steps };
+        for (let i = 0; i < steps; i++) {
+            const bounded = {
+                x: Math.max(model.half - position.x, Math.min(desired.x, model.width - model.half - position.x)),
+                y: Math.max(model.half - position.y, Math.min(desired.y, model.height - model.half - position.y)),
+            };
+            const allowed = model.resolveMove(boxAt(position, model.half), bounded, layer.colliders);
+            if (allowed.x !== desired.x || allowed.y !== desired.y)
+                blockedSteps++;
+            const next = { x: position.x + allowed.x, y: position.y + allowed.y };
+            if (!legalPosition(model, layer, next))
+                throw new Error('Resolver escaped the current floor');
+            position = next;
+        }
+        return snapshot();
+    };
+    const interact = () => {
+        if (!legalPosition(model, layer, position))
+            return null;
+        const t = unit.transitions.find(t => t.fromLayer === layer.id && pointIn(position, rect(t.from)));
+        if (!t)
+            return null;
+        const targetLayer = unit.layers.find(l => l.id === t.toLayer), target = { x: t.to[0], y: t.to[1] };
+        if (!legalPosition(model, targetLayer, target))
+            return null;
+        layer = targetLayer;
+        position = target;
+        transitionsTaken.push(t.id);
+        return t.id;
+    };
+    selectUnit(unitId);
+    return { snapshot, selectUnit, reset, move, interact };
+}
+
+})(studyModule,name=>{throw new Error('Unexpected dependency: '+name)});
+const data=JSON.parse(document.getElementById('data').textContent),p=data.proposal;
+const model=studyModule.buildInteriorModel(p,{resolveMove:resolverModule.resolveMove,baseMoveSpeed:data.values.baseMoveSpeed});
+const study=studyModule.createInteriorStudy(model),stage=document.getElementById('stage'),ctx=stage.getContext('2d'),ref=document.getElementById('reference'),rctx=ref.getContext('2d');
+const image=new Image(),sprite=new Image(),keys=new Set();let ready=false,last=0,facing=0,message='',frameCount=0,lastStatus=0;
+const moveCodes={ArrowUp:[0,-1],KeyW:[0,-1],ArrowDown:[0,1],KeyS:[0,1],ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0]};
+function selected(){const s=study.snapshot(),u=model.units.find(u=>u.id===s.unitId);return {s,u,l:u.layers.find(l=>l.id===s.layerId)}}
+function transform(u){const [x,y,w,h]=u.viewBounds,z=Math.min((stage.width-100)/w,(stage.height-100)/h);return {z,ox:(stage.width-w*z)/2-x*z,oy:(stage.height-h*z)/2-y*z};}
+function rectangle(context,b,t,fill,stroke){context.fillStyle=fill;context.fillRect(t.ox+b[0]*t.z,t.oy+b[1]*t.z,b[2]*t.z,b[3]*t.z);if(stroke){context.strokeStyle=stroke;context.strokeRect(t.ox+b[0]*t.z,t.oy+b[1]*t.z,b[2]*t.z,b[3]*t.z)}}
+function draw(now=0){if(!ready)return;const {s,u,l}=selected(),t=transform(u);ctx.fillStyle='#303935';ctx.fillRect(0,0,stage.width,stage.height);
+ for(const f of l.floors)rectangle(ctx,f.bounds,t,'#d6dfc4','#768d72');
+ for(const o of l.obstacles)rectangle(ctx,o.bounds,t,o.basis==='new-design'?'#bc8e49':'#6c4f42','#2a2a22');
+ for(const a of l.thresholds)rectangle(ctx,a.bounds,t,'#d4bd71','#756126');
+ ctx.save();ctx.strokeStyle='#4a806a';ctx.lineWidth=2;ctx.setLineDash([7,6]);ctx.beginPath();l.route.forEach((a,i)=>ctx[i?'lineTo':'moveTo'](t.ox+a.x*t.z,t.oy+a.y*t.z));ctx.stroke();ctx.restore();
+ for(const a of u.transitions.filter(a=>a.fromLayer===l.id)){rectangle(ctx,a.from,t,'#2a998155','#216e67');ctx.fillStyle='#124d49';ctx.font='bold 22px sans-serif';ctx.fillText('F',t.ox+a.from[0]*t.z,t.oy+a.from[1]*t.z-7);}
+ const x=t.ox+s.position.x*t.z,y=t.oy+s.position.y*t.z,av=data.values.avatar,f=av.frameSizePx,z=t.z/model.scale,display=f*av.displayScale*z;
+ ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(sprite,0,facing*f,f,f,x-display/2,y-av.feetYPx*av.displayScale*z,display,display);ctx.restore();
+ ctx.lineWidth=2;ctx.strokeStyle='#147359';ctx.strokeRect(x-model.half*t.z,y-model.half*t.z,2*model.half*t.z,2*model.half*t.z);
+ ctx.fillStyle='#f5efda';ctx.font='20px sans-serif';ctx.fillText(l.label,22,30);ctx.fillText('完整脚框 44×44 · '+data.values.baseMoveSpeed+' 世界单位/秒',22,stage.height-19);
+ rctx.fillStyle='#e8dfcb';rctx.fillRect(0,0,ref.width,ref.height);rctx.save();rctx.beginPath();rctx.rect(t.ox+u.viewBounds[0]*t.z,t.oy+u.viewBounds[1]*t.z,u.viewBounds[2]*t.z,u.viewBounds[3]*t.z);rctx.clip();rctx.drawImage(image,t.ox,t.oy,p.source.width*t.z,p.source.height*t.z);rctx.restore();
+ rctx.strokeStyle='#c78a12';rctx.lineWidth=3;rctx.beginPath();rctx.moveTo(x-9,y);rctx.lineTo(x+9,y);rctx.moveTo(x,y-9);rctx.lineTo(x,y+9);rctx.stroke();
+ if(now-lastStatus>100||now===0){document.getElementById('layer').textContent='当前：'+l.label;document.getElementById('status').textContent='原图脚点 ('+s.position.x.toFixed(2)+', '+s.position.y.toFixed(2)+') · '+(s.legal?'完整脚框合法':'脚框非法')+'\n'+(message||'按方向键试走；碰墙或无地面时受阻。')+'\n'+s.transitionsTaken.length+' 次梯端连接；受阻子步 '+s.blockedSteps+'；假设 '+p.worldWidthHypothesis+'²。人工／美术仍待审。';lastStatus=now;}}
+function notes(){const {u,l}=selected(),el=document.getElementById('notes');el.replaceChildren();for(const text of [...l.notes,...u.knownConflicts,...u.requiredDynamicProps]){const li=document.createElement('li');li.textContent=text;el.append(li)}}
+function reset(){keys.clear();study.reset();message='已回到当前单元底层起点。';notes();draw();}
+stage.addEventListener('keydown',e=>{if(!ready)return;if(!(e.code in moveCodes)&&!['KeyF','KeyR'].includes(e.code))return;e.preventDefault();const was=keys.has(e.code);keys.add(e.code);
+ if(e.code==='KeyR'&&!was&&!e.repeat){study.reset();message='已重置。';notes();draw();}
+ if(e.code==='KeyF'&&!was&&!e.repeat){message=study.interact()?'已通过梯端连接；松开 F 后才能再次上下楼。':'此处不是当前层的梯端，保持原层。';notes();draw();}});
+window.addEventListener('keyup',e=>keys.delete(e.code));stage.addEventListener('blur',()=>keys.clear());window.addEventListener('blur',()=>keys.clear());document.addEventListener('visibilitychange',()=>{keys.clear();last=0});
+stage.addEventListener('pointerdown',()=>stage.focus());document.getElementById('reset').addEventListener('click',reset);
+document.getElementById('unit').addEventListener('change',e=>{keys.clear();study.selectUnit(e.target.value);message='新的独立局部预览；不是章内移动。';notes();draw();});
+function frame(now){const dt=last?now-last:0;last=now;if(ready){const dx=Number(keys.has('ArrowRight')||keys.has('KeyD'))-Number(keys.has('ArrowLeft')||keys.has('KeyA')),dy=Number(keys.has('ArrowDown')||keys.has('KeyS'))-Number(keys.has('ArrowUp')||keys.has('KeyW'));if(dx||dy){facing=Math.abs(dx)>Math.abs(dy)?(dx>0?2:1):(dy>0?0:3);study.move({x:dx,y:dy},dt)}draw(now);frameCount++}requestAnimationFrame(frame)}
+Object.defineProperty(window,'__INTERIOR_STUDY__',{get:()=>{const {s,u,l}=selected();return {...s,ready,frameCount,keys:[...keys],sourceSha:p.source.sha256,proposalSha:data.sourceBindings.find(b=>b.path===data.proposalPath).sha256,world:p.worldWidthHypothesis,halfImage:model.half,speedWorld:data.values.baseMoveSpeed,renderedLayer:l.id,renderedFloorIds:l.floors.map(f=>f.id),transform:transform(u),productionApproved:false}}});
+const load=(im,url)=>new Promise((res,rej)=>{im.onload=res;im.onerror=()=>rej(new Error('加载失败: '+url));im.src=url});
+Promise.all([load(image,data.imageUrl),load(sprite,data.spriteUrl)]).then(()=>{ready=true;notes();draw();requestAnimationFrame(frame)}).catch(e=>{document.getElementById('status').textContent=e.message;console.error(e)});
+</script></html>

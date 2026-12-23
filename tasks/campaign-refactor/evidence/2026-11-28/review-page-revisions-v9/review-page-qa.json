@@ -1,0 +1,107 @@
+{
+  "kind": "review-page-revisions-qa",
+  "status": "PASS",
+  "productionApproval": false,
+  "humanSubmissionCreated": false,
+  "syntheticChoicesOnly": true,
+  "checks": [
+    {
+      "name": "All indexed revisions decode at recorded native sizes with distinct hashes and pending choices",
+      "versions": [
+        {
+          "version": "v2",
+          "sha256": "d228b1f85983f133bd98e8955c702d098332320fe6960d4cb14bf82c42924fae",
+          "width": 1024
+        },
+        {
+          "version": "v3",
+          "sha256": "a1e8efad6e59022e933d38f0ae6a2db292207521648017f4a05bc9f72dacf47b",
+          "width": 1024
+        },
+        {
+          "version": "v4",
+          "sha256": "632fbeed52cc196d9513b526ec7f53d3d6a68ecfb1aac8e9217f1f912704200f",
+          "width": 1254
+        },
+        {
+          "version": "v5",
+          "sha256": "481b865e7a4eb28ad9369d3d0e66d3088ca6da0f18cb949b5d9c832ea6733a40",
+          "width": 1254
+        },
+        {
+          "version": "v6",
+          "sha256": "f99f0b85035365e7b8e9fec13983f2cc67c09e9e78620cbf17a473460c2d8b55",
+          "width": 1254
+        },
+        {
+          "version": "v7",
+          "sha256": "c859da25d223d8bba68490f500a6fec6cd428088f45b85cb92bcb823c78d46c4",
+          "width": 1254
+        },
+        {
+          "version": "v8",
+          "sha256": "d94c14a5edfb0e43579d56fb8140ada52d8d9092085b9efbdb244f62ff9a17ef",
+          "width": 1254
+        },
+        {
+          "version": "v9",
+          "sha256": "40ce6c3e4ffb24b2bb5c9cbe631e62e23df988321ed216108fd340f509c282df",
+          "width": 1254
+        }
+      ]
+    },
+    {
+      "name": "Original ten maps and legacy evidence bindings stay intact; no human/player records inferred"
+    },
+    {
+      "name": "390px viewport with expanded review text has no horizontal overflow",
+      "actual": {
+        "width": 390,
+        "overflow": false
+      }
+    },
+    {
+      "name": "Empty reviewer is rejected without producing a download"
+    },
+    {
+      "name": "Intercepted synthetic export keeps v3/v7 choices separate and all production/user/art statuses unapproved; no submission persisted"
+    }
+  ],
+  "inputs": {
+    "scriptSha256": "9d1d6527a2aadf35d045165843e821d132258eb2a06a79a741420d3d29e83997",
+    "htmlSha256": "9be822d875a7d7ba2dfd3da19261db0f06df27b6444160c7eb661d658c5de2fd",
+    "packetSha256": "1bbd7e38f9907e4269ca9871fe317f8d585d4f79dad612bd6991581de1feba85"
+  },
+  "launch": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-NMbQ5J",
+    "args": [
+      "--headless=new",
+      "--disable-background-networking",
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding",
+      "--disable-component-update",
+      "--disable-extensions",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--hide-scrollbars",
+      "--mute-audio",
+      "--autoplay-policy=no-user-gesture-required",
+      "--enable-unsafe-swiftshader",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=0",
+      "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-NMbQ5J",
+      "--window-size=1280,900",
+      "about:blank"
+    ],
+    "pid": 3884,
+    "stdout": "",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:63374/devtools/browser/50eb8a70-cfe3-483c-853a-49c85ac7c33a\r\n",
+    "exitCode": 0,
+    "signal": null,
+    "profileRemoved": true,
+    "port": 63374
+  },
+  "browserErrors": []
+}

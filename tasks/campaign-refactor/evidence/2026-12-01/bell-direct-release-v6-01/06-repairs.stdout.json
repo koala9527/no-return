@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-01T10:00:19.092Z",
+  "result": "PASS-bounded-repairs-replayed",
+  "sources": {
+    "tools/lib/bell-character-profile.mjs": "d906b219f7e9c4d9ae29f0520e4f9884baad1828e1dd35bb82478422a3edd0bc",
+    "tools/lib/bell-direct-release.mjs": "7d76fe92fd093313549a32d1374e288f4b2d7c4d04e36ad21cd38226b9589984",
+    "tools/lib/bell-assembly-study.mjs": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa",
+    "tools/lib/bell-mechanism-study.mjs": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110",
+    "tasks/campaign-refactor/evidence/2026-12-01/bell-character-profile-v6.json": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2",
+    "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/verify-repairs.mjs": "6556d47b72d849b6b30d13f123165a7362db20dba7cd762c56dfa596b713fab6"
+  },
+  "results": [
+    {
+      "id": "before-link-fix",
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/03-before-link-fix.json",
+      "sha256": "2a03e10faa4b538b99cb0072cefdbafaa25e3c08a2e9e530c490b168ae2fe334",
+      "sampleCount": 521,
+      "stepMs": 5,
+      "minimumLinkBody": {
+        "gapWorld": -0.5955740893544013,
+        "timeMs": 0,
+        "body": "upper-leg-1",
+        "mechanism": "head-guide-link"
+      },
+      "seatLegIntersections": [
+        {
+          "leg": "v6-seat-leg-2",
+          "plate": "foot-beam-neutral-reference",
+          "overlap": {
+            "min": [
+              946.2,
+              585.2,
+              244
+            ],
+            "max": [
+              946.8000000000001,
+              585.8000000000001,
+              248
+            ]
+          }
+        },
+        {
+          "leg": "v6-seat-leg-3",
+          "plate": "foot-beam-neutral-reference",
+          "overlap": {
+            "min": [
+              951.2,
+              585.2,
+              244
+            ],
+            "max": [
+              951.8000000000001,
+              585.8000000000001,
+              248
+            ]
+          }
+        }
+      ],
+      "originalIndependentWorldWitness": {
+        "point": [
+          4642.0819448056345,
+          2888.1782286075304,
+          284.0261102302993
+        ],
+        "toThighCenterline": 3.5235407285164495,
+        "thighRadiusWorld": 4,
+        "toLinkCenterline": 0.8808851821291496,
+        "linkRadiusWorld": 1
+      },
+      "footContact": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "soleMarginsWorld": [
+        {
+          "id": "foot-0",
+          "xyMargins": [
+            [
+              37.79665071770279,
+              23.796650717703905
+            ],
+            [
+              21.279162919361024,
+              13.71605239164376
+            ]
+          ]
+        },
+        {
+          "id": "foot-1",
+          "xyMargins": [
+            [
+              23.796650717702793,
+              37.796650717703905
+            ],
+            [
+              21.279162919361024,
+              13.71605239164376
+            ]
+          ]
+        }
+      ],
+      "seatContact": {
+        "supportId": "v6-seat-pan",
+        "pelvisBottomZWorld": 278,
+        "surfaceZWorld": 278,
+        "gapWorld": 0,
+        "pelvisProjectionContained": true,
+        "geometricContact": true,
+        "loadApproved": false
+      },
+      "inventory": {
+        "moving": 110,
+        "static": 150,
+        "support": 73,
+        "anatomy": 17
+      },
+      "plateBounds": {
+        "min": [
+          942,
+          583,
+          244
+        ],
+        "max": [
+          956,
+          593,
+          248
+        ]
+      },
+      "headConnection": {
+        "fromRadiusWorld": 158,
+        "toRadiusWorld": 166,
+        "fromYOffsetImage": 0,
+        "toYOffsetImage": 5.4,
+        "rodRadiusWorld": 1
+      }
+    },
+    {
+      "id": "before-seat-plate-fix",
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/04-before-seat-plate-fix.json",
+      "sha256": "c3bd636eafdd90a470facd1646b14a1478861ce1b15a8519d992326253a8f092",
+      "sampleCount": 521,
+      "stepMs": 5,
+      "minimumLinkBody": {
+        "gapWorld": 6.839697290046786,
+        "timeMs": 0,
+        "body": "upper-leg-1",
+        "mechanism": "head-guide-link"
+      },
+      "seatLegIntersections": [
+        {
+          "leg": "v6-seat-leg-2",
+          "plate": "foot-beam-neutral-reference",
+          "overlap": {
+            "min": [
+              946.2,
+              585.2,
+              244
+            ],
+            "max": [
+              946.8000000000001,
+              585.8000000000001,
+              248
+            ]
+          }
+        },
+        {
+          "leg": "v6-seat-leg-3",
+          "plate": "foot-beam-neutral-reference",
+          "overlap": {
+            "min": [
+              951.2,
+              585.2,
+              244
+            ],
+            "max": [
+              951.8000000000001,
+              585.8000000000001,
+              248
+            ]
+          }
+        }
+      ],
+      "originalIndependentWorldWitness": {
+        "point": [
+          4642.0819448056345,
+          2888.1782286075304,
+          284.0261102302993
+        ],
+        "toThighCenterline": 3.5235407285164495,
+        "thighRadiusWorld": 4,
+        "toLinkCenterline": 9.55921715603822,
+        "linkRadiusWorld": 1
+      },
+      "footContact": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "soleMarginsWorld": [
+        {
+          "id": "foot-0",
+          "xyMargins": [
+            [
+              37.79665071770279,
+              23.796650717703905
+            ],
+            [
+              21.279162919361024,
+              13.71605239164376
+            ]
+          ]
+        },
+        {
+          "id": "foot-1",
+          "xyMargins": [
+            [
+              23.796650717702793,
+              37.796650717703905
+            ],
+            [
+              21.279162919361024,
+              13.71605239164376
+            ]
+          ]
+        }
+      ],
+      "seatContact": {
+        "supportId": "v6-seat-pan",
+        "pelvisBottomZWorld": 278,
+        "surfaceZWorld": 278,
+        "gapWorld": 0,
+        "pelvisProjectionContained": true,
+        "geometricContact": true,
+        "loadApproved": false
+      },
+      "inventory": {
+        "moving": 110,
+        "static": 150,
+        "support": 73,
+        "anatomy": 17
+      },
+      "plateBounds": {
+        "min": [
+          942,
+          583,
+          244
+        ],
+        "max": [
+          956,
+          593,
+          248
+        ]
+      },
+      "headConnection": {
+        "fromRadiusWorld": 140,
+        "toRadiusWorld": 166,
+        "fromYOffsetImage": 0,
+        "toYOffsetImage": 5.4,
+        "rodRadiusWorld": 1,
+        "note": "v6 RED fix: attach same radius1 link at head center R140, not lower R158. ToR166/west5.4px follower unchanged. Embedded portion is a named structural attachment inside same head; no component removal or body exemption. Rod length becomes sqrt(26^2+(5.4*S)^2); force/join strength unknown."
+      }
+    },
+    {
+      "id": "current",
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-v6.json",
+      "sha256": "beb7988ab715ebeabddf03b76edb1508dda78b67c9624da3bc31ae894d8c038a",
+      "sampleCount": 521,
+      "stepMs": 5,
+      "minimumLinkBody": {
+        "gapWorld": 6.839697290046786,
+        "timeMs": 0,
+        "body": "upper-leg-1",
+        "mechanism": "head-guide-link"
+      },
+      "seatLegIntersections": [],
+      "originalIndependentWorldWitness": {
+        "point": [
+          4642.0819448056345,
+          2888.1782286075304,
+          284.0261102302993
+        ],
+        "toThighCenterline": 3.5235407285164495,
+        "thighRadiusWorld": 4,
+        "toLinkCenterline": 9.55921715603822,
+        "linkRadiusWorld": 1
+      },
+      "footContact": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "soleMarginsWorld": [
+        {
+          "id": "foot-0",
+          "xyMargins": [
+            [
+              37.79665071770279,
+              23.796650717703905
+            ],
+            [
+              1.68107679495911,
+              33.314138516045674
+            ]
+          ]
+        },
+        {
+          "id": "foot-1",
+          "xyMargins": [
+            [
+              23.796650717702793,
+              37.796650717703905
+            ],
+            [
+              1.68107679495911,
+              33.314138516045674
+            ]
+          ]
+        }
+      ],
+      "seatContact": {
+        "supportId": "v6-seat-pan",
+        "pelvisBottomZWorld": 278,
+        "surfaceZWorld": 278,
+        "gapWorld": 0,
+        "pelvisProjectionContained": true,
+        "geometricContact": true,
+        "loadApproved": false
+      },
+      "inventory": {
+        "moving": 110,
+        "static": 150,
+        "support": 73,
+        "anatomy": 17
+      },
+      "plateBounds": {
+        "min": [
+          942,
+          587,
+          244
+        ],
+        "max": [
+          956,
+          597,
+          248
+        ]
+      },
+      "headConnection": {
+        "fromRadiusWorld": 140,
+        "toRadiusWorld": 166,
+        "fromYOffsetImage": 0,
+        "toYOffsetImage": 5.4,
+        "rodRadiusWorld": 1,
+        "note": "v6 RED fix: attach same radius1 link at head center R140, not lower R158. ToR166/west5.4px follower unchanged. Embedded portion is a named structural attachment inside same head; no component removal or body exemption. Rod length becomes sqrt(26^2+(5.4*S)^2); force/join strength unknown."
+      }
+    }
+  ],
+  "meanings": [
+    "Old AABB-only author entries are upgraded to actual RED by the independent material witness, not erased.",
+    "Current link/body finite distances do not certify every instant, all assembly self-contacts, or complete hand/handle intersection.",
+    "Seat/sole and exact box nonpenetration are geometric checks only, not force/load approval.",
+    "Old slot remains disconnected; no v5 full-flow closure or whole-story claim."
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false
+}

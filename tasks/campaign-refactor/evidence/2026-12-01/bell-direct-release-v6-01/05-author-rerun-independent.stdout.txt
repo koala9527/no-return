@@ -1,0 +1,23 @@
+✔ bound input sources stay explicit candidates; no old body measurement or approval is inherited (10.7696ms)
+✔ one set of actual arm/leg lengths across presets, blends and release; finite hands/feet are retained (29.3169ms)
+✔ unreachable requests disclose error while preserving bones; per-action dimensions are rejected (0.7005ms)
+✔ phase boundaries are spatially continuous for every finite joint and complete mechanism component (7.367ms)
+✔ initial same head is tangent to both finite thighs and both hands meet their own permanent grips (0.4608ms)
+✔ first swing starts at the held pose with fixed pivot; no old-v4 hoist/reposition staging (0.9792ms)
+✔ all old moving IDs, fixed props and original floor/rail/column inventories survive; changes are explicit (134.2628ms)
+✔ actual finite soles and pelvis geometrically meet declared plate/seat; no load approval implied (1.5491ms)
+✔ new solid seat legs do not penetrate the separate solid foot plate without an authored opening (0.2854ms)
+✔ finite character capsules do not penetrate exact support/static boxes at checked first-swing poses (671.7525ms)
+✔ same head does not penetrate finite character capsules during hold/release/first swing (2.618ms)
+✔ head has no exact fixed/support box penetration; zero-width proxies cannot hide obstacles (8.8332ms)
+✔ finite limbs versus rope/link/braces/opposite handle have no actual solid intersection at checked poses (67.6218ms)
+✔ guide/rope/link capsule segments do not enter exact static/support boxes in the first slice (467.96ms)
+✔ clamped ends, invalid inputs and snapshots preserve sources and deterministic results (9.4005ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1637.0593

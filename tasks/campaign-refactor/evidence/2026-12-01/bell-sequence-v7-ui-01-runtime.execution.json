@@ -1,0 +1,20 @@
+{
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "argv": [
+    "tools/verify-bell-sequence-v7-review.mjs",
+    "--out",
+    "tasks/campaign-refactor/evidence/2026-12-01/bell-sequence-v7-ui-01"
+  ],
+  "cwd": "C:\\Code\\no-return\\",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T12:10:19.608Z",
+  "endedAt": "2026-12-01T12:10:21.168Z",
+  "exitCode": 1,
+  "signal": null,
+  "error": null,
+  "scriptSha256Before": "18c824c846201892b6133ffa2ddf34e6b0fd361fb2d87f18c0f14c338d4448c2",
+  "scriptSha256After": "18c824c846201892b6133ffa2ddf34e6b0fd361fb2d87f18c0f14c338d4448c2",
+  "sourceUnchanged": true,
+  "stdoutSha256": "8c7c253669bfd2a879b74a01a06a8c31e5ce3007d01628ae5eaf1afca7452cc0",
+  "stderrSha256": "75014568a1efa75ab1e643b96b54a75d50b2e1e25b34dbf90a29e1bbb16da544"
+}

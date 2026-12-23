@@ -1,0 +1,359 @@
+{
+  "status": "PASS",
+  "scope": "helper and CLI startup only",
+  "browserRuns": 0,
+  "checks": [
+    {
+      "label": "helper-tests",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "tests/tools/headless-runtime.test.mjs"
+      ],
+      "cwd": "C:\\Code\\no-return",
+      "env": {
+        "HEADLESS_TEST_ROOT": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\headless-portability\\verification-16S4z3\\fixtures"
+      },
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "signal": null,
+      "browserLaunched": false
+    },
+    {
+      "label": "syntax-1",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "tools/lib/headless-runtime.mjs"
+      ],
+      "cwd": "C:\\Code\\no-return",
+      "env": {},
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "signal": null,
+      "browserLaunched": false
+    },
+    {
+      "label": "syntax-2",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "tools/lib/browser-cdp.mjs"
+      ],
+      "cwd": "C:\\Code\\no-return",
+      "env": {},
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "signal": null,
+      "browserLaunched": false
+    },
+    {
+      "label": "syntax-3",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "tools/verify-campaign-graybox.mjs"
+      ],
+      "cwd": "C:\\Code\\no-return",
+      "env": {},
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "signal": null,
+      "browserLaunched": false
+    },
+    {
+      "label": "syntax-4",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "tools/verify-map-tile-lab.mjs"
+      ],
+      "cwd": "C:\\Code\\no-return",
+      "env": {},
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "signal": null,
+      "browserLaunched": false
+    },
+    {
+      "label": "syntax-5",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "tests/tools/headless-runtime.test.mjs"
+      ],
+      "cwd": "C:\\Code\\no-return",
+      "env": {},
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "signal": null,
+      "browserLaunched": false
+    },
+    {
+      "label": "preflight-graybox-chrome",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "tools/verify-campaign-graybox.mjs",
+        "--preflight"
+      ],
+      "cwd": "C:\\Code\\no-return",
+      "env": {
+        "CHROME_PATH": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "ACCEPTANCE_URL": "http://127.0.0.1:4179/",
+        "ACCEPTANCE_OUTPUT": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\headless-portability\\verification-16S4z3\\graybox-chrome-not-created"
+      },
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "signal": null,
+      "browserLaunched": false
+    },
+    {
+      "label": "preflight-tile-lab-chrome",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "tools/verify-map-tile-lab.mjs",
+        "--preflight"
+      ],
+      "cwd": "C:\\Code\\no-return",
+      "env": {
+        "CHROME_PATH": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "ACCEPTANCE_URL": "http://127.0.0.1:4179/",
+        "ACCEPTANCE_OUTPUT": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\headless-portability\\verification-16S4z3\\tile-lab-chrome-not-created"
+      },
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "signal": null,
+      "browserLaunched": false
+    },
+    {
+      "label": "preflight-graybox-edge",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "tools/verify-campaign-graybox.mjs",
+        "--preflight"
+      ],
+      "cwd": "C:\\Code\\no-return",
+      "env": {
+        "CHROME_PATH": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+        "ACCEPTANCE_URL": "http://127.0.0.1:4179/",
+        "ACCEPTANCE_OUTPUT": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\headless-portability\\verification-16S4z3\\graybox-edge-not-created"
+      },
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "signal": null,
+      "browserLaunched": false
+    },
+    {
+      "label": "preflight-tile-lab-edge",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "tools/verify-map-tile-lab.mjs",
+        "--preflight"
+      ],
+      "cwd": "C:\\Code\\no-return",
+      "env": {
+        "CHROME_PATH": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+        "ACCEPTANCE_URL": "http://127.0.0.1:4179/",
+        "ACCEPTANCE_OUTPUT": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\headless-portability\\verification-16S4z3\\tile-lab-edge-not-created"
+      },
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "signal": null,
+      "browserLaunched": false
+    },
+    {
+      "label": "rejected-graybox",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "tools/verify-campaign-graybox.mjs"
+      ],
+      "cwd": "C:\\Code\\no-return",
+      "env": {
+        "CHROME_PATH": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\headless-portability\\verification-16S4z3\\absent-browser.exe",
+        "ACCEPTANCE_URL": "http://127.0.0.1:4179/",
+        "ACCEPTANCE_OUTPUT": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\headless-portability\\verification-16S4z3\\graybox-invalid-path"
+      },
+      "expectedExitCode": 1,
+      "exitCode": 1,
+      "signal": null,
+      "browserLaunched": false
+    },
+    {
+      "label": "no-overwrite-graybox",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "tools/verify-campaign-graybox.mjs"
+      ],
+      "cwd": "C:\\Code\\no-return",
+      "env": {
+        "CHROME_PATH": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\headless-portability\\verification-16S4z3\\absent-browser.exe",
+        "ACCEPTANCE_URL": "http://127.0.0.1:4179/",
+        "ACCEPTANCE_OUTPUT": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\headless-portability\\verification-16S4z3\\graybox-invalid-path"
+      },
+      "expectedExitCode": 1,
+      "exitCode": 1,
+      "signal": null,
+      "browserLaunched": false
+    },
+    {
+      "label": "rejected-tile-lab",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "tools/verify-map-tile-lab.mjs"
+      ],
+      "cwd": "C:\\Code\\no-return",
+      "env": {
+        "CHROME_PATH": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\headless-portability\\verification-16S4z3\\absent-browser.exe",
+        "ACCEPTANCE_URL": "http://127.0.0.1:4179/",
+        "ACCEPTANCE_OUTPUT": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\headless-portability\\verification-16S4z3\\tile-lab-invalid-path"
+      },
+      "expectedExitCode": 1,
+      "exitCode": 1,
+      "signal": null,
+      "browserLaunched": false
+    },
+    {
+      "label": "no-overwrite-tile-lab",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "tools/verify-map-tile-lab.mjs"
+      ],
+      "cwd": "C:\\Code\\no-return",
+      "env": {
+        "CHROME_PATH": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\headless-portability\\verification-16S4z3\\absent-browser.exe",
+        "ACCEPTANCE_URL": "http://127.0.0.1:4179/",
+        "ACCEPTANCE_OUTPUT": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\headless-portability\\verification-16S4z3\\tile-lab-invalid-path"
+      },
+      "expectedExitCode": 1,
+      "exitCode": 1,
+      "signal": null,
+      "browserLaunched": false
+    },
+    {
+      "label": "baseline-browser-cdp.mjs",
+      "command": [
+        "git",
+        "show",
+        "HEAD:tools/lib/browser-cdp.mjs"
+      ],
+      "cwd": "C:\\Code\\no-return",
+      "env": {},
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "signal": null,
+      "browserLaunched": false
+    },
+    {
+      "label": "baseline-verify-campaign-graybox.mjs",
+      "command": [
+        "git",
+        "show",
+        "HEAD:tools/verify-campaign-graybox.mjs"
+      ],
+      "cwd": "C:\\Code\\no-return",
+      "env": {},
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "signal": null,
+      "browserLaunched": false
+    },
+    {
+      "label": "baseline-verify-map-tile-lab.mjs",
+      "command": [
+        "git",
+        "show",
+        "HEAD:tools/verify-map-tile-lab.mjs"
+      ],
+      "cwd": "C:\\Code\\no-return",
+      "env": {},
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "signal": null,
+      "browserLaunched": false
+    },
+    {
+      "label": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "tools/lib/headless-runtime.mjs",
+        "tools/lib/browser-cdp.mjs",
+        "tools/verify-campaign-graybox.mjs",
+        "tools/verify-map-tile-lab.mjs",
+        "tests/tools/headless-runtime.test.mjs"
+      ],
+      "cwd": "C:\\Code\\no-return",
+      "env": {},
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "signal": null,
+      "browserLaunched": false
+    }
+  ],
+  "history": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-21/graybox-route-smoke/browser-verification.json",
+      "sha256": "d52d80ddafdcd05d096c0ae1aba77c6bcf75e8a19eb54aa9ff8c07c4f02f834c",
+      "status": "FAIL",
+      "checks": 11,
+      "diagnostics": 0,
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-21/graybox-route-smoke-settled/browser-verification.json",
+      "sha256": "fe18225c894dcf1f54127bf4225bb55a4a122d02a50bb8a4160ea2215ce12dd4",
+      "status": "PASS",
+      "checks": 17,
+      "diagnostics": 0,
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-21/map-tile-lab-ink-silhouette/browser-verification.json",
+      "sha256": "ca73863e4d9d43a913a7b0a8f732b03c0facff528c568da4f6b4498a31a26123",
+      "status": "PASS",
+      "checks": 6,
+      "diagnostics": 0,
+      "unchanged": true
+    }
+  ],
+  "assertionsAndInput": [
+    {
+      "path": "tools/lib/browser-cdp.mjs",
+      "originalAssertions": 0,
+      "originalCheckCalls": 0,
+      "inputFunctions": [
+        "key",
+        "tap",
+        "click"
+      ],
+      "unchanged": true
+    },
+    {
+      "path": "tools/verify-campaign-graybox.mjs",
+      "originalAssertions": 26,
+      "originalCheckCalls": 11,
+      "inputFunctions": [
+        "labReady",
+        "walkTo",
+        "routePath",
+        "reset",
+        "goToLocation"
+      ],
+      "unchanged": true
+    },
+    {
+      "path": "tools/verify-map-tile-lab.mjs",
+      "originalAssertions": 28,
+      "originalCheckCalls": 6,
+      "inputFunctions": [
+        "waitForLab",
+        "tapAndRead",
+        "walkTo"
+      ],
+      "unchanged": true
+    }
+  ],
+  "node": "v24.21.0"
+}

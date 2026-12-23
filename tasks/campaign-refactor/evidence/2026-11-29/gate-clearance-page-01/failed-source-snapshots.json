@@ -1,0 +1,20 @@
+{
+  "reason": "Preserved before template newline and verifier regex escaping repair; original logs unchanged.",
+  "captures": [
+    {
+      "path": "tools/build-gate-clearance-review.mjs",
+      "snapshot": "failed-build-gate-clearance-review.mjs",
+      "sha256": "9fc7fd7b639cfafcbc964e9ceffab34658db2349698e1c7fd4447b776f0b5e83"
+    },
+    {
+      "path": "tools/verify-gate-clearance-review.mjs",
+      "snapshot": "failed-verify-gate-clearance-review.mjs",
+      "sha256": "1a144a540bc58f92ec836ac5e569a60e37c918861c204ce6a3426dca5fffbd31"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/gate-clearance-review.html",
+      "snapshot": "failed-gate-clearance-review.html",
+      "sha256": "f3095fd03f112f3e87d70ca5878261e5b45fd788165a8993cf99e4f7ba618724"
+    }
+  ]
+}

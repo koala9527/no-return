@@ -1,0 +1,22 @@
+✔ binds frozen v4 and adds a handle-only diagnostic absent from legacy session inspector (6.8908ms)
+✔ mid-interval handle contact survives when BOTH endpoint handle volumes are clear (37.7409ms)
+✔ rotating handles use full pivot-to-head140 and orthogonal tangent29, not29 or140 alone (0.8028ms)
+✔ whole capsule including ends, middle, two sides and radius fits each local continuous envelope (8.146ms)
+✔ radius uses mixed image/world units and includes closed contact; no implicit cap-to-grip shortening (3.3326ms)
+✔ core keyframes split intervals including changing slope/angle derivatives (2.3712ms)
+✔ new fixed props supplement original static components; hollow cavity remains conservatively flagged (5.6291ms)
+✔ all support references, especially low plate, stay out of hazards; cradle remains a fixed prop (1.7737ms)
+✔ preserves every legacy assembly result and only adds stable deduplicated IDs (59.128ms)
+✔ zero-dt/frozen clock samples current pose and does not sweep previous or future motion (3.2598ms)
+✔ session accepts bound additive inspector without clock ownership or damage (1.8996ms)
+✔ rejects illegal dt/envelopes and noncompiled inputs instead of returning clear (31.9443ms)
+✔ rejects mismatched core motion or assembly geometry; allows separate support-height patch (16.283ms)
+✔ never mutates source plans/compiled objects/actor; returned envelope mutations stay local (7.5823ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 328.4081

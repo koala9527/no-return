@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-28T07:21:03.727Z",
+  "action": "update_goal",
+  "requestedStatus": "blocked",
+  "returnedStatus": "blocked",
+  "threadId": "01a21fd1-1e8a-74a0-9fa3-f344213eb2b8",
+  "audit": "tasks/campaign-refactor/evidence/2026-11-28/goal-post-polygon-continuation-03.json",
+  "scopeRetained": "Full A-G",
+  "completionClaimed": false
+}

@@ -1,0 +1,123 @@
+{
+  "recordedAt": "2026-11-28T05:02:30.314Z",
+  "scope": "polygon-audit evidence only",
+  "syntax": [
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\polygon-audit\\audit.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--check",
+        "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\polygon-audit\\verify-audit.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "files": [
+    {
+      "path": "audit.mjs",
+      "bytes": 22570,
+      "sha256": "fce5d08228f6f92fdf6e9792ea0447ef3aed7f9bbc908c1e018fc31d2c429dc0"
+    },
+    {
+      "path": "inspection-errors.txt",
+      "bytes": 873,
+      "sha256": "ca2f44b224aff78b3698201c22b1a04226eaf3aa0b6b914327c02f1ebc8505a4"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 14442,
+      "sha256": "95237f40d5b116ed1fd6d397db926df6a3c1b20e77cbb85a77b8ae9486b22033"
+    },
+    {
+      "path": "run-tFfRmF/audit.json",
+      "bytes": 5157,
+      "sha256": "5cf4f25b3294130485cd5f19a3b453be9b29ed026692e2324e83714aca0fff51"
+    },
+    {
+      "path": "run-tFfRmF/blackInsidePolygons-coordinates.json",
+      "bytes": 1202505,
+      "sha256": "fef069b035f3578d7c024888807fac9e4dee0bfab093e51a9fb98ccd0561a9f4"
+    },
+    {
+      "path": "run-tFfRmF/campaign-occlusion.audit-runtime.mjs",
+      "bytes": 7357,
+      "sha256": "fdc2afffb750247797f84de15aaf301e597d688d4d953c05cf3d0598bd045e96"
+    },
+    {
+      "path": "run-tFfRmF/campaign-occlusion.source.ts",
+      "bytes": 8649,
+      "sha256": "1ca29a1e8d2d3f3442d3f6e606b8720ff9936e7107f67fad9ba7ae41dafa0e39"
+    },
+    {
+      "path": "run-tFfRmF/coordinate-distributions.json",
+      "bytes": 241397,
+      "sha256": "504b08cff2fcc17d1a6d1d269801d48297aaf5ef9251d0842d0d615dc0304aa8"
+    },
+    {
+      "path": "run-tFfRmF/cross-check.json",
+      "bytes": 3137,
+      "sha256": "204c7d8ad1e38b812e981e12af67c9bbc68801931296060ad0419055221663b8"
+    },
+    {
+      "path": "run-tFfRmF/duplicateWhite-coordinates.json",
+      "bytes": 229,
+      "sha256": "5aacd4b4a2478a5737e77dfce36362ec715c8f84e6ed29e64e7fdadc94eeaebf"
+    },
+    {
+      "path": "run-tFfRmF/execution.json",
+      "bytes": 558,
+      "sha256": "23349c71e273a48c737a140a4e46930c0f829937697b42282e82d286eec71d74"
+    },
+    {
+      "path": "run-tFfRmF/group-counts.json",
+      "bytes": 8291,
+      "sha256": "f0fc5508091d249cd25c7ddd2bc6d3a9732cbb051de1a425ac002eae5758f261"
+    },
+    {
+      "path": "run-tFfRmF/input-hashes.json",
+      "bytes": 13209,
+      "sha256": "22dbcb33af26c9261589f70a880d65e34a2eec4dad3bd8a015b1e4abd1163e24"
+    },
+    {
+      "path": "run-tFfRmF/raw-extractor-results.json",
+      "bytes": 6664,
+      "sha256": "7c4aebcef535f6bed1124daf4715d1829ea4fbb4a2ee31eede246699c3fdb970"
+    },
+    {
+      "path": "run-tFfRmF/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run-tFfRmF/stdout.txt",
+      "bytes": 1530,
+      "sha256": "d1973cadda945bb11db4be7d78c6edcd5c1fbf0c20678c8119a6cc0102c3a898"
+    },
+    {
+      "path": "run-tFfRmF/tile-counts.json",
+      "bytes": 10127,
+      "sha256": "d2c4dcd6255309087b2d55c6070196faf75a676cb49609dd9d4644689c27e54f"
+    },
+    {
+      "path": "run-tFfRmF/unassignedWhite-coordinates.json",
+      "bytes": 1221833,
+      "sha256": "0fb4422ffdeb939eaee37e38c40cd532101840a7b9281f70694b01772360fee4"
+    },
+    {
+      "path": "verify-audit.mjs",
+      "bytes": 5655,
+      "sha256": "32ea89229b3ac97c1af80ff1e6cb3662ea93f49a3c7899c2af2d951252ab1927"
+    }
+  ]
+}

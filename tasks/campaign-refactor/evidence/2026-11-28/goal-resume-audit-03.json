@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "resumedGoalTurn": 3,
+  "previousTurnClassification": "no-progress: external prerequisites unchanged",
+  "currentTurnClassification": "no-progress: same prerequisites revalidated",
+  "consecutiveResumedTurnsWithSameBlocker": 3,
+  "candidateCount": 10,
+  "allCandidateSourceHashesUnchanged": true,
+  "humanReviewSubmissionFound": false,
+  "allCandidateUserAndArtReviews": "pending",
+  "approvedProductionCandidates": 0,
+  "lastImageRequest": {
+    "evidence": "tasks/campaign-refactor/evidence/2026-11-28/imagegen-resume-01.json",
+    "status": "FAILED",
+    "httpStatus": 503,
+    "output": null,
+    "liveJobHandle": null,
+    "retriedThisTurn": false
+  },
+  "apiKeyConfiguredInCurrentProcess": false,
+  "reviewDirectoryFiles": ["first-player-gate.md", "first-player-records.json", "index.html", "packet.json"],
+  "blockedAuditPassed": true,
+  "reason": "The resumed run has reached three consecutive turns with no real human review or corrected approved master. There is no live image job to poll. Review materials and independent verification are already available; advancing M production or B-G would bypass explicit dependencies.",
+  "requiredExternalChanges": ["Real user/art feedback on the supplied map review packet", "Restored image-editing service or a corrected master supplied by the user/art reviewer"],
+  "goalUpdate": { "tool": "update_goal", "requested": "blocked", "returned": "blocked" },
+  "scope": "Full A-G unchanged",
+  "completionProven": false,
+  "existingChangesPreserved": true,
+  "committedOrPushedThisTurn": false,
+  "fiveFirstTimePlayers": { "gate": "C03", "notCurrentMBlocker": true }
+}

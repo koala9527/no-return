@@ -1,0 +1,15 @@
+node:internal/fs/promises:1564
+  return await PromisePrototypeThen(
+         ^
+
+Error: EEXIST: file already exists, mkdir 'C:\Code\no-return\tasks\campaign-refactor\evidence\2026-11-28\headless-portability\verification-16S4z3\graybox-invalid-path'
+    at async mkdir (node:internal/fs/promises:1564:10)
+    at async createAcceptanceOutput (file:///C:/Code/no-return/tools/lib/headless-runtime.mjs:68:5)
+    at async file:///C:/Code/no-return/tools/verify-campaign-graybox.mjs:15:16 {
+  errno: -4075,
+  code: 'EEXIST',
+  syscall: 'mkdir',
+  path: 'C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\headless-portability\\verification-16S4z3\\graybox-invalid-path'
+}
+
+Node.js v24.21.0

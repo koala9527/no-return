@@ -1,0 +1,219 @@
+{
+  "command": "node --test --test-name-pattern=review-fix RED: tests/tools/campaign-production-gate.test.mjs",
+  "startedAt": "2026-11-28T06:19:09.523Z",
+  "finishedAt": "2026-11-28T06:19:10.287Z",
+  "node": "v24.21.0",
+  "exitCode": 1,
+  "files": [
+    {
+      "path": "src/gameplay/level/campaign-occlusion.ts",
+      "sha256": "1ca29a1e8d2d3f3442d3f6e606b8720ff9936e7107f67fad9ba7ae41dafa0e39",
+      "protected": true
+    },
+    {
+      "path": "tools/map-pipeline.mjs",
+      "sha256": "409d6529393926730ab8b264400a1adc877d4334abbec5149e9ea46903453118",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/audit-candidate.mjs",
+      "sha256": "917e8f8d6bbcc1aa78dc5e6830950a866f618f2aca5bf13604b7fda5fdf1e3ee",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/candidate-audit.execution.json",
+      "sha256": "a2e4b948eee2b360168fc2947e21e142d39b19bd844af61bf99d6686d80ba2da",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/candidate-audit.json",
+      "sha256": "bf5b078b616d9ece2fa61c2f3870797d7b725ace5fca60bfb446e20c61f64cc2",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/candidate-audit.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/final-verification.json",
+      "sha256": "0423582482223d01a9033a7d36e841df6a845c2ca82cdc643e59c59765c363b3",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/green.execution.json",
+      "sha256": "21ca984126beb9ab09ad45de470926c8e61f7516f24e801b1295658fe9656551",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/green.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/green.stdout.txt",
+      "sha256": "4e12dfec10055157ba4b1267cc8fa4fcffca51557207fc319225a1e83f7bdace",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/independent-review.md",
+      "sha256": "ddb1adeaccf2792b29a48dc0e03cc6e7db4683a3201635cf3536f6522c56a4d3",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/README.md",
+      "sha256": "a31cfa0ad15e39c90125887a53a764e7fdba6d884127c9056dc560aa0becf384",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/red.execution.json",
+      "sha256": "bea34a1f1982be6bb13818fe5dada6eccaaefb136de8585d4c0fd5a431ec8414",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/red.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/red.stdout.txt",
+      "sha256": "23a0e8bfd09a96376a89ddea3650532da69d4257de9c3baf03a0718c36a5ef22",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/continuation-03-report.json",
+      "sha256": "cc2a3a4c605984f2c113cf34ff92746f695b70a98bb193aade4548aeb0915679",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/continuation-03.exit.txt",
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/final-check.execution.json",
+      "sha256": "5bee0baf0322bbbbc71ae1c94d2b5183fd367591c80dd2718e68dc57587886e7",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/final-check.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/final-report.json",
+      "sha256": "cc2a3a4c605984f2c113cf34ff92746f695b70a98bb193aade4548aeb0915679",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/final-verification.json",
+      "sha256": "5b56e6a5385392375075c05c182cb7a39cecf3d6d01b9ee7fbd797a9fc1c9e0c",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/independent-review.md",
+      "sha256": "3391f512bdedbfefe14ba8a6f0788b8898027538f3e8e5b0af60f36faad1cb9f",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-check.execution.json",
+      "sha256": "924fc1a7673918907579c0fd1374ad9ee40fa39e325e0c1bbdbb589c95b2a0a3",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-check.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-manifest.json",
+      "sha256": "9ff2d80dc7487c4853fff7fe799fd1d9602663c54c605c864827dbe1b178a8b2",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-report.json",
+      "sha256": "97b8260d8a5bc2c21bebcff0c514a99caffe93bc6d86b6bb007a77f99d2e5b7a",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/README.md",
+      "sha256": "f7a18343d56c9a0a506a52e08cbe159c4364055d5a0c5959f1bc941106d8e1aa",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/review-green.execution.json",
+      "sha256": "60580eb2866abf961c467fd76c396e0c82fe252b842e132b8cf5526f67cd8ecc",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/review-green.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/review-green.stdout.txt",
+      "sha256": "0803b67c65f5790f31a1ec82d6de17262f14bc6d41e0437816d0ec04f0a00644",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/review-red.execution.json",
+      "sha256": "f7d383f5f2b9e5b0f1505dc5374f7e4c80a4309e2d9bfa3af300506f5a2410fd",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/review-red.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/review-red.stdout.txt",
+      "sha256": "84c556ecd2a46f97068d37c743fbc5ee6cebf429050724ead4c56b4719ad0fa9",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/tests-first.execution.json",
+      "sha256": "2a60b620e31f0318f22c909d2659dbd152039b2f69374193377307295f557a3d",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/tests-first.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/tests-first.stdout.txt",
+      "sha256": "689ff705cf286c069655be2a203ee4cdf16d45eda58ec65ffd6e2b0c994ead17",
+      "protected": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/verification.json",
+      "sha256": "e0f3de744b02356a901ae7d2edc7b6c925378826379a5b5ad68ebaedea463bef",
+      "protected": true
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/chapter-one-layout.json",
+      "sha256": "c9cc4ac91a71a6eb2ad0793d258cd65fc0caf96a51f7a68e14a688792507274c",
+      "protected": true
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/candidates-2026-11-21/chapter-one-4096-tiles/manifest.json",
+      "sha256": "d7e9359d09ec8b860c599f96f356cababaf3d3d59a67fa182eeff7024a3886ad",
+      "protected": true
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/candidates-2026-11-21/01-blood-night_x4-occlusion-candidate.png",
+      "sha256": "9b6e95c5803721652edefbe66097a528178c77e55d1d27fdc9c3ec5b61580b81",
+      "protected": true
+    },
+    {
+      "path": "tools/campaign-production-gate.mjs",
+      "sha256": "ee9c858f38e99e07e6c1a147b5627a7373a7e2b40f7af004b339ea605fbda272",
+      "protected": false
+    },
+    {
+      "path": "tests/tools/campaign-production-gate.test.mjs",
+      "sha256": "760a04b5d1c6268f094be22e43f7f386523c5d05790c07ee08f0c0ecfaa544c1",
+      "protected": false
+    }
+  ]
+}

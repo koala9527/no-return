@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: flat ordinary walk matches actual controller: three frames, analog, diagonal, release and reversal
+ok 1 - flat ordinary walk matches actual controller: three frames, analog, diagonal, release and reversal
+  ---
+  duration_ms: 9.8112
+  type: 'test'
+  ...
+# Subtest: up/down continuous route spends the unfolded ramp distance at both bends and all four seam crossings
+ok 2 - up/down continuous route spends the unfolded ramp distance at both bends and all four seam crossings
+  ---
+  duration_ms: 37.3713
+  type: 'test'
+  ...
+# Subtest: diagonal ramp uses 3D Pythagorean speed in both directions without lateral acceleration
+ok 3 - diagonal ramp uses 3D Pythagorean speed in both directions without lateral acceleration
+  ---
+  duration_ms: 11.098
+  type: 'test'
+  ...
+# Subtest: real resolver keeps full foot in stair during left/right wall slides without refund or layer jump
+ok 4 - real resolver keeps full foot in stair during left/right wall slides without refund or layer jump
+  ---
+  duration_ms: 17.8331
+  type: 'test'
+  ...
+# Subtest: unchanged session consumes port at60Hz; pause makes no move calls and reset clears ramp state
+ok 5 - unchanged session consumes port at60Hz; pause makes no move calls and reset clears ramp state
+  ---
+  duration_ms: 4.452
+  type: 'test'
+  ...
+# Subtest: compiled ramp parameters are consumed; supplied248 support patch is explicitly outside original-ramp model
+ok 6 - compiled ramp parameters are consumed; supplied248 support patch is explicitly outside original-ramp model
+  ---
+  duration_ms: 10.4156
+  type: 'test'
+  ...
+# Subtest: invalid timing/config/floor fails, snapshots are isolated, reset is deterministic and sources stay immutable
+ok 7 - invalid timing/config/floor fails, snapshots are isolated, reset is deterministic and sources stay immutable
+  ---
+  duration_ms: 4.5384
+  type: 'test'
+  ...
+# Subtest: extra half-layer sheath blocks real walking, removal reopens it, and reset clears extras only
+ok 8 - extra half-layer sheath blocks real walking, removal reopens it, and reset clears extras only
+  ---
+  duration_ms: 19.261
+  type: 'test'
+  ...
+# Subtest: extra updates reject invalid/duplicate/outside/crushing batches atomically; other-floor XY stays distinct
+ok 9 - extra updates reject invalid/duplicate/outside/crushing batches atomically; other-floor XY stays distinct
+  ---
+  duration_ms: 16.2758
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 521.729

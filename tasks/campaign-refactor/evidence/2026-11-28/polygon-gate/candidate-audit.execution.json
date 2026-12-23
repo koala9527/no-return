@@ -1,0 +1,10 @@
+{
+  "command": "node tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/audit-candidate.mjs",
+  "startedAt": "2026-11-28T05:06:16.787Z",
+  "finishedAt": "2026-11-28T05:06:19.231Z",
+  "node": "v24.21.0",
+  "exitCode": 1,
+  "stdout": "candidate-audit.json",
+  "stderr": "candidate-audit.stderr.txt",
+  "scriptSha256": "917e8f8d6bbcc1aa78dc5e6830950a866f618f2aca5bf13604b7fda5fdf1e3ee"
+}

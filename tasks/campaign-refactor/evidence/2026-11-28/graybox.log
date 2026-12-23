@@ -1,0 +1,19 @@
+PASS development entry loads four-encounter spatial graybox
+PASS keyboard moves the actor and resets through actual input
+PASS overview and follow modes preserve spatial state
+PASS a solid wall blocks actual movement with the actor radius
+PASS the entry NPC is reachable and dialogue pauses actor movement
+PASS authored route reaches luo-hui and shows its opening
+PASS safe checkpoint gate-respite is reachable from its encounter
+PASS authored route reaches duan-su and shows its opening
+PASS safe checkpoint archive-respite is reachable from its encounter
+PASS authored route reaches a-que and shows its opening
+PASS safe checkpoint bell-respite is reachable from its encounter
+PASS authored route reaches shen-ji-ming and shows its opening
+PASS safe checkpoint temple-respite is reachable from its encounter
+PASS the final arena returns through the herb garden to the evacuation exit
+PASS default URL still opens the existing title scene
+PASS touch movement, reset, overview and return work in landscape
+PASS console and network diagnostics are empty
+PASS: 17 graybox browser checks
+REPORT C:\Code\no-return\tasks\campaign-refactor\evidence\2026-11-28\graybox\browser-verification.json

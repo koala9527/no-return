@@ -1,0 +1,13 @@
+2026-11-28 read-only inspection errors, retained; none launched a tool or changed inputs.
+
+The initial search named guessed historical wrapper/report paths. rg returned:
+rg: tools/build-map-validation.mjs: 系统找不到指定的文件。 (os error 2)
+rg: tools/prepare-map-validation.mjs: 系统找不到指定的文件。 (os error 2)
+rg: tasks/campaign-refactor/evidence/2026-11-21/esrgan-cpu-trial/high-resolution-trial-report.json: 系统找不到指定的文件。 (os error 2)
+
+The subsequent directory inventory found the actual files:
+design/validation/ink-maps-2026-11-20/build-validation.mjs
+design/validation/ink-maps-2026-11-20/candidates-2026-11-21/high-resolution-trial-report.json
+
+The former was read as provenance only, never executed. The new audit directly reads
+actual masks and current campaign-occlusion.ts and does not derive its counts from logs.

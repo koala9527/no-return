@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-01T10:10:01.104Z",
+  "status": "candidate-files-frozen",
+  "authorFiles": [
+    {
+      "path": "tools/lib/bell-character-profile.mjs",
+      "sha256": "d906b219f7e9c4d9ae29f0520e4f9884baad1828e1dd35bb82478422a3edd0bc",
+      "bytes": 11945
+    },
+    {
+      "path": "tools/lib/bell-direct-release.mjs",
+      "sha256": "7d76fe92fd093313549a32d1374e288f4b2d7c4d04e36ad21cd38226b9589984",
+      "bytes": 9986
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-profile-v6.json",
+      "sha256": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2",
+      "bytes": 6441
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-v6.json",
+      "sha256": "beb7988ab715ebeabddf03b76edb1508dda78b67c9624da3bc31ae894d8c038a",
+      "bytes": 49776
+    }
+  ],
+  "documentation": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-profile-v6.md",
+      "sha256": "1f7a8dc5cfb61219fa5cec35d85438faedd60c8c65d0661b21f977447c69252d",
+      "bytes": 3662
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-v6.md",
+      "sha256": "91e189955f0da0715633183b04a8c3579e780a647dc3671d2ef6958fa1f7c742",
+      "bytes": 7280
+    }
+  ],
+  "authorEvidence": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/01-bell-character-profile-v6.json",
+      "sha256": "e4472deb9854093cbb30319dfcb9fc311d733e50394b5e8d482a993d9c5c5d13",
+      "bytes": 5741
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/01-direct-release-v6.json",
+      "sha256": "9fe9bd81a9cc700eb8d140163fc9cd1edab621ab52dc9ca5b965edf32e7cd19b",
+      "bytes": 46976
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/01-initial-samples.json",
+      "sha256": "9a8f10ae2d54940559fab07ca465f11a521784299cb91962d76404ff40495126",
+      "bytes": 11158
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/02-author.exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/02-author.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/02-author.stdout.json",
+      "sha256": "a7d1797a1a97e9753bc80f4bc481b759c7ac0719dcd33a9eacf962109e7c3f2c",
+      "bytes": 30149
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/02-before-metadata-cleanup.json",
+      "sha256": "5d30d455686f4ff5a3b36718430e2e230de4af197672b83097e176c9efa04a69",
+      "bytes": 47799
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/03-before-link-fix.json",
+      "sha256": "2a03e10faa4b538b99cb0072cefdbafaa25e3c08a2e9e530c490b168ae2fe334",
+      "bytes": 47693
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/04-before-seat-plate-fix.json",
+      "sha256": "c3bd636eafdd90a470facd1646b14a1478861ce1b15a8519d992326253a8f092",
+      "bytes": 49014
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/05-author-rerun-independent.exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/05-author-rerun-independent.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/05-author-rerun-independent.stdout.txt",
+      "sha256": "ad0e4839a545db14ae75fc88e160b8d4caa5b460cbea22e4d663d4f78b8f0e8a",
+      "bytes": 1775
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/05-author.exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/05-author.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/05-author.stdout.txt",
+      "sha256": "d8e90d17a224879e46be9b9dbf895ab8a193582e2aa72f7a8aec6c096c97afca",
+      "bytes": 30149
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/06-repairs.exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/06-repairs.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/06-repairs.stdout.json",
+      "sha256": "7b36af7f0d3bc3a05bb4980c799205f4673cb3745c801f8a5a03c0b5e007502a",
+      "bytes": 11785
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/verify-author.mjs",
+      "sha256": "53fbbba18973969cc94d7f9966f53bdec0e11b983918c5d28a8142ac064bf918",
+      "bytes": 8600
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-v6-01/verify-repairs.mjs",
+      "sha256": "6556d47b72d849b6b30d13f123165a7362db20dba7cd762c56dfa596b713fab6",
+      "bytes": 6910
+    }
+  ],
+  "readonlyDependencies": [
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa",
+      "bytes": 26239
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110",
+      "bytes": 10047
+    }
+  ],
+  "independent": {
+    "author": "Dewey",
+    "run": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/",
+    "exitCode": 0,
+    "passed": 15,
+    "failed": 0,
+    "stepMs": 20,
+    "changedDuringRun": [],
+    "testSha256": "a728af29014289b0ee1d71a3b3581c3d066f4e239425d51a00fd077bd7bb6bca",
+    "evidence": [
+      {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/execution.json",
+        "sha256": "21b788ebb4f7e6a2744df7406205809d759faa67088defc3d2efb16b379b8a73",
+        "bytes": 5262
+      },
+      {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/stdout.txt",
+        "sha256": "53b0933e730b634040470356b2c5582514df7f5b610854a08ee87132e5828064",
+        "bytes": 1777
+      },
+      {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-direct-release-independent-run-04/exit.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2
+      }
+    ],
+    "previousRunIntegrity": [
+      {
+        "run": "01",
+        "recordedExitCode": 0,
+        "errors": []
+      },
+      {
+        "run": "02",
+        "recordedExitCode": 1,
+        "errors": []
+      },
+      {
+        "run": "03",
+        "recordedExitCode": 1,
+        "errors": []
+      }
+    ]
+  },
+  "verification": {
+    "authorChecks": {
+      "passed": 9,
+      "failed": 0,
+      "sampleStepMs": 5,
+      "sampleCount": 521
+    },
+    "repairsReplay": "06-repairs.stdout.json",
+    "oldLinkGapWorld": -0.5955740893544013,
+    "currentMinimumSampledLinkBodyGapWorld": 6.839697290046786,
+    "oldSeatLegPenetrations": 2,
+    "currentSeatLegPenetrations": 0,
+    "currentFootNorthMarginWorld": 1.68107679495911
+  },
+  "limits": [
+    "Finite first-swing candidate only; no continuous whole-assembly clearance certificate.",
+    "New footplate and retained old slot remain disconnected; v5 full flow not closed.",
+    "No full new-rig hand/handle intersection certificate or load approval.",
+    "All old RED snapshots retained. No production approval, browser, generated page/package, or commit in author work."
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false
+}

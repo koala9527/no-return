@@ -1,0 +1,33 @@
+{
+  "kind": "supplemental-exact-aabb-distance-replay",
+  "status": "PASS",
+  "recordedAt": "2026-12-01T02:25:08.956Z",
+  "source": {
+    "path": "tasks/campaign-refactor/evidence/2026-11-29/gate-pillar-clearance-v2.json",
+    "sha256": "276e0ae62677e0de4a3b37e14062cea5d2bf5531672b70c77ea6c1ecb38319cb"
+  },
+  "scriptSha256": "df8b2179828cda14ba1ad98017ea760852bd22d29786f58d93118d2aa72082b7",
+  "resolves": "P3 replay-derived-field-omission via explicit separate executable; original function remains unchanged",
+  "phase": "g2-first-horizontal-cut",
+  "formula": "S*hypot(max(abs(px-ox)-halfX,0),max(abs(py-oy)-halfY,0))",
+  "result": {
+    "player": [
+      620,
+      1085
+    ],
+    "handOrigin": [
+      600,
+      1037
+    ],
+    "nearestFullAabbDistanceWorld": 226.31613542767695,
+    "attackReachWorld": 170,
+    "rawSectorCannotReachAnyFootBoxPoint": true
+  },
+  "productionApproved": false,
+  "gameAttackOcclusionImplemented": false,
+  "limits": [
+    "Fixed candidate slash phase only; no approach or door-contact validation.",
+    "170 world units remains an unapproved stress-test reach, not the existing 60-unit weapon.",
+    "No browser, art, animation, real-player or production acceptance is implied."
+  ]
+}

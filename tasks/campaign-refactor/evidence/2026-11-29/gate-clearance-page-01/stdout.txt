@@ -1,0 +1,1 @@
+FAIL 0 checks; productionApproved=false; user/art=pending; out=tasks\campaign-refactor\evidence\2026-11-29\gate-clearance-page-01

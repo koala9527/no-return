@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "kind": "campaign-first-player-records",
+  "milestone": "C03",
+  "status": "not-started",
+  "minimumRealFirstTimeParticipants": 5,
+  "actualQualifiedParticipants": 0,
+  "records": [],
+  "dependencies": ["B05", "C01", "C02"],
+  "targetMedianMainRouteWallClockSeconds": { "min": 240, "max": 360 },
+  "automationCountsAsParticipant": false,
+  "agentCountsAsParticipant": false,
+  "approval": "pending"
+}

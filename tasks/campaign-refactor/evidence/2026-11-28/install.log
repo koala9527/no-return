@@ -1,0 +1,50 @@
+? Verifying lockfile against supply-chain policies (354 entries)...
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +299
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: C:\Users\lzorz\AppData\Local\pnpm\store\v11
+  Virtual store is at:             node_modules/.pnpm
+
+   ╭────────────────────────────────────────────────────────────────────────╮
+   │                                                                        │
+   │                  Update available! 11.25.0 → 12.23.0.                  │
+   │                  Changelog: https://pnpm.io/v/12.23.0                  │
+   │   To update, run: Invoke-WebRequest https://get.pnpm.io/install.ps1    │
+   │                 -UseBasicParsing | Invoke-Expression                   │
+   │                                                                        │
+   ╰────────────────────────────────────────────────────────────────────────╯
+
+Progress: resolved 299, reused 3, downloaded 0, added 3
+Progress: resolved 299, reused 3, downloaded 33, added 35
+Progress: resolved 299, reused 3, downloaded 67, added 71
+Progress: resolved 299, reused 3, downloaded 103, added 107
+Progress: resolved 299, reused 3, downloaded 145, added 149
+Progress: resolved 299, reused 3, downloaded 208, added 212
+Progress: resolved 299, reused 3, downloaded 235, added 239
+Progress: resolved 299, reused 3, downloaded 288, added 292
+Progress: resolved 299, reused 3, downloaded 290, added 294
+Progress: resolved 299, reused 3, downloaded 291, added 294
+Progress: resolved 299, reused 3, downloaded 291, added 295
+✓ Lockfile passes supply-chain policies (354 entries in 12.3s)
+Progress: resolved 299, reused 3, downloaded 292, added 295
+Progress: resolved 299, reused 3, downloaded 292, added 296
+Progress: resolved 299, reused 3, downloaded 293, added 296
+Progress: resolved 299, reused 3, downloaded 294, added 298
+Progress: resolved 299, reused 3, downloaded 295, added 298
+Progress: resolved 299, reused 3, downloaded 295, added 299, done
+
+dependencies:
++ phaser 3.90.0
+
+devDependencies:
++ @types/jest 29.5.14
++ @types/node 22.10.2
++ jest 29.7.0
++ sharp 0.35.3
++ ts-jest 29.4.11
++ typescript 5.9.3
++ vite 8.1.5
+
+Done in 24.1s using pnpm v11.25.0

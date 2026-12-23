@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "kind": "campaign-production-gate",
+  "status": "pending",
+  "notes": [
+    "Only existing candidate file identities/hashes are populated. No user/art approval is supplied or inferred.",
+    "8192x8192 and the chapter-01 map ID are the old candidate registration, NOT an approved world or production map.",
+    "Fill the remaining stable chapter/map IDs and approved world bounds; replace all pending references with truthful evidence.",
+    "Historical provenance, combined collision/spawn draft and runtime report are intentionally retained below as rejected candidate evidence. They do not implement the production schemas.",
+    "The candidate index selects source files. Its old review booleans never count as approval; new, hash-bound human approvals are required for every current review.",
+    "C03 requires at least five real first-time players later; it is not a blocker in this M01-M04 checker."
+  ],
+  "candidateRoot": "design/validation/ink-maps-2026-11-20",
+  "candidateIndex": {
+    "path": "tasks/campaign-refactor/evidence/2026-11-21/map-candidate-review-2026-11-21.json",
+    "sha256": "dcc462481c077599389e30e010f1cbcc252d97b33c5d77d1a14d39a842e78282"
+  },
+  "reviews": [
+    {
+      "candidateChapterId": "01",
+      "chapterId": "blood-night",
+      "mapId": "blood-night-ink-production-candidate-x4",
+      "status": "pending",
+      "worldBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 8192,
+        "height": 8192
+      },
+      "source": {
+        "path": "design/validation/ink-maps-2026-11-20/01-blood-night.png",
+        "sha256": "b12235d8dea8def2dcdbf00aac96cfd109be7b813211a6b019d21db8d55231f9"
+      },
+      "approvals": {
+        "user": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        },
+        "art": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        }
+      }
+    },
+    {
+      "candidateChapterId": "02",
+      "chapterId": null,
+      "mapId": null,
+      "status": "pending",
+      "worldBounds": null,
+      "source": {
+        "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-21/02-lone-city-v7.png",
+        "sha256": "d96a51a44e0dfafbc8b4db658d2f3200c5f0263712d12c5781ce509cf294e4c3"
+      },
+      "approvals": {
+        "user": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        },
+        "art": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        }
+      }
+    },
+    {
+      "candidateChapterId": "03",
+      "chapterId": null,
+      "mapId": null,
+      "status": "pending",
+      "worldBounds": null,
+      "source": {
+        "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-21/03-black-market-v3.png",
+        "sha256": "d09c54835bc054751259307c76821500f4d243e53048920e823c0a93f9a9eff2"
+      },
+      "approvals": {
+        "user": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        },
+        "art": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        }
+      }
+    },
+    {
+      "candidateChapterId": "04",
+      "chapterId": null,
+      "mapId": null,
+      "status": "pending",
+      "worldBounds": null,
+      "source": {
+        "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-21/04-northern-wastes-v2.png",
+        "sha256": "575a0447ad3da4d1eaf5f3f147f36fa548627cb0a6ff9621b8a4ce3454c1b8d7"
+      },
+      "approvals": {
+        "user": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        },
+        "art": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        }
+      }
+    },
+    {
+      "candidateChapterId": "05",
+      "chapterId": null,
+      "mapId": null,
+      "status": "pending",
+      "worldBounds": null,
+      "source": {
+        "path": "design/validation/ink-maps-2026-11-20/05-imperial-city.png",
+        "sha256": "67b654116463136044ff6a3bbc985ea9ff0348cc77cdb2c468b8a7281f189041"
+      },
+      "approvals": {
+        "user": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        },
+        "art": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        }
+      }
+    },
+    {
+      "candidateChapterId": "06",
+      "chapterId": null,
+      "mapId": null,
+      "status": "pending",
+      "worldBounds": null,
+      "source": {
+        "path": "design/validation/ink-maps-2026-11-20/06-sunken-ferry.png",
+        "sha256": "625c956a1d15db6c86ffa070eaf5c65114ecf1c59c70b7e620db56d73cc10b83"
+      },
+      "approvals": {
+        "user": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        },
+        "art": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        }
+      }
+    },
+    {
+      "candidateChapterId": "07",
+      "chapterId": null,
+      "mapId": null,
+      "status": "pending",
+      "worldBounds": null,
+      "source": {
+        "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-21/07-paper-city-v3.png",
+        "sha256": "bf607b375ac460f88972f13c10b108f456e40acaddda08d401f69355cb535028"
+      },
+      "approvals": {
+        "user": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        },
+        "art": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        }
+      }
+    },
+    {
+      "candidateChapterId": "08",
+      "chapterId": null,
+      "mapId": null,
+      "status": "pending",
+      "worldBounds": null,
+      "source": {
+        "path": "design/validation/ink-maps-2026-11-20/08-red-salt.png",
+        "sha256": "e31d186533cd24474e3636102aefdabefd9c08885fc2e93e0d00553f6cd4b46c"
+      },
+      "approvals": {
+        "user": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        },
+        "art": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        }
+      }
+    },
+    {
+      "candidateChapterId": "09",
+      "chapterId": null,
+      "mapId": null,
+      "status": "pending",
+      "worldBounds": null,
+      "source": {
+        "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-21/09-split-pass-v6.png",
+        "sha256": "052bbefd4dd4d9f60e5434b94596628bf98d1589db29fb85a4da940da9001f32"
+      },
+      "approvals": {
+        "user": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        },
+        "art": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        }
+      }
+    },
+    {
+      "candidateChapterId": "10",
+      "chapterId": null,
+      "mapId": null,
+      "status": "pending",
+      "worldBounds": null,
+      "source": {
+        "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-21/10-no-return-v2.png",
+        "sha256": "2e35c8b2881a837a470a859e9693f8ac22bdbb86536c7a879998feeadd97ca6f"
+      },
+      "approvals": {
+        "user": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        },
+        "art": {
+          "status": "pending",
+          "path": null,
+          "sha256": null
+        }
+      }
+    }
+  ],
+  "pilot": {
+    "candidateChapterId": "01",
+    "status": "pending",
+    "binding": {
+      "chapterId": "blood-night",
+      "mapId": "blood-night-ink-production-candidate-x4",
+      "sourceSha256": "b12235d8dea8def2dcdbf00aac96cfd109be7b813211a6b019d21db8d55231f9",
+      "worldBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 8192,
+        "height": 8192
+      }
+    },
+    "highResolution": {
+      "image": {
+        "path": "design/validation/ink-maps-2026-11-20/candidates-2026-11-21/01-blood-night_x4-cpu.png",
+        "sha256": "b6c9b465cc08df97126dd983911966285e1666cb2ffa5246e112ac9b3661b08c"
+      },
+      "provenance": {
+        "path": "design/validation/ink-maps-2026-11-20/candidates-2026-11-21/high-resolution-trial-report.json",
+        "sha256": "a3bcecc8f4eb31daaf00abcd575b441b2c1ecd93dde35b0718190ae3e3f3293e"
+      }
+    },
+    "mask": {
+      "image": {
+        "path": "design/validation/ink-maps-2026-11-20/candidates-2026-11-21/01-blood-night_x4-occlusion-candidate.png",
+        "sha256": "9b6e95c5803721652edefbe66097a528178c77e55d1d27fdc9c3ec5b61580b81"
+      },
+      "provenance": {
+        "path": "design/validation/ink-maps-2026-11-20/candidates-2026-11-21/high-resolution-trial-report.json",
+        "sha256": "a3bcecc8f4eb31daaf00abcd575b441b2c1ecd93dde35b0718190ae3e3f3293e"
+      },
+      "groups": {
+        "status": "pending",
+        "path": null,
+        "sha256": null
+      }
+    },
+    "tiles": {
+      "manifest": {
+        "path": "design/validation/ink-maps-2026-11-20/candidates-2026-11-21/chapter-one-4096-tiles/manifest.json",
+        "sha256": "d7e9359d09ec8b860c599f96f356cababaf3d3d59a67fa182eeff7024a3886ad"
+      }
+    },
+    "collision": {
+      "path": "design/validation/ink-maps-2026-11-20/candidates-2026-11-21/chapter-one-independent-collision-spawn-candidate.json",
+      "sha256": "a5bc8c11d22bb2de441587a7f82814d5ced5ece1e79e381715b2a3147c003160"
+    },
+    "spawns": {
+      "path": "design/validation/ink-maps-2026-11-20/candidates-2026-11-21/chapter-one-independent-collision-spawn-candidate.json",
+      "sha256": "a5bc8c11d22bb2de441587a7f82814d5ced5ece1e79e381715b2a3147c003160"
+    },
+    "approvals": {
+      "user": {
+        "status": "pending",
+        "path": null,
+        "sha256": null
+      },
+      "art": {
+        "status": "pending",
+        "path": null,
+        "sha256": null
+      }
+    },
+    "runtime": {
+      "build": {
+        "status": "pending",
+        "path": null,
+        "sha256": null
+      },
+      "plan": {
+        "status": "pending",
+        "path": null,
+        "sha256": null
+      },
+      "reports": [
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-11-21/map-tile-lab-ink-silhouette/browser-verification.json",
+          "sha256": "ca73863e4d9d43a913a7b0a8f732b03c0facff528c568da4f6b4498a31a26123"
+        }
+      ]
+    }
+  }
+}

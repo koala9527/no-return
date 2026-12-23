@@ -1,0 +1,74 @@
+{
+  "status": "RED-exact-foot-material-intersection",
+  "moduleSha256": "3606064e77038781f71680740dda6f9f727837072f407f5853d9a8885e295c7f",
+  "witnesses": [
+    {
+      "timeMs": 25980,
+      "footId": "foot-0",
+      "receiverId": "retained-v5-receiver-envelope",
+      "footNormal": [
+        0,
+        0,
+        1
+      ],
+      "footFacing": [
+        -1,
+        1.2246467991473532e-16
+      ],
+      "intersection": {
+        "min": [
+          957.5712890625,
+          596.1151613312501,
+          246.93633024
+        ],
+        "max": [
+          958,
+          596.1999999999999,
+          250
+        ]
+      },
+      "point": [
+        957.78564453125,
+        596.157580665625,
+        248.46816511999998
+      ],
+      "distanceToBoreAxisWorld": 4.058575078255016,
+      "boreRadiusWorld": 1.4,
+      "insideFootAndReceiverMaterial": true
+    },
+    {
+      "timeMs": 26000,
+      "footId": "foot-0",
+      "receiverId": "retained-v5-receiver-envelope",
+      "footNormal": [
+        0,
+        0,
+        1
+      ],
+      "footFacing": [
+        -1,
+        1.2246467991473532e-16
+      ],
+      "intersection": {
+        "min": [
+          957.5712890625,
+          595.92404453125,
+          249.8304
+        ],
+        "max": [
+          958,
+          596.1999999999999,
+          250
+        ]
+      },
+      "point": [
+        957.78564453125,
+        596.062022265625,
+        249.9152
+      ],
+      "distanceToBoreAxisWorld": 4.786577623273872,
+      "boreRadiusWorld": 1.4,
+      "insideFootAndReceiverMaterial": true
+    }
+  ]
+}

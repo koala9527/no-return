@@ -1,0 +1,140 @@
+{
+  "url": "http://127.0.0.1:4179/?campaignTileLab=1",
+  "classification": "candidate runtime evidence only; not M04 acceptance",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "dev route loads all 16 candidate colour/mask pairs in 8192² world space without production collision/spawn claims",
+      "result": "PASS",
+      "actual": {
+        "mapId": "blood-night-ink-production-candidate-x4",
+        "colourTiles": 16,
+        "maskTiles": 16,
+        "worldBounds": {
+          "x": 0,
+          "width": 8192,
+          "height": 8192,
+          "y": 0
+        },
+        "maskMethod": "nearest-neighbour from reviewed 1024 candidate; provisional",
+        "candidateOnly": true
+      }
+    },
+    {
+      "name": "real keyboard input moves the actor left/right/up/down with the configured feet anchor",
+      "result": "PASS",
+      "actual": {
+        "start": {
+          "x": 4080,
+          "y": 7808
+        },
+        "left": {
+          "x": 4007.716533332557,
+          "y": 7808
+        },
+        "right": {
+          "x": 4154.74306666589,
+          "y": 7808
+        },
+        "up": {
+          "x": 4154.74306666589,
+          "y": 7738.821799999999
+        },
+        "down": {
+          "x": 4154.74306666589,
+          "y": 7877.221533333334
+        },
+        "sprite": "fighter_directional",
+        "feetOriginY": 0.890625,
+        "silhouetteTint": "#1b1712"
+      }
+    },
+    {
+      "name": "actual Phaser display depths put the actor after the selected foreground group on its front side",
+      "result": "PASS",
+      "actual": {
+        "groupId": "south-gate-front-roof",
+        "anchorY": 6968,
+        "actorFeetY": 7036.593866666618,
+        "actorDepth": 14,
+        "foregroundDepths": [
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "name": "actual Phaser display depths reverse across the group anchor during real forward traversal",
+      "result": "PASS",
+      "actual": {
+        "groupId": "south-gate-front-roof",
+        "anchorY": 6968,
+        "actorFeetY": 6754.928066666612,
+        "actorDepth": 12,
+        "foregroundDepths": [
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "name": "reverse keyboard traversal restores the opposite side of the same candidate depth layer",
+      "result": "PASS",
+      "actual": {
+        "groupId": "south-gate-front-roof",
+        "actorFeetY": 7032.2648666666255,
+        "actorDepth": 14,
+        "foregroundDepths": [
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "name": "headless isolated-browser diagnostics are clean",
+      "result": "PASS",
+      "actual": []
+    }
+  ],
+  "diagnostics": [],
+  "screenshots": [
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\tile-lab\\01-candidate-start.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\tile-lab\\02-south-gate-front-before-crossing.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\tile-lab\\03-south-gate-behind-after-crossing.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\tile-lab\\04-south-gate-return-crossing.png"
+  ],
+  "launches": [
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-aQaLGm",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-aQaLGm",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 27416,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:57437/devtools/browser/15cdfe50-c8fa-4325-8080-1b0b3a1241c6\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 57437
+    }
+  ],
+  "outputDirectory": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\tile-lab"
+}

@@ -1,0 +1,20 @@
+AUDIT C:\Code\no-return\tasks\campaign-refactor\evidence\2026-11-28\polygon-audit\run-tFfRmF
+Native audit: {"totalPixels":1048576,"whitePixels":32576,"blackPixels":1016000,"unassignedWhitePixels":0,"multiplyAssignedWhitePixels":0,"blackPixelsInsidePolygons":0,"rasterDifferencePixels":0}
+Full 4K audit: {"totalPixels":16777216,"whitePixels":521216,"blackPixels":16256000,"singleOwnerWhitePixels":519988,"unassignedWhitePixels":1228,"multiplyAssignedWhitePixels":0,"blackPixelsInsidePolygons":1216,"polygonCenterPixels":521204,"nearestNeighbourMismatchPixels":0,"parentOwnerChangedWhitePixels":0}
+RAW EXTRACT r0c0: PASS white=0
+RAW EXTRACT r0c1: FAIL Error: Unassigned white pixel (1736, 696)
+RAW EXTRACT r0c2: FAIL Error: Unassigned white pixel (2366, 648)
+RAW EXTRACT r0c3: PASS white=0
+RAW EXTRACT r1c0: PASS white=71344
+RAW EXTRACT r1c1: PASS white=21168
+RAW EXTRACT r1c2: FAIL Error: Unassigned white pixel (3021, 1744)
+RAW EXTRACT r1c3: FAIL Error: Unassigned white pixel (3268, 1744)
+RAW EXTRACT r2c0: PASS white=24304
+RAW EXTRACT r2c1: FAIL Error: Unassigned white pixel (1912, 2800)
+RAW EXTRACT r2c2: FAIL Error: Unassigned white pixel (2146, 2800)
+RAW EXTRACT r2c3: PASS white=0
+RAW EXTRACT r3c0: PASS white=0
+RAW EXTRACT r3c1: FAIL Error: Unassigned white pixel (1812, 3292)
+RAW EXTRACT r3c2: FAIL Error: Unassigned white pixel (2882, 3152)
+RAW EXTRACT r3c3: PASS white=0
+AUDIT COMPLETE: C:\Code\no-return\tasks\campaign-refactor\evidence\2026-11-28\polygon-audit\run-tFfRmF; candidate ownership FAIL; no images written

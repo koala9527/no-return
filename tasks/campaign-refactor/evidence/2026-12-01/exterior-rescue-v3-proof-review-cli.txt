@@ -1,0 +1,10 @@
+{
+  "status": "PASS-FROZEN-CANDIDATE-REVIEW",
+  "newFloors": 21,
+  "newObstacles": 3,
+  "turnRed": false,
+  "turnGreen": true,
+  "evaluatedIntervals": 143,
+  "acceptedLeaves": 86,
+  "hashesUnchanged": true
+}

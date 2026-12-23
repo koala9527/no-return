@@ -1,0 +1,1 @@
+{"output":"tasks\\campaign-refactor\\review-2026-11-28","sourceBindings":20,"variant":"v5","productionApproved":false}

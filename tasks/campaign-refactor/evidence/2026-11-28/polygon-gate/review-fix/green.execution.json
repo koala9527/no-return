@@ -1,0 +1,21 @@
+{
+  "command": "node --test tests/tools/campaign-production-gate.test.mjs",
+  "startedAt": "2026-11-28T06:32:13.411Z",
+  "finishedAt": "2026-11-28T06:32:37.508Z",
+  "node": "v24.21.0",
+  "exitCode": 0,
+  "files": [
+    {
+      "path": "tools/campaign-production-gate.mjs",
+      "sha256": "041c8af633ed7a2deb097cf877a2c083df2bdda21b1fc98dd31d5894deff0852"
+    },
+    {
+      "path": "tests/tools/campaign-production-gate.test.mjs",
+      "sha256": "810548df67f9961983d1334aa2d963427f4f3e4d42edf9571402b227dbcd5094"
+    },
+    {
+      "path": "src/gameplay/level/campaign-occlusion.ts",
+      "sha256": "1ca29a1e8d2d3f3442d3f6e606b8720ff9936e7107f67fad9ba7ae41dafa0e39"
+    }
+  ]
+}

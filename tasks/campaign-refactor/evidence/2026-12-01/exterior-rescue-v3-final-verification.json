@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-01T11:42:19.411Z",
+  "status": "PASS-FROZEN-CANDIDATE-GEOMETRY",
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending",
+  "physicsVerified": false,
+  "frozen": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3.json",
+      "sha256": "9196654d9ac89faf7f63235f6389b13798b6f1658647f5a8f91a756ea6c0985e"
+    },
+    {
+      "path": "tools/lib/stretcher-route-study.mjs",
+      "sha256": "4481d549dc5e073ce114ffc3c2bbf368d5b89252478994013a90e83c489909c6"
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1.json",
+      "sha256": "c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc",
+      "actualSha256": "c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-proposal.json",
+      "sha256": "adca0febccf86c712f295af4b7c3c428edd6f36d6f3af4cf7dff1c457577e196",
+      "actualSha256": "adca0febccf86c712f295af4b7c3c428edd6f36d6f3af4cf7dff1c457577e196",
+      "unchanged": true
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "width": 1254,
+      "height": 1254,
+      "actualSha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "unchanged": true
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+      "actualSha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+      "unchanged": true
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3",
+      "actualSha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3",
+      "unchanged": true
+    },
+    {
+      "path": "tools/lib/stretcher-route-study.mjs",
+      "sha256": "4481d549dc5e073ce114ffc3c2bbf368d5b89252478994013a90e83c489909c6",
+      "actualSha256": "4481d549dc5e073ce114ffc3c2bbf368d5b89252478994013a90e83c489909c6",
+      "unchanged": true
+    }
+  ],
+  "commands": [
+    {
+      "stage": "red",
+      "command": "node --test tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3.test.mjs",
+      "exitCode": 1,
+      "tests": 12,
+      "pass": 10,
+      "fail": 2,
+      "stdout": {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-tests-red.txt",
+        "sha256": "a2a330d5ff10f430a167ad7119d41a2c7a7c7572356f23a3510f7ea082d4dff9",
+        "bytes": 3187
+      },
+      "exitEvidence": {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-tests-red-exit.txt",
+        "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+        "bytes": 3
+      }
+    },
+    {
+      "stage": "green",
+      "command": "node --test tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3.test.mjs",
+      "exitCode": 0,
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "stdout": {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-tests-green.txt",
+        "sha256": "7609bb4da7e97679ce925813ea049f5de39ada34763fd98c7b17726961147878",
+        "bytes": 1212
+      },
+      "exitEvidence": {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-tests-green-exit.txt",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "bytes": 3
+      }
+    },
+    {
+      "stage": "final",
+      "command": "node --test tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3.test.mjs",
+      "exitCode": 0,
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "stdout": {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-tests-final.txt",
+        "sha256": "73ba10e270585f549647ae7b30b565ace1576beaa95ee591ec462e418a994022",
+        "bytes": 1211
+      },
+      "exitEvidence": {
+        "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-tests-final-exit.txt",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "bytes": 3
+      }
+    }
+  ],
+  "geometry": {
+    "status": "PASS-CANDIDATE-GEOMETRY",
+    "durationMs": 98222.009569378,
+    "phases": 29,
+    "evaluatedIntervals": 143,
+    "acceptedLeafIntervals": 86,
+    "failures": 0,
+    "timelineGapCount": 0,
+    "evidence": {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-run-002.json",
+      "sha256": "d2908259c3898e6021b33c622a1e491337bcbf365bd8ff291d3e38f4d30c0706",
+      "bytes": 126916
+    }
+  },
+  "frozenReview": {
+    "command": "node tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-proof-review.mjs",
+    "exitCode": 0,
+    "status": "PASS-FROZEN-CANDIDATE-REVIEW",
+    "newFloors": 21,
+    "newObstacles": 3,
+    "evidence": {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-proof-review.json",
+      "sha256": "a784078c54e6851b6f5453c116eb7de00a93dce6a155dd1176bb5e15206f1fd8",
+      "bytes": 27738
+    }
+  },
+  "retainedRed": {
+    "oldSupportWitnessRecords": 61,
+    "old414748": {
+      "timeMs": 44547.846889952154,
+      "center": [
+        414,
+        748
+      ],
+      "angleDegrees": 45,
+      "oldLegal": false,
+      "newLegal": true,
+      "originalV2EnvelopeMatched": true
+    },
+    "behaviorFailedTests": 2,
+    "behaviorRootCauses": 1,
+    "rootCause": "stale object-identity cache ignored subsequently inserted blockers; fixed with serialized-content binding",
+    "oldEvidencePreserved": true
+  },
+  "definitions": {
+    "transportEnvelopeWorld": [
+      180,
+      44
+    ],
+    "litterBodyWorld": [
+      100,
+      36
+    ],
+    "carrierFootWorld": 40,
+    "carrierRootOffsetWorld": 70,
+    "carrierRootSpacingIsNewHypothesis": true,
+    "coverDrain": "support surfaces only; neither actual built drain nor approved art",
+    "support": "planar projection on registered floor union, not load/limb/height simulation"
+  },
+  "report": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3.md",
+    "sha256": "dee3e5565408acc443d1ea921f7a2ba0f890e7769d099487cdd86d20e9430e56",
+    "bytes": 10109
+  },
+  "evidence": [
+    {
+      "path": "tools/lib/stretcher-route-study.mjs",
+      "sha256": "4481d549dc5e073ce114ffc3c2bbf368d5b89252478994013a90e83c489909c6",
+      "bytes": 11155
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-build.mjs",
+      "sha256": "b5572bca832292a5053e532fd1e7daf666ea1b93940a470c3d84f76ff60f3185",
+      "bytes": 10245
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-proof-review-cli.txt",
+      "sha256": "60526eb992506e320fe5ee5b47e0917b77cb3322cdf6b5edbfc0f4dedd46e46f",
+      "bytes": 218
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-proof-review-exit.txt",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-proof-review.json",
+      "sha256": "a784078c54e6851b6f5453c116eb7de00a93dce6a155dd1176bb5e15206f1fd8",
+      "bytes": 27738
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-proof-review.mjs",
+      "sha256": "41c2fa26b0402a82ec845845e63b1e2a82d0ecd4c2cada6125b1a809b61dce06",
+      "bytes": 6781
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-run-001-build.mjs",
+      "sha256": "b8fff69337d7dad3f2e13deba8418d9a02b8836245325aa5e43ba295c123ff7b",
+      "bytes": 9910
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-run-001-module.mjs",
+      "sha256": "51010fca791b56e123697a74ed6f7203c87df0927fb10b7aa07d6714be683d1d",
+      "bytes": 10762
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-run-001-plan.json",
+      "sha256": "85a4e58d42bb51b7e8077d9438f816ed8ea6d486eb39b6841c267e0bdf2f8b86",
+      "bytes": 87334
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-run-001.json",
+      "sha256": "45ff9c287e3f1234b1f0becaa3b8a065e3c937e0bc44d8273ee73daba3e59051",
+      "bytes": 126916
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-run-002-build.mjs",
+      "sha256": "b5572bca832292a5053e532fd1e7daf666ea1b93940a470c3d84f76ff60f3185",
+      "bytes": 10245
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-run-002-module.mjs",
+      "sha256": "4481d549dc5e073ce114ffc3c2bbf368d5b89252478994013a90e83c489909c6",
+      "bytes": 11155
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-run-002-plan.json",
+      "sha256": "9196654d9ac89faf7f63235f6389b13798b6f1658647f5a8f91a756ea6c0985e",
+      "bytes": 87350
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-run-002.json",
+      "sha256": "d2908259c3898e6021b33c622a1e491337bcbf365bd8ff291d3e38f4d30c0706",
+      "bytes": 126916
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-tests-final-exit.txt",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-tests-final.txt",
+      "sha256": "73ba10e270585f549647ae7b30b565ace1576beaa95ee591ec462e418a994022",
+      "bytes": 1211
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-tests-green-exit.txt",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-tests-green.txt",
+      "sha256": "7609bb4da7e97679ce925813ea049f5de39ada34763fd98c7b17726961147878",
+      "bytes": 1212
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-tests-red-exit.txt",
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "bytes": 3
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3-tests-red.txt",
+      "sha256": "a2a330d5ff10f430a167ad7119d41a2c7a7c7572356f23a3510f7ea082d4dff9",
+      "bytes": 3187
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3.json",
+      "sha256": "9196654d9ac89faf7f63235f6389b13798b6f1658647f5a8f91a756ea6c0985e",
+      "bytes": 87350
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3.md",
+      "sha256": "dee3e5565408acc443d1ea921f7a2ba0f890e7769d099487cdd86d20e9430e56",
+      "bytes": 10109
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-rescue-v3.test.mjs",
+      "sha256": "c3019269cbf03a4d5e9d3c1aaf43ecbd46238e1556c5c5dc103056746ff4798e",
+      "bytes": 6209
+    }
+  ],
+  "limits": [
+    "A is main-agent exploration, not a human decision",
+    "All added floor/obstacle geometry remains unapproved",
+    "No terrain elevation or actual limb/grip/load physics",
+    "No independent44-player escort proof",
+    "Main-agent wall-clock browser playback is separate and not certified by this CLI report",
+    "No story rescue event, production actor, source art or approval was changed"
+  ],
+  "scope": {
+    "planModuleFrozen": true,
+    "v1V2Unchanged": true,
+    "usedComputerUse": false,
+    "usedDesktop": false,
+    "usedBrowser": false,
+    "committed": false,
+    "delegated": false,
+    "goalCreated": false,
+    "mainDocsModified": false
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "tasks/campaign-refactor/evidence/2026-12-01/verify-bell-v3-final.mjs",
+    "goal-progress-bell-v3.json"
+  ],
+  "sourceSha256": "674cf3e15c3a8072ca4be378b2f4190c36f4514443aa41e227c203a10e65fb1f",
+  "recordedAt": "2026-12-01T06:01:57.843Z",
+  "exitCode": 0,
+  "stdout": "{\"status\":\"PASS\",\"bindings\":84,\"out\":\"tasks\\\\campaign-refactor\\\\evidence\\\\2026-12-01\\\\goal-progress-bell-v3.json\",\"complete\":false}\n",
+  "stderr": ""
+}

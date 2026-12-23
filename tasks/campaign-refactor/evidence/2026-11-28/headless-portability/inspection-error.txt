@@ -1,0 +1,3 @@
+Read-only inspection command error retained verbatim:
+rg: tasks/campaign-refactor/evidence/2026-11-21/graybox-route-smoke*: 文件名、目录名或卷标语法不正确。 (os error 123)
+The literal directory wildcard was not expanded by PowerShell. Retried using rg --files and explicit report paths; no browser was started. This was an inspection error, not a browser/game result.

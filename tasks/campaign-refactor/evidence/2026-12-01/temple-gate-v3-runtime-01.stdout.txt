@@ -1,0 +1,25 @@
+PASS Bound image, full44 source movement, continuous chapter model and no remote gate use
+PASS Pause freezes chapter motion and clock
+PASS WASD diagonal budget, R, focus-loss clearing and geometry toggle use native input
+ROUTE 01-south-entry-to-court
+PASS Continuous native route 01-south-entry-to-court
+ROUTE central-bypass-rejected
+PASS Full44 cannot cross new central barrier before opening side gate
+PASS Continuous native route central-bypass-rejected
+ROUTE closed-central-to-bell-side
+PASS Continuous native route closed-central-to-bell-side
+ROUTE 06-open-side-gate
+PASS Closed experimental side gate independently blocks full44 foot
+PASS Closing gate on full44 body rejects atomically and leaves passage open
+PASS Continuous native route 06-open-side-gate
+ROUTE 06-side-key-to-temple
+PASS Continuous native route 06-side-key-to-temple
+ROUTE 07-temple-to-court
+PASS Continuous native route 07-temple-to-court
+ROUTE 08-herb-loop-to-south-landing
+PASS Continuous native route 08-herb-loop-to-south-landing
+ROUTE 09-evacuation-exit
+PASS Continuous native route 09-evacuation-exit
+PASS Same player returns through side entrance and rescue loop without central bypass or story writes
+PASS Overview, narrow layout and reset preserve candidate-only state with zero diagnostics
+{"status":"PASS","checks":16,"observations":899,"out":"C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-01\\temple-gate-v3-runtime-01"}

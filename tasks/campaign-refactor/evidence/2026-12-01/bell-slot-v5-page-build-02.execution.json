@@ -1,0 +1,11 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "tools/build-bell-slot-v5-study.mjs"
+  ],
+  "start": "2026-12-01T08:10:13.116Z",
+  "end": "2026-12-01T08:10:13.646Z",
+  "exitCode": 0,
+  "signal": null,
+  "scriptSha256": "c635e90fc6d8ccbbdc32110f11ce2590778d7ba66c90351ab15be315a3363335"
+}

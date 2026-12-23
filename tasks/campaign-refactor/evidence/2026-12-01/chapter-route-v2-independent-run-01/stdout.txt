@@ -1,0 +1,46 @@
+✔ frozen proposal and full44 actual resolver configuration remain bound (6.327ms)
+✔ omitted layer/state default to ground/closed; the declared gate actually blocks full44 (19.921ms)
+✔ explicit open starts with empty extras, permits passage and reset restores declared open (7.9873ms)
+✖ explicit invalid gate layer/state and landmark layer reject, including null rather than absence (19.651ms)
+✔ bad gate geometry, interaction and IDs reject even when initially open (39.3956ms)
+✔ closing on the full foot rejects atomically, then succeeds after walking clear (15.8086ms)
+✔ pause freezes movement/clock/gate; resume works and reset clears state for either initial value (7.7996ms)
+✔ half-layer gate is absent on ground, operates only on half and blocks there; sameXY visits stay separate (245.481ms)
+✔ invalid frames and snapshot mutation cannot change state or frozen v1 data (4.7534ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 729.7365
+
+✖ failing tests:
+
+test at tests\tools\chapter-route-v2.test.mjs:127:1
+✖ explicit invalid gate layer/state and landmark layer reject, including null rather than absence (19.651ms)
+  AssertionError [ERR_ASSERTION]: invalid explicit values silently accepted: gate.layer null,gate.state null,landmark.layer null
+  + actual - expected
+  
+  + [
+  +   'gate.layer null',
+  +   'gate.state null',
+  +   'landmark.layer null'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/chapter-route-v2.test.mjs:142:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'gate.layer null', 'gate.state null', 'landmark.layer null' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

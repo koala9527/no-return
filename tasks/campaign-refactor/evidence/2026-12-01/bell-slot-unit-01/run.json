@@ -1,0 +1,36 @@
+{
+  "command": "node --test --test-reporter=tap tests/tools/bell-slot-study.test.mjs",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T05:30:49.774Z",
+  "finishedAt": "2026-12-01T05:30:49.958Z",
+  "exitCode": 1,
+  "signal": null,
+  "hashesBefore": [
+    {
+      "path": "tools/lib/bell-slot-study.mjs",
+      "sha256": "ac43e481ee6a314e9b25dd43b674b350f64157ec421fec7e36cd48e00bcd3c8d"
+    },
+    {
+      "path": "tests/tools/bell-slot-study.test.mjs",
+      "sha256": "4de52daac1c257f70fcb7fb246efa736a13d0ba26c49fc1871465d121a4f9816"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v3.json",
+      "sha256": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc"
+    }
+  ],
+  "hashesAfter": [
+    {
+      "path": "tools/lib/bell-slot-study.mjs",
+      "sha256": "ac43e481ee6a314e9b25dd43b674b350f64157ec421fec7e36cd48e00bcd3c8d"
+    },
+    {
+      "path": "tests/tools/bell-slot-study.test.mjs",
+      "sha256": "4de52daac1c257f70fcb7fb246efa736a13d0ba26c49fc1871465d121a4f9816"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v3.json",
+      "sha256": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "tasks/campaign-refactor/evidence/2026-12-01/build-bell-slot-v5.mjs"
+  ],
+  "start": "2026-12-01T07:27:35.335Z",
+  "end": "2026-12-01T07:27:35.438Z",
+  "exitCode": 0,
+  "stdout": "{\"planSha256\":\"6a0da8e14ebac1e59b855d7242708fd74aa2bf7ffc457eaf63603ee5b9952237\",\"status\":\"SCOPED_GEOMETRY_PASS_CANDIDATE_ONLY\",\"clearancesWorld\":{\"anchorEastToPlate\":7.3971291866028706,\"anchorEastToCheek\":1.5177033492820737,\"anchorNorthToRetainedSheath\":3.947368421052631}}\n",
+  "stderr": ""
+}

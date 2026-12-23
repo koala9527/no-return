@@ -1,0 +1,106 @@
+{
+  "status": "GREEN",
+  "createdAt": "2026-12-01T06:15:10.866Z",
+  "run": "bell-impact-run-001",
+  "tests": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "exitCode": 0
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "--test",
+    "--test-reporter=tap",
+    "tests/tools/bell-impact-law.test.mjs"
+  ],
+  "sourceHashes": [
+    {
+      "path": "tools/lib/bell-impact-law.mjs",
+      "sha256": "544659edebaf379ab82a34250ed5497ede8bcd1b672dfe56189bf398b79beaa9"
+    },
+    {
+      "path": "tests/tools/bell-impact-law.test.mjs",
+      "sha256": "6dcc3c4834dd4e23c55ff800052c03d6af447218163ae4fadf957a80be808ae4"
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110"
+    },
+    {
+      "path": "tools/lib/bell-motion-session.mjs",
+      "sha256": "e581f451812b14ed29e0658bf87a83b4d3e9d30e9ebf71a1626e5fb17fc9569d"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"
+    },
+    {
+      "path": "tools/lib/bell-surface-walk.mjs",
+      "sha256": "98452817d338345bd37b06c57525081e01a60252139d23c3eb90bc7d7cc9f046"
+    }
+  ],
+  "sourcesUnchangedDuringRun": true,
+  "api": {
+    "compile": "compileImpactLaw({distanceWorld,approachMs,returnMs,incomingSpeedWorldPerSecond,restitution})",
+    "sample": "sampleImpactLaw(law,timeMs) -> {displacementWorld,velocityWorldPerSecond,phase}",
+    "event": "contactEvent(law,fromMs,toMs) -> event|null; forward interval(fromMs,toMs]",
+    "bounds": "law.bounds: min/max displacement, approach/return/max speed, absolute peak times, monotonicity",
+    "compiledObject": "Pass the returned immutable law object; after JSON serialization compile parameters again, not parsed compiled data."
+  },
+  "formula": {
+    "approach": "D(3u^2-2u^3)+incoming*T(u^3-u^2), T=approachMs/1000",
+    "retreat": "D(1-3w^2+2w^3)-restitution*incoming*R(w^3-2w^2+w), R=returnMs/1000",
+    "validity": "D,T,R,incoming>0; restitution in[0,1]; incoming*T/D<=3 and restitution*incoming*R/D<=3; all coefficients/speed bounds/time intervals representable.",
+    "derivativeProof": "Approach normalized derivative=u[(6-2a)(1-u)+a*u]; retreat normalized negative derivative=(1-w)[b*(1-w)+(6-2b)*w]. Both monotone iff a,b in[0,3]. Maximum speed is a quadratic endpoint or stationary point, not sampled."
+  },
+  "example": {
+    "input": {
+      "distanceWorld": 17.638,
+      "approachMs": 800,
+      "returnMs": 800,
+      "incomingSpeedWorldPerSecond": 30,
+      "restitution": 0.25
+    },
+    "bounds": {
+      "minDisplacementWorld": 0,
+      "maxDisplacementWorld": 17.638,
+      "maxApproachSpeedWorldPerSecond": 30.892285828307912,
+      "maxReturnSpeedWorldPerSecond": 31.324341269299087,
+      "maxSpeedWorldPerSecond": 31.324341269299087,
+      "approachPeakTimeMs": 683.7885775097551,
+      "returnPeakTimeMs": 1172.6738625495286,
+      "approachMonotone": true,
+      "returnMonotone": true
+    },
+    "contact": {
+      "displacementWorld": 17.638,
+      "velocityWorldPerSecond": -7.5,
+      "phase": "return"
+    },
+    "end": {
+      "displacementWorld": 0,
+      "velocityWorldPerSecond": 0,
+      "phase": "complete"
+    },
+    "event": {
+      "kind": "prescribed-kinematic-contact",
+      "timeMs": 800,
+      "displacementWorld": 17.638,
+      "incomingVelocityWorldPerSecond": 30,
+      "outgoingVelocityWorldPerSecond": -7.5
+    },
+    "note": "17.638 is the unit-test example, not an inferred exact design distance; API retains supplied precision."
+  },
+  "coverage": [
+    "Independent midpoint Hermite basis values/derivatives, nonzero incoming limit, position continuity across contact, right-continuous rebound and time clamping.",
+    "Analytic x=2u²-u³ maximum4/3; smooth return maximum1.5; asymmetric nonzero-rebound return maximum2/3; no mirrored sampled implementation oracle.",
+    "Boundary ratio3 exact u³/(1-u)³ and immediately-outside approach/return overshoot rejection.",
+    "Half-open crossing gives one event across adjacent intervals; large interval still detects contact; reversed times reject.",
+    "Invalid numeric/schema/underflow/overflow/unresolvable duration rejection; compiled values frozen and input/event copies isolated."
+  ],
+  "scope": "Prescribed candidate single-axis kinematic contact law only. No physical bell sound, mass/energy inference, scene, audio, pose/NPC integration, gameplay or production acceptance.",
+  "productionApproved": false,
+  "userReview": "pending"
+}

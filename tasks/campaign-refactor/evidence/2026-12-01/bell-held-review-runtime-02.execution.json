@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "tools/verify-bell-held-review.mjs",
+    "tasks/campaign-refactor/evidence/2026-12-01/bell-held-review-runtime-02"
+  ],
+  "start": "2026-12-01T06:50:57.605Z",
+  "end": "2026-12-01T06:51:10.800Z",
+  "exitCode": 0,
+  "signal": null,
+  "scriptSha256": "c51054c8ae178bca3065754fb45f0ac7d8217a8cef33d40726270ddc1652e251"
+}

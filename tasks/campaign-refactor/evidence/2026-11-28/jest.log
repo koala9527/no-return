@@ -1,0 +1,58 @@
+$ jest "--runInBand"
+PASS tests/unit/combat/combat_test.ts
+PASS tests/unit/ai/enemy_ai_test.ts
+PASS tests/unit/player/player_controller_test.ts
+PASS tests/unit/level/campaign_graybox_test.ts
+PASS tests/unit/animation/pose_solver_test.ts
+PASS tests/unit/level/campaign_occlusion_test.ts
+PASS tests/unit/core/frame_clock_test.ts
+PASS tests/unit/feel/impact_feel_test.ts
+PASS tests/unit/cards/card_run_test.ts
+PASS tests/unit/level/chapter_route_test.ts
+PASS tests/unit/level/campaign_contract_test.ts
+PASS tests/unit/feel/telegraph_shadow_test.ts
+PASS tests/unit/weapon/weapon_test.ts
+PASS tests/unit/level/level_progress_test.ts
+PASS tests/unit/camera/camera_test.ts
+PASS tests/unit/hud/hud_test.ts
+PASS tests/unit/level/campaign_raster_registration_test.ts
+PASS tests/unit/scene/scene_test.ts
+PASS tests/unit/cards/card_combat_test.ts
+PASS tests/unit/input/touch_button_test.ts
+PASS tests/unit/animation/animation_test.ts
+PASS tests/unit/input/virtual_joystick_test.ts
+PASS tests/unit/input/input_buffer_test.ts
+PASS tests/unit/environment/hazard_field_test.ts
+PASS tests/unit/level/campaign_v1_fixtures_test.ts
+PASS tests/unit/level/chapter_secrets_test.ts
+PASS tests/unit/input/input_device_test.ts
+PASS tests/unit/animation/death_sequence_test.ts
+PASS tests/unit/weapon/weapon_pickup_test.ts
+PASS tests/unit/collision/collision_overlap_test.ts
+PASS tests/unit/collision/collision_attack_hit_test.ts
+PASS tests/unit/level/chapter_journey_test.ts
+PASS tests/unit/input/input_deadzone_test.ts
+PASS tests/unit/animation/action_choreography_test.ts
+PASS tests/unit/scene/battle_audio_test.ts
+PASS tests/unit/player/movement_test.ts
+PASS tests/unit/example/example_test.ts
+PASS tests/unit/collision/collision_pickup_test.ts
+PASS tests/unit/collision/collision_los_clamp_test.ts
+PASS tests/unit/input/keyboard_input_test.ts
+PASS tests/unit/collision/collision_groups_test.ts
+PASS tests/unit/collision/move_resolver_test.ts
+PASS tests/unit/weapon/weapon_swap_test.ts
+PASS tests/unit/input/keyboard_event_gate_test.ts
+PASS tests/unit/core/event_bus_test.ts
+PASS tests/unit/feel/skill_effects_test.ts
+PASS tests/unit/hud/enemy_intent_test.ts
+PASS tests/unit/assets/runtime_assets_test.ts
+PASS tests/unit/hud/offscreen_indicator_test.ts
+PASS tests/unit/collision/attack_sector_test.ts
+PASS tests/unit/level/game_session_test.ts
+
+Test Suites: 51 passed, 51 total
+Tests:       499 passed, 499 total
+Snapshots:   0 total
+Time:        12.512 s
+Ran all test suites.

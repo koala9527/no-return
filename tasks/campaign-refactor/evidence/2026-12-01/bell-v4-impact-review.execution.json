@@ -1,0 +1,14 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-impact-review.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return",
+  "startedAt": "2026-12-01T06:36:03.060Z",
+  "endedAt": "2026-12-01T06:36:03.178Z",
+  "node": "v24.21.0",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "scriptSha256": "5b399ecfdf37e538ac3a3d29a7d57aa25314ed3f0f9e585793f702dff564ef47"
+}

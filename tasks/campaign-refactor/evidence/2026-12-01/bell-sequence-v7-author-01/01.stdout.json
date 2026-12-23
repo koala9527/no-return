@@ -1,0 +1,1548 @@
+{
+  "recordedAt": "2026-12-01T11:22:09.712Z",
+  "passed": 8,
+  "failed": 1,
+  "checks": [
+    {
+      "id": "source raw byte bindings and unchanged old files",
+      "pass": true
+    },
+    {
+      "id": "finite fixed bones and actual seat/foot support throughout pressure and latch",
+      "pass": true
+    },
+    {
+      "id": "three same-head swings: angular reversals, faster return, lower third at shared crossing",
+      "pass": true
+    },
+    {
+      "id": "all v6 IDs remain and one new sheath remains present before/during/after insertion",
+      "pass": true
+    },
+    {
+      "id": "exact finite body/head/rope/link/static box counterexample scan",
+      "pass": false,
+      "message": "[{\"type\":\"body/tube\",\"t\":3380,\"body\":\"upper-arm-1\",\"other\":\"guide-end-tie--1\",\"gap\":-0.6211840429391957},{\"type\":\"body/tube\",\"t\":3380,\"body\":\"forearm-1\",\"other\":\"guide-end-tie--1\",\"gap\":-0.363332466097225},{\"type\":\"body/tube\",\"t\":3400,\"body\":\"upper-arm-1\",\"other\":\"guide-end-tie--1\",\"gap\":-1.4211251409759873},{\"type\":\"body/tube\",\"t\":3400,\"body\":\"forearm-1\",\"other\":\"guide-end-tie--1\",\"gap\":-1.167948933506239},{\"type\":\"body/tube\",\"t\":3420,\"body\":\"upper-arm-1\",\"other\":\"guide-end-tie--1\",\"gap\":-2.1443945682746364},{\"type\":\"body/tube\",\"t\":3420,\"body\":\"forearm-1\",\"other\":\"guide-end-tie--1\",\"gap\":-1.8940263645568316},{\"type\":\"body/tube\",\"t\":3440,\"body\":\"upper-arm-1\",\"other\":\"guide-end-tie--1\",\"gap\":-2.759751925060752},{\"type\":\"body/tube\",\"t\":3440,\"body\":\"forearm-1\",\"other\":\"guide-end-tie--1\",\"gap\":-2.509751925060752},{\"type\":\"body/tube\",\"t\":3460,\"body\":\"upper-arm-1\",\"other\":\"guide-end-tie--1\",\"gap\":-3.2329270054607466},{\"type\":\"body/tube\",\"t\":3460,\"body\":\"forearm-1\",\"other\":\"guide-end-tie--1\",\"gap\":-2.9829270054607466},{\"type\":\"body/tube\",\"t\":3480,\"body\":\"upper-arm-1\",\"other\":\"guide-end-tie--1\",\"gap\":-3.532808353796476},{\"type\":\"body/tube\",\"t\":3480,\"body\":\"forearm-1\",\"other\":\"guide-end-tie--1\",\"gap\":-3.282808353796476}]\n\n50 !== 0\n"
+    },
+    {
+      "id": "new full44 player active path supported by original half deck and conservative solids clear",
+      "pass": true
+    },
+    {
+      "id": "new same-plate bore and permanent full sheath; real slack .4 clamps actual stroke",
+      "pass": true
+    },
+    {
+      "id": "all phase/key boundaries continuous for head, joints, plate, sheath and component bounds",
+      "pass": true
+    },
+    {
+      "id": "invalid finite/status/pressure/slot inputs rejected, no source mutation or clock",
+      "pass": true
+    }
+  ],
+  "sampleStepMs": 20,
+  "sampleCount": 451,
+  "minima": {
+    "headBody": {
+      "gap": 3.197442310920451e-14,
+      "timeMs": 0,
+      "body": "upper-leg-0"
+    },
+    "linkBody": {
+      "gap": 12.153084271170762,
+      "timeMs": 0,
+      "body": "upper-leg-1"
+    },
+    "thirdCrossing": {
+      "timeMs": 4006.9462403704556,
+      "head": {
+        "x": 949,
+        "y": 607,
+        "z": 268
+      },
+      "plateDepth": 4
+    }
+  },
+  "exactOrOuterHits": [
+    {
+      "type": "body/tube",
+      "t": 3380,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -0.6211840429391957
+    },
+    {
+      "type": "body/tube",
+      "t": 3380,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -0.363332466097225
+    },
+    {
+      "type": "body/tube",
+      "t": 3400,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -1.4211251409759873
+    },
+    {
+      "type": "body/tube",
+      "t": 3400,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -1.167948933506239
+    },
+    {
+      "type": "body/tube",
+      "t": 3420,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -2.1443945682746364
+    },
+    {
+      "type": "body/tube",
+      "t": 3420,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -1.8940263645568316
+    },
+    {
+      "type": "body/tube",
+      "t": 3440,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -2.759751925060752
+    },
+    {
+      "type": "body/tube",
+      "t": 3440,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -2.509751925060752
+    },
+    {
+      "type": "body/tube",
+      "t": 3460,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.2329270054607466
+    },
+    {
+      "type": "body/tube",
+      "t": 3460,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -2.9829270054607466
+    },
+    {
+      "type": "body/tube",
+      "t": 3480,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.532808353796476
+    },
+    {
+      "type": "body/tube",
+      "t": 3480,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.282808353796476
+    },
+    {
+      "type": "body/tube",
+      "t": 3500,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.6364889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3500,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.3864889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3520,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.6364889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3520,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.3864889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3540,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.6364889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3540,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.3864889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3560,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.6364889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3560,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.3864889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3580,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.6364889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3580,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.3864889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3600,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.6364889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3600,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.3864889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3620,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.6364889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3620,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.3864889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3640,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.6364889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3640,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.3864889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3660,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.6364889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3660,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.3864889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3680,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.6364889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3680,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.3864889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3700,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.6364889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3700,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.3864889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3720,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.6364889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3720,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.3864889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3740,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.6364889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3740,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.3864889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3760,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.6364889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3760,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.3864889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3780,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.6364889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3780,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.3864889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3800,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.6364889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3800,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.3864889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3820,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.6364889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3820,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.3864889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3840,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.6364889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3840,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.3864889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3860,
+      "body": "upper-arm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.6364889390086903
+    },
+    {
+      "type": "body/tube",
+      "t": 3860,
+      "body": "forearm-1",
+      "other": "guide-end-tie--1",
+      "gap": -3.3864889390086903
+    }
+  ],
+  "playerConservativeHits": [],
+  "ownHandleContactsNotCertified": 186,
+  "oldLoweredGuide": {
+    "status": "retained-geometric-RED",
+    "description": "Copying old guideR169..173 at new pivot408 puts real band inside original floor slab.",
+    "pointImageWorld": [
+      943.6,
+      607.0060914376778,
+      237.00000260447894
+    ],
+    "originalFloorBounds": {
+      "min": [
+        910,
+        540,
+        228
+      ],
+      "max": [
+        984,
+        608,
+        240
+      ]
+    },
+    "originalBand": [
+      169,
+      173
+    ],
+    "newOuterBand": [
+      157,
+      161
+    ],
+    "newMinimumZ": 247
+  },
+  "sourceHashes": {
+    "tools/lib/bell-sequence-v7.mjs": "0c2971c09138730e2d7967cd3b94b5b99bf27ae52ccd8b319aa791b2c4c05cf5",
+    "tasks/campaign-refactor/evidence/2026-12-01/bell-sequence-v7.json": "d668217ddd07761a5020a100156ad0da2bfbf883b30f56001c03411f479ed0bf",
+    "tasks/campaign-refactor/evidence/2026-12-01/bell-character-profile-v6.json": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2",
+    "tasks/campaign-refactor/evidence/2026-12-01/direct-release-v6.json": "beb7988ab715ebeabddf03b76edb1508dda78b67c9624da3bc31ae894d8c038a"
+  },
+  "selected": [
+    {
+      "timeMs": 0,
+      "phase": "seated-lap",
+      "head": {
+        "x": 949,
+        "y": 591.8579710239613,
+        "z": 301.27326653810036
+      },
+      "plate": {
+        "componentId": "foot-beam-neutral-reference",
+        "desiredDepthWorld": 0,
+        "actualDepthWorld": 0,
+        "blocked": false,
+        "topZWorld": 248,
+        "bottomZWorld": 244,
+        "bounds": {
+          "min": [
+            942,
+            587,
+            244
+          ],
+          "max": [
+            956,
+            597,
+            248
+          ]
+        },
+        "bore": {
+          "axis": "x",
+          "centerYZ": [
+            595.5,
+            246
+          ],
+          "xRange": [
+            954.2958984375,
+            958.2
+          ],
+          "radiusWorld": 1.4,
+          "materialMeaning": "cylindrical void subtracted from moving plate and relocated fixed cheek; plate bore centerZ follows actual plate depth; receiver bore stays fixed"
+        },
+        "camPivotZWorld": 420
+      },
+      "slot": "not-ready",
+      "feet": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "player": {
+        "active": false,
+        "position": [
+          960.8,
+          603,
+          240
+        ],
+        "bounds": {
+          "min": [
+            956.309765625,
+            598.509765625,
+            240
+          ],
+          "max": [
+            965.290234375,
+            607.490234375,
+            342
+          ]
+        },
+        "fullSizeWorld": 44,
+        "shape": "conservative-upright-envelope",
+        "scriptedOnly": true,
+        "collisionApproved": false
+      }
+    },
+    {
+      "timeMs": 800,
+      "phase": "direct-release-withdraw",
+      "head": {
+        "x": 949,
+        "y": 591.8579710239613,
+        "z": 301.27326653810036
+      },
+      "plate": {
+        "componentId": "foot-beam-neutral-reference",
+        "desiredDepthWorld": 2,
+        "actualDepthWorld": 2,
+        "blocked": false,
+        "topZWorld": 246,
+        "bottomZWorld": 242,
+        "bounds": {
+          "min": [
+            942,
+            587,
+            242
+          ],
+          "max": [
+            956,
+            597,
+            246
+          ]
+        },
+        "bore": {
+          "axis": "x",
+          "centerYZ": [
+            595.5,
+            244
+          ],
+          "xRange": [
+            954.2958984375,
+            958.2
+          ],
+          "radiusWorld": 1.4,
+          "materialMeaning": "cylindrical void subtracted from moving plate and relocated fixed cheek; plate bore centerZ follows actual plate depth; receiver bore stays fixed"
+        },
+        "camPivotZWorld": 420
+      },
+      "slot": "not-ready",
+      "feet": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 246,
+          "surfaceZWorld": 246,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 246,
+          "surfaceZWorld": 246,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "player": {
+        "active": false,
+        "position": [
+          960.8,
+          603,
+          240
+        ],
+        "bounds": {
+          "min": [
+            956.309765625,
+            598.509765625,
+            240
+          ],
+          "max": [
+            965.290234375,
+            607.490234375,
+            342
+          ]
+        },
+        "fullSizeWorld": 44,
+        "shape": "conservative-upright-envelope",
+        "scriptedOnly": true,
+        "collisionApproved": false
+      }
+    },
+    {
+      "timeMs": 1600,
+      "phase": "first-outgoing",
+      "head": {
+        "x": 949,
+        "y": 607,
+        "z": 280
+      },
+      "plate": {
+        "componentId": "foot-beam-neutral-reference",
+        "desiredDepthWorld": 2,
+        "actualDepthWorld": 2,
+        "blocked": false,
+        "topZWorld": 246,
+        "bottomZWorld": 242,
+        "bounds": {
+          "min": [
+            942,
+            587,
+            242
+          ],
+          "max": [
+            956,
+            597,
+            246
+          ]
+        },
+        "bore": {
+          "axis": "x",
+          "centerYZ": [
+            595.5,
+            244
+          ],
+          "xRange": [
+            954.2958984375,
+            958.2
+          ],
+          "radiusWorld": 1.4,
+          "materialMeaning": "cylindrical void subtracted from moving plate and relocated fixed cheek; plate bore centerZ follows actual plate depth; receiver bore stays fixed"
+        },
+        "camPivotZWorld": 420
+      },
+      "slot": "not-ready",
+      "feet": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 246,
+          "surfaceZWorld": 246,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 246,
+          "surfaceZWorld": 246,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "player": {
+        "active": false,
+        "position": [
+          960.8,
+          603,
+          240
+        ],
+        "bounds": {
+          "min": [
+            956.309765625,
+            598.509765625,
+            240
+          ],
+          "max": [
+            965.290234375,
+            607.490234375,
+            342
+          ]
+        },
+        "fullSizeWorld": 44,
+        "shape": "conservative-upright-envelope",
+        "scriptedOnly": true,
+        "collisionApproved": false
+      }
+    },
+    {
+      "timeMs": 2400,
+      "phase": "fast-return",
+      "head": {
+        "x": 949,
+        "y": 622.1420289760387,
+        "z": 301.27326653810036
+      },
+      "plate": {
+        "componentId": "foot-beam-neutral-reference",
+        "desiredDepthWorld": 2,
+        "actualDepthWorld": 2,
+        "blocked": false,
+        "topZWorld": 246,
+        "bottomZWorld": 242,
+        "bounds": {
+          "min": [
+            942,
+            587,
+            242
+          ],
+          "max": [
+            956,
+            597,
+            246
+          ]
+        },
+        "bore": {
+          "axis": "x",
+          "centerYZ": [
+            595.5,
+            244
+          ],
+          "xRange": [
+            954.2958984375,
+            958.2
+          ],
+          "radiusWorld": 1.4,
+          "materialMeaning": "cylindrical void subtracted from moving plate and relocated fixed cheek; plate bore centerZ follows actual plate depth; receiver bore stays fixed"
+        },
+        "camPivotZWorld": 420
+      },
+      "slot": "not-ready",
+      "feet": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 246,
+          "surfaceZWorld": 246,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 246,
+          "surfaceZWorld": 246,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "player": {
+        "active": false,
+        "position": [
+          960.8,
+          603,
+          240
+        ],
+        "bounds": {
+          "min": [
+            956.309765625,
+            598.509765625,
+            240
+          ],
+          "max": [
+            965.290234375,
+            607.490234375,
+            342
+          ]
+        },
+        "fullSizeWorld": 44,
+        "shape": "conservative-upright-envelope",
+        "scriptedOnly": true,
+        "collisionApproved": false
+      }
+    },
+    {
+      "timeMs": 3200,
+      "phase": "second-press-lower",
+      "head": {
+        "x": 949,
+        "y": 597.227041607706,
+        "z": 288.4430330899728
+      },
+      "plate": {
+        "componentId": "foot-beam-neutral-reference",
+        "desiredDepthWorld": 2,
+        "actualDepthWorld": 2,
+        "blocked": false,
+        "topZWorld": 246,
+        "bottomZWorld": 242,
+        "bounds": {
+          "min": [
+            942,
+            587,
+            242
+          ],
+          "max": [
+            956,
+            597,
+            246
+          ]
+        },
+        "bore": {
+          "axis": "x",
+          "centerYZ": [
+            595.5,
+            244
+          ],
+          "xRange": [
+            954.2958984375,
+            958.2
+          ],
+          "radiusWorld": 1.4,
+          "materialMeaning": "cylindrical void subtracted from moving plate and relocated fixed cheek; plate bore centerZ follows actual plate depth; receiver bore stays fixed"
+        },
+        "camPivotZWorld": 420
+      },
+      "slot": "not-ready",
+      "feet": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 246,
+          "surfaceZWorld": 246,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 246,
+          "surfaceZWorld": 246,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "player": {
+        "active": false,
+        "position": [
+          960.8,
+          603,
+          240
+        ],
+        "bounds": {
+          "min": [
+            956.309765625,
+            598.509765625,
+            240
+          ],
+          "max": [
+            965.290234375,
+            607.490234375,
+            342
+          ]
+        },
+        "fullSizeWorld": 44,
+        "shape": "conservative-upright-envelope",
+        "scriptedOnly": true,
+        "collisionApproved": false
+      }
+    },
+    {
+      "timeMs": 3500,
+      "phase": "third-lower-swing",
+      "head": {
+        "x": 949,
+        "y": 597.227041607706,
+        "z": 276.4430330899728
+      },
+      "plate": {
+        "componentId": "foot-beam-neutral-reference",
+        "desiredDepthWorld": 4,
+        "actualDepthWorld": 4,
+        "blocked": false,
+        "topZWorld": 244,
+        "bottomZWorld": 240,
+        "bounds": {
+          "min": [
+            942,
+            587,
+            240
+          ],
+          "max": [
+            956,
+            597,
+            244
+          ]
+        },
+        "bore": {
+          "axis": "x",
+          "centerYZ": [
+            595.5,
+            242
+          ],
+          "xRange": [
+            954.2958984375,
+            958.2
+          ],
+          "radiusWorld": 1.4,
+          "materialMeaning": "cylindrical void subtracted from moving plate and relocated fixed cheek; plate bore centerZ follows actual plate depth; receiver bore stays fixed"
+        },
+        "camPivotZWorld": 408
+      },
+      "slot": "not-ready",
+      "feet": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 244,
+          "surfaceZWorld": 244,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 244,
+          "surfaceZWorld": 244,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "player": {
+        "active": false,
+        "position": [
+          960.8,
+          603,
+          240
+        ],
+        "bounds": {
+          "min": [
+            956.309765625,
+            598.509765625,
+            240
+          ],
+          "max": [
+            965.290234375,
+            607.490234375,
+            342
+          ]
+        },
+        "fullSizeWorld": 44,
+        "shape": "conservative-upright-envelope",
+        "scriptedOnly": true,
+        "collisionApproved": false
+      }
+    },
+    {
+      "timeMs": 4700,
+      "phase": "clear-shadow-unload",
+      "head": {
+        "x": 949,
+        "y": 622.1420289760387,
+        "z": 289.27326653810036
+      },
+      "plate": {
+        "componentId": "foot-beam-neutral-reference",
+        "desiredDepthWorld": 4,
+        "actualDepthWorld": 4,
+        "blocked": false,
+        "topZWorld": 244,
+        "bottomZWorld": 240,
+        "bounds": {
+          "min": [
+            942,
+            587,
+            240
+          ],
+          "max": [
+            956,
+            597,
+            244
+          ]
+        },
+        "bore": {
+          "axis": "x",
+          "centerYZ": [
+            595.5,
+            242
+          ],
+          "xRange": [
+            954.2958984375,
+            958.2
+          ],
+          "radiusWorld": 1.4,
+          "materialMeaning": "cylindrical void subtracted from moving plate and relocated fixed cheek; plate bore centerZ follows actual plate depth; receiver bore stays fixed"
+        },
+        "camPivotZWorld": 408
+      },
+      "slot": "not-ready",
+      "feet": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 244,
+          "surfaceZWorld": 244,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 244,
+          "surfaceZWorld": 244,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "player": {
+        "active": false,
+        "position": [
+          960.8,
+          603,
+          240
+        ],
+        "bounds": {
+          "min": [
+            956.309765625,
+            598.509765625,
+            240
+          ],
+          "max": [
+            965.290234375,
+            607.490234375,
+            342
+          ]
+        },
+        "fullSizeWorld": 44,
+        "shape": "conservative-upright-envelope",
+        "scriptedOnly": true,
+        "collisionApproved": false
+      }
+    },
+    {
+      "timeMs": 5500,
+      "phase": "enter-slot-window",
+      "head": {
+        "x": 949,
+        "y": 627.2050238452327,
+        "z": 321.00505063388334
+      },
+      "plate": {
+        "componentId": "foot-beam-neutral-reference",
+        "desiredDepthWorld": 0,
+        "actualDepthWorld": 0,
+        "blocked": false,
+        "topZWorld": 248,
+        "bottomZWorld": 244,
+        "bounds": {
+          "min": [
+            942,
+            587,
+            244
+          ],
+          "max": [
+            956,
+            597,
+            248
+          ]
+        },
+        "bore": {
+          "axis": "x",
+          "centerYZ": [
+            595.5,
+            246
+          ],
+          "xRange": [
+            954.2958984375,
+            958.2
+          ],
+          "radiusWorld": 1.4,
+          "materialMeaning": "cylindrical void subtracted from moving plate and relocated fixed cheek; plate bore centerZ follows actual plate depth; receiver bore stays fixed"
+        },
+        "camPivotZWorld": 420
+      },
+      "slot": "ready",
+      "feet": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "player": {
+        "active": true,
+        "position": [
+          960.8,
+          603,
+          240
+        ],
+        "bounds": {
+          "min": [
+            956.309765625,
+            598.509765625,
+            240
+          ],
+          "max": [
+            965.290234375,
+            607.490234375,
+            342
+          ]
+        },
+        "fullSizeWorld": 44,
+        "shape": "conservative-upright-envelope",
+        "scriptedOnly": true,
+        "collisionApproved": false
+      }
+    },
+    {
+      "timeMs": 6400,
+      "phase": "insert-new-slot",
+      "head": {
+        "x": 949,
+        "y": 627.2050238452327,
+        "z": 321.00505063388334
+      },
+      "plate": {
+        "componentId": "foot-beam-neutral-reference",
+        "desiredDepthWorld": 0,
+        "actualDepthWorld": 0,
+        "blocked": false,
+        "topZWorld": 248,
+        "bottomZWorld": 244,
+        "bounds": {
+          "min": [
+            942,
+            587,
+            244
+          ],
+          "max": [
+            956,
+            597,
+            248
+          ]
+        },
+        "bore": {
+          "axis": "x",
+          "centerYZ": [
+            595.5,
+            246
+          ],
+          "xRange": [
+            954.2958984375,
+            958.2
+          ],
+          "radiusWorld": 1.4,
+          "materialMeaning": "cylindrical void subtracted from moving plate and relocated fixed cheek; plate bore centerZ follows actual plate depth; receiver bore stays fixed"
+        },
+        "camPivotZWorld": 420
+      },
+      "slot": "inserting",
+      "feet": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "player": {
+        "active": true,
+        "position": [
+          965,
+          601.5,
+          240
+        ],
+        "bounds": {
+          "min": [
+            960.509765625,
+            597.009765625,
+            240
+          ],
+          "max": [
+            969.490234375,
+            605.990234375,
+            342
+          ]
+        },
+        "fullSizeWorld": 44,
+        "shape": "conservative-upright-envelope",
+        "scriptedOnly": true,
+        "collisionApproved": false
+      }
+    },
+    {
+      "timeMs": 7300,
+      "phase": "sheath-retained",
+      "head": {
+        "x": 949,
+        "y": 627.2050238452327,
+        "z": 321.00505063388334
+      },
+      "plate": {
+        "componentId": "foot-beam-neutral-reference",
+        "desiredDepthWorld": 0,
+        "actualDepthWorld": 0,
+        "blocked": false,
+        "topZWorld": 248,
+        "bottomZWorld": 244,
+        "bounds": {
+          "min": [
+            942,
+            587,
+            244
+          ],
+          "max": [
+            956,
+            597,
+            248
+          ]
+        },
+        "bore": {
+          "axis": "x",
+          "centerYZ": [
+            595.5,
+            246
+          ],
+          "xRange": [
+            954.2958984375,
+            958.2
+          ],
+          "radiusWorld": 1.4,
+          "materialMeaning": "cylindrical void subtracted from moving plate and relocated fixed cheek; plate bore centerZ follows actual plate depth; receiver bore stays fixed"
+        },
+        "camPivotZWorld": 420
+      },
+      "slot": "retained-blocking",
+      "feet": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "player": {
+        "active": true,
+        "position": [
+          965,
+          601.5,
+          240
+        ],
+        "bounds": {
+          "min": [
+            960.509765625,
+            597.009765625,
+            240
+          ],
+          "max": [
+            969.490234375,
+            605.990234375,
+            342
+          ]
+        },
+        "fullSizeWorld": 44,
+        "shape": "conservative-upright-envelope",
+        "scriptedOnly": true,
+        "collisionApproved": false
+      }
+    },
+    {
+      "timeMs": 8000,
+      "phase": "attempt-press-blocked",
+      "head": {
+        "x": 949,
+        "y": 627.2050238452327,
+        "z": 321.00505063388334
+      },
+      "plate": {
+        "componentId": "foot-beam-neutral-reference",
+        "desiredDepthWorld": 2,
+        "actualDepthWorld": 0.4,
+        "blocked": true,
+        "topZWorld": 247.6,
+        "bottomZWorld": 243.6,
+        "bounds": {
+          "min": [
+            942,
+            587,
+            243.6
+          ],
+          "max": [
+            956,
+            597,
+            247.6
+          ]
+        },
+        "bore": {
+          "axis": "x",
+          "centerYZ": [
+            595.5,
+            245.6
+          ],
+          "xRange": [
+            954.2958984375,
+            958.2
+          ],
+          "radiusWorld": 1.4,
+          "materialMeaning": "cylindrical void subtracted from moving plate and relocated fixed cheek; plate bore centerZ follows actual plate depth; receiver bore stays fixed"
+        },
+        "camPivotZWorld": 420
+      },
+      "slot": "retained-blocking",
+      "feet": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 247.6,
+          "surfaceZWorld": 247.6,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 247.6,
+          "surfaceZWorld": 247.6,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "player": {
+        "active": true,
+        "position": [
+          965,
+          601.5,
+          240
+        ],
+        "bounds": {
+          "min": [
+            960.509765625,
+            597.009765625,
+            240
+          ],
+          "max": [
+            969.490234375,
+            605.990234375,
+            342
+          ]
+        },
+        "fullSizeWorld": 44,
+        "shape": "conservative-upright-envelope",
+        "scriptedOnly": true,
+        "collisionApproved": false
+      }
+    },
+    {
+      "timeMs": 9000,
+      "phase": "release-blocked-pressure",
+      "head": {
+        "x": 949,
+        "y": 627.2050238452327,
+        "z": 321.00505063388334
+      },
+      "plate": {
+        "componentId": "foot-beam-neutral-reference",
+        "desiredDepthWorld": 0,
+        "actualDepthWorld": 0,
+        "blocked": false,
+        "topZWorld": 248,
+        "bottomZWorld": 244,
+        "bounds": {
+          "min": [
+            942,
+            587,
+            244
+          ],
+          "max": [
+            956,
+            597,
+            248
+          ]
+        },
+        "bore": {
+          "axis": "x",
+          "centerYZ": [
+            595.5,
+            246
+          ],
+          "xRange": [
+            954.2958984375,
+            958.2
+          ],
+          "radiusWorld": 1.4,
+          "materialMeaning": "cylindrical void subtracted from moving plate and relocated fixed cheek; plate bore centerZ follows actual plate depth; receiver bore stays fixed"
+        },
+        "camPivotZWorld": 420
+      },
+      "slot": "retained-blocking",
+      "feet": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "player": {
+        "active": true,
+        "position": [
+          965,
+          601.5,
+          240
+        ],
+        "bounds": {
+          "min": [
+            960.509765625,
+            597.009765625,
+            240
+          ],
+          "max": [
+            969.490234375,
+            605.990234375,
+            342
+          ]
+        },
+        "fullSizeWorld": 44,
+        "shape": "conservative-upright-envelope",
+        "scriptedOnly": true,
+        "collisionApproved": false
+      }
+    }
+  ],
+  "limits": [
+    "Finite author samples, not independent or continuous clearance.",
+    "Own-handle contact counts are not full intersection certification.",
+    "Player envelope and scripted tool lack a finite player hand reach model.",
+    "No physics/art/production/full-story approval."
+  ],
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending"
+}

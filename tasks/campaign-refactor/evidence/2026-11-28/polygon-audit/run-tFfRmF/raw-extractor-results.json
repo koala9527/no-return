@@ -1,0 +1,189 @@
+{
+  "classification": "read-only audit of unapproved 4K candidate; not production or M01-M04 acceptance",
+  "description": "Unmodified actual extractTileOcclusion, real colour and original mask tiles, no DEV trimmer; FAIL results intentionally retained.",
+  "results": [
+    {
+      "row": 0,
+      "col": 0,
+      "rawUntrimmedMask": true,
+      "status": "PASS",
+      "fragments": [],
+      "extractedWhitePixels": 0
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "rawUntrimmedMask": true,
+      "status": "FAIL",
+      "error": "Error: Unassigned white pixel (1736, 696)\n    at extractTileOcclusion (file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-11-28/polygon-audit/run-tFfRmF/campaign-occlusion.audit-runtime.mjs:92:19)\n    at file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-11-28/polygon-audit/audit.mjs:227:25"
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "rawUntrimmedMask": true,
+      "status": "FAIL",
+      "error": "Error: Unassigned white pixel (2366, 648)\n    at extractTileOcclusion (file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-11-28/polygon-audit/run-tFfRmF/campaign-occlusion.audit-runtime.mjs:92:19)\n    at file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-11-28/polygon-audit/audit.mjs:227:25"
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "rawUntrimmedMask": true,
+      "status": "PASS",
+      "fragments": [],
+      "extractedWhitePixels": 0
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "rawUntrimmedMask": true,
+      "status": "PASS",
+      "fragments": [
+        {
+          "groupId": "west-archive-roof",
+          "row": 1,
+          "col": 0,
+          "pixelBounds": {
+            "x": 472,
+            "y": 1684,
+            "width": 196,
+            "height": 364
+          },
+          "worldBounds": {
+            "x": 944,
+            "y": 3368,
+            "width": 392,
+            "height": 728
+          },
+          "depthAnchorY": 4480,
+          "whitePixels": 71344,
+          "rgbaSha256": "29518568f8dc91802b40bd0e24584d6fa9a76080087b043b1b6ffd99aeac9e2c"
+        }
+      ],
+      "extractedWhitePixels": 71344
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "rawUntrimmedMask": true,
+      "status": "PASS",
+      "fragments": [
+        {
+          "groupId": "main-court-west-roof",
+          "row": 1,
+          "col": 1,
+          "pixelBounds": {
+            "x": 1384,
+            "y": 1192,
+            "width": 84,
+            "height": 252
+          },
+          "worldBounds": {
+            "x": 2768,
+            "y": 2384,
+            "width": 168,
+            "height": 504
+          },
+          "depthAnchorY": 3024,
+          "whitePixels": 21168,
+          "rgbaSha256": "2d428fff62db8aed04696f24990614cf468f41920f34f67342efef0f887be747"
+        }
+      ],
+      "extractedWhitePixels": 21168
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "rawUntrimmedMask": true,
+      "status": "FAIL",
+      "error": "Error: Unassigned white pixel (3021, 1744)\n    at extractTileOcclusion (file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-11-28/polygon-audit/run-tFfRmF/campaign-occlusion.audit-runtime.mjs:92:19)\n    at file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-11-28/polygon-audit/audit.mjs:227:25"
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "rawUntrimmedMask": true,
+      "status": "FAIL",
+      "error": "Error: Unassigned white pixel (3268, 1744)\n    at extractTileOcclusion (file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-11-28/polygon-audit/run-tFfRmF/campaign-occlusion.audit-runtime.mjs:92:19)\n    at file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-11-28/polygon-audit/audit.mjs:227:25"
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "rawUntrimmedMask": true,
+      "status": "PASS",
+      "fragments": [
+        {
+          "groupId": "west-archive-roof",
+          "row": 2,
+          "col": 0,
+          "pixelBounds": {
+            "x": 472,
+            "y": 2048,
+            "width": 196,
+            "height": 124
+          },
+          "worldBounds": {
+            "x": 944,
+            "y": 4096,
+            "width": 392,
+            "height": 248
+          },
+          "depthAnchorY": 4480,
+          "whitePixels": 24304,
+          "rgbaSha256": "2ed0e0e327f28c21bd245b3b1e77c18bfe6eb1185ffc2f1466c726972cbf0230"
+        }
+      ],
+      "extractedWhitePixels": 24304
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "rawUntrimmedMask": true,
+      "status": "FAIL",
+      "error": "Error: Unassigned white pixel (1912, 2800)\n    at extractTileOcclusion (file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-11-28/polygon-audit/run-tFfRmF/campaign-occlusion.audit-runtime.mjs:92:19)\n    at file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-11-28/polygon-audit/audit.mjs:227:25"
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "rawUntrimmedMask": true,
+      "status": "FAIL",
+      "error": "Error: Unassigned white pixel (2146, 2800)\n    at extractTileOcclusion (file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-11-28/polygon-audit/run-tFfRmF/campaign-occlusion.audit-runtime.mjs:92:19)\n    at file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-11-28/polygon-audit/audit.mjs:227:25"
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "rawUntrimmedMask": true,
+      "status": "PASS",
+      "fragments": [],
+      "extractedWhitePixels": 0
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "rawUntrimmedMask": true,
+      "status": "PASS",
+      "fragments": [],
+      "extractedWhitePixels": 0
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "rawUntrimmedMask": true,
+      "status": "FAIL",
+      "error": "Error: Unassigned white pixel (1812, 3292)\n    at extractTileOcclusion (file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-11-28/polygon-audit/run-tFfRmF/campaign-occlusion.audit-runtime.mjs:92:19)\n    at file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-11-28/polygon-audit/audit.mjs:227:25"
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "rawUntrimmedMask": true,
+      "status": "FAIL",
+      "error": "Error: Unassigned white pixel (2882, 3152)\n    at extractTileOcclusion (file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-11-28/polygon-audit/run-tFfRmF/campaign-occlusion.audit-runtime.mjs:92:19)\n    at file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-11-28/polygon-audit/audit.mjs:227:25"
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "rawUntrimmedMask": true,
+      "status": "PASS",
+      "fragments": [],
+      "extractedWhitePixels": 0
+    }
+  ]
+}

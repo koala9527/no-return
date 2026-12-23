@@ -1,0 +1,1444 @@
+{
+  "schemaVersion": 1,
+  "id": "encounter-space-temple-bell-review-v1",
+  "createdDate": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "status": "candidate-geometry-pass-with-retained-design-gaps",
+  "chapterId": "blood-night",
+  "chapterNumber": 1,
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "productionSpawnApproved": false,
+  "combatImplemented": false,
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+    },
+    {
+      "path": "design/gdd/campaign-ten-chapters.md",
+      "sha256": "adf8e3badc5ffa0972064cc617de6f831566e51deadd4ac0d6c318ff36b35db7"
+    },
+    {
+      "path": "src/scenes/battle-scene.ts",
+      "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488"
+    },
+    {
+      "path": "src/config/weapon-config.ts",
+      "sha256": "d257b6dfa7c704b61ae416414bf3bf83ec0a8ccc2d7a4f0a96821e39dd152b2b"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/gameplay/collision/attack-sector.ts",
+      "sha256": "65b5bfcb89d004ad491ddf5dd8dc1b46272c38c07d83f148c8d05ccbb3bf6e05"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "e52af35d9f5906e07294071760ff5f249823ad1157342a31c93f454373bd2efa"
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb"
+    },
+    {
+      "path": "tools/build-campaign-interior-study.mjs",
+      "sha256": "e636ba6d1ae8d7db4c2a7d7e03caf27f5f31555b93bbbe2e4e0fa1b4c7f5eb17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-bell-v1.json",
+      "sha256": "0ee0af967209fa28b711c4f49b4dc0750d8529b282ef26b3d145a983477bc848"
+    }
+  ],
+  "source": {
+    "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+    "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+    "width": 1254,
+    "height": 1254
+  },
+  "baseStructure": {
+    "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+    "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+    "unitId": "temple",
+    "layerId": "ground",
+    "note": "只读引用，未改floor、柱、供桌、低槛或旧route。"
+  },
+  "coordinates": {
+    "units": "v14-original-image-pixels",
+    "width": 1254,
+    "height": 1254,
+    "origin": "top-left",
+    "xAxis": "right",
+    "yAxis": "down",
+    "boundsFormat": "x,y,width,height",
+    "angleConvention": "0=east,90=south,clockwise-positive",
+    "worldHypothesis": {
+      "x": 0,
+      "y": 0,
+      "width": 6144,
+      "height": 6144,
+      "approved": false
+    },
+    "worldPerImage": 4.899521531100478,
+    "allNewNumericGeometry": "Agent-authored candidate hypotheses; not narrative measurements or recovered image geometry"
+  },
+  "rulers": {
+    "player": {
+      "halfSizeWorld": 22,
+      "aabbWorld": [
+        44,
+        44
+      ],
+      "halfImage": 4.490234375,
+      "source": "src/scenes/battle-scene.ts:62"
+    },
+    "shen": {
+      "halfSizeWorld": 20,
+      "aabbWorld": [
+        40,
+        40
+      ],
+      "halfImage": 4.08203125,
+      "source": "src/scenes/battle-scene.ts:63",
+      "note": "旧enemy量尺，不是沈既明已批准体型或出生。"
+    },
+    "saber": {
+      "reachWorld": 60,
+      "reachImage": 12.24609375,
+      "arcDegreesReference": 60,
+      "source": "src/config/weapon-config.ts:14",
+      "note": "只作尺；真实enemy读取weaponAttackRange/Arc，未把长刀数值写入Boss。"
+    },
+    "walk": {
+      "baseSpeedWorldPerSecond": 200,
+      "source": "src/config/player-config.ts",
+      "note": "路径耗时下界，无加速/动作/读招/格挡移速/延迟。"
+    }
+  },
+  "temple": {
+    "layerId": "temple/ground",
+    "preserveStructure": true,
+    "phaseMovementPolicy": "一个角色按路径移动，另一个在显式位置保持；每阶段连续，不代表两人同步AI/动画。",
+    "lamp": {
+      "id": "one-lamp",
+      "baseSideWorldHypothesis": 18,
+      "baseSideImage": 3.673828125,
+      "groundFootprint": "AABB conservative candidate for floor placements only",
+      "stations": [
+        {
+          "id": "table",
+          "position": [
+            625,
+            184
+          ],
+          "placement": "supported-on-altar-table",
+          "groundCollider": false,
+          "supportObstacleId": "temple-altar-and-plinth",
+          "note": "可见供桌上候选；不是行走点。取灯前如何从台座外接触此处未解决。"
+        },
+        {
+          "id": "stairs",
+          "position": [
+            639,
+            298
+          ],
+          "placement": "ground",
+          "groundCollider": true,
+          "note": "门槛内侧东肩、阶前候选；不占中央通口，须真实审阅阶前语义。"
+        },
+        {
+          "id": "column",
+          "position": [
+            546,
+            284
+          ],
+          "placement": "ground",
+          "groundCollider": true,
+          "note": "西南柱脚东南侧候选；不在柱内，战斗与结束阶段保留。"
+        }
+      ],
+      "carried": {
+        "offsetFromShenImage": [
+          4,
+          -2
+        ],
+        "groundCollider": false,
+        "note": "携带期间不在旧站保留灯；对外扫掠已查，手/臂高度未建。"
+      },
+      "transferChecks": [
+        {
+          "id": "set-stairs",
+          "points": [
+            [
+              635,
+              296
+            ],
+            [
+              639,
+              298
+            ]
+          ],
+          "stationaryPlayer": [
+            625,
+            358
+          ],
+          "insideFloor": true,
+          "hits": [],
+          "note": "携灯者自己的手部/身体不作灯碰撞；只验证外部障碍，动作接触仍候选。"
+        },
+        {
+          "id": "pick-stairs",
+          "points": [
+            [
+              639,
+              298
+            ],
+            [
+              635,
+              296
+            ]
+          ],
+          "stationaryPlayer": [
+            650,
+            286
+          ],
+          "insideFloor": true,
+          "hits": [],
+          "note": "携灯者自己的手部/身体不作灯碰撞；只验证外部障碍，动作接触仍候选。"
+        },
+        {
+          "id": "set-column",
+          "points": [
+            [
+              557,
+              282
+            ],
+            [
+              546,
+              284
+            ]
+          ],
+          "stationaryPlayer": [
+            650,
+            286
+          ],
+          "insideFloor": true,
+          "hits": [],
+          "note": "携灯者自己的手部/身体不作灯碰撞；只验证外部障碍，动作接触仍候选。"
+        }
+      ],
+      "pickupGap": {
+        "station": "table",
+        "carrierFeet": [
+          625,
+          216
+        ],
+        "lampCenter": [
+          625,
+          184
+        ],
+        "distanceWorld": 156.7846889952153,
+        "status": "unresolved",
+        "note": "桌上灯和台座外演员分离156.78世界单位；不能把60刀长当臂长，也不能瞬移灯自称取灯完成。保持供桌包络，需审查可见台座是否可接近/器物位置/手臂动作。"
+      },
+      "shadowCompositionReference": {
+        "kind": "authored-composition-marker-not-light-simulation",
+        "polygon": [
+          [
+            548,
+            284
+          ],
+          [
+            574,
+            278
+          ],
+          [
+            574,
+            291
+          ],
+          [
+            548,
+            286
+          ]
+        ],
+        "entryPathPoint": [
+          567,
+          287
+        ],
+        "pointInside": true,
+        "startsOutside": true
+      }
+    },
+    "actors": [
+      {
+        "id": "player",
+        "role": "spacing-reference-not-spawn",
+        "initial": [
+          625,
+          358
+        ],
+        "halfSizeWorld": 22
+      },
+      {
+        "id": "shen",
+        "role": "spacing-reference-not-spawn",
+        "initial": [
+          625,
+          216
+        ],
+        "halfSizeWorld": 20
+      }
+    ],
+    "orderedRoutes": [
+      {
+        "id": "shen-carry-table-to-stairs",
+        "actor": "shen",
+        "layerId": "temple/ground",
+        "points": [
+          [
+            625,
+            216
+          ],
+          [
+            625,
+            292
+          ],
+          [
+            631,
+            298
+          ]
+        ],
+        "stationaryOther": [
+          625,
+          358
+        ],
+        "lampStation": "carried",
+        "phase": "before-player-entry",
+        "note": "供桌取灯的手臂/高度未验证；演员只从台座外地面移动。",
+        "polylineLengthImage": 84.48528137423857,
+        "base200TravelLowerBoundSeconds": 2.0696872757708205,
+        "actorHalfWorldReference": 20,
+        "otherActorHalfWorldReference": 22
+      },
+      {
+        "id": "shen-clear-door-after-lamp",
+        "actor": "shen",
+        "layerId": "temple/ground",
+        "points": [
+          [
+            631,
+            298
+          ],
+          [
+            631,
+            284
+          ]
+        ],
+        "stationaryOther": [
+          625,
+          358
+        ],
+        "lampStation": "stairs",
+        "phase": "before-player-entry",
+        "note": "放灯后先退至室内，避免以两人重叠制造门口通过。",
+        "polylineLengthImage": 14,
+        "base200TravelLowerBoundSeconds": 0.34296650717703353,
+        "actorHalfWorldReference": 20,
+        "otherActorHalfWorldReference": 22
+      },
+      {
+        "id": "player-enter",
+        "actor": "player",
+        "layerId": "temple/ground",
+        "points": [
+          [
+            625,
+            358
+          ],
+          [
+            625,
+            308
+          ],
+          [
+            615,
+            308
+          ],
+          [
+            615,
+            274
+          ],
+          [
+            650,
+            274
+          ],
+          [
+            650,
+            286
+          ]
+        ],
+        "stationaryOther": [
+          631,
+          284
+        ],
+        "lampStation": "stairs",
+        "phase": "arrival",
+        "note": "本段是接近殿内；交手阶段不离开殿内。",
+        "polylineLengthImage": 141,
+        "base200TravelLowerBoundSeconds": 3.454162679425837,
+        "actorHalfWorldReference": 22,
+        "otherActorHalfWorldReference": 20
+      },
+      {
+        "id": "shen-reach-stairs-lamp",
+        "actor": "shen",
+        "layerId": "temple/ground",
+        "points": [
+          [
+            631,
+            284
+          ],
+          [
+            631,
+            298
+          ]
+        ],
+        "stationaryOther": [
+          650,
+          286
+        ],
+        "lampStation": "stairs",
+        "phase": "dialogue-to-duel",
+        "note": "取灯前接近，灯仍有地面占位；随后转carried状态。",
+        "polylineLengthImage": 14,
+        "base200TravelLowerBoundSeconds": 0.34296650717703353,
+        "actorHalfWorldReference": 20,
+        "otherActorHalfWorldReference": 22
+      },
+      {
+        "id": "shen-carry-stairs-to-column",
+        "actor": "shen",
+        "layerId": "temple/ground",
+        "points": [
+          [
+            631,
+            298
+          ],
+          [
+            631,
+            292
+          ],
+          [
+            553,
+            292
+          ],
+          [
+            553,
+            284
+          ]
+        ],
+        "stationaryOther": [
+          650,
+          286
+        ],
+        "lampStation": "carried",
+        "phase": "dialogue-to-duel",
+        "note": "只有一盏灯；每次移动前先拾起，旧站不残留灯碰撞。",
+        "polylineLengthImage": 92,
+        "base200TravelLowerBoundSeconds": 2.25377990430622,
+        "actorHalfWorldReference": 20,
+        "otherActorHalfWorldReference": 22
+      },
+      {
+        "id": "shen-take-stance",
+        "actor": "shen",
+        "layerId": "temple/ground",
+        "points": [
+          [
+            553,
+            284
+          ],
+          [
+            555,
+            284
+          ],
+          [
+            555,
+            274
+          ]
+        ],
+        "stationaryOther": [
+          650,
+          286
+        ],
+        "lampStation": "column",
+        "phase": "stance",
+        "note": "",
+        "polylineLengthImage": 12,
+        "base200TravelLowerBoundSeconds": 0.29397129186602866,
+        "actorHalfWorldReference": 20,
+        "otherActorHalfWorldReference": 22
+      },
+      {
+        "id": "player-take-stance",
+        "actor": "player",
+        "layerId": "temple/ground",
+        "points": [
+          [
+            650,
+            286
+          ],
+          [
+            650,
+            294
+          ],
+          [
+            555,
+            294
+          ],
+          [
+            555,
+            290
+          ]
+        ],
+        "stationaryOther": [
+          555,
+          274
+        ],
+        "lampStation": "column",
+        "phase": "stance",
+        "note": "到达第一刀范围；只作静态接刀参照，不称无伤安全路径。",
+        "polylineLengthImage": 107,
+        "base200TravelLowerBoundSeconds": 2.621244019138756,
+        "actorHalfWorldReference": 22,
+        "otherActorHalfWorldReference": 20
+      },
+      {
+        "id": "player-turn-half-step",
+        "actor": "player",
+        "layerId": "temple/ground",
+        "points": [
+          [
+            555,
+            290
+          ],
+          [
+            563,
+            294
+          ]
+        ],
+        "stationaryOther": [
+          555,
+          274
+        ],
+        "lampStation": "column",
+        "phase": "after-first-deflected-before-second",
+        "note": "斜向转开约43.82世界单位，是待审半步表现；第一刀接住后才开始。",
+        "polylineLengthImage": 8.94427190999916,
+        "base200TravelLowerBoundSeconds": 0.21911326401529038,
+        "actorHalfWorldReference": 22,
+        "otherActorHalfWorldReference": 20
+      },
+      {
+        "id": "player-enter-wrist-side",
+        "actor": "player",
+        "layerId": "temple/ground",
+        "points": [
+          [
+            563,
+            294
+          ],
+          [
+            567,
+            294
+          ],
+          [
+            567,
+            283
+          ],
+          [
+            565,
+            283
+          ]
+        ],
+        "stationaryOther": [
+          555,
+          274
+        ],
+        "lampStation": "column",
+        "phase": "only-after-second-cleared-and-left-hand-release",
+        "note": "第二刀收势后进入；不得提前把扇形禁用当作验证。",
+        "polylineLengthImage": 17,
+        "base200TravelLowerBoundSeconds": 0.41645933014354064,
+        "actorHalfWorldReference": 22,
+        "otherActorHalfWorldReference": 20
+      },
+      {
+        "id": "shen-settle-at-column",
+        "actor": "shen",
+        "layerId": "temple/ground",
+        "points": [
+          [
+            555,
+            274
+          ],
+          [
+            547,
+            274
+          ],
+          [
+            547,
+            275
+          ]
+        ],
+        "stationaryOther": [
+          565,
+          283
+        ],
+        "lampStation": "column",
+        "phase": "aftermath",
+        "note": "保留40脚框的柱旁停位，不实现滑坐姿态或高度。",
+        "polylineLengthImage": 9,
+        "base200TravelLowerBoundSeconds": 0.2204784688995215,
+        "actorHalfWorldReference": 20,
+        "otherActorHalfWorldReference": 22
+      },
+      {
+        "id": "player-approach-aftermath",
+        "actor": "player",
+        "layerId": "temple/ground",
+        "points": [
+          [
+            565,
+            283
+          ],
+          [
+            557,
+            283
+          ]
+        ],
+        "stationaryOther": [
+          547,
+          275
+        ],
+        "lampStation": "column",
+        "phase": "aftermath",
+        "note": "",
+        "polylineLengthImage": 8,
+        "base200TravelLowerBoundSeconds": 0.19598086124401914,
+        "actorHalfWorldReference": 22,
+        "otherActorHalfWorldReference": 20
+      },
+      {
+        "id": "player-return-to-threshold",
+        "actor": "player",
+        "layerId": "temple/ground",
+        "points": [
+          [
+            557,
+            283
+          ],
+          [
+            557,
+            294
+          ],
+          [
+            625,
+            294
+          ],
+          [
+            625,
+            358
+          ]
+        ],
+        "stationaryOther": [
+          547,
+          275
+        ],
+        "lampStation": "column",
+        "phase": "aftermath-exit",
+        "note": "",
+        "polylineLengthImage": 143,
+        "base200TravelLowerBoundSeconds": 3.5031578947368422,
+        "actorHalfWorldReference": 22,
+        "otherActorHalfWorldReference": 20
+      }
+    ],
+    "referenceSectors": [
+      {
+        "id": "first-push-reference",
+        "origin": [
+          555,
+          274
+        ],
+        "headingDegrees": 90,
+        "fullArcDegrees": 60,
+        "reachWorldReference": 60,
+        "activeOnlyPhase": "first-active",
+        "basis": "long_saber ruler + candidate direction, not Shen AI",
+        "reachImage": 12.24609375,
+        "conservativeBoundsImage": {
+          "x": 548.876953125,
+          "y": 274,
+          "width": 12.24609375,
+          "height": 12.24609375
+        },
+        "effects": "none; not live hitbox or damage",
+        "activeDurationMs": null
+      },
+      {
+        "id": "second-return-reference",
+        "origin": [
+          555,
+          274
+        ],
+        "headingDegrees": 65,
+        "fullArcDegrees": 60,
+        "reachWorldReference": 60,
+        "activeOnlyPhase": "second-active",
+        "basis": "long_saber ruler + candidate turn, not approved attack range",
+        "reachImage": 12.24609375,
+        "conservativeBoundsImage": {
+          "x": 553.9326826034613,
+          "y": 274,
+          "width": 11.098730126405826,
+          "height": 12.24609375
+        },
+        "effects": "none; not live hitbox or damage",
+        "activeDurationMs": null
+      }
+    ],
+    "referencePoints": {
+      "shenDuel": [
+        555,
+        274
+      ],
+      "playerFirstGuard": [
+        555,
+        290
+      ],
+      "playerWait": [
+        563,
+        294
+      ],
+      "waitCenterRegion": [
+        561,
+        293,
+        4,
+        2
+      ],
+      "playerWristSideEnd": [
+        565,
+        283
+      ],
+      "shenLeftHandAnchorHypothesis": [
+        559,
+        276
+      ],
+      "playerAftermath": [
+        557,
+        283
+      ],
+      "shenColumnFootAftermath": [
+        547,
+        275
+      ],
+      "note": "左手/右手/脚尖转向需实际朝向和骨架；东侧作为内侧进入只是本候选选择。"
+    },
+    "phaseContract": [
+      {
+        "id": "first-active",
+        "shen": [
+          555,
+          274
+        ],
+        "player": [
+          555,
+          290
+        ],
+        "saberSector": "first-push-reference",
+        "requires": "接住/格挡语义待实现；此点落入参考攻击范围，不能称躲避安全。"
+      },
+      {
+        "id": "after-first-deflected-before-second",
+        "routeId": "player-turn-half-step",
+        "requires": "第一刀已被接住或结束，第二刀未生效；不设已通过时间窗。"
+      },
+      {
+        "id": "second-active",
+        "shen": [
+          555,
+          274
+        ],
+        "player": [
+          563,
+          294
+        ],
+        "playerCenterRegion": [
+          561,
+          293,
+          4,
+          2
+        ],
+        "saberSector": "second-return-reference",
+        "requires": "读后脚转向及左手托柄；等待区对当前参考扇形全框不重叠，只是此候选几何。"
+      },
+      {
+        "id": "second-cleared-left-hand-release",
+        "routeId": "player-enter-wrist-side",
+        "requires": "第二刀全范围退净且左手松柄后才允许解释为进身；候选没有运行时条件。"
+      },
+      {
+        "id": "aftermath",
+        "routeIds": [
+          "shen-settle-at-column",
+          "player-approach-aftermath",
+          "player-return-to-threshold"
+        ],
+        "requires": "交手结束后才移至柱脚；不将结局移动或灯影当作伤害/胜负。"
+      }
+    ],
+    "openGaps": [
+      {
+        "id": "T01",
+        "kind": "contact-design-gap",
+        "summary": "桌上取灯尚未空间落地",
+        "detail": "供桌不删，当前演员从台座外起步只证明携带之后的路线；灯如何到手需具体设计。"
+      },
+      {
+        "id": "T02",
+        "kind": "conditional-phase-safety",
+        "summary": "接刀及进身均不是无条件安全点",
+        "detail": "第一点处于第一参考扇形判定；进身终点处于仍激活的第二参考扇形。两个反例必须保留。"
+      },
+      {
+        "id": "T03",
+        "kind": "timing-and-pose-gap",
+        "summary": "半步/进身只给无障碍基础速度下界",
+        "turnHalfStepSeconds": 0.21911326401529038,
+        "wristEntrySeconds": 0.41645933014354064,
+        "detail": "不能直接套长刀4/3/12帧、忽略格挡移速或夸称已留出收势窗口。"
+      },
+      {
+        "id": "T04",
+        "kind": "visual-contact-gap",
+        "summary": "影、手腕和柱脚仅构图参照",
+        "detail": "灯影多边形不是真实照明投影；左手锚点不是关节/命中点；40框柱旁停位不是滑坐动画。"
+      }
+    ]
+  },
+  "templeVerification": {
+    "status": "PASS_WITH_RETAINED_COUNTEREXAMPLES_AND_CONTACT_GAP",
+    "method": "逐段扩张完整AABB为连续轴对齐包围矩形，精确floor并集分块覆盖与障碍正重叠检查；斜线包围矩形更保守。静止另一角色和当阶段地面灯作为障碍。",
+    "routeCount": 12,
+    "continuousSegments": 27,
+    "routeResults": [
+      {
+        "id": "shen-carry-table-to-stairs",
+        "segments": 2,
+        "minExtraHalfImage": 0.91796875,
+        "minExtraHalfWorld": 4.497607656
+      },
+      {
+        "id": "shen-clear-door-after-lamp",
+        "segments": 1,
+        "minExtraHalfImage": 2.081054687,
+        "minExtraHalfWorld": 10.196172249
+      },
+      {
+        "id": "player-enter",
+        "segments": 5,
+        "minExtraHalfImage": 1.427734375,
+        "minExtraHalfWorld": 6.995215311
+      },
+      {
+        "id": "shen-reach-stairs-lamp",
+        "segments": 1,
+        "minExtraHalfImage": 2.081054687,
+        "minExtraHalfWorld": 10.196172249
+      },
+      {
+        "id": "shen-carry-stairs-to-column",
+        "segments": 3,
+        "minExtraHalfImage": 6.91796875,
+        "minExtraHalfWorld": 33.894736842
+      },
+      {
+        "id": "shen-take-stance",
+        "segments": 2,
+        "minExtraHalfImage": 1.081054687,
+        "minExtraHalfWorld": 5.296650718
+      },
+      {
+        "id": "player-take-stance",
+        "segments": 3,
+        "minExtraHalfImage": 2.672851562,
+        "minExtraHalfWorld": 13.09569378
+      },
+      {
+        "id": "player-turn-half-step",
+        "segments": 1,
+        "minExtraHalfImage": 2.672851562,
+        "minExtraHalfWorld": 13.09569378
+      },
+      {
+        "id": "player-enter-wrist-side",
+        "segments": 3,
+        "minExtraHalfImage": 1.427734375,
+        "minExtraHalfWorld": 6.995215311
+      },
+      {
+        "id": "shen-settle-at-column",
+        "segments": 2,
+        "minExtraHalfImage": 0.91796875,
+        "minExtraHalfWorld": 4.497607656
+      },
+      {
+        "id": "player-approach-aftermath",
+        "segments": 1,
+        "minExtraHalfImage": 1.427734375,
+        "minExtraHalfWorld": 6.995215311
+      },
+      {
+        "id": "player-return-to-threshold",
+        "segments": 3,
+        "minExtraHalfImage": 1.427734375,
+        "minExtraHalfWorld": 6.995215311
+      }
+    ],
+    "issues": [],
+    "stationaryActorChecks": [
+      {
+        "routeId": "shen-carry-table-to-stairs",
+        "stationaryOtherInsideFloor": true,
+        "hits": []
+      },
+      {
+        "routeId": "shen-clear-door-after-lamp",
+        "stationaryOtherInsideFloor": true,
+        "hits": []
+      },
+      {
+        "routeId": "player-enter",
+        "stationaryOtherInsideFloor": true,
+        "hits": []
+      },
+      {
+        "routeId": "shen-reach-stairs-lamp",
+        "stationaryOtherInsideFloor": true,
+        "hits": []
+      },
+      {
+        "routeId": "shen-carry-stairs-to-column",
+        "stationaryOtherInsideFloor": true,
+        "hits": []
+      },
+      {
+        "routeId": "shen-take-stance",
+        "stationaryOtherInsideFloor": true,
+        "hits": []
+      },
+      {
+        "routeId": "player-take-stance",
+        "stationaryOtherInsideFloor": true,
+        "hits": []
+      },
+      {
+        "routeId": "player-turn-half-step",
+        "stationaryOtherInsideFloor": true,
+        "hits": []
+      },
+      {
+        "routeId": "player-enter-wrist-side",
+        "stationaryOtherInsideFloor": true,
+        "hits": []
+      },
+      {
+        "routeId": "shen-settle-at-column",
+        "stationaryOtherInsideFloor": true,
+        "hits": []
+      },
+      {
+        "routeId": "player-approach-aftermath",
+        "stationaryOtherInsideFloor": true,
+        "hits": []
+      },
+      {
+        "routeId": "player-return-to-threshold",
+        "stationaryOtherInsideFloor": true,
+        "hits": []
+      }
+    ],
+    "phaseContinuityIssues": [],
+    "lampChecks": [
+      {
+        "id": "stairs",
+        "bounds": {
+          "x": 637.1630859375,
+          "y": 296.1630859375,
+          "width": 3.673828125,
+          "height": 3.673828125
+        },
+        "insideFloor": true,
+        "obstacleHits": []
+      },
+      {
+        "id": "column",
+        "bounds": {
+          "x": 544.1630859375,
+          "y": 282.1630859375,
+          "width": 3.673828125,
+          "height": 3.673828125
+        },
+        "insideFloor": true,
+        "obstacleHits": []
+      }
+    ],
+    "carriedChecks": [
+      {
+        "routeId": "shen-carry-table-to-stairs",
+        "segment": 1,
+        "insideFloor": true,
+        "hits": []
+      },
+      {
+        "routeId": "shen-carry-table-to-stairs",
+        "segment": 2,
+        "insideFloor": true,
+        "hits": []
+      },
+      {
+        "routeId": "shen-carry-stairs-to-column",
+        "segment": 1,
+        "insideFloor": true,
+        "hits": []
+      },
+      {
+        "routeId": "shen-carry-stairs-to-column",
+        "segment": 2,
+        "insideFloor": true,
+        "hits": []
+      },
+      {
+        "routeId": "shen-carry-stairs-to-column",
+        "segment": 3,
+        "insideFloor": true,
+        "hits": []
+      }
+    ],
+    "lampTransferChecks": [
+      {
+        "id": "set-stairs",
+        "points": [
+          [
+            635,
+            296
+          ],
+          [
+            639,
+            298
+          ]
+        ],
+        "stationaryPlayer": [
+          625,
+          358
+        ],
+        "insideFloor": true,
+        "hits": [],
+        "note": "携灯者自己的手部/身体不作灯碰撞；只验证外部障碍，动作接触仍候选。"
+      },
+      {
+        "id": "pick-stairs",
+        "points": [
+          [
+            639,
+            298
+          ],
+          [
+            635,
+            296
+          ]
+        ],
+        "stationaryPlayer": [
+          650,
+          286
+        ],
+        "insideFloor": true,
+        "hits": [],
+        "note": "携灯者自己的手部/身体不作灯碰撞；只验证外部障碍，动作接触仍候选。"
+      },
+      {
+        "id": "set-column",
+        "points": [
+          [
+            557,
+            282
+          ],
+          [
+            546,
+            284
+          ]
+        ],
+        "stationaryPlayer": [
+          650,
+          286
+        ],
+        "insideFloor": true,
+        "hits": [],
+        "note": "携灯者自己的手部/身体不作灯碰撞；只验证外部障碍，动作接触仍候选。"
+      }
+    ],
+    "referenceSectorChecks": {
+      "sectorBounds": [
+        {
+          "id": "first-push-reference",
+          "bounds": {
+            "x": 548.876953125,
+            "y": 274,
+            "width": 12.24609375,
+            "height": 12.24609375
+          },
+          "insideFloor": true,
+          "obstacleHits": []
+        },
+        {
+          "id": "second-return-reference",
+          "bounds": {
+            "x": 553.9326826034613,
+            "y": 274,
+            "width": 11.098730126405826,
+            "height": 12.24609375
+          },
+          "insideFloor": true,
+          "obstacleHits": []
+        }
+      ],
+      "initialGuard": [
+        555,
+        290
+      ],
+      "wait": [
+        563,
+        294
+      ],
+      "wristEntry": [
+        565,
+        283
+      ],
+      "runtimeRulerHits": {
+        "firstAtGuard": true,
+        "firstAtWait": false,
+        "secondAtWait": false,
+        "secondAtWristEntry": true
+      },
+      "waitFullFootboxOutsideBothSectorBboxes": true,
+      "waitRegion": [
+        561,
+        293,
+        4,
+        2
+      ],
+      "waitRegionFullFootboxOutsideBothSectorBboxes": true
+    },
+    "guardDistances": {
+      "firstGuardCenterWorld": 78.39234449760765,
+      "firstPlayerCenterLimitReferenceWorld": 82,
+      "firstGuardWithinReference": true,
+      "waitCenterWorld": 105.53892368432024,
+      "wristCenterWorld": 65.9163206899688,
+      "playerCounterCenterLimitReferenceWorld": 80
+    },
+    "runtimeCrossCheck": {
+      "kind": "original resolveMove transpiled in memory, not gameplay run",
+      "maxStepWorld": 2,
+      "resolverCalls": 1604,
+      "issues": []
+    },
+    "initialRejectedDraft": {
+      "status": "rejected-in-memory-before-file-write",
+      "issues": [
+        {
+          "id": "player-enter",
+          "segment": 1,
+          "covered": true,
+          "hits": [
+            "other-actor"
+          ]
+        },
+        {
+          "id": "player-enter",
+          "segment": 2,
+          "covered": true,
+          "hits": [
+            "other-actor",
+            "lamp-stairs"
+          ]
+        },
+        {
+          "id": "shen-take-stance",
+          "segment": 1,
+          "covered": true,
+          "hits": [
+            "lamp-column"
+          ]
+        }
+      ],
+      "affectedRoutes": [
+        {
+          "id": "player-enter",
+          "actor": "player",
+          "layerId": "temple/ground",
+          "points": [
+            [
+              625,
+              358
+            ],
+            [
+              625,
+              292
+            ],
+            [
+              650,
+              292
+            ],
+            [
+              650,
+              286
+            ]
+          ],
+          "stationaryOther": [
+            631,
+            298
+          ],
+          "lampStation": "stairs",
+          "phase": "arrival",
+          "note": "本段是接近殿内；交手阶段不离开殿内。"
+        },
+        {
+          "id": "shen-take-stance",
+          "actor": "shen",
+          "layerId": "temple/ground",
+          "points": [
+            [
+              551,
+              284
+            ],
+            [
+              555,
+              284
+            ],
+            [
+              555,
+              274
+            ]
+          ],
+          "stationaryOther": [
+            650,
+            286
+          ],
+          "lampStation": "column",
+          "phase": "stance",
+          "note": ""
+        }
+      ],
+      "reason": "两人门口占位及放灯后的脚框冲突；不删除灯/人物或缩脚框来通过。"
+    },
+    "limits": [
+      "站立与完整脚框通过不等于sprite/刀/手臂/衣摆等可视包络通过。",
+      "扇形完整包围框无障碍是保守空间证明；参考命中函数用中心角+reach加目标半径，不能等同精确扇形与AABB交叠。",
+      "只检当前固定姿态/阶段序列；没有多种走法、实际计时、AI、伤害或攻击优先级验证。"
+    ],
+    "execution": {
+      "date": "2026-11-29",
+      "tool": "Node REPL in-memory calculations",
+      "filesWritten": "only this JSON and companion MD",
+      "scriptOnDisk": false
+    }
+  },
+  "bellReview": {
+    "role": "read-only narrative and code-risk audit; no bell geometry authored here",
+    "stairPlanBinding": {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21"
+    },
+    "phasePlanBinding": {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-bell-v1.json",
+      "sha256": "0ee0af967209fa28b711c4f49b4dc0750d8529b282ef26b3d145a983477bc848"
+    },
+    "constraints": [
+      {
+        "id": "B01",
+        "requirement": "连续梯段与末级站位",
+        "detail": "ground→stair→half必须走完整距离，在相应层且定向穿seam才切层；XY连续。stair侧面不能滑回ground，同XY楼下不能变半层。"
+      },
+      {
+        "id": "B02",
+        "requirement": "同一机关的两高一低和快回摆",
+        "detail": "三条投影矩形沿y依次北移，不证明同一钟槌/绳长/轴/滑槽的去摆、回摆和降低可生成它们；须保留所需占地与真实机构两层证据。高/低无真实高度时不能推断可钻过。"
+      },
+      {
+        "id": "B03",
+        "requirement": "等待、末摆退净和卡槽接触",
+        "detail": "完整44脚框等待区与各相位扫掠隔离；最后所有扫掠撤离后才跨入阿阙脚边，停位不是卡槽可操作证明。",
+        "slotFootboxGapWorld": 17.196172248803826
+      },
+      {
+        "id": "B04",
+        "requirement": "扶柱及阿阙下楼返身交钥",
+        "detail": "阿阙949579离现四角柱远，未设计失衡扶柱或新支撑；需40框下楼/回返及44框让位，不可让二人重叠或瞬移。",
+        "pillarFootboxGapsWorld": [
+          {
+            "id": "bell-half-column-nw",
+            "minimumFootboxToColumnWorld": 235.01658109254709
+          },
+          {
+            "id": "bell-half-column-ne",
+            "minimumFootboxToColumnWorld": 224.8634537046377
+          },
+          {
+            "id": "bell-half-column-sw",
+            "minimumFootboxToColumnWorld": 206.20722214727218
+          },
+          {
+            "id": "bell-half-column-se",
+            "minimumFootboxToColumnWorld": 194.5564131280243
+          }
+        ]
+      },
+      {
+        "id": "B05",
+        "requirement": "层标签与攻击相互独立",
+        "detail": "高低标签不是楼层；third-low作用stair+half，不含ground。同一持续扫掠跨seam不能重置危险/给无条件免疫。没有真实z，楼下穿行与楼上攻击/显隐/相机需另验。"
+      },
+      {
+        "id": "B06",
+        "requirement": "可读视野与剧情关系",
+        "detail": "需从梯上看见横木/槌/末级滑槽及阿阙，避让不离图；东崖、药圃灯、沟、断绳及第三声仍无全章视线/连接证明。fit画布不能替游戏相机/HUD/屋顶遮挡。"
+      }
+    ],
+    "phaseArithmeticOnly": {
+      "note": "仅补充静态间隔/叙事审阅；未运行主代理verify-bell-space或Dewey测试。",
+      "waitClearance": [
+        {
+          "id": "first-high",
+          "wait": [
+            949,
+            646
+          ],
+          "footboxOverlapsSweep": false,
+          "verticalGapImage": 3.509765625,
+          "verticalGapWorld": 17.196172248803826
+        },
+        {
+          "id": "second-high",
+          "wait": [
+            949,
+            632
+          ],
+          "footboxOverlapsSweep": false,
+          "verticalGapImage": 3.509765625,
+          "verticalGapWorld": 17.196172248803826
+        },
+        {
+          "id": "third-low",
+          "wait": [
+            949,
+            612
+          ],
+          "footboxOverlapsSweep": false,
+          "verticalGapImage": 1.509765625,
+          "verticalGapWorld": 7.3971291866028706
+        }
+      ],
+      "old608OverlapThird": true,
+      "slotFootboxGapWorld": 17.196172248803826
+    },
+    "codeReadReview": {
+      "files": [
+        {
+          "path": "tools/lib/interior-study.mjs",
+          "sha256": "e52af35d9f5906e07294071760ff5f249823ad1157342a31c93f454373bd2efa"
+        },
+        {
+          "path": "tools/lib/bell-stair-study.mjs",
+          "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb"
+        },
+        {
+          "path": "tools/build-campaign-interior-study.mjs",
+          "sha256": "e636ba6d1ae8d7db4c2a7d7e03caf27f5f31555b93bbbe2e4e0fa1b4c7f5eb17"
+        }
+      ],
+      "confirmed": [
+        "组合函数移除bell交互transitions并新增stair，旧F源JSON不被改写。",
+        "walkConnections要求层存在、方向、有限范围、两层全框支撑及反向seam。",
+        "移动经原resolver后按当前层和定向跨线判断；使用完整横向脚框span，保持XY，仅换layer。",
+        "实际切层时机是逻辑中心过线且完整横向脚框在span、两层接缝脚框合法，不是整个人纵向通过后才切；两层重叠支撑段因此必要。",
+        "builder当前相位是手选占地显示，phaseContact按layerIds和脚框相交；没有自动计时或伤害。"
+      ],
+      "risks": [
+        {
+          "id": "BC01",
+          "kind": "future-geometry-contract",
+          "detail": "当前源层先解算整步，切层后仍验证next在旧层合法，因此portal两侧须保留足够双方支撑重叠；以后换更薄接片或更大步长须重验，不能宣称通用高度楼梯。"
+        },
+        {
+          "id": "BC02",
+          "kind": "dependency-binding",
+          "detail": "applyBellStairStudy本身不核baseProposal的字节哈希；当前builder在调用前核对。单独消费该API须保留外层来源约束。"
+        },
+        {
+          "id": "BC03",
+          "kind": "render-and-combat-gap",
+          "detail": "只显当前层在跨seam时会改变整层图面；尚未独立验证能否持续看到两层机关与人物，也没有跨层命中/地形遮挡。"
+        }
+      ],
+      "executedTests": "none; read-only code inspection, no duplication of Dewey suite",
+      "newConcreteRuntimeBugConfirmed": false
+    },
+    "reportedRuntime": {
+      "source": "main-agent-message",
+      "claim": "continuous stair runtime-01 7/7,220 samples and screenshots under review",
+      "independentlyReexecuted": false,
+      "humanApproval": false
+    }
+  },
+  "limits": [
+    "仅新增本JSON与同名MD；不改v14、方案、预览、游戏、审批或生产包。",
+    "所有新增坐标/灯尺寸/方向/阶段关系是Agent候选，不是正文已给数字。",
+    "正文四场仍在门洞/藏经楼室内/钟楼梯及半层/正殿内，不能移院凑通过。",
+    "不实现B阶段Boss AI、伤害、生产出生、胜负、存档或审美批准。",
+    "真实用户/美术均pending，6144未批准；1254²未成为HD证据。"
+  ],
+  "sourceSnapshotChangesAtWrite": [],
+  "finalReadOnlyCodeAddendum": {
+    "path": "tools/lib/interior-study.mjs",
+    "previousReviewedSha256": "e52af35d9f5906e07294071760ff5f249823ad1157342a31c93f454373bd2efa",
+    "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3",
+    "observation": "最终检查发现主代理并发更新，实际重读move新增resolver输出有限性及每轴位移必须在[0,bounded]或[bounded,0]内的检查，在更新next之前拒绝反向/超额位移。",
+    "scope": "read-only inspection; no rerun of Dewey tests or new runtime claims",
+    "templeChecksAffected": false,
+    "note": "正殿1604次复核直接加载原resolveMove，不依赖此预览helper。"
+  }
+}

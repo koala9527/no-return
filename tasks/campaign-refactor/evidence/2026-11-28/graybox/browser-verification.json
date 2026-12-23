@@ -1,0 +1,240 @@
+{
+  "url": "http://127.0.0.1:4179/?campaignLab=1",
+  "classification": "spatial graybox runtime only; not production map acceptance",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "development entry loads four-encounter spatial graybox",
+      "result": "PASS",
+      "actual": {
+        "worldBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 8192,
+          "height": 8192
+        },
+        "obstacles": 18
+      }
+    },
+    {
+      "name": "keyboard moves the actor and resets through actual input",
+      "result": "PASS",
+      "actual": {
+        "x": 4006.6172000000015,
+        "y": 7500
+      }
+    },
+    {
+      "name": "overview and follow modes preserve spatial state",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "name": "a solid wall blocks actual movement with the actor radius",
+      "result": "PASS",
+      "actual": {
+        "x": 3442.141599999981,
+        "y": 6583.55720000012
+      }
+    },
+    {
+      "name": "the entry NPC is reachable and dialogue pauses actor movement",
+      "result": "PASS",
+      "actual": "a-he"
+    },
+    {
+      "name": "authored route reaches luo-hui and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 4096,
+        "y": 6208.678800000162
+      }
+    },
+    {
+      "name": "safe checkpoint gate-respite is reachable from its encounter",
+      "result": "PASS",
+      "actual": {
+        "x": 4096,
+        "y": 6750.295200000093
+      }
+    },
+    {
+      "name": "authored route reaches duan-su and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 2202.3705999999984,
+        "y": 4003.1456000004036
+      }
+    },
+    {
+      "name": "safe checkpoint archive-respite is reachable from its encounter",
+      "result": "PASS",
+      "actual": {
+        "x": 2202.3705999999984,
+        "y": 4861.13260000033
+      }
+    },
+    {
+      "name": "authored route reaches a-que and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 6089.222399999865,
+        "y": 3500.4200000002825
+      }
+    },
+    {
+      "name": "safe checkpoint bell-respite is reachable from its encounter",
+      "result": "PASS",
+      "actual": {
+        "x": 6089.222399999865,
+        "y": 4367.078000000276
+      }
+    },
+    {
+      "name": "authored route reaches shen-ji-ming and shows its opening",
+      "result": "PASS",
+      "actual": {
+        "x": 4100.2977999999885,
+        "y": 1507.1221999999966
+      }
+    },
+    {
+      "name": "safe checkpoint temple-respite is reachable from its encounter",
+      "result": "PASS",
+      "actual": {
+        "x": 4100.2977999999885,
+        "y": 2386.7619999999906
+      }
+    },
+    {
+      "name": "the final arena returns through the herb garden to the evacuation exit",
+      "result": "PASS",
+      "actual": {
+        "x": 6392.569600000034,
+        "y": 7495.681400000227
+      }
+    },
+    {
+      "name": "default URL still opens the existing title scene",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "name": "touch movement, reset, overview and return work in landscape",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "name": "console and network diagnostics are empty",
+      "result": "PASS",
+      "actual": true
+    }
+  ],
+  "diagnostics": [],
+  "screenshots": [
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\graybox\\01-start.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\graybox\\02-overview.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\graybox\\03-entry-npc.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\graybox\\03-luo-hui.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\graybox\\03-duan-su.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\graybox\\03-a-que.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\graybox\\03-shen-ji-ming.png",
+    "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\graybox\\04-touch-overview.png"
+  ],
+  "launches": [
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-g3xdZX",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-g3xdZX",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 16032,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:59405/devtools/browser/e58bf39c-fa6e-449c-825a-3f1f742c7a8f\r\nCreated TensorFlow Lite XNNPACK delegate for CPU.\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 59405
+    },
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-aWTbdO",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-aWTbdO",
+        "--window-size=1280,720",
+        "about:blank"
+      ],
+      "pid": 23252,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:63028/devtools/browser/d44cf270-2c5d-4f99-894c-708e974368ba\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 63028
+    },
+    {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-LtWphR",
+      "args": [
+        "--headless=new",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--autoplay-policy=no-user-gesture-required",
+        "--enable-unsafe-swiftshader",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-LtWphR",
+        "--window-size=960,540",
+        "about:blank"
+      ],
+      "pid": 23192,
+      "stdout": "",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:62436/devtools/browser/a8701462-f1d1-4a73-9fb4-d0790a229058\r\n",
+      "exitCode": 0,
+      "signal": null,
+      "profileRemoved": true,
+      "port": 62436
+    }
+  ],
+  "outputDirectory": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\graybox"
+}

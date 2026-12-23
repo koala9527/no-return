@@ -1,0 +1,670 @@
+TAP version 13
+# Subtest: composition is deeply immutable, clears F, preserves both old layers and all other units
+ok 1 - composition is deeply immutable, clears F, preserves both old layers and all other units
+  ---
+  duration_ms: 4.052
+  type: 'test'
+  ...
+# Subtest: composer rejects approved status without mutating either argument
+ok 2 - composer rejects approved status without mutating either argument
+  ---
+  duration_ms: 1.2545
+  type: 'test'
+  ...
+# Subtest: composer rejects user approved without mutating either argument
+ok 3 - composer rejects user approved without mutating either argument
+  ---
+  duration_ms: 1.0795
+  type: 'test'
+  ...
+# Subtest: composer rejects art approved without mutating either argument
+ok 4 - composer rejects art approved without mutating either argument
+  ---
+  duration_ms: 1.0458
+  type: 'test'
+  ...
+# Subtest: composer rejects production approved without mutating either argument
+ok 5 - composer rejects production approved without mutating either argument
+  ---
+  duration_ms: 0.9405
+  type: 'test'
+  ...
+# Subtest: composer rejects source hash mismatch without mutating either argument
+ok 6 - composer rejects source hash mismatch without mutating either argument
+  ---
+  duration_ms: 0.8684
+  type: 'test'
+  ...
+# Subtest: composer rejects world scale mismatch without mutating either argument
+ok 7 - composer rejects world scale mismatch without mutating either argument
+  ---
+  duration_ms: 0.966
+  type: 'test'
+  ...
+# Subtest: composer rejects actor size mismatch without mutating either argument
+ok 8 - composer rejects actor size mismatch without mutating either argument
+  ---
+  duration_ms: 1.0503
+  type: 'test'
+  ...
+# Subtest: composer rejects missing unit without mutating either argument
+ok 9 - composer rejects missing unit without mutating either argument
+  ---
+  duration_ms: 1.2775
+  type: 'test'
+  ...
+# Subtest: composer rejects duplicate layer without mutating either argument
+ok 10 - composer rejects duplicate layer without mutating either argument
+  ---
+  duration_ms: 1.3404
+  type: 'test'
+  ...
+# Subtest: real candidate full ground699 -> stair625 -> half590 -> ground699 route, four continuous crossings
+ok 11 - real candidate full ground699 -> stair625 -> half590 -> ground699 route, four continuous crossings
+  ---
+  duration_ms: 35.013
+  type: 'test'
+  ...
+# Subtest: long clamped frames still use <=4-world-unit resolver steps across a seam
+ok 12 - long clamped frames still use <=4-world-unit resolver steps across a seam
+  ---
+  duration_ms: 2.8876
+  type: 'test'
+  ...
+# Subtest: old two-layer F study and same-XY floor identity remain intact
+ok 13 - old two-layer F study and same-XY floor identity remain intact
+  ---
+  duration_ms: 24.1206
+  type: 'test'
+  ...
+# Subtest: stair middle supports idle, both side refusals, recovery and reversal to ground
+ok 14 - stair middle supports idle, both side refusals, recovery and reversal to ground
+  ---
+  duration_ms: 18.0944
+  type: 'test'
+  ...
+# Subtest: half west rail/void blocks full box without dropping into ground
+ok 15 - half west rail/void blocks full box without dropping into ground
+  ---
+  duration_ms: 9.1266
+  type: 'test'
+  ...
+# Subtest: half east rail/void blocks full box without dropping into ground
+ok 16 - half east rail/void blocks full box without dropping into ground
+  ---
+  duration_ms: 9.2784
+  type: 'test'
+  ...
+# Subtest: half north rail/void blocks full box without dropping into ground
+ok 17 - half north rail/void blocks full box without dropping into ground
+  ---
+  duration_ms: 8.1763
+  type: 'test'
+  ...
+# Subtest: half south-west shoulder rail/void blocks full box without dropping into ground
+ok 18 - half south-west shoulder rail/void blocks full box without dropping into ground
+  ---
+  duration_ms: 6.9722
+  type: 'test'
+  ...
+# Subtest: half south-east shoulder rail/void blocks full box without dropping into ground
+ok 19 - half south-east shoulder rail/void blocks full box without dropping into ground
+  ---
+  duration_ms: 7.0967
+  type: 'test'
+  ...
+# Subtest: ground-enter-stair: exact line, direction, wrong layer, full span and repeat crossings
+ok 20 - ground-enter-stair: exact line, direction, wrong layer, full span and repeat crossings
+  ---
+  duration_ms: 9.0079
+  type: 'test'
+  ...
+# Subtest: stair-return-ground: exact line, direction, wrong layer, full span and repeat crossings
+ok 21 - stair-return-ground: exact line, direction, wrong layer, full span and repeat crossings
+  ---
+  duration_ms: 8.3056
+  type: 'test'
+  ...
+# Subtest: stair-enter-half: exact line, direction, wrong layer, full span and repeat crossings
+ok 22 - stair-enter-half: exact line, direction, wrong layer, full span and repeat crossings
+  ---
+  duration_ms: 8.121
+  type: 'test'
+  ...
+# Subtest: half-return-stair: exact line, direction, wrong layer, full span and repeat crossings
+ok 23 - half-return-stair: exact line, direction, wrong layer, full span and repeat crossings
+  ---
+  duration_ms: 8.0763
+  type: 'test'
+  ...
+# Subtest: span tests the full body after real X resolution, not just center or pre-step X
+ok 24 - span tests the full body after real X resolution, not just center or pre-step X
+  ---
+  duration_ms: 2.6736
+  type: 'test'
+  ...
+# Subtest: horizontal movement at/near seams never changes layers
+ok 25 - horizontal movement at/near seams never changes layers
+  ---
+  duration_ms: 3.0204
+  type: 'test'
+  ...
+# Subtest: four seam spans reject a center inside the opening when either body edge extends outside
+ok 26 - four seam spans reject a center inside the opening when either body edge extends outside
+  ---
+  duration_ms: 3.3729
+  type: 'test'
+  ...
+# Subtest: model rejects missing return pair
+ok 27 - model rejects missing return pair
+  ---
+  duration_ms: 0.6017
+  type: 'test'
+  ...
+# Subtest: model rejects reverse direction mismatched
+ok 28 - model rejects reverse direction mismatched
+  ---
+  duration_ms: 0.4246
+  type: 'test'
+  ...
+# Subtest: model rejects reverse at mismatched
+ok 29 - model rejects reverse at mismatched
+  ---
+  duration_ms: 0.4407
+  type: 'test'
+  ...
+# Subtest: model rejects reverse span mismatched
+ok 30 - model rejects reverse span mismatched
+  ---
+  duration_ms: 0.4467
+  type: 'test'
+  ...
+# Subtest: model rejects zero-width span
+ok 31 - model rejects zero-width span
+  ---
+  duration_ms: 0.4355
+  type: 'test'
+  ...
+# Subtest: model rejects reversed span
+ok 32 - model rejects reversed span
+  ---
+  duration_ms: 0.4176
+  type: 'test'
+  ...
+# Subtest: model rejects span narrower than body
+ok 33 - model rejects span narrower than body
+  ---
+  duration_ms: 0.4094
+  type: 'test'
+  ...
+# Subtest: model rejects span exactly body width
+ok 34 - model rejects span exactly body width
+  ---
+  duration_ms: 0.4158
+  type: 'test'
+  ...
+# Subtest: model rejects nonfinite span
+ok 35 - model rejects nonfinite span
+  ---
+  duration_ms: 0.4018
+  type: 'test'
+  ...
+# Subtest: model rejects malformed span
+ok 36 - model rejects malformed span
+  ---
+  duration_ms: 0.4162
+  type: 'test'
+  ...
+# Subtest: model rejects invalid from layer
+ok 37 - model rejects invalid from layer
+  ---
+  duration_ms: 0.4278
+  type: 'test'
+  ...
+# Subtest: model rejects invalid target layer
+ok 38 - model rejects invalid target layer
+  ---
+  duration_ms: 0.4018
+  type: 'test'
+  ...
+# Subtest: model rejects same layer
+ok 39 - model rejects same layer
+  ---
+  duration_ms: 0.3977
+  type: 'test'
+  ...
+# Subtest: model rejects unsupported axis
+ok 40 - model rejects unsupported axis
+  ---
+  duration_ms: 0.4331
+  type: 'test'
+  ...
+# Subtest: model rejects zero direction
+ok 41 - model rejects zero direction
+  ---
+  duration_ms: 0.4467
+  type: 'test'
+  ...
+# Subtest: model rejects invalid direction
+ok 42 - model rejects invalid direction
+  ---
+  duration_ms: 0.4061
+  type: 'test'
+  ...
+# Subtest: model rejects nonfinite seam
+ok 43 - model rejects nonfinite seam
+  ---
+  duration_ms: 0.4881
+  type: 'test'
+  ...
+# Subtest: model rejects seam outside image
+ok 44 - model rejects seam outside image
+  ---
+  duration_ms: 0.4217
+  type: 'test'
+  ...
+# Subtest: model rejects span outside image
+ok 45 - model rejects span outside image
+  ---
+  duration_ms: 0.42
+  type: 'test'
+  ...
+# Subtest: model rejects duplicate connection id
+ok 46 - model rejects duplicate connection id
+  ---
+  duration_ms: 0.4082
+  type: 'test'
+  ...
+# Subtest: model rejects overlapping seam apertures
+ok 47 - model rejects overlapping seam apertures
+  ---
+  duration_ms: 0.4569
+  type: 'test'
+  ...
+# Subtest: model rejects mixed F and walking connections
+ok 48 - model rejects mixed F and walking connections
+  ---
+  duration_ms: 0.4358
+  type: 'test'
+  ...
+# Subtest: model rejects unsupported destination seam
+ok 49 - model rejects unsupported destination seam
+  ---
+  duration_ms: 0.4154
+  type: 'test'
+  ...
+# Subtest: model rejects unsupported source seam
+ok 50 - model rejects unsupported source seam
+  ---
+  duration_ms: 0.4267
+  type: 'test'
+  ...
+# Subtest: model rejects destination interior obstacle missed by seam corners
+ok 51 - model rejects destination interior obstacle missed by seam corners
+  ---
+  duration_ms: 0.4328
+  type: 'test'
+  ...
+# Subtest: model rejects invalid unselected layer start
+ok 52 - model rejects invalid unselected layer start
+  ---
+  duration_ms: 0.4054
+  type: 'test'
+  ...
+# Subtest: model rejects duplicate layer
+ok 53 - model rejects duplicate layer
+  ---
+  duration_ms: 0.4026
+  type: 'test'
+  ...
+# Subtest: seam validation finds a tiny interior floor gap even when its center and corners are supported
+ok 54 - seam validation finds a tiny interior floor gap even when its center and corners are supported
+  ---
+  duration_ms: 0.4664
+  type: 'test'
+  ...
+# Subtest: unsupported target endpoint blocks crossing and preserves source identity
+ok 55 - unsupported target endpoint blocks crossing and preserves source identity
+  ---
+  duration_ms: 0.5252
+  type: 'test'
+  ...
+# Subtest: faulty resolver NaN at substep 1 cannot commit a bad position or crossing
+ok 56 - faulty resolver NaN at substep 1 cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.5773
+  type: 'test'
+  ...
+# Subtest: faulty resolver NaN at substep 3 cannot commit a bad position or crossing
+ok 57 - faulty resolver NaN at substep 3 cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.4334
+  type: 'test'
+  ...
+# Subtest: faulty resolver Infinity at substep 1 cannot commit a bad position or crossing
+ok 58 - faulty resolver Infinity at substep 1 cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.4443
+  type: 'test'
+  ...
+# Subtest: faulty resolver Infinity at substep 3 cannot commit a bad position or crossing
+ok 59 - faulty resolver Infinity at substep 3 cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.541
+  type: 'test'
+  ...
+# Subtest: faulty resolver missing component at substep 1 cannot commit a bad position or crossing
+ok 60 - faulty resolver missing component at substep 1 cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.5735
+  type: 'test'
+  ...
+# Subtest: faulty resolver missing component at substep 3 cannot commit a bad position or crossing
+ok 61 - faulty resolver missing component at substep 3 cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.3817
+  type: 'test'
+  ...
+# Subtest: faulty resolver null result at substep 1 cannot commit a bad position or crossing
+ok 62 - faulty resolver null result at substep 1 cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.3826
+  type: 'test'
+  ...
+# Subtest: faulty resolver null result at substep 3 cannot commit a bad position or crossing
+ok 63 - faulty resolver null result at substep 3 cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.9232
+  type: 'test'
+  ...
+# Subtest: faulty resolver throw at substep 1 cannot commit a bad position or crossing
+ok 64 - faulty resolver throw at substep 1 cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.4345
+  type: 'test'
+  ...
+# Subtest: faulty resolver throw at substep 3 cannot commit a bad position or crossing
+ok 65 - faulty resolver throw at substep 3 cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.4408
+  type: 'test'
+  ...
+# Subtest: faulty resolver outside current floor at substep 1 cannot commit a bad position or crossing
+ok 66 - faulty resolver outside current floor at substep 1 cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.4017
+  type: 'test'
+  ...
+# Subtest: faulty resolver outside current floor at substep 3 cannot commit a bad position or crossing
+ok 67 - faulty resolver outside current floor at substep 3 cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.373
+  type: 'test'
+  ...
+# Subtest: faulty resolver oversized legal displacement at substep 1 cannot commit a bad position or crossing
+ok 68 - faulty resolver oversized legal displacement at substep 1 cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.3946
+  type: 'test'
+  ...
+# Subtest: faulty resolver oversized legal displacement at substep 3 cannot commit a bad position or crossing
+ok 69 - faulty resolver oversized legal displacement at substep 3 cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.3742
+  type: 'test'
+  ...
+# Subtest: faulty resolver opposite legal displacement at substep 1 cannot commit a bad position or crossing
+ok 70 - faulty resolver opposite legal displacement at substep 1 cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.4229
+  type: 'test'
+  ...
+# Subtest: faulty resolver opposite legal displacement at substep 3 cannot commit a bad position or crossing
+ok 71 - faulty resolver opposite legal displacement at substep 3 cannot commit a bad position or crossing
+  ---
+  duration_ms: 0.3639
+  type: 'test'
+  ...
+# Subtest: a resolver failure after a completed crossing preserves the last good layer and history
+ok 72 - a resolver failure after a completed crossing preserves the last good layer and history
+  ---
+  duration_ms: 0.6871
+  type: 'test'
+  ...
+# Subtest: crossings and position snapshots are deep copies; reset/selectUnit clear crossing history
+ok 73 - crossings and position snapshots are deep copies; reset/selectUnit clear crossing history
+  ---
+  duration_ms: 6.2076
+  type: 'test'
+  ...
+# Subtest: disk proposal/plan bytes, pending reviews and original two-layer data remain unchanged
+ok 74 - disk proposal/plan bytes, pending reviews and original two-layer data remain unchanged
+  ---
+  duration_ms: 0.4542
+  type: 'test'
+  ...
+# Subtest: real collision modules retain strict touching and axis-separated sliding
+ok 75 - real collision modules retain strict touching and axis-separated sliding
+  ---
+  duration_ms: 1.2568
+  type: 'test'
+  ...
+# Subtest: model scales only world quantities and preserves raw geometry plus image-unit AABB colliders
+ok 76 - model scales only world quantities and preserves raw geometry plus image-unit AABB colliders
+  ---
+  duration_ms: 3.6016
+  type: 'test'
+  ...
+# Subtest: 200 world/s, normalized direction, 250ms clamp and <=4-world-pixel real resolver substeps
+ok 77 - 200 world/s, normalized direction, 250ms clamp and <=4-world-pixel real resolver substeps
+  ---
+  duration_ms: 1.5143
+  type: 'test'
+  ...
+# Subtest: zero input does not drift and negative/zero dt cannot rewind or move the actor
+ok 78 - zero input does not drift and negative/zero dt cannot rewind or move the actor
+  ---
+  duration_ms: 0.4887
+  type: 'test'
+  ...
+# Subtest: full actor box may span a shared floor seam: single-floor containment is not required
+ok 79 - full actor box may span a shared floor seam: single-floor containment is not required
+  ---
+  duration_ms: 0.5561
+  type: 'test'
+  ...
+# Subtest: a fractional slit between floors is a blocking complement, not a walkable seam
+ok 80 - a fractional slit between floors is a blocking complement, not a walkable seam
+  ---
+  duration_ms: 0.6348
+  type: 'test'
+  ...
+# Subtest: reject a spawn whose center and four corners are floor but whose body encloses an internal hole
+ok 81 - reject a spawn whose center and four corners are floor but whose body encloses an internal hole
+  ---
+  duration_ms: 0.6518
+  type: 'test'
+  ...
+# Subtest: movement blocks an interior floor hole even while the center remains on a floor strip
+ok 82 - movement blocks an interior floor hole even while the center remains on a floor strip
+  ---
+  duration_ms: 0.5042
+  type: 'test'
+  ...
+# Subtest: thin explicit wall cannot be tunneled through by a clamped long frame
+ok 83 - thin explicit wall cannot be tunneled through by a clamped long frame
+  ---
+  duration_ms: 1.135
+  type: 'test'
+  ...
+# Subtest: diagonal input slides along an explicit wall instead of cancelling both axes
+ok 84 - diagonal input slides along an explicit wall instead of cancelling both axes
+  ---
+  duration_ms: 0.5636
+  type: 'test'
+  ...
+# Subtest: diagonal input also slides along the nonfloor complement boundary
+ok 85 - diagonal input also slides along the nonfloor complement boundary
+  ---
+  duration_ms: 0.4379
+  type: 'test'
+  ...
+# Subtest: low threshold traverses existing floor but cannot add floor over a gap
+ok 86 - low threshold traverses existing floor but cannot add floor over a gap
+  ---
+  duration_ms: 0.7948
+  type: 'test'
+  ...
+# Subtest: low threshold cannot erase a column or wall occupying the same area
+ok 87 - low threshold cannot erase a column or wall occupying the same area
+  ---
+  duration_ms: 0.7834
+  type: 'test'
+  ...
+# Subtest: reject a spawn that overlaps an obstacle or only partly fits the floor
+ok 88 - reject a spawn that overlaps an obstacle or only partly fits the floor
+  ---
+  duration_ms: 0.9352
+  type: 'test'
+  ...
+# Subtest: selectUnit/reset return to the selected unit first layer and cannot mutate state through snapshot
+ok 89 - selectUnit/reset return to the selected unit first layer and cannot mutate state through snapshot
+  ---
+  duration_ms: 1.7304
+  type: 'test'
+  ...
+# Subtest: real proposal complete return witness: gate-south/ground
+ok 90 - real proposal complete return witness: gate-south/ground
+  ---
+  duration_ms: 3.4989
+  type: 'test'
+  ...
+# Subtest: real proposal complete return witness: gate-north/ground
+ok 91 - real proposal complete return witness: gate-north/ground
+  ---
+  duration_ms: 2.3488
+  type: 'test'
+  ...
+# Subtest: real proposal complete return witness: archive/ground
+ok 92 - real proposal complete return witness: archive/ground
+  ---
+  duration_ms: 3.7635
+  type: 'test'
+  ...
+# Subtest: real proposal complete return witness: bell/ground
+ok 93 - real proposal complete return witness: bell/ground
+  ---
+  duration_ms: 3.039
+  type: 'test'
+  ...
+# Subtest: real proposal complete return witness: temple/ground
+ok 94 - real proposal complete return witness: temple/ground
+  ---
+  duration_ms: 2.8811
+  type: 'test'
+  ...
+# Subtest: real bell: paired F endpoints, complete half route, empty edge blocking and full descent return
+ok 95 - real bell: paired F endpoints, complete half route, empty edge blocking and full descent return
+  ---
+  duration_ms: 2.0368
+  type: 'test'
+  ...
+# Subtest: real bell ground at the half return endpoint and at shared XY cannot trigger wrong-layer F
+ok 96 - real bell ground at the half return endpoint and at shared XY cannot trigger wrong-layer F
+  ---
+  duration_ms: 1.8512
+  type: 'test'
+  ...
+# Subtest: real half blank south court and stair middle cannot be used as initial positions
+ok 97 - real half blank south court and stair middle cannot be used as initial positions
+  ---
+  duration_ms: 2.9612
+  type: 'test'
+  ...
+# Subtest: interaction requires a legal target full box, not just a valid target center
+ok 98 - interaction requires a legal target full box, not just a valid target center
+  ---
+  duration_ms: 0.5523
+  type: 'test'
+  ...
+# Subtest: invalid current-layer position cannot interact even when its center is inside from
+ok 99 - invalid current-layer position cannot interact even when its center is inside from
+  ---
+  duration_ms: 0.4291
+  type: 'test'
+  ...
+# Subtest: floorComplement has no seam walls and retains the full interior hole area
+ok 100 - floorComplement has no seam walls and retains the full interior hole area
+  ---
+  duration_ms: 0.3177
+  type: 'test'
+  ...
+# Subtest: legalPosition rejects full-box interior holes and all source-boundary overruns
+ok 101 - legalPosition rejects full-box interior holes and all source-boundary overruns
+  ---
+  duration_ms: 0.6505
+  type: 'test'
+  ...
+# Subtest: movement cannot cross any of the four source-image edges
+ok 102 - movement cannot cross any of the four source-image edges
+  ---
+  duration_ms: 1.1366
+  type: 'test'
+  ...
+# Subtest: source left edge preserves diagonal tangent and permits inward recovery at both scales
+ok 103 - source left edge preserves diagonal tangent and permits inward recovery at both scales
+  ---
+  duration_ms: 1.8991
+  type: 'test'
+  ...
+# Subtest: source right edge preserves diagonal tangent and permits inward recovery at both scales
+ok 104 - source right edge preserves diagonal tangent and permits inward recovery at both scales
+  ---
+  duration_ms: 1.2814
+  type: 'test'
+  ...
+# Subtest: source top edge preserves diagonal tangent and permits inward recovery at both scales
+ok 105 - source top edge preserves diagonal tangent and permits inward recovery at both scales
+  ---
+  duration_ms: 1.8407
+  type: 'test'
+  ...
+# Subtest: source bottom edge preserves diagonal tangent and permits inward recovery at both scales
+ok 106 - source bottom edge preserves diagonal tangent and permits inward recovery at both scales
+  ---
+  duration_ms: 1.3042
+  type: 'test'
+  ...
+# Subtest: outward diagonal at a source corner blocks both axes and still allows inward recovery
+ok 107 - outward diagonal at a source corner blocks both axes and still allows inward recovery
+  ---
+  duration_ms: 0.7468
+  type: 'test'
+  ...
+# Subtest: an illegal resolver result never commits position, including after earlier successful substeps
+ok 108 - an illegal resolver result never commits position, including after earlier successful substeps
+  ---
+  duration_ms: 1.084
+  type: 'test'
+  ...
+# Subtest: build validates an illegal noninitial layer start before that layer is selected
+ok 109 - build validates an illegal noninitial layer start before that layer is selected
+  ---
+  duration_ms: 0.5729
+  type: 'test'
+  ...
+# Subtest: all 64 proposal segments and six layers remain pending; source file is unchanged
+ok 110 - all 64 proposal segments and six layers remain pending; source file is unchanged
+  ---
+  duration_ms: 0.4529
+  type: 'test'
+  ...
+1..110
+# tests 110
+# suites 0
+# pass 110
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 558.2246

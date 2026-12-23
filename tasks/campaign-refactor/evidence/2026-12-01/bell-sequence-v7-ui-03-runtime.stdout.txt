@@ -1,0 +1,7 @@
+PASS Bound frozen nine-second candidate, complete inventory and no initial autoplay/player
+PASS Native phase controls show lower swing and real material holes/rest/full sheath with actual/requested depth
+PASS Native select and range input seek while paused, with received trusted events
+PASS Real RAF playback pause/resume completes all13 phases once on one clock with correct inactive player
+PASS Native focus loss pauses the timeline; reset clears phase traversal
+PASS 390px layout contains overflow locally; native horizontal scroll reveals both bore endfaces
+{"status":"PASS","checks":6,"out":"C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-01\\bell-sequence-v7-ui-03"}

@@ -1,0 +1,138 @@
+{
+  "status": "PASS",
+  "meaning": "audit evidence self-consistency and raw-source verification only",
+  "assertions": [
+    "coordinate uniqueness",
+    "all anomalous coordinates reclassified by actual runtime predicate",
+    "mask values re-read",
+    "row/column/phase/RLE/component histograms reconcile",
+    "tile/group totals reconcile",
+    "40 input hashes unchanged",
+    "eight raw extractor errors match actual unassigned pixels"
+  ],
+  "inputsRehashed": 40,
+  "tally": {
+    "unassignedWhite": {
+      "coordinateCount": 1228,
+      "exactBoundaryDistanceZero": 6,
+      "maxDistancePoint": {
+        "x": 3156,
+        "y": 1824,
+        "tileId": "r01-c03",
+        "localX": 84,
+        "localY": 800,
+        "pixelCenter": [
+          3156.5,
+          1824.5
+        ],
+        "inverseMappedNativeCenter": [
+          789.125,
+          456.125
+        ],
+        "nearestNeighbourParent": {
+          "x": 789,
+          "y": 456,
+          "maskValue": 255,
+          "pixelCenter": [
+            789.5,
+            456.5
+          ],
+          "mappedCenter": [
+            3158,
+            1826
+          ],
+          "groupIds": [
+            "bell-tower-roof"
+          ]
+        },
+        "groupIds": [],
+        "centerDeltaFromParent4K": [
+          -1.5,
+          -1.5
+        ],
+        "nearestEdge": {
+          "groupId": "bell-tower-roof",
+          "edgeIndex": 1,
+          "from": [
+            3144,
+            1836
+          ],
+          "to": [
+            3272,
+            1744
+          ],
+          "distance": 2.042726168534013,
+          "projection": [
+            3157.6922086284612,
+            1826.1587250482937
+          ]
+        }
+      }
+    },
+    "duplicateWhite": {
+      "coordinateCount": 0,
+      "exactBoundaryDistanceZero": 0,
+      "maxDistancePoint": null
+    },
+    "blackInsidePolygons": {
+      "coordinateCount": 1216,
+      "exactBoundaryDistanceZero": 8,
+      "maxDistancePoint": {
+        "x": 3080,
+        "y": 1791,
+        "tileId": "r01-c03",
+        "localX": 8,
+        "localY": 767,
+        "pixelCenter": [
+          3080.5,
+          1791.5
+        ],
+        "inverseMappedNativeCenter": [
+          770.125,
+          447.875
+        ],
+        "nearestNeighbourParent": {
+          "x": 770,
+          "y": 447,
+          "maskValue": 0,
+          "pixelCenter": [
+            770.5,
+            447.5
+          ],
+          "mappedCenter": [
+            3082,
+            1790
+          ],
+          "groupIds": []
+        },
+        "groupIds": [
+          "bell-tower-roof"
+        ],
+        "centerDeltaFromParent4K": [
+          -1.5,
+          1.5
+        ],
+        "nearestEdge": {
+          "groupId": "bell-tower-roof",
+          "edgeIndex": 0,
+          "from": [
+            3020,
+            1744
+          ],
+          "to": [
+            3144,
+            1836
+          ],
+          "distance": 2.0984174286109,
+          "projection": [
+            3081.75033557047,
+            1789.8147651006711
+          ]
+        }
+      }
+    }
+  },
+  "originalSourceUnchanged": true,
+  "browserRun": false,
+  "outputImagesCreated": 0
+}

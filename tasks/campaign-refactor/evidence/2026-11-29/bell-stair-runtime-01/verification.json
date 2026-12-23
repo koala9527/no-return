@@ -1,0 +1,4079 @@
+{
+  "kind": "isolated-keyboard-continuous-stair-study",
+  "startedAt": "2026-11-29T09:50:14.277Z",
+  "sources": [
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "e52af35d9f5906e07294071760ff5f249823ad1157342a31c93f454373bd2efa"
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb"
+    },
+    {
+      "path": "tools/build-campaign-interior-study.mjs",
+      "sha256": "54039094bd604118ce9fb852431ed643b9fe9b2f65d95c35419a0ca2d3fb4df8"
+    },
+    {
+      "path": "tools/verify-bell-stair-study.mjs",
+      "sha256": "6d57c93483bf4ef162405eed06562bc036eaa26371709f2edee6d9b2a44855cd"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-stair-study.json",
+      "sha256": "ec4dab4004984aa2ef766bd25a04b719fd18945d41fa0a993fb0cbf5e79da74d"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-stair-study.html",
+      "sha256": "9d9165ae31a378df9d70790d7542ab15e89716b33b96e30863ad6103c854bccf"
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21"
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488"
+    },
+    {
+      "path": "src/config/animation-config.ts",
+      "sha256": "62e07333ad4b16042363119c1fbb4ad8052b654e697f8e328e9dd1ff76cd580d"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "e52af35d9f5906e07294071760ff5f249823ad1157342a31c93f454373bd2efa"
+    },
+    {
+      "path": "src/scenes/battle-scene.ts",
+      "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"
+    },
+    {
+      "path": "public/art/actors/player/sheet-transparent.png",
+      "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Bound three-layer candidate and pending approvals",
+      "status": "PASS"
+    },
+    {
+      "name": "Full ascent, upper loop and descent with continuous XY; middle stop and F refusal",
+      "status": "PASS",
+      "route": [
+        {
+          "target": {
+            "x": 949,
+            "y": 699,
+            "layerId": "ground",
+            "meaning": "南侧局部入口"
+          },
+          "observed": {
+            "unitId": "bell",
+            "layerId": "ground",
+            "position": {
+              "x": 949,
+              "y": 699
+            },
+            "legal": true,
+            "transitionsTaken": [],
+            "crossings": [],
+            "blockedSteps": 0,
+            "simulationMs": 0,
+            "ready": true,
+            "frameCount": 3,
+            "keys": [],
+            "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+            "world": 6144,
+            "halfImage": 4.490234375,
+            "speedWorld": 200,
+            "renderedLayer": "ground",
+            "renderedFloorIds": [
+              "bell-under-platform-ground",
+              "bell-ground-west-passage",
+              "bell-ground-east-passage",
+              "bell-ground-south-court",
+              "bell-stair-lower-landing",
+              "bell-south-entry"
+            ],
+            "transform": {
+              "z": 3.0973451327433628,
+              "ox": -2519.778761061947,
+              "oy": -1473.8938053097345
+            },
+            "productionApproved": false
+          }
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 673,
+            "layerId": "ground",
+            "meaning": "底层回退"
+          },
+          "observed": {
+            "unitId": "bell",
+            "layerId": "ground",
+            "position": {
+              "x": 949,
+              "y": 672.4627148437501
+            },
+            "legal": true,
+            "transitionsTaken": [],
+            "crossings": [],
+            "blockedSteps": 0,
+            "simulationMs": 650.1,
+            "ready": true,
+            "frameCount": 29,
+            "keys": [],
+            "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+            "world": 6144,
+            "halfImage": 4.490234375,
+            "speedWorld": 200,
+            "renderedLayer": "ground",
+            "renderedFloorIds": [
+              "bell-under-platform-ground",
+              "bell-ground-west-passage",
+              "bell-ground-east-passage",
+              "bell-ground-south-court",
+              "bell-stair-lower-landing",
+              "bell-south-entry"
+            ],
+            "transform": {
+              "z": 3.0973451327433628,
+              "ox": -2519.778761061947,
+              "oy": -1473.8938053097345
+            },
+            "productionApproved": false
+          }
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 660,
+            "layerId": "ground",
+            "meaning": "上梯前"
+          },
+          "observed": {
+            "unitId": "bell",
+            "layerId": "ground",
+            "position": {
+              "x": 949,
+              "y": 660.2166210937498
+            },
+            "legal": true,
+            "transitionsTaken": [],
+            "crossings": [],
+            "blockedSteps": 0,
+            "simulationMs": 950.1,
+            "ready": true,
+            "frameCount": 47,
+            "keys": [],
+            "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+            "world": 6144,
+            "halfImage": 4.490234375,
+            "speedWorld": 200,
+            "renderedLayer": "ground",
+            "renderedFloorIds": [
+              "bell-under-platform-ground",
+              "bell-ground-west-passage",
+              "bell-ground-east-passage",
+              "bell-ground-south-court",
+              "bell-stair-lower-landing",
+              "bell-south-entry"
+            ],
+            "transform": {
+              "z": 3.0973451327433628,
+              "ox": -2519.778761061947,
+              "oy": -1473.8938053097345
+            },
+            "productionApproved": false
+          }
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 646,
+            "layerId": "stair",
+            "meaning": "下段可停位"
+          },
+          "observed": {
+            "unitId": "bell",
+            "layerId": "stair",
+            "position": {
+              "x": 949,
+              "y": 645.2518945312494
+            },
+            "legal": true,
+            "transitionsTaken": [
+              "ground-enter-stair"
+            ],
+            "crossings": [
+              {
+                "id": "ground-enter-stair",
+                "fromLayer": "ground",
+                "toLayer": "stair",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 652.0525585937496
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 652
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 651.3749414062496
+                }
+              }
+            ],
+            "blockedSteps": 0,
+            "simulationMs": 1316.7,
+            "ready": true,
+            "frameCount": 69,
+            "keys": [],
+            "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+            "world": 6144,
+            "halfImage": 4.490234375,
+            "speedWorld": 200,
+            "renderedLayer": "stair",
+            "renderedFloorIds": [
+              "bell-continuous-stair"
+            ],
+            "transform": {
+              "z": 3.0973451327433628,
+              "ox": -2519.778761061947,
+              "oy": -1473.8938053097345
+            },
+            "productionApproved": false
+          }
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 625,
+            "layerId": "stair",
+            "meaning": "此前被F跳过的梯中段"
+          },
+          "observed": {
+            "unitId": "bell",
+            "layerId": "stair",
+            "position": {
+              "x": 949,
+              "y": 624.8417382812489
+            },
+            "legal": true,
+            "transitionsTaken": [
+              "ground-enter-stair"
+            ],
+            "crossings": [
+              {
+                "id": "ground-enter-stair",
+                "fromLayer": "ground",
+                "toLayer": "stair",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 652.0525585937496
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 652
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 651.3749414062496
+                }
+              }
+            ],
+            "blockedSteps": 0,
+            "simulationMs": 1816.7000000000003,
+            "ready": true,
+            "frameCount": 99,
+            "keys": [],
+            "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+            "world": 6144,
+            "halfImage": 4.490234375,
+            "speedWorld": 200,
+            "renderedLayer": "stair",
+            "renderedFloorIds": [
+              "bell-continuous-stair"
+            ],
+            "transform": {
+              "z": 3.0973451327433628,
+              "ox": -2519.778761061947,
+              "oy": -1473.8938053097345
+            },
+            "productionApproved": false
+          }
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 608,
+            "layerId": "stair",
+            "meaning": "末级前等待候选"
+          },
+          "observed": {
+            "unitId": "bell",
+            "layerId": "stair",
+            "position": {
+              "x": 949,
+              "y": 607.8319140624989
+            },
+            "legal": true,
+            "transitionsTaken": [
+              "ground-enter-stair"
+            ],
+            "crossings": [
+              {
+                "id": "ground-enter-stair",
+                "fromLayer": "ground",
+                "toLayer": "stair",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 652.0525585937496
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 652
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 651.3749414062496
+                }
+              }
+            ],
+            "blockedSteps": 0,
+            "simulationMs": 2233.4000000000005,
+            "ready": true,
+            "frameCount": 155,
+            "keys": [],
+            "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+            "world": 6144,
+            "halfImage": 4.490234375,
+            "speedWorld": 200,
+            "renderedLayer": "stair",
+            "renderedFloorIds": [
+              "bell-continuous-stair"
+            ],
+            "transform": {
+              "z": 3.0973451327433628,
+              "ox": -2519.778761061947,
+              "oy": -1473.8938053097345
+            },
+            "productionApproved": false
+          }
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 590,
+            "layerId": "half",
+            "meaning": "跨入半层；未放阿阙/横木"
+          },
+          "observed": {
+            "unitId": "bell",
+            "layerId": "half",
+            "position": {
+              "x": 949,
+              "y": 590.140390624999
+            },
+            "legal": true,
+            "transitionsTaken": [
+              "ground-enter-stair",
+              "stair-enter-half"
+            ],
+            "crossings": [
+              {
+                "id": "ground-enter-stair",
+                "fromLayer": "ground",
+                "toLayer": "stair",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 652.0525585937496
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 652
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 651.3749414062496
+                }
+              },
+              {
+                "id": "stair-enter-half",
+                "fromLayer": "stair",
+                "toLayer": "half",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 602.3905664062488
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 602
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 601.7088671874989
+                }
+              }
+            ],
+            "blockedSteps": 0,
+            "simulationMs": 2666.8000000000006,
+            "ready": true,
+            "frameCount": 181,
+            "keys": [],
+            "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+            "world": 6144,
+            "halfImage": 4.490234375,
+            "speedWorld": 200,
+            "renderedLayer": "half",
+            "renderedFloorIds": [
+              "bell-half-deck",
+              "bell-half-stair-head"
+            ],
+            "transform": {
+              "z": 3.0973451327433628,
+              "ox": -2519.778761061947,
+              "oy": -1473.8938053097345
+            },
+            "productionApproved": false
+          }
+        },
+        {
+          "target": {
+            "x": 926,
+            "y": 590,
+            "layerId": "half",
+            "meaning": "西侧回旋"
+          },
+          "observed": {
+            "unitId": "bell",
+            "layerId": "half",
+            "position": {
+              "x": 925.8671289062504,
+              "y": 590.140390624999
+            },
+            "legal": true,
+            "transitionsTaken": [
+              "ground-enter-stair",
+              "stair-enter-half"
+            ],
+            "crossings": [
+              {
+                "id": "ground-enter-stair",
+                "fromLayer": "ground",
+                "toLayer": "stair",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 652.0525585937496
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 652
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 651.3749414062496
+                }
+              },
+              {
+                "id": "stair-enter-half",
+                "fromLayer": "stair",
+                "toLayer": "half",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 602.3905664062488
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 602
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 601.7088671874989
+                }
+              }
+            ],
+            "blockedSteps": 0,
+            "simulationMs": 3233.500000000001,
+            "ready": true,
+            "frameCount": 230,
+            "keys": [],
+            "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+            "world": 6144,
+            "halfImage": 4.490234375,
+            "speedWorld": 200,
+            "renderedLayer": "half",
+            "renderedFloorIds": [
+              "bell-half-deck",
+              "bell-half-stair-head"
+            ],
+            "transform": {
+              "z": 3.0973451327433628,
+              "ox": -2519.778761061947,
+              "oy": -1473.8938053097345
+            },
+            "productionApproved": false
+          }
+        },
+        {
+          "target": {
+            "x": 926,
+            "y": 555,
+            "layerId": "half",
+            "meaning": "西北"
+          },
+          "observed": {
+            "unitId": "bell",
+            "layerId": "half",
+            "position": {
+              "x": 925.8671289062504,
+              "y": 554.7655078124997
+            },
+            "legal": true,
+            "transitionsTaken": [
+              "ground-enter-stair",
+              "stair-enter-half"
+            ],
+            "crossings": [
+              {
+                "id": "ground-enter-stair",
+                "fromLayer": "ground",
+                "toLayer": "stair",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 652.0525585937496
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 652
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 651.3749414062496
+                }
+              },
+              {
+                "id": "stair-enter-half",
+                "fromLayer": "stair",
+                "toLayer": "half",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 602.3905664062488
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 602
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 601.7088671874989
+                }
+              }
+            ],
+            "blockedSteps": 0,
+            "simulationMs": 4100.1,
+            "ready": true,
+            "frameCount": 285,
+            "keys": [],
+            "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+            "world": 6144,
+            "halfImage": 4.490234375,
+            "speedWorld": 200,
+            "renderedLayer": "half",
+            "renderedFloorIds": [
+              "bell-half-deck",
+              "bell-half-stair-head"
+            ],
+            "transform": {
+              "z": 3.0973451327433628,
+              "ox": -2519.778761061947,
+              "oy": -1473.8938053097345
+            },
+            "productionApproved": false
+          }
+        },
+        {
+          "target": {
+            "x": 970,
+            "y": 555,
+            "layerId": "half",
+            "meaning": "东北"
+          },
+          "observed": {
+            "unitId": "bell",
+            "layerId": "half",
+            "position": {
+              "x": 970.0877734374997,
+              "y": 554.7655078124997
+            },
+            "legal": true,
+            "transitionsTaken": [
+              "ground-enter-stair",
+              "stair-enter-half"
+            ],
+            "crossings": [
+              {
+                "id": "ground-enter-stair",
+                "fromLayer": "ground",
+                "toLayer": "stair",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 652.0525585937496
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 652
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 651.3749414062496
+                }
+              },
+              {
+                "id": "stair-enter-half",
+                "fromLayer": "stair",
+                "toLayer": "half",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 602.3905664062488
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 602
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 601.7088671874989
+                }
+              }
+            ],
+            "blockedSteps": 0,
+            "simulationMs": 5183.400000000001,
+            "ready": true,
+            "frameCount": 351,
+            "keys": [],
+            "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+            "world": 6144,
+            "halfImage": 4.490234375,
+            "speedWorld": 200,
+            "renderedLayer": "half",
+            "renderedFloorIds": [
+              "bell-half-deck",
+              "bell-half-stair-head"
+            ],
+            "transform": {
+              "z": 3.0973451327433628,
+              "ox": -2519.778761061947,
+              "oy": -1473.8938053097345
+            },
+            "productionApproved": false
+          }
+        },
+        {
+          "target": {
+            "x": 970,
+            "y": 585,
+            "layerId": "half",
+            "meaning": "东侧"
+          },
+          "observed": {
+            "unitId": "bell",
+            "layerId": "half",
+            "position": {
+              "x": 970.0877734374997,
+              "y": 585.3766601562492
+            },
+            "legal": true,
+            "transitionsTaken": [
+              "ground-enter-stair",
+              "stair-enter-half"
+            ],
+            "crossings": [
+              {
+                "id": "ground-enter-stair",
+                "fromLayer": "ground",
+                "toLayer": "stair",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 652.0525585937496
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 652
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 651.3749414062496
+                }
+              },
+              {
+                "id": "stair-enter-half",
+                "fromLayer": "stair",
+                "toLayer": "half",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 602.3905664062488
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 602
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 601.7088671874989
+                }
+              }
+            ],
+            "blockedSteps": 0,
+            "simulationMs": 5933.300000000001,
+            "ready": true,
+            "frameCount": 396,
+            "keys": [],
+            "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+            "world": 6144,
+            "halfImage": 4.490234375,
+            "speedWorld": 200,
+            "renderedLayer": "half",
+            "renderedFloorIds": [
+              "bell-half-deck",
+              "bell-half-stair-head"
+            ],
+            "transform": {
+              "z": 3.0973451327433628,
+              "ox": -2519.778761061947,
+              "oy": -1473.8938053097345
+            },
+            "productionApproved": false
+          }
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 585,
+            "layerId": "half",
+            "meaning": "下梯前"
+          },
+          "observed": {
+            "unitId": "bell",
+            "layerId": "half",
+            "position": {
+              "x": 948.9959179687504,
+              "y": 585.3766601562492
+            },
+            "legal": true,
+            "transitionsTaken": [
+              "ground-enter-stair",
+              "stair-enter-half"
+            ],
+            "crossings": [
+              {
+                "id": "ground-enter-stair",
+                "fromLayer": "ground",
+                "toLayer": "stair",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 652.0525585937496
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 652
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 651.3749414062496
+                }
+              },
+              {
+                "id": "stair-enter-half",
+                "fromLayer": "stair",
+                "toLayer": "half",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 602.3905664062488
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 602
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 601.7088671874989
+                }
+              }
+            ],
+            "blockedSteps": 0,
+            "simulationMs": 6450.000000000001,
+            "ready": true,
+            "frameCount": 427,
+            "keys": [],
+            "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+            "world": 6144,
+            "halfImage": 4.490234375,
+            "speedWorld": 200,
+            "renderedLayer": "half",
+            "renderedFloorIds": [
+              "bell-half-deck",
+              "bell-half-stair-head"
+            ],
+            "transform": {
+              "z": 3.0973451327433628,
+              "ox": -2519.778761061947,
+              "oy": -1473.8938053097345
+            },
+            "productionApproved": false
+          }
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 608,
+            "layerId": "stair",
+            "meaning": "原路下梯"
+          },
+          "observed": {
+            "unitId": "bell",
+            "layerId": "stair",
+            "position": {
+              "x": 948.9959179687504,
+              "y": 607.8237499999984
+            },
+            "legal": true,
+            "transitionsTaken": [
+              "ground-enter-stair",
+              "stair-enter-half",
+              "half-return-stair"
+            ],
+            "crossings": [
+              {
+                "id": "ground-enter-stair",
+                "fromLayer": "ground",
+                "toLayer": "stair",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 652.0525585937496
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 652
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 651.3749414062496
+                }
+              },
+              {
+                "id": "stair-enter-half",
+                "fromLayer": "stair",
+                "toLayer": "half",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 602.3905664062488
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 602
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 601.7088671874989
+                }
+              },
+              {
+                "id": "half-return-stair",
+                "fromLayer": "half",
+                "toLayer": "stair",
+                "fromPosition": {
+                  "x": 948.9959179687504,
+                  "y": 601.7007031249988
+                },
+                "seamPosition": {
+                  "x": 948.9959179687504,
+                  "y": 602
+                },
+                "toPosition": {
+                  "x": 948.9959179687504,
+                  "y": 602.3824023437487
+                }
+              }
+            ],
+            "blockedSteps": 0,
+            "simulationMs": 6999.900000000001,
+            "ready": true,
+            "frameCount": 461,
+            "keys": [],
+            "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+            "world": 6144,
+            "halfImage": 4.490234375,
+            "speedWorld": 200,
+            "renderedLayer": "stair",
+            "renderedFloorIds": [
+              "bell-continuous-stair"
+            ],
+            "transform": {
+              "z": 3.0973451327433628,
+              "ox": -2519.778761061947,
+              "oy": -1473.8938053097345
+            },
+            "productionApproved": false
+          }
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 625,
+            "layerId": "stair",
+            "meaning": "中段返程"
+          },
+          "observed": {
+            "unitId": "bell",
+            "layerId": "stair",
+            "position": {
+              "x": 948.9959179687504,
+              "y": 624.8335742187483
+            },
+            "legal": true,
+            "transitionsTaken": [
+              "ground-enter-stair",
+              "stair-enter-half",
+              "half-return-stair"
+            ],
+            "crossings": [
+              {
+                "id": "ground-enter-stair",
+                "fromLayer": "ground",
+                "toLayer": "stair",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 652.0525585937496
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 652
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 651.3749414062496
+                }
+              },
+              {
+                "id": "stair-enter-half",
+                "fromLayer": "stair",
+                "toLayer": "half",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 602.3905664062488
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 602
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 601.7088671874989
+                }
+              },
+              {
+                "id": "half-return-stair",
+                "fromLayer": "half",
+                "toLayer": "stair",
+                "fromPosition": {
+                  "x": 948.9959179687504,
+                  "y": 601.7007031249988
+                },
+                "seamPosition": {
+                  "x": 948.9959179687504,
+                  "y": 602
+                },
+                "toPosition": {
+                  "x": 948.9959179687504,
+                  "y": 602.3824023437487
+                }
+              }
+            ],
+            "blockedSteps": 0,
+            "simulationMs": 7416.6,
+            "ready": true,
+            "frameCount": 487,
+            "keys": [],
+            "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+            "world": 6144,
+            "halfImage": 4.490234375,
+            "speedWorld": 200,
+            "renderedLayer": "stair",
+            "renderedFloorIds": [
+              "bell-continuous-stair"
+            ],
+            "transform": {
+              "z": 3.0973451327433628,
+              "ox": -2519.778761061947,
+              "oy": -1473.8938053097345
+            },
+            "productionApproved": false
+          }
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 646,
+            "layerId": "stair",
+            "meaning": "下段返程"
+          },
+          "observed": {
+            "unitId": "bell",
+            "layerId": "stair",
+            "position": {
+              "x": 948.9959179687504,
+              "y": 645.9213476562479
+            },
+            "legal": true,
+            "transitionsTaken": [
+              "ground-enter-stair",
+              "stair-enter-half",
+              "half-return-stair"
+            ],
+            "crossings": [
+              {
+                "id": "ground-enter-stair",
+                "fromLayer": "ground",
+                "toLayer": "stair",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 652.0525585937496
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 652
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 651.3749414062496
+                }
+              },
+              {
+                "id": "stair-enter-half",
+                "fromLayer": "stair",
+                "toLayer": "half",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 602.3905664062488
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 602
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 601.7088671874989
+                }
+              },
+              {
+                "id": "half-return-stair",
+                "fromLayer": "half",
+                "toLayer": "stair",
+                "fromPosition": {
+                  "x": 948.9959179687504,
+                  "y": 601.7007031249988
+                },
+                "seamPosition": {
+                  "x": 948.9959179687504,
+                  "y": 602
+                },
+                "toPosition": {
+                  "x": 948.9959179687504,
+                  "y": 602.3824023437487
+                }
+              }
+            ],
+            "blockedSteps": 0,
+            "simulationMs": 7933.199999999999,
+            "ready": true,
+            "frameCount": 519,
+            "keys": [],
+            "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+            "world": 6144,
+            "halfImage": 4.490234375,
+            "speedWorld": 200,
+            "renderedLayer": "stair",
+            "renderedFloorIds": [
+              "bell-continuous-stair"
+            ],
+            "transform": {
+              "z": 3.0973451327433628,
+              "ox": -2519.778761061947,
+              "oy": -1473.8938053097345
+            },
+            "productionApproved": false
+          }
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 660,
+            "layerId": "ground",
+            "meaning": "回底层"
+          },
+          "observed": {
+            "unitId": "bell",
+            "layerId": "ground",
+            "position": {
+              "x": 948.9959179687504,
+              "y": 660.212539062498
+            },
+            "legal": true,
+            "transitionsTaken": [
+              "ground-enter-stair",
+              "stair-enter-half",
+              "half-return-stair",
+              "stair-return-ground"
+            ],
+            "crossings": [
+              {
+                "id": "ground-enter-stair",
+                "fromLayer": "ground",
+                "toLayer": "stair",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 652.0525585937496
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 652
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 651.3749414062496
+                }
+              },
+              {
+                "id": "stair-enter-half",
+                "fromLayer": "stair",
+                "toLayer": "half",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 602.3905664062488
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 602
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 601.7088671874989
+                }
+              },
+              {
+                "id": "half-return-stair",
+                "fromLayer": "half",
+                "toLayer": "stair",
+                "fromPosition": {
+                  "x": 948.9959179687504,
+                  "y": 601.7007031249988
+                },
+                "seamPosition": {
+                  "x": 948.9959179687504,
+                  "y": 602
+                },
+                "toPosition": {
+                  "x": 948.9959179687504,
+                  "y": 602.3824023437487
+                }
+              },
+              {
+                "id": "stair-return-ground",
+                "fromLayer": "stair",
+                "toLayer": "ground",
+                "fromPosition": {
+                  "x": 948.9959179687504,
+                  "y": 651.3626953124979
+                },
+                "seamPosition": {
+                  "x": 948.9959179687504,
+                  "y": 652
+                },
+                "toPosition": {
+                  "x": 948.9959179687504,
+                  "y": 652.0443945312479
+                }
+              }
+            ],
+            "blockedSteps": 0,
+            "simulationMs": 8283.3,
+            "ready": true,
+            "frameCount": 541,
+            "keys": [],
+            "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+            "world": 6144,
+            "halfImage": 4.490234375,
+            "speedWorld": 200,
+            "renderedLayer": "ground",
+            "renderedFloorIds": [
+              "bell-under-platform-ground",
+              "bell-ground-west-passage",
+              "bell-ground-east-passage",
+              "bell-ground-south-court",
+              "bell-stair-lower-landing",
+              "bell-south-entry"
+            ],
+            "transform": {
+              "z": 3.0973451327433628,
+              "ox": -2519.778761061947,
+              "oy": -1473.8938053097345
+            },
+            "productionApproved": false
+          }
+        },
+        {
+          "target": {
+            "x": 949,
+            "y": 699,
+            "layerId": "ground",
+            "meaning": "回局部起点"
+          },
+          "observed": {
+            "unitId": "bell",
+            "layerId": "ground",
+            "position": {
+              "x": 948.9959179687504,
+              "y": 699.6735351562477
+            },
+            "legal": true,
+            "transitionsTaken": [
+              "ground-enter-stair",
+              "stair-enter-half",
+              "half-return-stair",
+              "stair-return-ground"
+            ],
+            "crossings": [
+              {
+                "id": "ground-enter-stair",
+                "fromLayer": "ground",
+                "toLayer": "stair",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 652.0525585937496
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 652
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 651.3749414062496
+                }
+              },
+              {
+                "id": "stair-enter-half",
+                "fromLayer": "stair",
+                "toLayer": "half",
+                "fromPosition": {
+                  "x": 949,
+                  "y": 602.3905664062488
+                },
+                "seamPosition": {
+                  "x": 949,
+                  "y": 602
+                },
+                "toPosition": {
+                  "x": 949,
+                  "y": 601.7088671874989
+                }
+              },
+              {
+                "id": "half-return-stair",
+                "fromLayer": "half",
+                "toLayer": "stair",
+                "fromPosition": {
+                  "x": 948.9959179687504,
+                  "y": 601.7007031249988
+                },
+                "seamPosition": {
+                  "x": 948.9959179687504,
+                  "y": 602
+                },
+                "toPosition": {
+                  "x": 948.9959179687504,
+                  "y": 602.3824023437487
+                }
+              },
+              {
+                "id": "stair-return-ground",
+                "fromLayer": "stair",
+                "toLayer": "ground",
+                "fromPosition": {
+                  "x": 948.9959179687504,
+                  "y": 651.3626953124979
+                },
+                "seamPosition": {
+                  "x": 948.9959179687504,
+                  "y": 652
+                },
+                "toPosition": {
+                  "x": 948.9959179687504,
+                  "y": 652.0443945312479
+                }
+              }
+            ],
+            "blockedSteps": 0,
+            "simulationMs": 9250,
+            "ready": true,
+            "frameCount": 600,
+            "keys": [],
+            "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+            "world": 6144,
+            "halfImage": 4.490234375,
+            "speedWorld": 200,
+            "renderedLayer": "ground",
+            "renderedFloorIds": [
+              "bell-under-platform-ground",
+              "bell-ground-west-passage",
+              "bell-ground-east-passage",
+              "bell-ground-south-court",
+              "bell-stair-lower-landing",
+              "bell-south-entry"
+            ],
+            "transform": {
+              "z": 3.0973451327433628,
+              "ox": -2519.778761061947,
+              "oy": -1473.8938053097345
+            },
+            "productionApproved": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mid-stair sideways exits blocked; reversal returns continuously to ground",
+      "status": "PASS",
+      "east": {
+        "unitId": "bell",
+        "layerId": "stair",
+        "position": {
+          "x": 961.2542578125,
+          "y": 624.8417382812506
+        },
+        "legal": true,
+        "transitionsTaken": [
+          "ground-enter-stair"
+        ],
+        "crossings": [
+          {
+            "id": "ground-enter-stair",
+            "fromLayer": "ground",
+            "toLayer": "stair",
+            "fromPosition": {
+              "x": 949,
+              "y": 652.06072265625
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 652
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 651.3790234375001
+            }
+          }
+        ],
+        "blockedSteps": 42,
+        "simulationMs": 2816.800000000001,
+        "ready": true,
+        "frameCount": 775,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+        "world": 6144,
+        "halfImage": 4.490234375,
+        "speedWorld": 200,
+        "renderedLayer": "stair",
+        "renderedFloorIds": [
+          "bell-continuous-stair"
+        ],
+        "transform": {
+          "z": 3.0973451327433628,
+          "ox": -2519.778761061947,
+          "oy": -1473.8938053097345
+        },
+        "productionApproved": false
+      },
+      "west": {
+        "unitId": "bell",
+        "layerId": "stair",
+        "position": {
+          "x": 938.1295507812501,
+          "y": 624.8417382812506
+        },
+        "legal": true,
+        "transitionsTaken": [
+          "ground-enter-stair"
+        ],
+        "crossings": [
+          {
+            "id": "ground-enter-stair",
+            "fromLayer": "ground",
+            "toLayer": "stair",
+            "fromPosition": {
+              "x": 949,
+              "y": 652.06072265625
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 652
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 651.3790234375001
+            }
+          }
+        ],
+        "blockedSteps": 93,
+        "simulationMs": 4233.300000000001,
+        "ready": true,
+        "frameCount": 860,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+        "world": 6144,
+        "halfImage": 4.490234375,
+        "speedWorld": 200,
+        "renderedLayer": "stair",
+        "renderedFloorIds": [
+          "bell-continuous-stair"
+        ],
+        "transform": {
+          "z": 3.0973451327433628,
+          "ox": -2519.778761061947,
+          "oy": -1473.8938053097345
+        },
+        "productionApproved": false
+      }
+    },
+    {
+      "name": "Ground beneath upper seam cannot enter stairs or half at the same XY",
+      "status": "PASS",
+      "beneath": {
+        "unitId": "bell",
+        "layerId": "ground",
+        "position": {
+          "x": 949.6694531250002,
+          "y": 606.4685156250004
+        },
+        "legal": true,
+        "transitionsTaken": [],
+        "crossings": [],
+        "blockedSteps": 54,
+        "simulationMs": 8849.599999999999,
+        "ready": true,
+        "frameCount": 1527,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+        "world": 6144,
+        "halfImage": 4.490234375,
+        "speedWorld": 200,
+        "renderedLayer": "ground",
+        "renderedFloorIds": [
+          "bell-under-platform-ground",
+          "bell-ground-west-passage",
+          "bell-ground-east-passage",
+          "bell-ground-south-court",
+          "bell-stair-lower-landing",
+          "bell-south-entry"
+        ],
+        "transform": {
+          "z": 3.0973451327433628,
+          "ox": -2519.778761061947,
+          "oy": -1473.8938053097345
+        },
+        "productionApproved": false
+      }
+    },
+    {
+      "name": "Upper void remains blocked and repeated seam reversal has exact layer sequence",
+      "status": "PASS",
+      "upperEdge": {
+        "unitId": "bell",
+        "layerId": "half",
+        "position": {
+          "x": 978.9335351562502,
+          "y": 559.5455664062506
+        },
+        "legal": true,
+        "transitionsTaken": [
+          "ground-enter-stair",
+          "stair-enter-half"
+        ],
+        "crossings": [
+          {
+            "id": "ground-enter-stair",
+            "fromLayer": "ground",
+            "toLayer": "stair",
+            "fromPosition": {
+              "x": 949,
+              "y": 652.0648046875
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 652
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 651.3831054687499
+            }
+          },
+          {
+            "id": "stair-enter-half",
+            "fromLayer": "stair",
+            "toLayer": "half",
+            "fromPosition": {
+              "x": 949,
+              "y": 602.4028125000004
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 602
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 601.7251953125005
+            }
+          }
+        ],
+        "blockedSteps": 47,
+        "simulationMs": 4933,
+        "ready": true,
+        "frameCount": 1840,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "proposalSha": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+        "world": 6144,
+        "halfImage": 4.490234375,
+        "speedWorld": 200,
+        "renderedLayer": "half",
+        "renderedFloorIds": [
+          "bell-half-deck",
+          "bell-half-stair-head"
+        ],
+        "transform": {
+          "z": 3.0973451327433628,
+          "ox": -2519.778761061947,
+          "oy": -1473.8938053097345
+        },
+        "productionApproved": false
+      }
+    },
+    {
+      "name": "Blur releases held walking, reset returns ground and narrow layout fits",
+      "status": "PASS"
+    },
+    {
+      "name": "Zero browser diagnostics",
+      "status": "PASS"
+    }
+  ],
+  "samples": [
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 699
+      },
+      "simulationMs": 0,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 688.7949218750003
+      },
+      "simulationMs": 250,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 682.6718750000002
+      },
+      "simulationMs": 400,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 676.5488281250002
+      },
+      "simulationMs": 550,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 672.4627148437501
+      },
+      "simulationMs": 650.1,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 666.33966796875
+      },
+      "simulationMs": 800.1,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 660.2166210937498
+      },
+      "simulationMs": 950.1,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 653.4159570312496
+      },
+      "simulationMs": 1116.7,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 647.2888281249994
+      },
+      "simulationMs": 1266.8000000000002,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 645.2518945312494
+      },
+      "simulationMs": 1316.7,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 639.1288476562491
+      },
+      "simulationMs": 1466.7,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 633.0017187499992
+      },
+      "simulationMs": 1616.8000000000002,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 626.882753906249
+      },
+      "simulationMs": 1766.7,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 624.8417382812489
+      },
+      "simulationMs": 1816.7000000000003,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 624.8417382812489
+      },
+      "simulationMs": 1816.7000000000003,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 618.7146093749989
+      },
+      "simulationMs": 1966.8000000000006,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 612.5915624999989
+      },
+      "simulationMs": 2116.8000000000006,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 607.8319140624989
+      },
+      "simulationMs": 2233.4000000000005,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 949,
+        "y": 601.7088671874989
+      },
+      "simulationMs": 2383.4000000000005,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 949,
+        "y": 594.9041210937488
+      },
+      "simulationMs": 2550.100000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 949,
+        "y": 590.140390624999
+      },
+      "simulationMs": 2666.8000000000006,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 942.8728710937501,
+        "y": 590.140390624999
+      },
+      "simulationMs": 2816.9000000000005,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 936.7539062500001,
+        "y": 590.140390624999
+      },
+      "simulationMs": 2966.8000000000006,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 931.3084765625001,
+        "y": 590.140390624999
+      },
+      "simulationMs": 3100.2000000000007,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 925.8671289062504,
+        "y": 590.140390624999
+      },
+      "simulationMs": 3233.500000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 925.8671289062504,
+        "y": 584.0173437499991
+      },
+      "simulationMs": 3383.500000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 925.8671289062504,
+        "y": 578.5759960937493
+      },
+      "simulationMs": 3516.800000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 925.8671289062504,
+        "y": 572.4447851562494
+      },
+      "simulationMs": 3667.000000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 925.8671289062504,
+        "y": 567.0075195312495
+      },
+      "simulationMs": 3800.2000000000007,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 925.8671289062504,
+        "y": 560.8844726562495
+      },
+      "simulationMs": 3950.2000000000007,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 925.8671289062504,
+        "y": 554.7655078124997
+      },
+      "simulationMs": 4100.1,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 931.9860937500002,
+        "y": 554.7655078124997
+      },
+      "simulationMs": 4250.000000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 938.1132226562501,
+        "y": 554.7655078124997
+      },
+      "simulationMs": 4400.1,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 944.2362695312498,
+        "y": 554.7655078124997
+      },
+      "simulationMs": 4550.1,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 951.0410156249999,
+        "y": 554.7655078124997
+      },
+      "simulationMs": 4716.800000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 957.1640624999999,
+        "y": 554.7655078124997
+      },
+      "simulationMs": 4866.800000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 963.2871093749999,
+        "y": 554.7655078124997
+      },
+      "simulationMs": 5016.800000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 970.0877734374997,
+        "y": 554.7655078124997
+      },
+      "simulationMs": 5183.400000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 970.0877734374997,
+        "y": 560.8885546874997
+      },
+      "simulationMs": 5333.400000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 970.0877734374997,
+        "y": 567.0116015624995
+      },
+      "simulationMs": 5483.400000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 970.0877734374997,
+        "y": 573.8163476562495
+      },
+      "simulationMs": 5650.1,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 970.0877734374997,
+        "y": 579.9353124999993
+      },
+      "simulationMs": 5800.000000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 970.0877734374997,
+        "y": 585.3766601562492
+      },
+      "simulationMs": 5933.300000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 963.96064453125,
+        "y": 585.3766601562492
+      },
+      "simulationMs": 6083.400000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 957.8375976562501,
+        "y": 585.3766601562492
+      },
+      "simulationMs": 6233.400000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 951.0369335937503,
+        "y": 585.3766601562492
+      },
+      "simulationMs": 6400.000000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 585.3766601562492
+      },
+      "simulationMs": 6450.000000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 592.181406249999
+      },
+      "simulationMs": 6616.700000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 598.304453124999
+      },
+      "simulationMs": 6766.700000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 604.4234179687486
+      },
+      "simulationMs": 6916.6,
+      "crossings": 3,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 607.8237499999984
+      },
+      "simulationMs": 6999.900000000001,
+      "crossings": 3,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 613.9508789062482
+      },
+      "simulationMs": 7150,
+      "crossings": 3,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 619.3922265624982
+      },
+      "simulationMs": 7283.299999999999,
+      "crossings": 3,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 624.8335742187483
+      },
+      "simulationMs": 7416.6,
+      "crossings": 3,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 631.6342382812481
+      },
+      "simulationMs": 7583.199999999999,
+      "crossings": 3,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 637.7572851562481
+      },
+      "simulationMs": 7733.199999999999,
+      "crossings": 3,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 643.8803320312479
+      },
+      "simulationMs": 7883.199999999999,
+      "crossings": 3,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 645.9213476562479
+      },
+      "simulationMs": 7933.199999999999,
+      "crossings": 3,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 652.0443945312479
+      },
+      "simulationMs": 8083.199999999999,
+      "crossings": 4,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 658.1756054687479
+      },
+      "simulationMs": 8233.399999999998,
+      "crossings": 4,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 660.212539062498
+      },
+      "simulationMs": 8283.3,
+      "crossings": 4,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 666.3315039062479
+      },
+      "simulationMs": 8433.199999999999,
+      "crossings": 4,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 672.4586328124979
+      },
+      "simulationMs": 8583.3,
+      "crossings": 4,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 678.5857617187479
+      },
+      "simulationMs": 8733.4,
+      "crossings": 4,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 684.7047265624979
+      },
+      "simulationMs": 8883.3,
+      "crossings": 4,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 691.5053906249979
+      },
+      "simulationMs": 9049.9,
+      "crossings": 4,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 697.6284374999976
+      },
+      "simulationMs": 9199.9,
+      "crossings": 4,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 948.9959179687504,
+        "y": 699.6735351562477
+      },
+      "simulationMs": 9250,
+      "crossings": 4,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 692.876953125
+      },
+      "simulationMs": 150,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 686.75390625
+      },
+      "simulationMs": 300,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 680.630859375
+      },
+      "simulationMs": 450,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 674.5078125
+      },
+      "simulationMs": 600,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 668.38884765625
+      },
+      "simulationMs": 749.8999999999996,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 662.26580078125
+      },
+      "simulationMs": 899.8999999999996,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 656.82037109375
+      },
+      "simulationMs": 1033.2999999999993,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 650.69732421875
+      },
+      "simulationMs": 1183.2999999999993,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 644.57427734375
+      },
+      "simulationMs": 1333.2999999999993,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 638.4471484375001
+      },
+      "simulationMs": 1483.3999999999996,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 632.3241015625003
+      },
+      "simulationMs": 1633.3999999999996,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 626.2010546875006
+      },
+      "simulationMs": 1783.3999999999996,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 624.8417382812506
+      },
+      "simulationMs": 1816.7000000000007,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 961.2542578125,
+        "y": 624.8417382812506
+      },
+      "simulationMs": 2816.800000000001,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 938.1295507812501,
+        "y": 624.8417382812506
+      },
+      "simulationMs": 4233.300000000001,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 938.1295507812501,
+        "y": 624.8417382812506
+      },
+      "simulationMs": 4233.300000000001,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 944.2525976562501,
+        "y": 624.8417382812506
+      },
+      "simulationMs": 4383.300000000001,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949.69802734375,
+        "y": 624.8417382812506
+      },
+      "simulationMs": 4516.700000000001,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949.69802734375,
+        "y": 630.9647851562506
+      },
+      "simulationMs": 4666.700000000001,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949.69802734375,
+        "y": 637.0837500000006
+      },
+      "simulationMs": 4816.6,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949.69802734375,
+        "y": 643.2067968750005
+      },
+      "simulationMs": 4966.6,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949.69802734375,
+        "y": 650.0115429687505
+      },
+      "simulationMs": 5133.300000000001,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949.69802734375,
+        "y": 656.1345898437504
+      },
+      "simulationMs": 5283.300000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949.69802734375,
+        "y": 662.2617187500005
+      },
+      "simulationMs": 5433.4000000000015,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949.69802734375,
+        "y": 668.3806835937502
+      },
+      "simulationMs": 5583.300000000001,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949.69802734375,
+        "y": 673.1484960937504
+      },
+      "simulationMs": 5700.100000000004,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 692.8810351562502
+      },
+      "simulationMs": 149.89999999999782,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 686.75390625
+      },
+      "simulationMs": 300,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 680.6349414062503
+      },
+      "simulationMs": 449.8999999999978,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 674.5200585937505
+      },
+      "simulationMs": 599.6999999999971,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 672.4749609375006
+      },
+      "simulationMs": 649.7999999999956,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 942.876953125,
+        "y": 672.4749609375006
+      },
+      "simulationMs": 799.7999999999956,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 936.7539062500001,
+        "y": 672.4749609375006
+      },
+      "simulationMs": 949.7999999999956,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 930.6267773437501,
+        "y": 672.4749609375006
+      },
+      "simulationMs": 1099.8999999999978,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 924.5037304687501,
+        "y": 672.4749609375006
+      },
+      "simulationMs": 1249.8999999999978,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 918.3806835937501,
+        "y": 672.4749609375006
+      },
+      "simulationMs": 1399.8999999999978,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 912.2576367187501,
+        "y": 672.4749609375006
+      },
+      "simulationMs": 1549.8999999999978,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 906.1305078125001,
+        "y": 672.4749609375006
+      },
+      "simulationMs": 1700,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 900.0115429687504,
+        "y": 672.4749609375006
+      },
+      "simulationMs": 1849.8999999999978,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 893.2067968750005,
+        "y": 672.4749609375006
+      },
+      "simulationMs": 2016.5999999999985,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 887.0878320312504,
+        "y": 672.4749609375006
+      },
+      "simulationMs": 2166.5,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 880.9688671875006,
+        "y": 672.4749609375006
+      },
+      "simulationMs": 2316.399999999998,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 879.6054687500005,
+        "y": 672.4749609375006
+      },
+      "simulationMs": 2349.7999999999993,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 879.6054687500005,
+        "y": 666.3519140625006
+      },
+      "simulationMs": 2499.7999999999993,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 879.6054687500005,
+        "y": 659.5471679687506
+      },
+      "simulationMs": 2666.5,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 879.6054687500005,
+        "y": 653.4241210937506
+      },
+      "simulationMs": 2816.5,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 879.6054687500005,
+        "y": 647.3010742187506
+      },
+      "simulationMs": 2966.5,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 879.6054687500005,
+        "y": 641.1780273437506
+      },
+      "simulationMs": 3116.5,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 879.6054687500005,
+        "y": 635.0549804687506
+      },
+      "simulationMs": 3266.5,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 879.6054687500005,
+        "y": 628.9319335937506
+      },
+      "simulationMs": 3416.5,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 879.6054687500005,
+        "y": 622.1271875000006
+      },
+      "simulationMs": 3583.2000000000007,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 879.6054687500005,
+        "y": 616.0082226562507
+      },
+      "simulationMs": 3733.0999999999985,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 879.6054687500005,
+        "y": 609.8851757812508
+      },
+      "simulationMs": 3883.0999999999985,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 879.6054687500005,
+        "y": 603.0763476562507
+      },
+      "simulationMs": 4049.9000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 879.6054687500005,
+        "y": 596.9573828125009
+      },
+      "simulationMs": 4199.799999999999,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 879.6054687500005,
+        "y": 590.8302539062507
+      },
+      "simulationMs": 4349.9000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 879.6054687500005,
+        "y": 584.7072070312507
+      },
+      "simulationMs": 4499.9000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 879.6054687500005,
+        "y": 578.5841601562507
+      },
+      "simulationMs": 4649.9000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 879.6054687500005,
+        "y": 572.4611132812507
+      },
+      "simulationMs": 4799.9000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 879.6054687500005,
+        "y": 566.3380664062507
+      },
+      "simulationMs": 4949.9000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 879.6054687500005,
+        "y": 560.2109375000006
+      },
+      "simulationMs": 5100.000000000004,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 885.7244335937503,
+        "y": 560.2109375000006
+      },
+      "simulationMs": 5249.9000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 891.8474804687503,
+        "y": 560.2109375000006
+      },
+      "simulationMs": 5399.9000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 897.9705273437503,
+        "y": 560.2109375000006
+      },
+      "simulationMs": 5549.9000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 904.0894921875001,
+        "y": 560.2109375000006
+      },
+      "simulationMs": 5699.799999999999,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 910.2084570312502,
+        "y": 560.2109375000006
+      },
+      "simulationMs": 5849.700000000001,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 916.3355859375001,
+        "y": 560.2109375000006
+      },
+      "simulationMs": 5999.799999999999,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 923.1362500000002,
+        "y": 560.2109375000006
+      },
+      "simulationMs": 6166.4000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 929.2592968750002,
+        "y": 560.2109375000006
+      },
+      "simulationMs": 6316.4000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 935.3823437500002,
+        "y": 560.2109375000006
+      },
+      "simulationMs": 6466.4000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 941.5053906250002,
+        "y": 560.2109375000006
+      },
+      "simulationMs": 6616.4000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 947.6284375000002,
+        "y": 560.2109375000006
+      },
+      "simulationMs": 6766.4000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949.6694531250002,
+        "y": 560.2109375000006
+      },
+      "simulationMs": 6816.4000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949.6694531250002,
+        "y": 560.2109375000006
+      },
+      "simulationMs": 6816.4000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949.6694531250002,
+        "y": 566.3299023437506
+      },
+      "simulationMs": 6966.300000000003,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949.6694531250002,
+        "y": 572.4529492187506
+      },
+      "simulationMs": 7116.300000000003,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949.6694531250002,
+        "y": 579.2576953125005
+      },
+      "simulationMs": 7283,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949.6694531250002,
+        "y": 585.3807421875005
+      },
+      "simulationMs": 7433,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949.6694531250002,
+        "y": 591.4997070312505
+      },
+      "simulationMs": 7582.9000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949.6694531250002,
+        "y": 598.3085351562505
+      },
+      "simulationMs": 7749.700000000001,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949.6694531250002,
+        "y": 601.7047851562505
+      },
+      "simulationMs": 7832.9000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949.6694531250002,
+        "y": 601.7047851562505
+      },
+      "simulationMs": 7832.9000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949.6694531250002,
+        "y": 606.4685156250004
+      },
+      "simulationMs": 8849.599999999999,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 692.876953125
+      },
+      "simulationMs": 150,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 686.74982421875
+      },
+      "simulationMs": 300.1000000000022,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 680.6226953125
+      },
+      "simulationMs": 450.2000000000007,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 674.50373046875
+      },
+      "simulationMs": 600.1000000000022,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 668.38884765625
+      },
+      "simulationMs": 749.9000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 662.26580078125
+      },
+      "simulationMs": 899.9000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 656.1468359375
+      },
+      "simulationMs": 1049.800000000003,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 650.01970703125
+      },
+      "simulationMs": 1199.9000000000015,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 643.9007421875
+      },
+      "simulationMs": 1349.800000000003,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 637.7817773437502
+      },
+      "simulationMs": 1499.7000000000007,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 631.6587304687503
+      },
+      "simulationMs": 1649.7000000000007,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 625.5356835937503
+      },
+      "simulationMs": 1799.7000000000007,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 618.7309375000003
+      },
+      "simulationMs": 1966.4000000000015,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 612.6119726562504
+      },
+      "simulationMs": 2116.300000000003,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 606.4889257812504
+      },
+      "simulationMs": 2266.300000000003,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 949,
+        "y": 599.6841796875005
+      },
+      "simulationMs": 2433,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 949,
+        "y": 593.5611328125005
+      },
+      "simulationMs": 2583,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 949,
+        "y": 589.4791015625005
+      },
+      "simulationMs": 2683,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 955.123046875,
+        "y": 589.4791015625005
+      },
+      "simulationMs": 2833,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 961.24609375,
+        "y": 589.4791015625005
+      },
+      "simulationMs": 2983,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 967.3650585937501,
+        "y": 589.4791015625005
+      },
+      "simulationMs": 3132.9000000000015,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 970.09185546875,
+        "y": 589.4791015625005
+      },
+      "simulationMs": 3199.7000000000007,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 970.09185546875,
+        "y": 583.3560546875005
+      },
+      "simulationMs": 3349.7000000000007,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 970.09185546875,
+        "y": 577.2370898437505
+      },
+      "simulationMs": 3499.600000000002,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 970.09185546875,
+        "y": 570.4323437500004
+      },
+      "simulationMs": 3666.300000000003,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 970.09185546875,
+        "y": 564.3092968750004
+      },
+      "simulationMs": 3816.300000000003,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 970.09185546875,
+        "y": 559.5455664062506
+      },
+      "simulationMs": 3933,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 978.9335351562502,
+        "y": 559.5455664062506
+      },
+      "simulationMs": 4933,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 978.9335351562502,
+        "y": 559.5455664062506
+      },
+      "simulationMs": 4933,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 972.8104882812502,
+        "y": 559.5455664062506
+      },
+      "simulationMs": 5083,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 966.6833593750002,
+        "y": 559.5455664062506
+      },
+      "simulationMs": 5233.0999999999985,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 960.5603125000002,
+        "y": 559.5455664062506
+      },
+      "simulationMs": 5383.0999999999985,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 954.4372656250002,
+        "y": 559.5455664062506
+      },
+      "simulationMs": 5533.0999999999985,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 559.5455664062506
+      },
+      "simulationMs": 5666.4000000000015,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 565.6726953125005
+      },
+      "simulationMs": 5816.5,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 571.7957421875005
+      },
+      "simulationMs": 5966.5,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 577.9187890625005
+      },
+      "simulationMs": 6116.5,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 584.0418359375005
+      },
+      "simulationMs": 6266.5,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 590.1608007812506
+      },
+      "simulationMs": 6416.4000000000015,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 595.5980664062502
+      },
+      "simulationMs": 6549.5999999999985,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 601.7251953125
+      },
+      "simulationMs": 6699.699999999997,
+      "crossings": 2,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 607.8441601562497
+      },
+      "simulationMs": 6849.5999999999985,
+      "crossings": 3,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 601.0394140625001
+      },
+      "simulationMs": 7016.299999999996,
+      "crossings": 4,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 594.9163671875004
+      },
+      "simulationMs": 7166.299999999996,
+      "crossings": 4,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 590.1567187500008
+      },
+      "simulationMs": 7282.899999999994,
+      "crossings": 4,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "half",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 596.9614648437506
+      },
+      "simulationMs": 7449.5999999999985,
+      "crossings": 4,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 603.0845117187504
+      },
+      "simulationMs": 7599.5999999999985,
+      "crossings": 5,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 608.5258593749999
+      },
+      "simulationMs": 7732.899999999994,
+      "crossings": 5,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 614.6489062499995
+      },
+      "simulationMs": 7882.899999999994,
+      "crossings": 5,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 620.7719531249992
+      },
+      "simulationMs": 8032.899999999994,
+      "crossings": 5,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 626.8949999999988
+      },
+      "simulationMs": 8182.899999999994,
+      "crossings": 5,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 633.0180468749985
+      },
+      "simulationMs": 8332.899999999994,
+      "crossings": 5,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 639.818710937498
+      },
+      "simulationMs": 8499.499999999993,
+      "crossings": 5,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 645.9458398437476
+      },
+      "simulationMs": 8649.599999999991,
+      "crossings": 5,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 652.0688867187473
+      },
+      "simulationMs": 8799.599999999991,
+      "crossings": 6,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 658.191933593747
+      },
+      "simulationMs": 8949.599999999991,
+      "crossings": 6,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 948.9959179687501,
+        "y": 660.2329492187469
+      },
+      "simulationMs": 8999.599999999991,
+      "crossings": 6,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 692.8810351562503
+      },
+      "simulationMs": 149.90000000000146,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 686.7539062500006
+      },
+      "simulationMs": 300,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 680.6308593750009
+      },
+      "simulationMs": 450,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 673.8261132812514
+      },
+      "simulationMs": 616.6999999999971,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 667.7030664062515
+      },
+      "simulationMs": 766.6999999999971,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 660.8983203125017
+      },
+      "simulationMs": 933.4000000000015,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "ground",
+      "position": {
+        "x": 949,
+        "y": 654.7793554687522
+      },
+      "simulationMs": 1083.2999999999956,
+      "crossings": 0,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 648.6522265625023
+      },
+      "simulationMs": 1233.4000000000015,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 642.5250976562526
+      },
+      "simulationMs": 1383.5,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 636.4020507812527
+      },
+      "simulationMs": 1533.5,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 629.5973046875032
+      },
+      "simulationMs": 1700.199999999997,
+      "crossings": 1,
+      "legal": true
+    },
+    {
+      "unitId": "bell",
+      "layerId": "stair",
+      "position": {
+        "x": 949,
+        "y": 624.8335742187533
+      },
+      "simulationMs": 1816.9000000000015,
+      "crossings": 1,
+      "legal": true
+    }
+  ],
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending",
+  "firstTimePlayers": 0,
+  "limits": [
+    "Local structural walking preview, not Phaser production or Boss gameplay.",
+    "Continuous XY and explicit layer seams; no height, climb animation, pendulum sweeps or occlusion.",
+    "Only native key and pointer input changes preview state; state reads are observational."
+  ],
+  "status": "PASS",
+  "browserErrors": [],
+  "launchInfo": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-mItk1n",
+    "args": [
+      "--headless=new",
+      "--disable-background-networking",
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding",
+      "--disable-component-update",
+      "--disable-extensions",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--hide-scrollbars",
+      "--mute-audio",
+      "--autoplay-policy=no-user-gesture-required",
+      "--enable-unsafe-swiftshader",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=0",
+      "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-mItk1n",
+      "--window-size=1440,1100",
+      "about:blank"
+    ],
+    "pid": 4504,
+    "stdout": "",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:49892/devtools/browser/64a381d6-52db-456e-9f51-88c2c36294fb\r\nCreated TensorFlow Lite XNNPACK delegate for CPU.\r\n",
+    "exitCode": 0,
+    "signal": null,
+    "profileRemoved": true,
+    "port": 49892
+  },
+  "endedAt": "2026-11-29T09:50:52.474Z"
+}

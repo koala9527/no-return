@@ -1,0 +1,1 @@
+{"out":"tasks/campaign-refactor/evidence/2026-12-01/bell-rescue-v8-author-04","status":"PASS","samples":1901,"ikCount":0,"unsupportedCount":0,"belowCount":0,"boundary":[],"inventoryMismatches":0,"exactCollisionPairs":[],"conservativePairs":[{"timeMs":25980,"limbId":"foot-0","componentId":"retained-v5-receiver-envelope","kind":"foot-OBB-vs-nonbox-unresolved","samples":4}]}

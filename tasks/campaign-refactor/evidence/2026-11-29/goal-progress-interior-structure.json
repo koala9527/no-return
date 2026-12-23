@@ -1,0 +1,164 @@
+{
+  "createdAt": "2026-11-29T09:35:59.532Z",
+  "classification": "progress",
+  "goalStatusObserved": "active",
+  "consecutiveBlockedTurns": 0,
+  "scope": "Full A-G retained; M01 local structural study only",
+  "branch": "codex/story-campaign",
+  "head": "9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb",
+  "remoteObserved": "9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb\trefs/heads/codex/story-campaign",
+  "workingTreeStatus": "## codex/story-campaign...origin/codex/story-campaign\n M design/validation/ink-maps-2026-11-20/README.md\n M src/scenes/campaign-map-tile-lab-scene.ts\n M tasks/campaign-refactor/active-execution.md\n M tasks/campaign-refactor/plan.md\n M tasks/campaign-refactor/todo.md\n M tools/lib/browser-cdp.mjs\n M tools/verify-campaign-graybox.mjs\n M tools/verify-map-tile-lab.mjs\n M vite.config.ts\n?? design/validation/ink-maps-2026-11-20/revisions-2026-11-28/\n?? design/validation/ink-maps-2026-11-20/revisions-2026-11-29/\n?? tasks/campaign-refactor/evidence/2026-11-28/\n?? tasks/campaign-refactor/evidence/2026-11-29/\n?? tasks/campaign-refactor/execution-2026-11-28.md\n?? tasks/campaign-refactor/execution-2026-11-29.md\n?? tasks/campaign-refactor/review-2026-11-28/\n?? tests/tools/campaign-production-gate.test.mjs\n?? tests/tools/headless-runtime.test.mjs\n?? tests/tools/interior-study.test.mjs\n?? tools/build-campaign-interior-study.mjs\n?? tools/build-campaign-review.mjs\n?? tools/build-campaign-scale-study.mjs\n?? tools/campaign-production-gate.mjs\n?? tools/lib/headless-runtime.mjs\n?? tools/lib/interior-study.mjs\n?? tools/serve-acceptance.mjs\n?? tools/verify-campaign-interior-study.mjs\n?? tools/verify-map-dual-actors.mjs",
+  "changesCommittedOrPushed": false,
+  "finalUnitTests": {
+    "passed": 36,
+    "failed": 0,
+    "redEvidencePreserved": true
+  },
+  "finalHeadless": {
+    "passed": 13,
+    "failed": 0,
+    "errors": [],
+    "profileRemoved": true,
+    "humanPlayer": false
+  },
+  "finalBindingsMatch": true,
+  "sourceBindings": [
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "cc11b7dbd5e8eb263857923894534681e3c35a6a78024e7a0d253d4fb41c47d6"
+    },
+    {
+      "path": "tools/build-campaign-interior-study.mjs",
+      "sha256": "d3e02831e417939928aaee3e315b2e60a483e8e2b00e214e6c28863517452196"
+    },
+    {
+      "path": "tools/verify-campaign-interior-study.mjs",
+      "sha256": "f6004493cc88e73ff797bb252b231fb3ae2cd30ba62eba8c7ec9b9d40bd8030e"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/interior-study.html",
+      "sha256": "ae8a3875251357a811aa15551bfe89f63e2ed5414235c4345f2698f72a1e8e4e"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/interior-study.json",
+      "sha256": "7408a50a0d27691ca340eeca22d96392d1c0e89affb12cf47830b1545db604a7"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488"
+    },
+    {
+      "path": "src/config/animation-config.ts",
+      "sha256": "62e07333ad4b16042363119c1fbb4ad8052b654e697f8e328e9dd1ff76cd580d"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "cc11b7dbd5e8eb263857923894534681e3c35a6a78024e7a0d253d4fb41c47d6"
+    },
+    {
+      "path": "src/scenes/battle-scene.ts",
+      "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"
+    },
+    {
+      "path": "public/art/actors/player/sheet-transparent.png",
+      "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e"
+    }
+  ],
+  "bindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.md",
+      "sha256": "3f92f60ffae87cbd4242941ef2c54e006793a8cb0ba7e6eddb5a29ad5ff46efa"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-independent.md",
+      "sha256": "4e21d403e01c5be4508efd889f8e63129957713acfbf52f53e41f39b91e5b264"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-study-unit/green-01.execution.json",
+      "sha256": "a735e6740eff9c8f15d11dd672518586b67f7c85547de2ad3f56681f8e13bdd1"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-study-unit/run-02.execution.json",
+      "sha256": "4257c0ed963096c81f7c9a44d6592bcaa590dd7b8f31411bfd4f461dbea68a07"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-study-runtime-01/verification.json",
+      "sha256": "390cc2a803d33725b98260be1f59ef2e9f974affb02a25757189d0143fa4fd9a"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-study-runtime-02/verification.json",
+      "sha256": "f3a62581319bb24be4672a4df6464a2898d65e1be83bd72e8ca07ad87cfef31f"
+    },
+    {
+      "path": "tasks/campaign-refactor/active-execution.md",
+      "sha256": "2014efae18325ab78b63dbfd1943f2abbb3db7d0817c03eac42c4b9a9092c9ff"
+    },
+    {
+      "path": "tasks/campaign-refactor/todo.md",
+      "sha256": "0fac9982bcc1d290b1dae05bf5d459ea75adb2ba17a74e4036b2739d772d9dfa"
+    },
+    {
+      "path": "tasks/campaign-refactor/plan.md",
+      "sha256": "e664405c1dcfda6481504d20ff3f58a4ef1d9e8b780131da5bb249aba948c5d4"
+    },
+    {
+      "path": "tasks/campaign-refactor/execution-2026-11-29.md",
+      "sha256": "5b374de209cfd5a6c9918bc95c26d4d1a73077e91e8a01b51b64b38f2cce49bd"
+    },
+    {
+      "path": "tools/build-campaign-review.mjs",
+      "sha256": "b2da2eefdb2acb5b7f6f23340b4f21bc9f7db8fcbec644aca7f505b3189390b6"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/index.html",
+      "sha256": "98cc11790333a216c5a9dbca79da26fd367ba67326ab2db64eada64798873549"
+    },
+    {
+      "path": "tests/tools/interior-study.test.mjs",
+      "sha256": "bf010825ccd34fb55199e591702c342129c3dead59a8522d73dc6b8fc6b6e49d"
+    }
+  ],
+  "approvals": {
+    "userReview": "pending",
+    "artReview": "pending",
+    "productionApproved": false,
+    "firstTimePlayers": 0,
+    "requiredFirstTimePlayers": 5
+  },
+  "incomplete": [
+    "M01-M04",
+    "approved genuine HD master",
+    "production 16 color +16 pixel binary masks",
+    "independent production collision/spawns/occlusion",
+    "whole-chapter routes",
+    "B-G"
+  ],
+  "next": [
+    "Door swing/two-person entry and stair retreat envelopes",
+    "Archive braziers/ash-free retreat and herb-garden adjacency",
+    "Continuous bell stair, waiting position and sweep envelopes",
+    "Temple lamp and two-attack movement space",
+    "External routes, side-key door, world/camera review with actual human/art review"
+  ],
+  "desktopOrExistingBrowserUsed": false
+}

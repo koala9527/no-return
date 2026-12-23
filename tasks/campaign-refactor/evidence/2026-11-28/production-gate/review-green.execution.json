@@ -1,0 +1,17 @@
+{
+  "command": "node --test tests/tools/campaign-production-gate.test.mjs",
+  "startedAt": "2026-11-28T02:54:39.155Z",
+  "finishedAt": "2026-11-28T02:54:56.836Z",
+  "exitCode": 0,
+  "node": "v24.21.0",
+  "files": [
+    {
+      "path": "tools/campaign-production-gate.mjs",
+      "sha256": "28327ee5b8beb70474d77515378de1323421e0ba6c604e0f429748297155bc85"
+    },
+    {
+      "path": "tests/tools/campaign-production-gate.test.mjs",
+      "sha256": "3d960c90a09590a52998e18d9fc30051880c8a30a91815eba70b10c3c6303228"
+    }
+  ]
+}

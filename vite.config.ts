@@ -16,7 +16,8 @@ export default defineConfig({
   },
   server: {
     port: 5173,
-    open: true,
+    // Development and acceptance stay in the terminal; the user opens a page explicitly.
+    open: false,
   },
   build: {
     outDir: 'dist',

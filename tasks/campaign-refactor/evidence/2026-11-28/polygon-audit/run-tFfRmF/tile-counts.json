@@ -1,0 +1,523 @@
+[
+  {
+    "id": "r00-c00",
+    "row": 0,
+    "col": 0,
+    "whitePixels": 0,
+    "singleOwnerWhitePixels": 0,
+    "unassignedWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "duplicateWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "blackInside": {
+      "count": 0,
+      "bbox": null
+    },
+    "perGroup": {}
+  },
+  {
+    "id": "r00-c01",
+    "row": 0,
+    "col": 1,
+    "whitePixels": 107344,
+    "singleOwnerWhitePixels": 107166,
+    "unassignedWhite": {
+      "count": 178,
+      "bbox": {
+        "x": 1732,
+        "y": 696,
+        "width": 6,
+        "height": 238,
+        "maxXInclusive": 1737,
+        "maxYInclusive": 933
+      }
+    },
+    "duplicateWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "blackInside": {
+      "count": 166,
+      "bbox": {
+        "x": 1734,
+        "y": 633,
+        "width": 6,
+        "height": 235,
+        "maxXInclusive": 1739,
+        "maxYInclusive": 867
+      }
+    },
+    "perGroup": {
+      "main-hall-roof": {
+        "whiteMemberships": 107166,
+        "exclusiveWhite": 107166,
+        "blackInside": 166,
+        "unassignedFromNativeOwner": 178
+      }
+    }
+  },
+  {
+    "id": "r00-c02",
+    "row": 0,
+    "col": 2,
+    "whitePixels": 112144,
+    "singleOwnerWhitePixels": 111972,
+    "unassignedWhite": {
+      "count": 172,
+      "bbox": {
+        "x": 2366,
+        "y": 648,
+        "width": 18,
+        "height": 299,
+        "maxXInclusive": 2383,
+        "maxYInclusive": 946
+      }
+    },
+    "duplicateWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "blackInside": {
+      "count": 172,
+      "bbox": {
+        "x": 2364,
+        "y": 621,
+        "width": 18,
+        "height": 299,
+        "maxXInclusive": 2381,
+        "maxYInclusive": 919
+      }
+    },
+    "perGroup": {
+      "main-hall-roof": {
+        "whiteMemberships": 111972,
+        "exclusiveWhite": 111972,
+        "blackInside": 172,
+        "unassignedFromNativeOwner": 172
+      }
+    }
+  },
+  {
+    "id": "r00-c03",
+    "row": 0,
+    "col": 3,
+    "whitePixels": 0,
+    "singleOwnerWhitePixels": 0,
+    "unassignedWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "duplicateWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "blackInside": {
+      "count": 0,
+      "bbox": null
+    },
+    "perGroup": {}
+  },
+  {
+    "id": "r01-c00",
+    "row": 1,
+    "col": 0,
+    "whitePixels": 71344,
+    "singleOwnerWhitePixels": 71344,
+    "unassignedWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "duplicateWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "blackInside": {
+      "count": 0,
+      "bbox": null
+    },
+    "perGroup": {
+      "west-archive-roof": {
+        "whiteMemberships": 71344,
+        "exclusiveWhite": 71344,
+        "blackInside": 0,
+        "unassignedFromNativeOwner": 0
+      }
+    }
+  },
+  {
+    "id": "r01-c01",
+    "row": 1,
+    "col": 1,
+    "whitePixels": 21168,
+    "singleOwnerWhitePixels": 21168,
+    "unassignedWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "duplicateWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "blackInside": {
+      "count": 0,
+      "bbox": null
+    },
+    "perGroup": {
+      "main-court-west-roof": {
+        "whiteMemberships": 21168,
+        "exclusiveWhite": 21168,
+        "blackInside": 0,
+        "unassignedFromNativeOwner": 0
+      }
+    }
+  },
+  {
+    "id": "r01-c02",
+    "row": 1,
+    "col": 2,
+    "whitePixels": 26192,
+    "singleOwnerWhitePixels": 26009,
+    "unassignedWhite": {
+      "count": 183,
+      "bbox": {
+        "x": 3020,
+        "y": 1744,
+        "width": 52,
+        "height": 252,
+        "maxXInclusive": 3071,
+        "maxYInclusive": 1995
+      }
+    },
+    "duplicateWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "blackInside": {
+      "count": 189,
+      "bbox": {
+        "x": 3022,
+        "y": 1747,
+        "width": 49,
+        "height": 246,
+        "maxXInclusive": 3070,
+        "maxYInclusive": 1992
+      }
+    },
+    "perGroup": {
+      "main-court-east-roof": {
+        "whiteMemberships": 17952,
+        "exclusiveWhite": 17952,
+        "blackInside": 0,
+        "unassignedFromNativeOwner": 0
+      },
+      "bell-tower-roof": {
+        "whiteMemberships": 8057,
+        "exclusiveWhite": 8057,
+        "blackInside": 189,
+        "unassignedFromNativeOwner": 183
+      }
+    }
+  },
+  {
+    "id": "r01-c03",
+    "row": 1,
+    "col": 3,
+    "whitePixels": 28528,
+    "singleOwnerWhitePixels": 28184,
+    "unassignedWhite": {
+      "count": 344,
+      "bbox": {
+        "x": 3073,
+        "y": 1744,
+        "width": 199,
+        "height": 252,
+        "maxXInclusive": 3271,
+        "maxYInclusive": 1995
+      }
+    },
+    "duplicateWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "blackInside": {
+      "count": 356,
+      "bbox": {
+        "x": 3072,
+        "y": 1747,
+        "width": 198,
+        "height": 246,
+        "maxXInclusive": 3269,
+        "maxYInclusive": 1992
+      }
+    },
+    "perGroup": {
+      "bell-tower-roof": {
+        "whiteMemberships": 28184,
+        "exclusiveWhite": 28184,
+        "blackInside": 356,
+        "unassignedFromNativeOwner": 344
+      }
+    }
+  },
+  {
+    "id": "r02-c00",
+    "row": 2,
+    "col": 0,
+    "whitePixels": 24304,
+    "singleOwnerWhitePixels": 24304,
+    "unassignedWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "duplicateWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "blackInside": {
+      "count": 0,
+      "bbox": null
+    },
+    "perGroup": {
+      "west-archive-roof": {
+        "whiteMemberships": 24304,
+        "exclusiveWhite": 24304,
+        "blackInside": 0,
+        "unassignedFromNativeOwner": 0
+      }
+    }
+  },
+  {
+    "id": "r02-c01",
+    "row": 2,
+    "col": 1,
+    "whitePixels": 14560,
+    "singleOwnerWhitePixels": 14508,
+    "unassignedWhite": {
+      "count": 52,
+      "bbox": {
+        "x": 1900,
+        "y": 2800,
+        "width": 14,
+        "height": 89,
+        "maxXInclusive": 1913,
+        "maxYInclusive": 2888
+      }
+    },
+    "duplicateWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "blackInside": {
+      "count": 52,
+      "bbox": {
+        "x": 1902,
+        "y": 2791,
+        "width": 14,
+        "height": 89,
+        "maxXInclusive": 1915,
+        "maxYInclusive": 2879
+      }
+    },
+    "perGroup": {
+      "south-gate-back-roof": {
+        "whiteMemberships": 14508,
+        "exclusiveWhite": 14508,
+        "blackInside": 52,
+        "unassignedFromNativeOwner": 52
+      }
+    }
+  },
+  {
+    "id": "r02-c02",
+    "row": 2,
+    "col": 2,
+    "whitePixels": 10816,
+    "singleOwnerWhitePixels": 10764,
+    "unassignedWhite": {
+      "count": 52,
+      "bbox": {
+        "x": 2146,
+        "y": 2800,
+        "width": 14,
+        "height": 89,
+        "maxXInclusive": 2159,
+        "maxYInclusive": 2888
+      }
+    },
+    "duplicateWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "blackInside": {
+      "count": 52,
+      "bbox": {
+        "x": 2144,
+        "y": 2791,
+        "width": 14,
+        "height": 89,
+        "maxXInclusive": 2157,
+        "maxYInclusive": 2879
+      }
+    },
+    "perGroup": {
+      "south-gate-back-roof": {
+        "whiteMemberships": 10764,
+        "exclusiveWhite": 10764,
+        "blackInside": 52,
+        "unassignedFromNativeOwner": 52
+      }
+    }
+  },
+  {
+    "id": "r02-c03",
+    "row": 2,
+    "col": 3,
+    "whitePixels": 0,
+    "singleOwnerWhitePixels": 0,
+    "unassignedWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "duplicateWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "blackInside": {
+      "count": 0,
+      "bbox": null
+    },
+    "perGroup": {}
+  },
+  {
+    "id": "r03-c00",
+    "row": 3,
+    "col": 0,
+    "whitePixels": 0,
+    "singleOwnerWhitePixels": 0,
+    "unassignedWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "duplicateWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "blackInside": {
+      "count": 0,
+      "bbox": null
+    },
+    "perGroup": {}
+  },
+  {
+    "id": "r03-c01",
+    "row": 3,
+    "col": 1,
+    "whitePixels": 30976,
+    "singleOwnerWhitePixels": 30912,
+    "unassignedWhite": {
+      "count": 64,
+      "bbox": {
+        "x": 1796,
+        "y": 3292,
+        "width": 18,
+        "height": 113,
+        "maxXInclusive": 1813,
+        "maxYInclusive": 3404
+      }
+    },
+    "duplicateWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "blackInside": {
+      "count": 64,
+      "bbox": {
+        "x": 1798,
+        "y": 3283,
+        "width": 18,
+        "height": 113,
+        "maxXInclusive": 1815,
+        "maxYInclusive": 3395
+      }
+    },
+    "perGroup": {
+      "south-gate-front-roof": {
+        "whiteMemberships": 30912,
+        "exclusiveWhite": 30912,
+        "blackInside": 64,
+        "unassignedFromNativeOwner": 64
+      }
+    }
+  },
+  {
+    "id": "r03-c02",
+    "row": 3,
+    "col": 2,
+    "whitePixels": 73840,
+    "singleOwnerWhitePixels": 73657,
+    "unassignedWhite": {
+      "count": 183,
+      "bbox": {
+        "x": 2366,
+        "y": 3152,
+        "width": 530,
+        "height": 254,
+        "maxXInclusive": 2895,
+        "maxYInclusive": 3405
+      }
+    },
+    "duplicateWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "blackInside": {
+      "count": 165,
+      "bbox": {
+        "x": 2364,
+        "y": 3143,
+        "width": 530,
+        "height": 257,
+        "maxXInclusive": 2893,
+        "maxYInclusive": 3399
+      }
+    },
+    "perGroup": {
+      "herb-shed-roof": {
+        "whiteMemberships": 31225,
+        "exclusiveWhite": 31225,
+        "blackInside": 101,
+        "unassignedFromNativeOwner": 119
+      },
+      "south-gate-front-roof": {
+        "whiteMemberships": 42432,
+        "exclusiveWhite": 42432,
+        "blackInside": 64,
+        "unassignedFromNativeOwner": 64
+      }
+    }
+  },
+  {
+    "id": "r03-c03",
+    "row": 3,
+    "col": 3,
+    "whitePixels": 0,
+    "singleOwnerWhitePixels": 0,
+    "unassignedWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "duplicateWhite": {
+      "count": 0,
+      "bbox": null
+    },
+    "blackInside": {
+      "count": 0,
+      "bbox": null
+    },
+    "perGroup": {}
+  }
+]

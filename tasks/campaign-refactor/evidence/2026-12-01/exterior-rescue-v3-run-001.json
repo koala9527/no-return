@@ -1,0 +1,5395 @@
+{
+  "createdAt": "2026-12-01T11:11:27.047Z",
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1.json",
+      "sha256": "c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-proposal.json",
+      "sha256": "adca0febccf86c712f295af4b7c3c428edd6f36d6f3af4cf7dff1c457577e196"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"
+    },
+    {
+      "path": "tools/lib/stretcher-route-study.mjs",
+      "sha256": "51010fca791b56e123697a74ed6f7203c87df0927fb10b7aa07d6714be683d1d"
+    }
+  ],
+  "redOldSupport": {
+    "status": "FAIL",
+    "clear": false,
+    "intervals": 37,
+    "certificates": [
+      {
+        "phaseId": "turn-0",
+        "clear": true,
+        "intervals": 7,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-0",
+        "clear": true,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-1",
+        "clear": true,
+        "intervals": 3,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-1",
+        "clear": false,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-2",
+        "clear": false,
+        "intervals": 1,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-2",
+        "clear": false,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-3",
+        "clear": false,
+        "intervals": 1,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-3",
+        "clear": false,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-4",
+        "clear": false,
+        "intervals": 1,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-4",
+        "clear": false,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-5",
+        "clear": false,
+        "intervals": 1,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-5",
+        "clear": false,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-6",
+        "clear": false,
+        "intervals": 1,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-6",
+        "clear": false,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-7",
+        "clear": false,
+        "intervals": 1,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-7",
+        "clear": false,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-8",
+        "clear": false,
+        "intervals": 1,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-8",
+        "clear": false,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-9",
+        "clear": false,
+        "intervals": 1,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-9",
+        "clear": false,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-10",
+        "clear": false,
+        "intervals": 1,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-10",
+        "clear": false,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-11",
+        "clear": false,
+        "intervals": 1,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-11",
+        "clear": false,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-12",
+        "clear": false,
+        "intervals": 1,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-12",
+        "clear": false,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-13",
+        "clear": true,
+        "intervals": 1,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-13",
+        "clear": true,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "carry-14",
+        "clear": true,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      }
+    ],
+    "failures": [
+      {
+        "phaseId": "carry-1",
+        "timeMs": 15492.822966507178,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-63",
+            "bounds": [
+              391,
+              578,
+              211,
+              16
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-63",
+            "bounds": [
+              391,
+              578,
+              211,
+              16
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-1",
+        "intervalMs": [
+          8755.98086124402,
+          15492.822966507178
+        ],
+        "kind": "translation-sweep-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-63",
+            "bounds": [
+              391,
+              578,
+              211,
+              16
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-63",
+            "bounds": [
+              391,
+              578,
+              211,
+              16
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-2",
+        "timeMs": 15492.822966507178,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-63",
+            "bounds": [
+              391,
+              578,
+              211,
+              16
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-63",
+            "bounds": [
+              391,
+              578,
+              211,
+              16
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-2",
+        "timeMs": 18492.822966507178,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-59",
+            "bounds": [
+              354,
+              570,
+              248,
+              8
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-59",
+            "bounds": [
+              354,
+              570,
+              248,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-2",
+        "timeMs": 16992.822966507178,
+        "center": [
+          380,
+          589
+        ],
+        "angle": 0.7853981633974483,
+        "kind": "actual-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-59",
+            "bounds": [
+              354,
+              570,
+              248,
+              8
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-63",
+            "bounds": [
+              391,
+              578,
+              211,
+              16
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-67",
+            "bounds": [
+              391,
+              594,
+              211,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-72",
+            "bounds": [
+              391,
+              600,
+              211,
+              4
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-59",
+            "bounds": [
+              354,
+              570,
+              248,
+              8
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-67",
+            "bounds": [
+              391,
+              594,
+              211,
+              6
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-72",
+            "bounds": [
+              391,
+              600,
+              211,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-2",
+        "timeMs": 18492.822966507178,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-59",
+            "bounds": [
+              354,
+              570,
+              248,
+              8
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-59",
+            "bounds": [
+              354,
+              570,
+              248,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-2",
+        "timeMs": 20085.167464114835,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-104",
+            "bounds": [
+              332,
+              626,
+              57,
+              7
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-110",
+            "bounds": [
+              332,
+              633,
+              57,
+              3
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-104",
+            "bounds": [
+              332,
+              626,
+              57,
+              7
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-110",
+            "bounds": [
+              332,
+              633,
+              57,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-2",
+        "intervalMs": [
+          18492.822966507178,
+          20085.167464114835
+        ],
+        "kind": "translation-sweep-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-59",
+            "bounds": [
+              354,
+              570,
+              248,
+              8
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-104",
+            "bounds": [
+              332,
+              626,
+              57,
+              7
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-110",
+            "bounds": [
+              332,
+              633,
+              57,
+              3
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-59",
+            "bounds": [
+              354,
+              570,
+              248,
+              8
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-104",
+            "bounds": [
+              332,
+              626,
+              57,
+              7
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-110",
+            "bounds": [
+              332,
+              633,
+              57,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-3",
+        "timeMs": 20085.167464114835,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-104",
+            "bounds": [
+              332,
+              626,
+              57,
+              7
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-110",
+            "bounds": [
+              332,
+              633,
+              57,
+              3
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-104",
+            "bounds": [
+              332,
+              626,
+              57,
+              7
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-110",
+            "bounds": [
+              332,
+              633,
+              57,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-3",
+        "timeMs": 23085.167464114835,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-81",
+            "bounds": [
+              354,
+              605,
+              15,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-86",
+            "bounds": [
+              354,
+              611,
+              15,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-92",
+            "bounds": [
+              354,
+              612,
+              15,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-98",
+            "bounds": [
+              332,
+              617,
+              37,
+              9
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-81",
+            "bounds": [
+              354,
+              605,
+              15,
+              6
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-86",
+            "bounds": [
+              354,
+              611,
+              15,
+              1
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-92",
+            "bounds": [
+              354,
+              612,
+              15,
+              5
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-98",
+            "bounds": [
+              332,
+              617,
+              37,
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-3",
+        "timeMs": 21585.167464114835,
+        "center": [
+          380,
+          615
+        ],
+        "angle": 0.7853981633974483,
+        "kind": "actual-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-71",
+            "bounds": [
+              354,
+              600,
+              15,
+              4
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-76",
+            "bounds": [
+              354,
+              604,
+              15,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-81",
+            "bounds": [
+              354,
+              605,
+              15,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-104",
+            "bounds": [
+              332,
+              626,
+              57,
+              7
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-71",
+            "bounds": [
+              354,
+              600,
+              15,
+              4
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-76",
+            "bounds": [
+              354,
+              604,
+              15,
+              1
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-81",
+            "bounds": [
+              354,
+              605,
+              15,
+              6
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-104",
+            "bounds": [
+              332,
+              626,
+              57,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-3",
+        "timeMs": 23085.167464114835,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-81",
+            "bounds": [
+              354,
+              605,
+              15,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-86",
+            "bounds": [
+              354,
+              611,
+              15,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-92",
+            "bounds": [
+              354,
+              612,
+              15,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-98",
+            "bounds": [
+              332,
+              617,
+              37,
+              9
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-81",
+            "bounds": [
+              354,
+              605,
+              15,
+              6
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-86",
+            "bounds": [
+              354,
+              611,
+              15,
+              1
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-92",
+            "bounds": [
+              354,
+              612,
+              15,
+              5
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-98",
+            "bounds": [
+              332,
+              617,
+              37,
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-3",
+        "timeMs": 25534.928229665074,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-82",
+            "bounds": [
+              411,
+              605,
+              191,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-87",
+            "bounds": [
+              411,
+              611,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-93",
+            "bounds": [
+              411,
+              612,
+              189,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-99",
+            "bounds": [
+              411,
+              617,
+              189,
+              9
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-87",
+            "bounds": [
+              411,
+              611,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-93",
+            "bounds": [
+              411,
+              612,
+              189,
+              5
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-99",
+            "bounds": [
+              411,
+              617,
+              189,
+              9
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-82",
+            "bounds": [
+              411,
+              605,
+              191,
+              6
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-87",
+            "bounds": [
+              411,
+              611,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-93",
+            "bounds": [
+              411,
+              612,
+              189,
+              5
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-99",
+            "bounds": [
+              411,
+              617,
+              189,
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-3",
+        "timeMs": 24310.047846889953,
+        "center": [
+          399.99999999999994,
+          615
+        ],
+        "angle": 0,
+        "kind": "actual-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-82",
+            "bounds": [
+              411,
+              605,
+              191,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-87",
+            "bounds": [
+              411,
+              611,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-93",
+            "bounds": [
+              411,
+              612,
+              189,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-99",
+            "bounds": [
+              411,
+              617,
+              189,
+              9
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-82",
+            "bounds": [
+              411,
+              605,
+              191,
+              6
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-87",
+            "bounds": [
+              411,
+              611,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-93",
+            "bounds": [
+              411,
+              612,
+              189,
+              5
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-99",
+            "bounds": [
+              411,
+              617,
+              189,
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-4",
+        "timeMs": 25534.928229665074,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-82",
+            "bounds": [
+              411,
+              605,
+              191,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-87",
+            "bounds": [
+              411,
+              611,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-93",
+            "bounds": [
+              411,
+              612,
+              189,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-99",
+            "bounds": [
+              411,
+              617,
+              189,
+              9
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-87",
+            "bounds": [
+              411,
+              611,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-93",
+            "bounds": [
+              411,
+              612,
+              189,
+              5
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-99",
+            "bounds": [
+              411,
+              617,
+              189,
+              9
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-82",
+            "bounds": [
+              411,
+              605,
+              191,
+              6
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-87",
+            "bounds": [
+              411,
+              611,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-93",
+            "bounds": [
+              411,
+              612,
+              189,
+              5
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-99",
+            "bounds": [
+              411,
+              617,
+              189,
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-4",
+        "timeMs": 28534.928229665074,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-67",
+            "bounds": [
+              391,
+              594,
+              211,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-72",
+            "bounds": [
+              391,
+              600,
+              211,
+              4
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-77",
+            "bounds": [
+              411,
+              604,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-82",
+            "bounds": [
+              411,
+              605,
+              191,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-87",
+            "bounds": [
+              411,
+              611,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-93",
+            "bounds": [
+              411,
+              612,
+              189,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-99",
+            "bounds": [
+              411,
+              617,
+              189,
+              9
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-105",
+            "bounds": [
+              411,
+              626,
+              189,
+              7
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-77",
+            "bounds": [
+              411,
+              604,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-82",
+            "bounds": [
+              411,
+              605,
+              191,
+              6
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-87",
+            "bounds": [
+              411,
+              611,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-93",
+            "bounds": [
+              411,
+              612,
+              189,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-4",
+        "timeMs": 27034.928229665074,
+        "center": [
+          420,
+          615
+        ],
+        "angle": 0.7853981633974483,
+        "kind": "actual-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-67",
+            "bounds": [
+              391,
+              594,
+              211,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-72",
+            "bounds": [
+              391,
+              600,
+              211,
+              4
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-77",
+            "bounds": [
+              411,
+              604,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-82",
+            "bounds": [
+              411,
+              605,
+              191,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-87",
+            "bounds": [
+              411,
+              611,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-93",
+            "bounds": [
+              411,
+              612,
+              189,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-99",
+            "bounds": [
+              411,
+              617,
+              189,
+              9
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-105",
+            "bounds": [
+              411,
+              626,
+              189,
+              7
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-82",
+            "bounds": [
+              411,
+              605,
+              191,
+              6
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-87",
+            "bounds": [
+              411,
+              611,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-93",
+            "bounds": [
+              411,
+              612,
+              189,
+              5
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-99",
+            "bounds": [
+              411,
+              617,
+              189,
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-4",
+        "timeMs": 28534.928229665074,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-67",
+            "bounds": [
+              391,
+              594,
+              211,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-72",
+            "bounds": [
+              391,
+              600,
+              211,
+              4
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-77",
+            "bounds": [
+              411,
+              604,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-82",
+            "bounds": [
+              411,
+              605,
+              191,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-87",
+            "bounds": [
+              411,
+              611,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-93",
+            "bounds": [
+              411,
+              612,
+              189,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-99",
+            "bounds": [
+              411,
+              617,
+              189,
+              9
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-105",
+            "bounds": [
+              411,
+              626,
+              189,
+              7
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-77",
+            "bounds": [
+              411,
+              604,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-82",
+            "bounds": [
+              411,
+              605,
+              191,
+              6
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-87",
+            "bounds": [
+              411,
+              611,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-93",
+            "bounds": [
+              411,
+              612,
+              189,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-4",
+        "intervalMs": [
+          28534.928229665074,
+          33985.645933014355
+        ],
+        "kind": "translation-sweep-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-67",
+            "bounds": [
+              391,
+              594,
+              211,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-72",
+            "bounds": [
+              391,
+              600,
+              211,
+              4
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-77",
+            "bounds": [
+              411,
+              604,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-82",
+            "bounds": [
+              411,
+              605,
+              191,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-87",
+            "bounds": [
+              411,
+              611,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-93",
+            "bounds": [
+              411,
+              612,
+              189,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-99",
+            "bounds": [
+              411,
+              617,
+              189,
+              9
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-105",
+            "bounds": [
+              411,
+              626,
+              189,
+              7
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-77",
+            "bounds": [
+              411,
+              604,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-82",
+            "bounds": [
+              411,
+              605,
+              191,
+              6
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-87",
+            "bounds": [
+              411,
+              611,
+              191,
+              1
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-93",
+            "bounds": [
+              411,
+              612,
+              189,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-5",
+        "timeMs": 36985.645933014355,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-169",
+            "bounds": [
+              332,
+              694,
+              71,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-170",
+            "bounds": [
+              431,
+              694,
+              194,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-173",
+            "bounds": [
+              0,
+              700,
+              403,
+              10
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-174",
+            "bounds": [
+              431,
+              700,
+              194,
+              10
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-170",
+            "bounds": [
+              431,
+              694,
+              194,
+              6
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-174",
+            "bounds": [
+              431,
+              700,
+              194,
+              10
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-169",
+            "bounds": [
+              332,
+              694,
+              71,
+              6
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-173",
+            "bounds": [
+              0,
+              700,
+              403,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-5",
+        "timeMs": 35485.645933014355,
+        "center": [
+          420,
+          704
+        ],
+        "angle": 2.356194490192345,
+        "kind": "actual-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-160",
+            "bounds": [
+              431,
+              687,
+              169,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-165",
+            "bounds": [
+              431,
+              693,
+              169,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-170",
+            "bounds": [
+              431,
+              694,
+              194,
+              6
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-160",
+            "bounds": [
+              431,
+              687,
+              169,
+              6
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-165",
+            "bounds": [
+              431,
+              693,
+              169,
+              1
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-170",
+            "bounds": [
+              431,
+              694,
+              194,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-5",
+        "timeMs": 36985.645933014355,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-169",
+            "bounds": [
+              332,
+              694,
+              71,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-170",
+            "bounds": [
+              431,
+              694,
+              194,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-173",
+            "bounds": [
+              0,
+              700,
+              403,
+              10
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-174",
+            "bounds": [
+              431,
+              700,
+              194,
+              10
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-170",
+            "bounds": [
+              431,
+              694,
+              194,
+              6
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-174",
+            "bounds": [
+              431,
+              700,
+              194,
+              10
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-169",
+            "bounds": [
+              332,
+              694,
+              71,
+              6
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-173",
+            "bounds": [
+              0,
+              700,
+              403,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-5",
+        "timeMs": 37353.110047846894,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-169",
+            "bounds": [
+              332,
+              694,
+              71,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-170",
+            "bounds": [
+              431,
+              694,
+              194,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-173",
+            "bounds": [
+              0,
+              700,
+              403,
+              10
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-174",
+            "bounds": [
+              431,
+              700,
+              194,
+              10
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-170",
+            "bounds": [
+              431,
+              694,
+              194,
+              6
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-174",
+            "bounds": [
+              431,
+              700,
+              194,
+              10
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-169",
+            "bounds": [
+              332,
+              694,
+              71,
+              6
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-173",
+            "bounds": [
+              0,
+              700,
+              403,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-5",
+        "timeMs": 37169.37799043063,
+        "center": [
+          416.9999999999999,
+          704
+        ],
+        "angle": 3.141592653589793,
+        "kind": "actual-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-169",
+            "bounds": [
+              332,
+              694,
+              71,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-170",
+            "bounds": [
+              431,
+              694,
+              194,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-173",
+            "bounds": [
+              0,
+              700,
+              403,
+              10
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-174",
+            "bounds": [
+              431,
+              700,
+              194,
+              10
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-170",
+            "bounds": [
+              431,
+              694,
+              194,
+              6
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-174",
+            "bounds": [
+              431,
+              700,
+              194,
+              10
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-169",
+            "bounds": [
+              332,
+              694,
+              71,
+              6
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-173",
+            "bounds": [
+              0,
+              700,
+              403,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-6",
+        "timeMs": 37353.110047846894,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-169",
+            "bounds": [
+              332,
+              694,
+              71,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-170",
+            "bounds": [
+              431,
+              694,
+              194,
+              6
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-173",
+            "bounds": [
+              0,
+              700,
+              403,
+              10
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-174",
+            "bounds": [
+              431,
+              700,
+              194,
+              10
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-170",
+            "bounds": [
+              431,
+              694,
+              194,
+              6
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-174",
+            "bounds": [
+              431,
+              700,
+              194,
+              10
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-169",
+            "bounds": [
+              332,
+              694,
+              71,
+              6
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-173",
+            "bounds": [
+              0,
+              700,
+              403,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-6",
+        "timeMs": 38853.110047846894,
+        "center": [
+          414,
+          704
+        ],
+        "angle": 2.356194490192345,
+        "kind": "actual-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-173",
+            "bounds": [
+              0,
+              700,
+              403,
+              10
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-177",
+            "bounds": [
+              0,
+              710,
+              403,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-181",
+            "bounds": [
+              0,
+              715,
+              403,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-185",
+            "bounds": [
+              0,
+              716,
+              403,
+              21
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-177",
+            "bounds": [
+              0,
+              710,
+              403,
+              5
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-181",
+            "bounds": [
+              0,
+              715,
+              403,
+              1
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-185",
+            "bounds": [
+              0,
+              716,
+              403,
+              21
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-6",
+        "timeMs": 43047.846889952154,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-205",
+            "bounds": [
+              0,
+              759,
+              427,
+              4
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-209",
+            "bounds": [
+              0,
+              763,
+              427,
+              5
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-205",
+            "bounds": [
+              0,
+              759,
+              427,
+              4
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-209",
+            "bounds": [
+              0,
+              763,
+              427,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-6",
+        "intervalMs": [
+          40353.110047846894,
+          43047.846889952154
+        ],
+        "kind": "translation-sweep-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-205",
+            "bounds": [
+              0,
+              759,
+              427,
+              4
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-209",
+            "bounds": [
+              0,
+              763,
+              427,
+              5
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-205",
+            "bounds": [
+              0,
+              759,
+              427,
+              4
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-209",
+            "bounds": [
+              0,
+              763,
+              427,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-7",
+        "timeMs": 43047.846889952154,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-205",
+            "bounds": [
+              0,
+              759,
+              427,
+              4
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-209",
+            "bounds": [
+              0,
+              763,
+              427,
+              5
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-205",
+            "bounds": [
+              0,
+              759,
+              427,
+              4
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-209",
+            "bounds": [
+              0,
+              763,
+              427,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-7",
+        "timeMs": 46047.846889952154,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-193",
+            "bounds": [
+              0,
+              740,
+              403,
+              11
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-197",
+            "bounds": [
+              0,
+              751,
+              403,
+              5
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-193",
+            "bounds": [
+              0,
+              740,
+              403,
+              11
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-197",
+            "bounds": [
+              0,
+              751,
+              403,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-7",
+        "timeMs": 44547.846889952154,
+        "center": [
+          414,
+          748
+        ],
+        "angle": 0.7853981633974483,
+        "kind": "actual-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-185",
+            "bounds": [
+              0,
+              716,
+              403,
+              21
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-189",
+            "bounds": [
+              0,
+              737,
+              403,
+              3
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-193",
+            "bounds": [
+              0,
+              740,
+              403,
+              11
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-205",
+            "bounds": [
+              0,
+              759,
+              427,
+              4
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-209",
+            "bounds": [
+              0,
+              763,
+              427,
+              5
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-185",
+            "bounds": [
+              0,
+              716,
+              403,
+              21
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-189",
+            "bounds": [
+              0,
+              737,
+              403,
+              3
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-193",
+            "bounds": [
+              0,
+              740,
+              403,
+              11
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-205",
+            "bounds": [
+              0,
+              759,
+              427,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-7",
+        "timeMs": 46047.846889952154,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-193",
+            "bounds": [
+              0,
+              740,
+              403,
+              11
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-197",
+            "bounds": [
+              0,
+              751,
+              403,
+              5
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-193",
+            "bounds": [
+              0,
+              740,
+              403,
+              11
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-197",
+            "bounds": [
+              0,
+              751,
+              403,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-7",
+        "timeMs": 47517.703349282296,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-194",
+            "bounds": [
+              449,
+              740,
+              189,
+              11
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-194",
+            "bounds": [
+              449,
+              740,
+              189,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-7",
+        "intervalMs": [
+          46047.846889952154,
+          47517.703349282296
+        ],
+        "kind": "translation-sweep-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-193",
+            "bounds": [
+              0,
+              740,
+              403,
+              11
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-194",
+            "bounds": [
+              449,
+              740,
+              189,
+              11
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-197",
+            "bounds": [
+              0,
+              751,
+              403,
+              5
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-193",
+            "bounds": [
+              0,
+              740,
+              403,
+              11
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-197",
+            "bounds": [
+              0,
+              751,
+              403,
+              5
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-194",
+            "bounds": [
+              449,
+              740,
+              189,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-8",
+        "timeMs": 47517.703349282296,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-194",
+            "bounds": [
+              449,
+              740,
+              189,
+              11
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-194",
+            "bounds": [
+              449,
+              740,
+              189,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-8",
+        "timeMs": 50517.703349282296,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-186",
+            "bounds": [
+              425,
+              716,
+              200,
+              21
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-186",
+            "bounds": [
+              425,
+              716,
+              200,
+              21
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-8",
+        "timeMs": 49017.703349282296,
+        "center": [
+          438,
+          748
+        ],
+        "angle": 0.7853981633974483,
+        "kind": "actual-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-186",
+            "bounds": [
+              425,
+              716,
+              200,
+              21
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-186",
+            "bounds": [
+              425,
+              716,
+              200,
+              21
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-8",
+        "timeMs": 50517.703349282296,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-186",
+            "bounds": [
+              425,
+              716,
+              200,
+              21
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-186",
+            "bounds": [
+              425,
+              716,
+              200,
+              21
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-8",
+        "timeMs": 51375.11961722488,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-217",
+            "bounds": [
+              0,
+              773,
+              519,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-221",
+            "bounds": [
+              0,
+              774,
+              519,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-225",
+            "bounds": [
+              0,
+              775,
+              519,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-228",
+            "bounds": [
+              0,
+              780,
+              519,
+              5
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-217",
+            "bounds": [
+              0,
+              773,
+              519,
+              1
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-221",
+            "bounds": [
+              0,
+              774,
+              519,
+              1
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-225",
+            "bounds": [
+              0,
+              775,
+              519,
+              5
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-228",
+            "bounds": [
+              0,
+              780,
+              519,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-8",
+        "timeMs": 50946.411483253585,
+        "center": [
+          438,
+          754.9999999999999
+        ],
+        "angle": 1.5707963267948966,
+        "kind": "actual-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-186",
+            "bounds": [
+              425,
+              716,
+              200,
+              21
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-217",
+            "bounds": [
+              0,
+              773,
+              519,
+              1
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-186",
+            "bounds": [
+              425,
+              716,
+              200,
+              21
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-217",
+            "bounds": [
+              0,
+              773,
+              519,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-9",
+        "timeMs": 51375.11961722488,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-217",
+            "bounds": [
+              0,
+              773,
+              519,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-221",
+            "bounds": [
+              0,
+              774,
+              519,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-225",
+            "bounds": [
+              0,
+              775,
+              519,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-228",
+            "bounds": [
+              0,
+              780,
+              519,
+              5
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-217",
+            "bounds": [
+              0,
+              773,
+              519,
+              1
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-221",
+            "bounds": [
+              0,
+              774,
+              519,
+              1
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-225",
+            "bounds": [
+              0,
+              775,
+              519,
+              5
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-228",
+            "bounds": [
+              0,
+              780,
+              519,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-9",
+        "timeMs": 54375.11961722488,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-205",
+            "bounds": [
+              0,
+              759,
+              427,
+              4
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-209",
+            "bounds": [
+              0,
+              763,
+              427,
+              5
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-205",
+            "bounds": [
+              0,
+              759,
+              427,
+              4
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-209",
+            "bounds": [
+              0,
+              763,
+              427,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-9",
+        "timeMs": 52875.11961722488,
+        "center": [
+          438,
+          762
+        ],
+        "angle": 0.7853981633974483,
+        "kind": "actual-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-217",
+            "bounds": [
+              0,
+              773,
+              519,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-221",
+            "bounds": [
+              0,
+              774,
+              519,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-225",
+            "bounds": [
+              0,
+              775,
+              519,
+              5
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-217",
+            "bounds": [
+              0,
+              773,
+              519,
+              1
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-221",
+            "bounds": [
+              0,
+              774,
+              519,
+              1
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-225",
+            "bounds": [
+              0,
+              775,
+              519,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-9",
+        "timeMs": 54375.11961722488,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-205",
+            "bounds": [
+              0,
+              759,
+              427,
+              4
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-209",
+            "bounds": [
+              0,
+              763,
+              427,
+              5
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-205",
+            "bounds": [
+              0,
+              759,
+              427,
+              4
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-209",
+            "bounds": [
+              0,
+              763,
+              427,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-9",
+        "timeMs": 63071.77033492823,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-206",
+            "bounds": [
+              541,
+              759,
+              97,
+              4
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-210",
+            "bounds": [
+              591,
+              763,
+              47,
+              5
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-206",
+            "bounds": [
+              541,
+              759,
+              97,
+              4
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-206",
+            "bounds": [
+              541,
+              759,
+              97,
+              4
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-206",
+            "bounds": [
+              541,
+              759,
+              97,
+              4
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-210",
+            "bounds": [
+              591,
+              763,
+              47,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-9",
+        "intervalMs": [
+          54375.11961722488,
+          63071.77033492823
+        ],
+        "kind": "translation-sweep-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-205",
+            "bounds": [
+              0,
+              759,
+              427,
+              4
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-206",
+            "bounds": [
+              541,
+              759,
+              97,
+              4
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-209",
+            "bounds": [
+              0,
+              763,
+              427,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-210",
+            "bounds": [
+              591,
+              763,
+              47,
+              5
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-206",
+            "bounds": [
+              541,
+              759,
+              97,
+              4
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-205",
+            "bounds": [
+              0,
+              759,
+              427,
+              4
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-206",
+            "bounds": [
+              541,
+              759,
+              97,
+              4
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-209",
+            "bounds": [
+              0,
+              763,
+              427,
+              5
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-10",
+        "timeMs": 63071.77033492823,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-206",
+            "bounds": [
+              541,
+              759,
+              97,
+              4
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-210",
+            "bounds": [
+              591,
+              763,
+              47,
+              5
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-206",
+            "bounds": [
+              541,
+              759,
+              97,
+              4
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-206",
+            "bounds": [
+              541,
+              759,
+              97,
+              4
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-206",
+            "bounds": [
+              541,
+              759,
+              97,
+              4
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-210",
+            "bounds": [
+              591,
+              763,
+              47,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-10",
+        "timeMs": 66071.77033492824,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-194",
+            "bounds": [
+              449,
+              740,
+              189,
+              11
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-198",
+            "bounds": [
+              541,
+              751,
+              97,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-206",
+            "bounds": [
+              541,
+              759,
+              97,
+              4
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-198",
+            "bounds": [
+              541,
+              751,
+              97,
+              5
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-206",
+            "bounds": [
+              541,
+              759,
+              97,
+              4
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-194",
+            "bounds": [
+              449,
+              740,
+              189,
+              11
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-198",
+            "bounds": [
+              541,
+              751,
+              97,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-10",
+        "timeMs": 64571.77033492824,
+        "center": [
+          580,
+          762
+        ],
+        "angle": 0.785398163397454,
+        "kind": "actual-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-194",
+            "bounds": [
+              449,
+              740,
+              189,
+              11
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-198",
+            "bounds": [
+              541,
+              751,
+              97,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-206",
+            "bounds": [
+              541,
+              759,
+              97,
+              4
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-210",
+            "bounds": [
+              591,
+              763,
+              47,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-214",
+            "bounds": [
+              591,
+              768,
+              47,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-218",
+            "bounds": [
+              591,
+              773,
+              47,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-222",
+            "bounds": [
+              591,
+              774,
+              21,
+              1
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-198",
+            "bounds": [
+              541,
+              751,
+              97,
+              5
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-206",
+            "bounds": [
+              541,
+              759,
+              97,
+              4
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-194",
+            "bounds": [
+              449,
+              740,
+              189,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-10",
+        "timeMs": 66071.77033492824,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-194",
+            "bounds": [
+              449,
+              740,
+              189,
+              11
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-198",
+            "bounds": [
+              541,
+              751,
+              97,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-206",
+            "bounds": [
+              541,
+              759,
+              97,
+              4
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-198",
+            "bounds": [
+              541,
+              751,
+              97,
+              5
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          },
+          {
+            "shapeId": "litter-body",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-206",
+            "bounds": [
+              541,
+              759,
+              97,
+              4
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-194",
+            "bounds": [
+              449,
+              740,
+              189,
+              11
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-198",
+            "bounds": [
+              541,
+              751,
+              97,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-10",
+        "timeMs": 67541.62679425838,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-244",
+            "bounds": [
+              0,
+              797,
+              612,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-248",
+            "bounds": [
+              0,
+              798,
+              612,
+              14
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-244",
+            "bounds": [
+              0,
+              797,
+              612,
+              1
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-248",
+            "bounds": [
+              0,
+              798,
+              612,
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-10",
+        "timeMs": 66806.6985645933,
+        "center": [
+          580,
+          773.9999999999998
+        ],
+        "angle": 1.5707963267948966,
+        "kind": "actual-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-198",
+            "bounds": [
+              541,
+              751,
+              97,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-206",
+            "bounds": [
+              541,
+              759,
+              97,
+              4
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-198",
+            "bounds": [
+              541,
+              751,
+              97,
+              5
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-202",
+            "bounds": [
+              541,
+              756,
+              97,
+              3
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-206",
+            "bounds": [
+              541,
+              759,
+              97,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-11",
+        "timeMs": 67541.62679425838,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-244",
+            "bounds": [
+              0,
+              797,
+              612,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-248",
+            "bounds": [
+              0,
+              798,
+              612,
+              14
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-244",
+            "bounds": [
+              0,
+              797,
+              612,
+              1
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-248",
+            "bounds": [
+              0,
+              798,
+              612,
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-11",
+        "timeMs": 70541.62679425838,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-232",
+            "bounds": [
+              0,
+              785,
+              569,
+              3
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-236",
+            "bounds": [
+              0,
+              788,
+              569,
+              4
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-232",
+            "bounds": [
+              0,
+              785,
+              569,
+              3
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-236",
+            "bounds": [
+              0,
+              788,
+              569,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-11",
+        "timeMs": 69041.62679425838,
+        "center": [
+          580,
+          786
+        ],
+        "angle": 0.7853981633974483,
+        "kind": "actual-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-244",
+            "bounds": [
+              0,
+              797,
+              612,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-248",
+            "bounds": [
+              0,
+              798,
+              612,
+              14
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-244",
+            "bounds": [
+              0,
+              797,
+              612,
+              1
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-248",
+            "bounds": [
+              0,
+              798,
+              612,
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-11",
+        "timeMs": 70541.62679425838,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-232",
+            "bounds": [
+              0,
+              785,
+              569,
+              3
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-236",
+            "bounds": [
+              0,
+              788,
+              569,
+              4
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-232",
+            "bounds": [
+              0,
+              785,
+              569,
+              3
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-236",
+            "bounds": [
+              0,
+              788,
+              569,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-11",
+        "intervalMs": [
+          70541.62679425838,
+          73236.36363636365
+        ],
+        "kind": "translation-sweep-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-232",
+            "bounds": [
+              0,
+              785,
+              569,
+              3
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-236",
+            "bounds": [
+              0,
+              788,
+              569,
+              4
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-232",
+            "bounds": [
+              0,
+              785,
+              569,
+              3
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-236",
+            "bounds": [
+              0,
+              788,
+              569,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-12",
+        "timeMs": 76236.36363636365,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-210",
+            "bounds": [
+              591,
+              763,
+              47,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-214",
+            "bounds": [
+              591,
+              768,
+              47,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-218",
+            "bounds": [
+              591,
+              773,
+              47,
+              1
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-210",
+            "bounds": [
+              591,
+              763,
+              47,
+              5
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-214",
+            "bounds": [
+              591,
+              768,
+              47,
+              5
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-218",
+            "bounds": [
+              591,
+              773,
+              47,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "turn-12",
+        "timeMs": 74736.36363636365,
+        "center": [
+          624,
+          786
+        ],
+        "angle": 0.7853981633974483,
+        "kind": "actual-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-214",
+            "bounds": [
+              591,
+              768,
+              47,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-218",
+            "bounds": [
+              591,
+              773,
+              47,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-222",
+            "bounds": [
+              591,
+              774,
+              21,
+              1
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-249",
+            "bounds": [
+              636,
+              798,
+              92,
+              14
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-214",
+            "bounds": [
+              591,
+              768,
+              47,
+              5
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-218",
+            "bounds": [
+              591,
+              773,
+              47,
+              1
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-222",
+            "bounds": [
+              591,
+              774,
+              21,
+              1
+            ]
+          },
+          {
+            "shapeId": "front-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-249",
+            "bounds": [
+              636,
+              798,
+              92,
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-12",
+        "timeMs": 76236.36363636365,
+        "kind": "endpoint-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-210",
+            "bounds": [
+              591,
+              763,
+              47,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-214",
+            "bounds": [
+              591,
+              768,
+              47,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-218",
+            "bounds": [
+              591,
+              773,
+              47,
+              1
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-210",
+            "bounds": [
+              591,
+              763,
+              47,
+              5
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-214",
+            "bounds": [
+              591,
+              768,
+              47,
+              5
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-218",
+            "bounds": [
+              591,
+              773,
+              47,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "phaseId": "carry-12",
+        "intervalMs": [
+          76236.36363636365,
+          85667.94258373207
+        ],
+        "kind": "translation-sweep-intersection",
+        "witnesses": [
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-210",
+            "bounds": [
+              591,
+              763,
+              47,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-214",
+            "bounds": [
+              591,
+              768,
+              47,
+              5
+            ]
+          },
+          {
+            "shapeId": "transport-envelope",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-218",
+            "bounds": [
+              591,
+              773,
+              47,
+              1
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-210",
+            "bounds": [
+              591,
+              763,
+              47,
+              5
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-214",
+            "bounds": [
+              591,
+              768,
+              47,
+              5
+            ]
+          },
+          {
+            "shapeId": "rear-carrier",
+            "kind": "unsupported-ground",
+            "blockerId": "floor-void-218",
+            "bounds": [
+              591,
+              773,
+              47,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "productionApproved": false,
+    "physicsVerified": false
+  },
+  "result": {
+    "status": "PASS-CANDIDATE-GEOMETRY",
+    "clear": true,
+    "intervals": 143,
+    "certificates": [
+      {
+        "phaseId": "turn-0",
+        "clear": true,
+        "intervals": 7,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-0",
+        "clear": true,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-1",
+        "clear": true,
+        "intervals": 3,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-1",
+        "clear": true,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-2",
+        "clear": true,
+        "intervals": 11,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-2",
+        "clear": true,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-3",
+        "clear": true,
+        "intervals": 11,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-3",
+        "clear": true,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-4",
+        "clear": true,
+        "intervals": 11,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-4",
+        "clear": true,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-5",
+        "clear": true,
+        "intervals": 11,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-5",
+        "clear": true,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-6",
+        "clear": true,
+        "intervals": 9,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-6",
+        "clear": true,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-7",
+        "clear": true,
+        "intervals": 11,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-7",
+        "clear": true,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-8",
+        "clear": true,
+        "intervals": 9,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-8",
+        "clear": true,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-9",
+        "clear": true,
+        "intervals": 11,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-9",
+        "clear": true,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-10",
+        "clear": true,
+        "intervals": 11,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-10",
+        "clear": true,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-11",
+        "clear": true,
+        "intervals": 11,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-11",
+        "clear": true,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-12",
+        "clear": true,
+        "intervals": 11,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-12",
+        "clear": true,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "turn-13",
+        "clear": true,
+        "intervals": 1,
+        "method": "bounded-continuous-rotation"
+      },
+      {
+        "phaseId": "carry-13",
+        "clear": true,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      },
+      {
+        "phaseId": "carry-14",
+        "clear": true,
+        "intervals": 1,
+        "method": "exact-translation-sweep"
+      }
+    ],
+    "failures": [],
+    "productionApproved": false,
+    "physicsVerified": false
+  },
+  "start": {
+    "timeMs": 0,
+    "durationMs": 98222.009569378,
+    "phaseId": "turn-0",
+    "phaseProgress": 0,
+    "center": [
+      270,
+      634
+    ],
+    "angleRadians": 0,
+    "angleDegrees": 0,
+    "transportEnvelope": {
+      "sizeWorld": [
+        180,
+        44
+      ],
+      "polygon": [
+        [
+          251.630859375,
+          629.509765625
+        ],
+        [
+          288.369140625,
+          629.509765625
+        ],
+        [
+          288.369140625,
+          638.490234375
+        ],
+        [
+          251.630859375,
+          638.490234375
+        ]
+      ]
+    },
+    "vehicle": {
+      "sizeWorld": [
+        100,
+        36
+      ],
+      "polygon": [
+        [
+          259.794921875,
+          630.326171875
+        ],
+        [
+          280.205078125,
+          630.326171875
+        ],
+        [
+          280.205078125,
+          637.673828125
+        ],
+        [
+          259.794921875,
+          637.673828125
+        ]
+      ],
+      "heightWorld": 40
+    },
+    "carriers": [
+      {
+        "id": "rear-carrier",
+        "center": [
+          255.712890625,
+          634
+        ],
+        "footWorld": 40,
+        "polygon": [
+          [
+            251.630859375,
+            629.91796875
+          ],
+          [
+            259.794921875,
+            629.91796875
+          ],
+          [
+            259.794921875,
+            638.08203125
+          ],
+          [
+            251.630859375,
+            638.08203125
+          ]
+        ],
+        "note": "World-axis full40 foot AABB retained during rotation; not rotated/shrunk into nominal transport rectangle."
+      },
+      {
+        "id": "front-carrier",
+        "center": [
+          284.287109375,
+          634
+        ],
+        "footWorld": 40,
+        "polygon": [
+          [
+            280.205078125,
+            629.91796875
+          ],
+          [
+            288.369140625,
+            629.91796875
+          ],
+          [
+            288.369140625,
+            638.08203125
+          ],
+          [
+            280.205078125,
+            638.08203125
+          ]
+        ],
+        "note": "World-axis full40 foot AABB retained during rotation; not rotated/shrunk into nominal transport rectangle."
+      }
+    ],
+    "layerId": "rescue-ground",
+    "floorHeightWorld": 0,
+    "productionApproved": false,
+    "legal": true,
+    "failures": [],
+    "support": {
+      "carrierFeetFullySupported": true,
+      "entireProjectionOnRegisteredGround": true,
+      "meaning": "Full polygons against floor-union complement; planar support only, no load or limb physics."
+    }
+  },
+  "end": {
+    "timeMs": 98222.009569378,
+    "durationMs": 98222.009569378,
+    "phaseId": "carry-14",
+    "phaseProgress": 1,
+    "center": [
+      780,
+      940
+    ],
+    "angleRadians": 0,
+    "angleDegrees": 0,
+    "transportEnvelope": {
+      "sizeWorld": [
+        180,
+        44
+      ],
+      "polygon": [
+        [
+          761.630859375,
+          935.509765625
+        ],
+        [
+          798.369140625,
+          935.509765625
+        ],
+        [
+          798.369140625,
+          944.490234375
+        ],
+        [
+          761.630859375,
+          944.490234375
+        ]
+      ]
+    },
+    "vehicle": {
+      "sizeWorld": [
+        100,
+        36
+      ],
+      "polygon": [
+        [
+          769.794921875,
+          936.326171875
+        ],
+        [
+          790.205078125,
+          936.326171875
+        ],
+        [
+          790.205078125,
+          943.673828125
+        ],
+        [
+          769.794921875,
+          943.673828125
+        ]
+      ],
+      "heightWorld": 40
+    },
+    "carriers": [
+      {
+        "id": "rear-carrier",
+        "center": [
+          765.712890625,
+          940
+        ],
+        "footWorld": 40,
+        "polygon": [
+          [
+            761.630859375,
+            935.91796875
+          ],
+          [
+            769.794921875,
+            935.91796875
+          ],
+          [
+            769.794921875,
+            944.08203125
+          ],
+          [
+            761.630859375,
+            944.08203125
+          ]
+        ],
+        "note": "World-axis full40 foot AABB retained during rotation; not rotated/shrunk into nominal transport rectangle."
+      },
+      {
+        "id": "front-carrier",
+        "center": [
+          794.287109375,
+          940
+        ],
+        "footWorld": 40,
+        "polygon": [
+          [
+            790.205078125,
+            935.91796875
+          ],
+          [
+            798.369140625,
+            935.91796875
+          ],
+          [
+            798.369140625,
+            944.08203125
+          ],
+          [
+            790.205078125,
+            944.08203125
+          ]
+        ],
+        "note": "World-axis full40 foot AABB retained during rotation; not rotated/shrunk into nominal transport rectangle."
+      }
+    ],
+    "layerId": "rescue-ground",
+    "floorHeightWorld": 0,
+    "productionApproved": false,
+    "legal": true,
+    "failures": [],
+    "support": {
+      "carrierFeetFullySupported": true,
+      "entireProjectionOnRegisteredGround": true,
+      "meaning": "Full polygons against floor-union complement; planar support only, no load or limb physics."
+    }
+  },
+  "durationMs": 98222.009569378,
+  "productionApproved": false
+}

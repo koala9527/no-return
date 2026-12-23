@@ -1,0 +1,1002 @@
+{
+  "schemaVersion": 1,
+  "id": "bell-held-strike-v3",
+  "revision": 3,
+  "date": "2026-12-01",
+  "recordedAt": "2026-12-01T05:51:55.360Z",
+  "status": "proposal-not-approved",
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "physicsVerified": false,
+  "skeletonVerified": false,
+  "animationVerified": false,
+  "bellSoundOrImpactVerified": false,
+  "M01Approved": false,
+  "M04Approved": false,
+  "source": {
+    "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+    "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+    "width": 1254,
+    "height": 1254,
+    "actualViewImage": true,
+    "viewedOn": "2026-12-01"
+  },
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.md",
+      "sha256": "0217ebf04fd11e4d440f9681321b785a9a3e22d03b08da08ba69ae4d53f63cbf"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v3.json",
+      "sha256": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc"
+    },
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa"
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110"
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+    },
+    {
+      "path": "design/gdd/campaign-ten-chapters.md",
+      "sha256": "adf8e3badc5ffa0972064cc617de6f831566e51deadd4ac0d6c318ff36b35db7"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    }
+  ],
+  "baseline": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+    "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+    "keyframesPreserved": true,
+    "clipDurationMs": 13300,
+    "approvalMeaning": "main selected layout for v3 exploration, not user/art approval",
+    "immutableFields": [
+      "original12keyframes-and-local-times",
+      "head-radius20",
+      "rope140/exposed120",
+      "guide-bands-and-supports",
+      "original-floor/rail/column XY"
+    ],
+    "retention": "All v2 failures/history stay in the original files. Added phases are separate; cannot replace an original failing record."
+  },
+  "coordinates": {
+    "xy": "1254 source-image pixels",
+    "z": "world-up",
+    "worldPerImage": 4.899521531100478,
+    "worldWidthHypothesis": 6144,
+    "time": "clip-local milliseconds",
+    "interpolation": "s(u)=3u^2-2u^3 for each scalar of consecutive keyframes; clamp outside clip; no wrap or automatic replay"
+  },
+  "integration": {
+    "motionIdentity": "one same head, same rope, same guide/follower/link/rack through pre/core/post",
+    "localTimeline": "pre(0..5700) -> unchanged v2 core(0..13300) -> optional parked hold -> post(0..11800)",
+    "globalTiming": "pre starts at global0; core starts5700. Post starts only after core end AND all explicit contact/action prerequisites. No resetting the same global clock on layer seams.",
+    "coreClockOffsetMs": 5700,
+    "doNotFlattenAndRenumberOriginalKeys": true,
+    "addedHandlePersistence": "two handles are present during ALL clips including unchanged core; their old-core clearance must be checked",
+    "sourceCoreAPI": "sampleBellMotion(compiledClip,t); sampleBellAssembly(compiledClipAssembly,t)",
+    "adapter": "Clone v2 only in consumer memory and set both plan.motion and passed motion to chosen clip keys. Keep v2 baseline low-beam reference out of v3 drawing; use supportOverride below. No source mutation.",
+    "sampler": "Compute head/pivot from same old equations. T=[cos(theta),0,sin(theta)] in world X/Z; global depth axis Y. Every handle and both grip targets use head+T*r+[0,yOffset,0].",
+    "readiness": "RED_GEOMETRY_BLOCKED_DO_NOT_AUTOPLAY_AS_VALID_STORY",
+    "integrationBlocked": true,
+    "blockingReasons": [
+      "Same exposed rope crosses proposed bell yoke at held0",
+      "Same guide crosses proposed bell shell during pre1550; symmetric return conflicts remain",
+      "Finite-arm continuous clearance is not certified;4 conservative wrist/handle pairs remain",
+      "Seated lap/release, powered lift/return, audible strike and full NPC contact route are not closed",
+      "Latest reported pillar endpoint979.05,601.05 is not connected to this draft preparation start977599; no root injection permitted"
+    ],
+    "correctedAdapter": "compile clip against a cloned v2 plan only. Do not feed supportOverride top248 into unchanged assembly compiler footBeam fields: it enforces the old bottom=deck equation. Suppress its old neutral foot-beam drawing and supply this separate v3 plate plus248 support patch in core actor envelope. No module or source is changed here."
+  },
+  "supportOverride": {
+    "id": "low-beam-v3",
+    "bounds": [
+      966,
+      583,
+      14,
+      10
+    ],
+    "floorWorld": 240,
+    "neutralBottomWorld": 244,
+    "neutralTopWorld": 248,
+    "thicknessWorld": 4,
+    "states": [
+      {
+        "pressWorld": 0,
+        "bottomWorld": 244,
+        "topWorld": 248
+      },
+      {
+        "pressWorld": 2,
+        "bottomWorld": 242,
+        "topWorld": 246
+      },
+      {
+        "pressWorld": 4,
+        "bottomWorld": 240,
+        "topWorld": 244
+      }
+    ],
+    "actorEnvelopeRule": "Keep full40 NPC /44 player footprint. Whole body lower bound includes240, upper bound includes248+88=336 when overlapped; do not shrink for seated/lean poses.",
+    "footAndReturnForce": "8world step and beam support/return are hypotheses; no recess or deck change"
+  },
+  "externalSlot": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v3.json",
+    "sha256": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc",
+    "playerAnchor": [
+      963,
+      596
+    ],
+    "npcAnchor": [
+      975,
+      588
+    ],
+    "cheek": {
+      "bounds": [
+        964.8,
+        589.8,
+        1.2,
+        1.4
+      ],
+      "zWorld": [
+        240,
+        250
+      ]
+    },
+    "retainedShaft": {
+      "from": [
+        959.01953125,
+        590.5,
+        246
+      ],
+      "to": [
+        968,
+        590.5,
+        246
+      ],
+      "radiusWorld": 1,
+      "centerlineLengthWorld": 44
+    },
+    "bore": {
+      "axis": "+x",
+      "zWorld": 246,
+      "radiusWorld": 1.4
+    },
+    "insertionPoseDurationMs": 900,
+    "rule": "New bell/arms/routes must respect cheek and entire retained shaft. Receiver is conservatively treated as a solid box here; no arm or hammer exception for bore.",
+    "timing": "900ms insertion plus movement and separate pillar action must finish before post. This file does not retain the old300ms insertion budget."
+  },
+  "clips": {
+    "pre": {
+      "keyframes": [
+        {
+          "id": "held-on-cradle",
+          "timeMs": 0,
+          "angleDegrees": 32,
+          "slideWorld": 225.377990430622,
+          "pivotHeightWorld": 420
+        },
+        {
+          "id": "hands-withdrawn",
+          "timeMs": 1100,
+          "angleDegrees": 32,
+          "slideWorld": 225.377990430622,
+          "pivotHeightWorld": 420
+        },
+        {
+          "id": "lift-entire-assembly",
+          "timeMs": 2500,
+          "angleDegrees": 32,
+          "slideWorld": 225.377990430622,
+          "pivotHeightWorld": 560
+        },
+        {
+          "id": "above-old-start",
+          "timeMs": 4300,
+          "angleDegrees": -45,
+          "slideWorld": 0,
+          "pivotHeightWorld": 560
+        },
+        {
+          "id": "join-exact-old-t0",
+          "timeMs": 5700,
+          "angleDegrees": -45,
+          "slideWorld": 0,
+          "pivotHeightWorld": 330.1818181818182
+        }
+      ],
+      "handPhases": [
+        {
+          "fromMs": 0,
+          "toMs": 500,
+          "mode": "grip"
+        },
+        {
+          "fromMs": 500,
+          "toMs": 1100,
+          "mode": "grip-to-rest"
+        },
+        {
+          "fromMs": 1100,
+          "toMs": 5700,
+          "mode": "rest"
+        }
+      ],
+      "npcRoot": {
+        "position": [
+          975,
+          588
+        ]
+      },
+      "playerRoot": {
+        "position": [
+          949,
+          646
+        ],
+        "layerId": "stair"
+      },
+      "limits": [
+        "Release, lift and reposition now precede unchanged core. This adds a visible staging beat and is NOT proof that the original narrative release immediately becomes the first sweep.",
+        "Body remains conservative88 high; seated thighs/lap/pelvis and balance are not authored."
+      ]
+    },
+    "core": {
+      "source": "baseline original motion.keyframes",
+      "durationMs": 13300,
+      "immutable": true,
+      "addedHandlesAndStaticPropsStillPresent": true
+    },
+    "post": {
+      "prerequisites": [
+        "core local time>=13300, same complete assembly parked",
+        "slot insertion900ms finished with shaft retained and jam state latched",
+        "pillar action resolved by its own owner; do not teleport to975588",
+        "player yields along explicit route before assembly lowers",
+        "fixed cheek, retained shaft, new bell/yoke/cradle present and validated"
+      ],
+      "keyframes": [
+        {
+          "id": "old-parked-entry",
+          "timeMs": 0,
+          "angleDegrees": 45,
+          "slideWorld": 362.56459330143537,
+          "pivotHeightWorld": 560
+        },
+        {
+          "id": "preparation-complete",
+          "timeMs": 2400,
+          "angleDegrees": 45,
+          "slideWorld": 362.56459330143537,
+          "pivotHeightWorld": 560
+        },
+        {
+          "id": "returned-high",
+          "timeMs": 4200,
+          "angleDegrees": 32,
+          "slideWorld": 225.377990430622,
+          "pivotHeightWorld": 560
+        },
+        {
+          "id": "returned-to-hands",
+          "timeMs": 5600,
+          "angleDegrees": 32,
+          "slideWorld": 225.377990430622,
+          "pivotHeightWorld": 420
+        },
+        {
+          "id": "gripped-and-settled",
+          "timeMs": 7000,
+          "angleDegrees": 32,
+          "slideWorld": 225.377990430622,
+          "pivotHeightWorld": 420
+        },
+        {
+          "id": "lifted-eight-world",
+          "timeMs": 7600,
+          "angleDegrees": 32,
+          "slideWorld": 225.377990430622,
+          "pivotHeightWorld": 428
+        },
+        {
+          "id": "steady-before-send",
+          "timeMs": 8200,
+          "angleDegrees": 32,
+          "slideWorld": 225.377990430622,
+          "pivotHeightWorld": 428
+        },
+        {
+          "id": "bell-surface-touch",
+          "timeMs": 9000,
+          "angleDegrees": 28,
+          "slideWorld": 225.377990430622,
+          "pivotHeightWorld": 428
+        },
+        {
+          "id": "contact-dwell",
+          "timeMs": 9200,
+          "angleDegrees": 28,
+          "slideWorld": 225.377990430622,
+          "pivotHeightWorld": 428
+        },
+        {
+          "id": "draw-back",
+          "timeMs": 10000,
+          "angleDegrees": 32,
+          "slideWorld": 225.377990430622,
+          "pivotHeightWorld": 428
+        },
+        {
+          "id": "back-on-cradle",
+          "timeMs": 10600,
+          "angleDegrees": 32,
+          "slideWorld": 225.377990430622,
+          "pivotHeightWorld": 420
+        },
+        {
+          "id": "hands-released-at-rest",
+          "timeMs": 11800,
+          "angleDegrees": 32,
+          "slideWorld": 225.377990430622,
+          "pivotHeightWorld": 420
+        }
+      ],
+      "handPhases": [
+        {
+          "fromMs": 0,
+          "toMs": 5600,
+          "mode": "rest"
+        },
+        {
+          "fromMs": 5600,
+          "toMs": 6400,
+          "mode": "rest-to-grip"
+        },
+        {
+          "fromMs": 6400,
+          "toMs": 11200,
+          "mode": "grip"
+        },
+        {
+          "fromMs": 11200,
+          "toMs": 11800,
+          "mode": "grip-to-rest"
+        }
+      ],
+      "playerPreparation": {
+        "fromMs": 0,
+        "toMs": 2400,
+        "path": [
+          [
+            963,
+            596
+          ],
+          [
+            963,
+            602
+          ],
+          [
+            936,
+            602
+          ],
+          [
+            936,
+            580
+          ]
+        ],
+        "layerId": "half",
+        "sampling": "arc-length path with smoothstep progress; holds final position; complete44box; commanded speed bounded below200world/s",
+        "marginWarning": "Initial full44 footprint clears fixed cheek by1.5177033492826308world; then retreat to602 before moving west. Low-margin static witness, not comfort approval."
+      },
+      "npcPreparation": {
+        "fromMs": 0,
+        "toMs": 1200,
+        "path": [
+          [
+            977,
+            599
+          ],
+          [
+            975,
+            599
+          ],
+          [
+            975,
+            588
+          ]
+        ],
+        "layerId": "half",
+        "optional": true,
+        "entryCondition": "Use only if the independently selected pillar action actually ends977599. If not, return-root contract remains blocked; do not inject the start position.",
+        "sampling": "arc-length path with smoothstep progress; holds975588 afterwards; full40box",
+        "alternatives": "If already975588 after a separately witnessed route, hold there throughout preparation.",
+        "active": false,
+        "status": "retained-old-start-route-witness-only; NOT CONNECTED TO LATEST PILLAR ENDPOINT"
+      },
+      "stillUnproved": [
+        "post-touch has zero normal velocity at smoothstep endpoint: finite geometric contact only, not an impact or audible third bell",
+        "hanging support/cradle load sharing, damping and hand weight transfer are unknown; resting pose does not prove mechanical equilibrium"
+      ],
+      "directionChange": "Revision2 uses same pivot Y588; theta32->28 moves same head west/down into east side of bell, while guide keeps original planeY593.4."
+    }
+  },
+  "actors": {
+    "npc": {
+      "id": "a-que",
+      "fullFootWorld": 40,
+      "halfWorld": 20,
+      "bodyHeightWorld": 88,
+      "operatingRoot": [
+        975,
+        588
+      ],
+      "bodyEnvelopeDuringPreparationZ": [
+        240,
+        336
+      ],
+      "supportFootWorld": 248,
+      "shoulderZWorld": 308,
+      "shoulderOffsetsWorld": [
+        [
+          0,
+          -12
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "upperArmLengthWorld": 24,
+      "forearmLengthWorld": 24,
+      "armRadiusWorld": 3,
+      "handRadiusWorld": 3,
+      "restHandOffsetsWorld": [
+        [
+          -10,
+          -10,
+          38
+        ],
+        [
+          -10,
+          10,
+          38
+        ]
+      ],
+      "restHandZWorld": 286,
+      "ik": "Equal24+24 links. Elbow=(shoulder+hand)/2 + normalized([-deltaZ,0,deltaX])*sqrt(24^2-distance^2/4). Reject distance>48 or zero XZ perpendicular; no bone stretching.",
+      "ownAnatomicalContact": "Arm may emerge through its own conservative torso AABB. This is not permission to intersect any external component; no actual skin rig verified.",
+      "gesture": "finite dual-hand grasp and restrained lift, candidate proxy only; original sitting posture remains unresolved"
+    },
+    "player": {
+      "fullFootWorld": 44,
+      "halfWorld": 22,
+      "bodyHeightWorld": 88,
+      "postStart": [
+        963,
+        596
+      ],
+      "postYield": [
+        936,
+        580
+      ]
+    }
+  },
+  "handles": {
+    "id": "permanent-paired-tangent-grips",
+    "basis": "new-design-not-in-v14",
+    "attachment": "same sphere body, no detachment in any clip",
+    "tangentFormula": "[cos(theta),0,sin(theta)]",
+    "sideOffsetsWorld": [
+      -8,
+      8
+    ],
+    "rods": {
+      "fromTangentWorld": 17,
+      "toTangentWorld": 29,
+      "radiusWorld": 2
+    },
+    "gripTangentWorld": 26,
+    "namedContacts": [
+      "rod root17 at lateral8 is embedded in same20-radius head as explicit attachment",
+      "hand sphere radius3 around tangent26 overlaps same handle as intended grip",
+      "Finite wrist/hand closure on its own handle may only use a6world distal-grip zone, never the whole forearm or any head/guide volume. Anatomy still pending."
+    ],
+    "noOtherExemptions": true,
+    "assetAndGripStrengthVerified": false,
+    "distalGripContactZoneRadiusWorld": 6
+  },
+  "bell": {
+    "id": "new-real-bell-shell",
+    "basis": "new-design-solid-geometry-not-in-v14",
+    "centerImage": [
+      951.8015018819484,
+      588
+    ],
+    "axis": "world+z",
+    "lowerBand": {
+      "zWorld": [
+        280,
+        316
+      ],
+      "outerRadiusWorld": 32,
+      "innerRadiusWorld": 28
+    },
+    "shoulderFrustum": {
+      "zWorld": [
+        316,
+        334
+      ],
+      "outerRadiusWorld": [
+        32,
+        20
+      ],
+      "innerRadiusWorld": [
+        28,
+        16
+      ]
+    },
+    "crown": {
+      "zWorld": [
+        334,
+        338
+      ],
+      "radiusWorld": 20
+    },
+    "openBottom": true,
+    "strikeFace": {
+      "id": "east-exterior-lower-band",
+      "normalWorld": [
+        1,
+        0,
+        0
+      ],
+      "point": [
+        958.3327518819484,
+        588,
+        304.38733699975023
+      ],
+      "headCenterAtContact": [
+        962.4147831319484,
+        588,
+        304.38733699975023
+      ],
+      "sphereRadiusWorld": 20,
+      "intendedTimePostMs": [
+        9000,
+        9200
+      ],
+      "semantics": "head sphere externally tangent to finite cylindrical band; no shell penetration permitted; not a sound/impulse validation"
+    },
+    "yoke": {
+      "id": "simple-two-post-yoke",
+      "basis": "new-design-proposed-asset",
+      "posts": [
+        {
+          "id": "bell-yoke-west-post",
+          "positionImage": [
+            920,
+            588
+          ],
+          "zWorld": [
+            240,
+            354
+          ],
+          "radiusWorld": 3,
+          "shape": "flat-ended-cylinder"
+        },
+        {
+          "id": "bell-yoke-east-post",
+          "positionImage": [
+            980,
+            588
+          ],
+          "zWorld": [
+            240,
+            354
+          ],
+          "radiusWorld": 3,
+          "shape": "flat-ended-cylinder"
+        }
+      ],
+      "crossbar": {
+        "id": "bell-yoke-crossbar",
+        "from": [
+          920,
+          588,
+          354
+        ],
+        "to": [
+          980,
+          588,
+          354
+        ],
+        "radiusWorld": 4
+      },
+      "hanger": {
+        "id": "bell-short-hanger",
+        "from": [
+          951.8015018819484,
+          588,
+          338
+        ],
+        "to": [
+          951.8015018819484,
+          588,
+          350
+        ],
+        "radiusWorld": 2
+      },
+      "limitation": "one simple new yoke instead of an unbounded support mechanism. Strength, foundation and vibrating response remain unverified; original four columns/rails not removed."
+    }
+  },
+  "cradle": {
+    "id": "head-return-cradle",
+    "basis": "new-design-not-in-v14",
+    "plate": {
+      "bounds": [
+        961,
+        586,
+        6,
+        4
+      ],
+      "zWorld": [
+        277.27326653810036,
+        281.27326653810036
+      ]
+    },
+    "legs": [
+      {
+        "id": "cradle-leg-west",
+        "positionImage": [
+          961.5,
+          587
+        ],
+        "zWorld": [
+          240,
+          277.27326653810036
+        ],
+        "radiusWorld": 2,
+        "shape": "flat-ended-cylinder"
+      },
+      {
+        "id": "cradle-leg-east",
+        "positionImage": [
+          964,
+          587
+        ],
+        "zWorld": [
+          240,
+          277.27326653810036
+        ],
+        "radiusWorld": 2,
+        "shape": "flat-ended-cylinder"
+      }
+    ],
+    "intendedContact": "same head sphere bottom rests tangent on plate at held pose. Legs stay west of moving low plate; no deck recess; head-cradle tangency only, no body exception.",
+    "equilibriumVerified": false,
+    "legContactMeaning": "Flat ends at240 attach on deck; not round capsule ends centered240 which would penetrate slab."
+  },
+  "retainedFailures": [
+    {
+      "id": "v2-neutral-low-board-press-through-deck",
+      "status": "RED-preserved",
+      "oldNeutralZ": [
+        240,
+        244
+      ],
+      "oldPress2Z": [
+        238,
+        242
+      ],
+      "oldPress4Z": [
+        236,
+        240
+      ],
+      "deckZ": [
+        228,
+        240
+      ],
+      "penetrationWorld": [
+        2,
+        4
+      ],
+      "resolution": "v3 explicit neutral bottom244/top248; v2 unchanged"
+    },
+    {
+      "id": "v2-initial-not-in-lap",
+      "status": "RED-preserved",
+      "meaning": "Original t0 remains323world from old hypothetical lap; appended prelude does not rewrite it."
+    },
+    {
+      "id": "player-stays-slot-during-return",
+      "status": "expected-RED-to-be-measured",
+      "player": [
+        963,
+        596
+      ],
+      "reason": "Returning low guide passes original slot-side body; player must yield before lowering."
+    },
+    {
+      "id": "iteration1-north-send-brace-in-npc",
+      "status": "RED-actual-solid-witness",
+      "timePostMs": 8400,
+      "component": "guide-side-brace-1",
+      "point": [
+        976,
+        589.8,
+        320
+      ],
+      "npcBody": {
+        "min": [
+          970.91796875,
+          583.91796875,
+          240
+        ],
+        "max": [
+          979.08203125,
+          592.08203125,
+          336
+        ]
+      },
+      "evidence": "bell-held-strike-v3-evidence/01-proposal.json",
+      "revision": "same pivotY588, angle send32to28; no body shrink"
+    },
+    {
+      "id": "iteration1-guide-crosses-cradle",
+      "status": "RED-actual-solid-witness",
+      "timePostMs": 8400,
+      "component": "inner-guide-band",
+      "point": [
+        962.3655090848218,
+        589.8,
+        280.9191813195413
+      ],
+      "cradlePlate": {
+        "bounds": [
+          961,
+          586,
+          6,
+          4
+        ],
+        "zWorld": [
+          277.27326653810036,
+          281.27326653810036
+        ]
+      },
+      "evidence": "bell-held-strike-v3-evidence/01-result.json"
+    },
+    {
+      "id": "iteration1-rounded-feet-penetrate-deck",
+      "status": "RED-primitive-semantics",
+      "parts": [
+        "bell-yoke-west-post",
+        "bell-yoke-east-post",
+        "cradle-leg-west",
+        "cradle-leg-east"
+      ],
+      "resolution": "Explicit flat-ended cylinders start at240. Rounded-cap interpretation preserved in first audit, never silently excused as ground overlap."
+    },
+    {
+      "id": "west-bell-yoke-crosses-rope",
+      "iteration": 2,
+      "timeMs": 0,
+      "ropeRadiusParameterWorld": 77.82577462189836,
+      "ropeCenterlinePoint": [
+        957.4174295314817,
+        588,
+        354
+      ],
+      "crossbarCenterlineZ": 354,
+      "crossbarRadiusWorld": 4,
+      "ropeRadiusWorld": 1.5,
+      "centerlineDistanceWorld": 0,
+      "finiteRadiiPenetrationWorld": 5.5,
+      "status": "RED-exact-solid-witness",
+      "evidence": "bell-held-strike-v3-evidence/03-exact-result.json"
+    },
+    {
+      "id": "west-bell-shell-crossed-by-guide",
+      "iteration": 2,
+      "timeMs": 1550,
+      "guideRadialWorld": 171,
+      "guideAngleDegrees": 0,
+      "solidPoint": [
+        949,
+        593.4,
+        283.09438775510205
+      ],
+      "radialDistanceFromBellAxisWorld": 29.80601394684132,
+      "bellSolidRadiusWorld": [
+        28,
+        32
+      ],
+      "bellSolidZWorld": [
+        280,
+        316
+      ],
+      "status": "RED-exact-solid-witness",
+      "evidence": "bell-held-strike-v3-evidence/03-exact-result.json"
+    }
+  ],
+  "verification": {
+    "status": "RED-blocked-bounded-two-iteration-design-complete",
+    "latestGeometryEvidence": "bell-held-strike-v3-evidence/02-result.json",
+    "exactEvidence": "bell-held-strike-v3-evidence/03-exact-result.json",
+    "intervals": 7701,
+    "intervalMaxMs": 4,
+    "conservativePairRecords": 1504,
+    "newBellPairs": 1500,
+    "armHandleUnresolvedPairs": 4,
+    "originalFramePairsInLatestRun": 0,
+    "originalFrameMeaning": "No remaining old-frame candidate overlap in this finite-scope run, not a global physical or fully posed body approval.",
+    "exactFailureIds": [
+      "north-send-brace-enters-NPC",
+      "north-send-guide-enters-cradle",
+      "west-bell-yoke-crosses-rope",
+      "west-bell-shell-crossed-by-guide"
+    ],
+    "routeHullResults": [
+      {
+        "who": "player",
+        "from": [
+          963,
+          596
+        ],
+        "to": [
+          963,
+          602
+        ],
+        "uncovered": [],
+        "obstacles": [],
+        "ok": true
+      },
+      {
+        "who": "player",
+        "from": [
+          963,
+          602
+        ],
+        "to": [
+          936,
+          602
+        ],
+        "uncovered": [],
+        "obstacles": [],
+        "ok": true
+      },
+      {
+        "who": "player",
+        "from": [
+          936,
+          602
+        ],
+        "to": [
+          936,
+          580
+        ],
+        "uncovered": [],
+        "obstacles": [],
+        "ok": true
+      },
+      {
+        "who": "npc",
+        "from": [
+          977,
+          599
+        ],
+        "to": [
+          975,
+          599
+        ],
+        "uncovered": [],
+        "obstacles": [],
+        "ok": true
+      },
+      {
+        "who": "npc",
+        "from": [
+          975,
+          599
+        ],
+        "to": [
+          975,
+          588
+        ],
+        "uncovered": [],
+        "obstacles": [],
+        "ok": true
+      }
+    ],
+    "reachMaximumSampledWorld": 39.84870742293367,
+    "reachLimitWorld": 48,
+    "endpoints": {
+      "preJoinsOldT0Exactly": true,
+      "postJoinsOld13300Exactly": true
+    },
+    "bellSurfaceTouch": {
+      "timePostMs": 9000,
+      "headCenter": {
+        "x": 962.4147831319484,
+        "y": 588,
+        "z": 304.38733699975023
+      },
+      "headSphereRadiusWorld": 20,
+      "bellRadiusWorld": 32,
+      "axisDistanceWorld": 52,
+      "headSphereTangent": true,
+      "normalVelocityWorldPerSecond": 0,
+      "impulseOrSoundVerified": false
+    },
+    "checkerLimitations": [
+      "Iteration1 arc-cell lines were mistakenly treated as capsule centerlines without radius; six guide/cradle distances became null. The overlap records were retained; exact solid-point witnesses independently confirm the actual conflict.",
+      "Iteration1 sphere/arm vs head-box refinement produced conservative false positives; iteration2 uses sphere/segment pair distance. It does not erase genuine guide/body conflicts.",
+      "Arm hull endpoints/midpoint plus2world padding lacks a universal IK derivative proof. Four wrist/handle conservative records remain unresolved, never turned to PASS.",
+      "Body motion midpoint checks use a loose allowance and route hulls separately. A unified all-body/all-phase continuous certificate is not provided.",
+      "Latest core-route scaffold uses v2 source paths; original assembly curve is unchanged. Main v3 slot/pillar state sequencing and900ms insertion are external prerequisites, not tested joint runtime.",
+      "Latest Parfit finite-arm endpoint was reported after this audit. The conditional old977599 return route is inactive, not joint validation."
+    ],
+    "physicsVerified": false,
+    "poseApproved": false,
+    "productionApproved": false
+  },
+  "limits": [
+    "All new numeric body/arm/grip/bell/cradle heights and durations are hypotheses, not art or skeletal measurements.",
+    "Do not merge bell-contact-v2 solid beam or different feet into this single selected low-plate layout.",
+    "No production code/image/old plan is changed. New static props are proposed redraws, not already visible in v14.",
+    "This bounded work can retain blocked stages; a convenient prescribed path does not establish cam power, rope tension or bell-strike physics.",
+    "No main-thread slot/retainer or Parfit pillar file is written by this task."
+  ],
+  "designIteration": 2,
+  "remainingDesignChoices": [
+    {
+      "id": "bell-support-placement",
+      "choice": "Keep failure frozen. Future redesign may move bell/yoke to one side of both rope and full guide swept volume, or choose a new whole-assembly approach; never remove guide or detach rope."
+    },
+    {
+      "id": "literal-held-narrative",
+      "choice": "Current root and finite arms can reach a fixed attached grip, but seated pelvis/thighs/lap and direct release-to-first-swing are not implemented. Keep visible extra staging beat and unresolved story flag."
+    },
+    {
+      "id": "strike-not-touch",
+      "choice": "Zero-velocity tangent cannot prove bell impulse/sound. Future finite contact law/energy/grip support and asset animation are required; no fabricated bellStrikeVerified."
+    }
+  ],
+  "coordinationUpdate": {
+    "recordedAt": "2026-12-01T05:51:55.360Z",
+    "basis": "main-agent coordination report relaying Parfit results, not a human-user instruction, independently executed runtime, or copied approval",
+    "slot": {
+      "stateTests": "30/30 reported",
+      "runtime02": "6/6 reported: slopewalk/insert-cancel/pause/globalclock after parking/retained-shaft obstruction",
+      "validationScope": "slot JSON remains frozen; its old validation binds old core, not the new core execution. This held-strike audit does not claim joint sequence runtime."
+    },
+    "pillar": {
+      "finiteArmCandidateTests": "17/17 reported",
+      "npcRoot": [
+        979.05,
+        601.05
+      ],
+      "palm": [
+        985,
+        608,
+        310
+      ],
+      "limits": [
+        "159ms descent without low-board support remains unverified",
+        "load bearing is unverified"
+      ],
+      "mismatch": "This draft optional npcPreparation starts977599. New pillar result ends979.05,601.05. No connector authored or tested; do not teleport or reuse its route witness.",
+      "integrated": false
+    }
+  }
+}

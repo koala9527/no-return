@@ -1,0 +1,949 @@
+{
+  "schemaVersion": 1,
+  "id": "exterior-route-v2-adjacency-options",
+  "status": "proposal-not-approved",
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "integrationStatus": "not-integrated-not-a-runtime-plan",
+  "source": {
+    "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+    "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+    "width": 1254,
+    "height": 1254
+  },
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1.json",
+      "sha256": "c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+    },
+    {
+      "path": "design/gdd/campaign-ten-chapters.md",
+      "sha256": "adf8e3badc5ffa0972064cc617de6f831566e51deadd4ac0d6c318ff36b35db7"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-grounding-review.md",
+      "sha256": "c52caf6999b182016ce0a9c9aacc92e302249bb0b36c6d490503a260fc8d2565"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-independent.md",
+      "sha256": "4e21d403e01c5be4508efd889f8e63129957713acfbf52f53e41f39b91e5b264"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"
+    }
+  ],
+  "frozenV1": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1.json",
+    "sha256": "c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc",
+    "modified": false,
+    "superseded": false
+  },
+  "actualImageReview": {
+    "tool": "view_image",
+    "date": "2026-12-01",
+    "image": "v14",
+    "finding": "藏经楼东半为露明地板，南段没有药盆/伤者/沟口；东南棚屋/菜畦保留；不存在已证实的相邻药圃。"
+  },
+  "coordinates": {
+    "units": "original-v14-image-pixels",
+    "worldWidthHypothesis": 6144,
+    "actorHalfSizeWorld": 22,
+    "npcFullFootWorld": 40,
+    "worldPerImagePixel": 4.899521531100478,
+    "metricWarning": "world单位不是米；距离不产生声学阈值或人工批准。"
+  },
+  "narrativeRequirements": [
+    {
+      "lines": [
+        25,
+        27
+      ],
+      "requirement": "胡婶从开场已经躲在药圃且不能自行走，不能靠未叙述的跨图转移补漏洞。"
+    },
+    {
+      "lines": [
+        51,
+        53
+      ],
+      "requirement": "靠墙活动砖下沟道与担架下撤有关；需要真正沟口/宽度/转角，不能把全山路改名沟。"
+    },
+    {
+      "lines": [
+        63,
+        79,
+        85
+      ],
+      "requirement": "藏经楼内可听到仅隔一墙的咳声；段素指窗外沟并关窗。战斗仍在书案/灰盆/书架所在室内。"
+    },
+    {
+      "lines": [
+        97,
+        105,
+        109
+      ],
+      "requirement": "钟楼望见药圃附近灯、沟口救援与担架出沟；灯/伤者可以有时间变化，必须连续、不能同一时刻两处胡婶。"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "old-window-to-southeast-herb-reference",
+      "from": [
+        227.5,
+        634
+      ],
+      "to": [
+        830,
+        1068
+      ],
+      "euclideanImage": 742.5377094801314,
+      "euclideanWorldHypothesis": 3638.0794952519354,
+      "meaning": "人工锚点直线距离；不是声学/视线/步行/米制距离。"
+    },
+    {
+      "id": "old-listener-to-southeast-herb-reference",
+      "from": [
+        214,
+        634
+      ],
+      "to": [
+        830,
+        1068
+      ],
+      "euclideanImage": 753.5330118846817,
+      "euclideanWorldHypothesis": 3691.951216123991,
+      "meaning": "人工锚点直线距离；不是声学/视线/步行/米制距离。"
+    },
+    {
+      "id": "old-window-to-current-herb-road-interface",
+      "from": [
+        227.5,
+        634
+      ],
+      "to": [
+        947,
+        1000
+      ],
+      "euclideanImage": 807.2398961894785,
+      "euclideanWorldHypothesis": 3955.089252143665,
+      "meaning": "人工锚点直线距离；不是声学/视线/步行/米制距离。"
+    },
+    {
+      "id": "A-one-wall-listener-to-patient",
+      "from": [
+        214,
+        634
+      ],
+      "to": [
+        270,
+        634
+      ],
+      "euclideanImage": 56,
+      "euclideanWorldHypothesis": 274.3732057416268,
+      "meaning": "人工锚点直线距离；不是声学/视线/步行/米制距离。"
+    },
+    {
+      "id": "A-window-to-patient",
+      "from": [
+        227.5,
+        634
+      ],
+      "to": [
+        270,
+        634
+      ],
+      "euclideanImage": 42.5,
+      "euclideanWorldHypothesis": 208.2296650717703,
+      "meaning": "人工锚点直线距离；不是声学/视线/步行/米制距离。"
+    },
+    {
+      "id": "B-outer-wall-listener-to-patient",
+      "from": [
+        316,
+        634
+      ],
+      "to": [
+        370,
+        634
+      ],
+      "euclideanImage": 54,
+      "euclideanWorldHypothesis": 264.57416267942585,
+      "meaning": "人工锚点直线距离；不是声学/视线/步行/米制距离。"
+    }
+  ],
+  "options": [
+    {
+      "id": "A-east-court-satellite-herb-rescue",
+      "recommendation": "recommended-by-agent-pending-human",
+      "summary": "不移主要建筑/东南药圃；把藏经楼东廊南段明确新绘为同一药圃体系的分圃与临时救护点。",
+      "narrativeChoice": "胡婶从开场即在此分圃，不先在东南棚再瞬移。东南仍是主药圃/下撤接应点；两处药圃关系是新增解释，须人类裁定。",
+      "area": [
+        248,
+        615,
+        76,
+        44
+      ],
+      "clearRescueBay": [
+        248,
+        615,
+        56,
+        44
+      ],
+      "patientReference": [
+        270,
+        634
+      ],
+      "listenerReference": [
+        214,
+        634
+      ],
+      "listenerScope": "新增室内听咳/看窗参考位，不替换段素原战斗路径/出生或移动书案。",
+      "existingWindowProposal": {
+        "wallObstacleId": "archive-new-east-wall-south-window",
+        "wallBounds": [
+          224,
+          612,
+          7,
+          88
+        ],
+        "openingOnWall": {
+          "xRange": [
+            224,
+            231
+          ],
+          "yRange": [
+            626,
+            642
+          ]
+        },
+        "wallFootRetained": true,
+        "note": "窗和这道分室墙本来就是未批准新设计，v14未画。只开视听窗，不开脚框穿墙口。窗台/遮雨高度待画。"
+      },
+      "patientBayProps": {
+        "litterBounds": [
+          259.794921875,
+          630.326171875,
+          20.41015625,
+          7.34765625
+        ],
+        "basis": "new-design-100x36world-litter-not-measured",
+        "carrierFootReferences": [
+          {
+            "id": "west-carrier",
+            "position": [
+              250,
+              634
+            ],
+            "fullFootWorld": 40
+          },
+          {
+            "id": "east-carrier",
+            "position": [
+              290,
+              634
+            ],
+            "fullFootWorld": 40
+          }
+        ],
+        "note": "临时担架/两脚位只验证平面不重叠，未验证扶手、抬持、负重、动画或救伤过程。"
+      },
+      "groundDelta": {
+        "addFloors": [],
+        "addObstacles": [
+          {
+            "id": "v2A-herb-planters",
+            "bounds": [
+              306,
+              618,
+              18,
+              36
+            ],
+            "basis": "new-design-not-drawn",
+            "note": "东廊南段盆栽药苗，不把既有地板改称药圃而不画。"
+          }
+        ],
+        "removeObstacleIds": [],
+        "note": "当前东廊已有ground；新盆栽/遮雨架需真实绘制。只表达候选，不应用到v1。遮雨架立柱尚待设计，不可凭空批准通行。"
+      },
+      "full44AccessWaypoints": [
+        [
+          281,
+          589
+        ],
+        [
+          292,
+          589
+        ],
+        [
+          292,
+          610
+        ],
+        [
+          300,
+          610
+        ],
+        [
+          300,
+          637
+        ]
+      ],
+      "patientEvacuationCenterline": [
+        [
+          270,
+          634
+        ],
+        [
+          270,
+          610
+        ],
+        [
+          304,
+          610
+        ],
+        [
+          304,
+          589
+        ],
+        [
+          348,
+          589
+        ],
+        [
+          380,
+          589
+        ],
+        [
+          380,
+          615
+        ],
+        [
+          400,
+          615
+        ],
+        [
+          400,
+          644
+        ],
+        [
+          420,
+          644
+        ],
+        [
+          420,
+          704
+        ],
+        [
+          414,
+          704
+        ],
+        [
+          414,
+          748
+        ],
+        [
+          438,
+          748
+        ],
+        [
+          438,
+          762
+        ],
+        [
+          530,
+          762
+        ],
+        [
+          530,
+          774
+        ],
+        [
+          580,
+          774
+        ],
+        [
+          580,
+          786
+        ],
+        [
+          624,
+          786
+        ],
+        [
+          624,
+          808
+        ],
+        [
+          624,
+          832
+        ],
+        [
+          624,
+          860
+        ],
+        [
+          624,
+          914
+        ],
+        [
+          623,
+          914
+        ],
+        [
+          623,
+          950
+        ],
+        [
+          690,
+          950
+        ],
+        [
+          690,
+          940
+        ],
+        [
+          750,
+          940
+        ],
+        [
+          790,
+          940
+        ],
+        [
+          790,
+          930
+        ],
+        [
+          906,
+          930
+        ],
+        [
+          906,
+          947
+        ],
+        [
+          930,
+          947
+        ],
+        [
+          930,
+          965
+        ],
+        [
+          947,
+          965
+        ],
+        [
+          947,
+          1030
+        ],
+        [
+          935,
+          1030
+        ],
+        [
+          935,
+          1072
+        ],
+        [
+          905,
+          1072
+        ],
+        [
+          905,
+          1100
+        ],
+        [
+          880,
+          1100
+        ],
+        [
+          880,
+          1118
+        ],
+        [
+          830,
+          1118
+        ],
+        [
+          830,
+          1136
+        ],
+        [
+          770,
+          1136
+        ],
+        [
+          770,
+          1152
+        ],
+        [
+          623,
+          1152
+        ],
+        [
+          623,
+          1224
+        ]
+      ],
+      "evacuationCenterlineLength": {
+        "image": 1735,
+        "worldHypothesis": 8500.66985645933
+      },
+      "drainDesign": {
+        "existingShortDrain": {
+          "id": "archive-new-window-drain",
+          "bounds": [
+            232,
+            622,
+            12,
+            32
+          ],
+          "role": "window-side-water-branch-not-stretcher-passage",
+          "keptBlockingInV1": true
+        },
+        "newBranchWaterCenterline": [
+          [
+            238,
+            638
+          ],
+          [
+            238,
+            618
+          ],
+          [
+            304,
+            618
+          ],
+          [
+            304,
+            589
+          ],
+          [
+            348,
+            589
+          ]
+        ],
+        "newBranchWidthImage": 12,
+        "waterDepthWorldHypothesis": 48,
+        "pedestrianBridgeCandidates": [
+          {
+            "id": "A-covered-branch-under-access",
+            "bounds": [
+              284,
+              610,
+              28,
+              16
+            ],
+            "meaning": "沟从救护接近线下穿，盖板齐平但排水断面另画；仅设计。"
+          }
+        ],
+        "humanExit": "伤者先由分圃沿东廊实体路出东门，不能落入旧不可站立短沟。",
+        "proposedHumanDrainTrunk": {
+          "start": [
+            348,
+            589
+          ],
+          "joins": [
+            623,
+            950
+          ],
+          "centerline": [
+            [
+              348,
+              589
+            ],
+            [
+              380,
+              589
+            ],
+            [
+              380,
+              615
+            ],
+            [
+              400,
+              615
+            ],
+            [
+              400,
+              644
+            ],
+            [
+              420,
+              644
+            ],
+            [
+              420,
+              704
+            ],
+            [
+              414,
+              704
+            ],
+            [
+              414,
+              748
+            ],
+            [
+              438,
+              748
+            ],
+            [
+              438,
+              762
+            ],
+            [
+              530,
+              762
+            ],
+            [
+              530,
+              774
+            ],
+            [
+              580,
+              774
+            ],
+            [
+              580,
+              786
+            ],
+            [
+              624,
+              786
+            ],
+            [
+              624,
+              808
+            ],
+            [
+              624,
+              832
+            ],
+            [
+              624,
+              860
+            ],
+            [
+              624,
+              914
+            ],
+            [
+              623,
+              914
+            ],
+            [
+              623,
+              950
+            ]
+          ],
+          "desiredClearWidthWorld": 120,
+          "desiredClearWidthImage": 24.4921875,
+          "desiredHeadroomWorld": 140,
+          "meaning": "靠墙明/盖沟的人行检修下撤段，新增剖面假设。多段要拓宽/补画并解释坡高；当前道路不是现成沟。不得直接激活碰撞。"
+        },
+        "gateExitAndMerge": {
+          "candidateMouth": [
+            750,
+            940
+          ],
+          "unlocksBy": "future-luo-hui-drain-event-not-implemented",
+          "reliefPoint": [
+            947,
+            1000
+          ],
+          "southLanding": [
+            623,
+            1152
+          ],
+          "note": "到院东缺口后经既有药圃外路回T平台；沟口/活动砖必须另画。担架局部转弯仍RED。"
+        }
+      },
+      "requiredArt": [
+        "东廊南段小药盆/种植台、遮雨救护位；不画人物到母图。",
+        "分室南窗及窗外独立沟沿/盖板；分清可站地面与沟。",
+        "东出口至山门的分段救伤沟剖面、转角平台、活动砖/沟口、回东南接应点；所有新建设施另层。"
+      ],
+      "limitations": [
+        "“同一药圃有分圃”是合理但新增叙事解释，不是原文明说或已批准。",
+        "咳声仅做一堵墙相邻拓扑，未模拟雨夜音量/墙体衰减。",
+        "救护点到东南接应仍长，需要持续搬运时序；钟楼观察不能凭这份2D平面声称可视。",
+        "单人44与静态摆放可验，担架180x44搬运/转角尚未可达，完整救伤沟未闭合。"
+      ]
+    },
+    {
+      "id": "B-relocate-primary-herb-to-archive-east",
+      "recommendation": "alternative-larger-art-and-interior-revision",
+      "summary": "把叙事主药圃移到藏经楼东外墙近旁，东南保留棚屋与下撤接应。主要建筑不搬，但重定药圃并修改未批准内墙方案。",
+      "area": [
+        350,
+        618,
+        62,
+        80
+      ],
+      "patientReference": [
+        370,
+        634
+      ],
+      "listenerReference": [
+        316,
+        634
+      ],
+      "groundCandidate": {
+        "id": "v2B-east-rescue-apron",
+        "bounds": [
+          340,
+          614,
+          76,
+          90
+        ],
+        "basis": "new-ground-design-requires-terrain-and-art-review"
+      },
+      "outerWindow": {
+        "wallObstacleId": "archive-outer-east-south",
+        "wallBounds": [
+          329,
+          613,
+          10,
+          96
+        ],
+        "openingY": [
+          626,
+          642
+        ],
+        "wallFootRetained": true
+      },
+      "requiredInteriorRevision": {
+        "removeProposedOnlyIds": [
+          "archive-new-east-wall-north",
+          "archive-new-east-wall-south-window",
+          "archive-new-window-drain"
+        ],
+        "rationale": "若保留原新增分室墙，再在外墙开窗就隔两墙；需要另审东半成为室内/廊的一部分及屋顶显隐，而不是悄悄算成一墙。",
+        "retainAllImageFeatures": "保留实际书架/桌/五柱/南北附属结构和外墙脚；只提议替换未绘制分室墙/窗沟。"
+      },
+      "accessWaypoints": [
+        [
+          348,
+          589
+        ],
+        [
+          348,
+          606
+        ],
+        [
+          380,
+          606
+        ],
+        [
+          380,
+          634
+        ],
+        [
+          370,
+          634
+        ]
+      ],
+      "newOuterDrain": {
+        "centerline": [
+          [
+            344,
+            638
+          ],
+          [
+            344,
+            612
+          ],
+          [
+            380,
+            612
+          ],
+          [
+            400,
+            612
+          ],
+          [
+            400,
+            644
+          ],
+          [
+            420,
+            644
+          ],
+          [
+            420,
+            704
+          ]
+        ],
+        "note": "外墙沿沟与旧道路接合另设计；不能把山路两道线当已存在排水沟。与地面坡向/现路转弯需复核。"
+      },
+      "narrativeBenefit": "胡婶位于一个明确主药圃，少一个分圃解释。",
+      "cost": [
+        "新增院外地面与种植区占用现有山路内弯，必须重绘地面/排水、重验全章路线。",
+        "需重做藏经楼内外分界与窗，不能继承v1室内审批或旧局部路线通过。",
+        "东南原药圃身份改变以及钟楼所见灯位需重新统一时序/叙事；不是仅局部加盆栽。"
+      ]
+    }
+  ],
+  "recommendation": {
+    "optionId": "A-east-court-satellite-herb-rescue",
+    "authority": "agent-recommendation-not-human-decision",
+    "reason": "利用已注册东廊地面及已提议分室窗墙，只加分圃/救护与真实沟设计，保留全部主要建筑、室内战斗、原东南药圃与v1主路。",
+    "nextConcreteStep": "供人类/美术审阅A的局部补画与分圃解释；若接受，再另做一个担架转角/沟口完整几何样板，不能直接用本案覆盖运行v1。",
+    "noClaim": "未批准新图、未实现NPC搬运、未闭合担架沟、未证明钟楼视线、未将A接入生产。"
+  },
+  "validation": {
+    "checks": [
+      {
+        "name": "frozen v1 and source hash unchanged",
+        "status": "PASS"
+      },
+      {
+        "name": "A full44 approach and full evacuation centerline fit v1 ground plus proposed planters",
+        "status": "PASS",
+        "segments": 55,
+        "actorFullWorld": 44,
+        "meaning": "single person only; no stretcher pass inferred"
+      },
+      {
+        "name": "A listener/patient and complete40 carrier references avoid existing solids and each other",
+        "status": "PASS"
+      },
+      {
+        "name": "A proposed hearing segment meets exactly one retained wall-foot envelope",
+        "status": "PASS",
+        "wallIds": [
+          "archive-new-east-wall-south-window"
+        ],
+        "note": "Window high opening is proposed; ground wall stays blocking. Not acoustic attenuation proof."
+      },
+      {
+        "name": "B is not falsely accepted as current floor: outside reference requires new ground",
+        "status": "PASS",
+        "patientB": [
+          370,
+          634
+        ],
+        "currentV1Legal": false,
+        "reason": "v1 floor complement, requires explicit new ground and art"
+      },
+      {
+        "name": "retained RED: explicit candidate 180x44 stretcher/carriers cannot rotate at old archive-road elbow",
+        "status": "PASS",
+        "corner": [
+          414,
+          748
+        ],
+        "angleDegrees": 45,
+        "envelopeWorld": [
+          180,
+          44
+        ],
+        "polygon": [
+          [
+            404.18613127517267,
+            731.8359809238137
+          ],
+          [
+            430.16401907618626,
+            757.8138687248273
+          ],
+          [
+            423.81386872482733,
+            764.1640190761863
+          ],
+          [
+            397.83598092381374,
+            738.1861312751727
+          ]
+        ],
+        "outsideVertices": [
+          [
+            423.81386872482733,
+            764.1640190761863
+          ],
+          [
+            397.83598092381374,
+            738.1861312751727
+          ]
+        ],
+        "statusMeaning": "PASS detects expected RED; dimensions are new design assumptions, not measured humans or imposed production rule"
+      },
+      {
+        "name": "window branch is not silently made walkable or renamed full rescue trunk",
+        "status": "PASS"
+      }
+    ],
+    "summary": {
+      "pass": 7,
+      "fail": 0,
+      "retainedDesignRed": 1,
+      "status": "bounded-proposal-only",
+      "fullRescueRouteApproved": false
+    }
+  },
+  "retainedRed": [
+    {
+      "id": "RED-stretcher-turn",
+      "corner": [
+        414,
+        748
+      ],
+      "envelopeWorld": [
+        180,
+        44
+      ],
+      "angleDegrees": 45,
+      "polygon": [
+        [
+          404.18613127517267,
+          731.8359809238137
+        ],
+        [
+          430.16401907618626,
+          757.8138687248273
+        ],
+        [
+          423.81386872482733,
+          764.1640190761863
+        ],
+        [
+          397.83598092381374,
+          738.1861312751727
+        ]
+      ],
+      "outsideVertices": [
+        [
+          423.81386872482733,
+          764.1640190761863
+        ],
+        [
+          397.83598092381374,
+          738.1861312751727
+        ]
+      ],
+      "conclusion": "新承担总包络是明确候选；在v1直角转弯不成立，须另画转弯bay/调整局部路形，不能拿44行人PASS冒充。"
+    }
+  ]
+}

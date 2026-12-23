@@ -1,0 +1,18 @@
+{
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "argv": [
+    "tools/build-bell-sequence-v7-review.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return\\",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T12:04:03.422Z",
+  "endedAt": "2026-12-01T12:04:03.720Z",
+  "exitCode": 1,
+  "signal": null,
+  "error": null,
+  "scriptSha256Before": "d3e937b446052e449a0b3b71b0db5ec97d71b8dd88b3642093c2ae66961c115b",
+  "scriptSha256After": "d3e937b446052e449a0b3b71b0db5ec97d71b8dd88b3642093c2ae66961c115b",
+  "sourceUnchanged": true,
+  "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSha256": "b8cefd99a49bb9ea84995cf9f7acc928d9bcde1a93382fc40be4fccde4134620"
+}

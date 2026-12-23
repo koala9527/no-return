@@ -1,0 +1,1 @@
+{"status":"PASS","bindings":180,"preserved":83,"intentionalUpdates":6,"complete":false,"dest":"C:\\Code\\no-return\\tasks/campaign-refactor/evidence/2026-12-01/goal-progress-bell-v5.json"}

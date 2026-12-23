@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-29",
+  "observedAt": "2026-11-29T04:43:38.902Z",
+  "kind": "continuation-progress-and-goal-audit",
+  "goalStatusObserved": "active",
+  "goalChangedByThisAudit": false,
+  "branch": "codex/story-campaign",
+  "head": "9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb",
+  "remoteObservedEarlierThisTurn": "9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb",
+  "committed": false,
+  "pushed": false,
+  "currentTurnClassification": "meaningful-progress",
+  "consecutiveBlockedTurns": 0,
+  "progress": [
+    "blood-night-v13-local-restoration-generated-and-independently-reviewed",
+    "imperial-city-v3-independent-review",
+    "layout-r2-known-overlap-only-closed",
+    "review-original-ownership-defect-fixed-with-retained-RED",
+    "multi-chapter-review-packet-and-isolated-headless-QA"
+  ],
+  "validation": {
+    "imageLineage": "2/2",
+    "layoutLocalDifference": "PASS",
+    "originalOwnershipIntegrated": "11/11",
+    "reviewPage": {
+      "status": "PASS",
+      "checks": 6,
+      "profileRemoved": true,
+      "browserErrors": []
+    }
+  },
+  "bindings": [
+    {
+      "path": "tools/build-campaign-review.mjs",
+      "sha256": "d01913c99c615582f285a0fe6e64b7e9f9708e4486d9222a35e3a937e0daedfc"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/index.html",
+      "sha256": "54d8f0b836142eb9a00b2a0149400ce4ff859c775feae7c3c2327f4b9e4cced8"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/packet.json",
+      "sha256": "467dd67d8bd1cea702d3c5cadd7ea08e84f6577d07e5d1d6165594cd1eb91ecd"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/new-image-lineage.json",
+      "sha256": "6379342dbfac7e45faf032677571d447cec98976dfa4f3607220d2bba3f7f29d"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/layout-r2-verification.json",
+      "sha256": "c7324221180f3920beacfa5e734bb24cf6cdae141268a146b026bb81ea8e7268"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/layout-r2-independent-closure.md",
+      "sha256": "e48cdc5e6d1063d6a36bd481bc9b4680c2b4332c061c5964bf41c9f31b151a6f"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/visual-review-01-v13-independent.md",
+      "sha256": "93b9d69df51c960e2a17d42b174d501b2769c932d7a51ab090b031f0e11d5e6e"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/visual-review-05-v3-independent.md",
+      "sha256": "d9b3b34bde7e94929bbdfbbfad64539dfff901e4523e5172862506cf088bf7db"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/review-page-revisions/review-page-qa.json",
+      "sha256": "1c971ee98439dad629662edde2e09c565c5e8b63a14c57592f229953220e7c58"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/review-builder-integrated.stdout.txt",
+      "sha256": "3d1190449cbf8b1cca1b5f51c41128329ed7770853bb3c212eea323d254ea6e0"
+    }
+  ],
+  "firstIncompleteTask": "M01",
+  "acceptedUnchanged": [
+    "A01",
+    "A02"
+  ],
+  "mapMilestonesApproved": [],
+  "humanApprovalsReceived": 0,
+  "firstTimePlayers": {
+    "required": 5,
+    "actual": 0
+  },
+  "productionApproved": false,
+  "usedComputerUse": false,
+  "usedDesktop": false,
+  "controlledExistingBrowser": false,
+  "limits": [
+    "1254-square-candidates-not-HD-masters",
+    "two-layout-gaps-retained",
+    "no-production-collision-spawn-mask-or-route-acceptance",
+    "historical-tests-not-transferred-to-new-images",
+    "B-through-G-retain-dependencies"
+  ]
+}

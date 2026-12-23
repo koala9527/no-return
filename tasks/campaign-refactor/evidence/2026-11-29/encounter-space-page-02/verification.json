@@ -1,0 +1,355 @@
+{
+  "kind": "scripted-phase-page-qa-not-gameplay",
+  "sources": [
+    {
+      "path": "tools/build-encounter-space-review.mjs",
+      "sha256": "f395eec988ffaa57e4a614752864e11993d43f60d2819f1e40d0599d35cd404f"
+    },
+    {
+      "path": "tools/verify-encounter-space-review.mjs",
+      "sha256": "f9daf4bbfd2ae57aecb36d856b75082b77ae4c8fa516c80b0f08d20e2774a1fb"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/encounter-space-review.html",
+      "sha256": "615f69df841c260aa9f3a34342b19ac2da41cf72c8cc295b11bf053db898a696"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/encounter-space-review.json",
+      "sha256": "576b395fadfa12b39aa810e7fcceced10bb9b434bca335acc36acd2afe556108"
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-gate-archive-v1.json",
+      "sha256": "785e343e1e212a7989441dc450188f8abff5487db06965b337da5a52fdc1a062"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-temple-bell-review-v1.json",
+      "sha256": "57d7e5705c5ab23f43f5ef1404c9d5bc1cf8143da58cb6df2d3a9b3279428740"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-bell-v1.json",
+      "sha256": "0ee0af967209fa28b711c4f49b4dc0750d8529b282ef26b3d145a983477bc848"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    }
+  ],
+  "startedAt": "2026-11-29T11:25:03.748Z",
+  "checks": [
+    {
+      "name": "Source hashes and scripted-only pending state",
+      "status": "PASS"
+    },
+    {
+      "name": "Slider and 45-degree door-follow arc",
+      "status": "PASS",
+      "middle": {
+        "option": "gate-baseline-side-hug",
+        "phase": "g-second-swing",
+        "fraction": 0.5,
+        "player": [
+          604,
+          1049
+        ],
+        "npc": [
+          631.7938524157182,
+          1036.1595971334866
+        ],
+        "doorAngle": 45,
+        "ashActive": false,
+        "lampPosition": null,
+        "revisionApplied": false,
+        "obstacleBounds": [
+          [
+            573,
+            993,
+            10,
+            73
+          ],
+          [
+            665,
+            993,
+            11,
+            73
+          ],
+          [
+            573,
+            991,
+            34,
+            6
+          ],
+          [
+            641,
+            991,
+            35,
+            6
+          ],
+          [
+            573,
+            1057,
+            25,
+            9
+          ],
+          [
+            648,
+            1057,
+            28,
+            9
+          ],
+          [
+            584,
+            995,
+            14,
+            14
+          ],
+          [
+            650,
+            995,
+            14,
+            14
+          ],
+          [
+            584,
+            1036,
+            14,
+            14
+          ],
+          [
+            650,
+            1036,
+            14,
+            14
+          ]
+        ],
+        "productionApproved": false,
+        "scriptedOnly": true
+      }
+    },
+    {
+      "name": "Structural option toggling restores original wall; no leaked recess",
+      "status": "PASS",
+      "revised": {
+        "option": "gate-pillar-recess-proposal",
+        "phase": "g-tell",
+        "fraction": 0,
+        "player": [
+          591,
+          1054.75
+        ],
+        "npc": [
+          631.126155740733,
+          1051.452365234814
+        ],
+        "doorAngle": 0,
+        "ashActive": false,
+        "lampPosition": null,
+        "revisionApplied": true,
+        "obstacleBounds": [
+          [
+            573,
+            993,
+            10,
+            73
+          ],
+          [
+            665,
+            993,
+            11,
+            73
+          ],
+          [
+            573,
+            991,
+            34,
+            6
+          ],
+          [
+            641,
+            991,
+            35,
+            6
+          ],
+          [
+            648,
+            1057,
+            28,
+            9
+          ],
+          [
+            584,
+            995,
+            14,
+            14
+          ],
+          [
+            650,
+            995,
+            14,
+            14
+          ],
+          [
+            584,
+            1036,
+            14,
+            14
+          ],
+          [
+            650,
+            1036,
+            14,
+            14
+          ],
+          [
+            573,
+            1057,
+            11,
+            9
+          ],
+          [
+            584,
+            1059.5,
+            14,
+            6.5
+          ]
+        ],
+        "productionApproved": false,
+        "scriptedOnly": true
+      },
+      "original": {
+        "option": "gate-baseline-side-hug",
+        "phase": "g-tell",
+        "fraction": 0,
+        "player": [
+          604,
+          1049
+        ],
+        "npc": [
+          631.126155740733,
+          1051.452365234814
+        ],
+        "doorAngle": 0,
+        "ashActive": false,
+        "lampPosition": null,
+        "revisionApplied": false,
+        "obstacleBounds": [
+          [
+            573,
+            993,
+            10,
+            73
+          ],
+          [
+            665,
+            993,
+            11,
+            73
+          ],
+          [
+            573,
+            991,
+            34,
+            6
+          ],
+          [
+            641,
+            991,
+            35,
+            6
+          ],
+          [
+            573,
+            1057,
+            25,
+            9
+          ],
+          [
+            648,
+            1057,
+            28,
+            9
+          ],
+          [
+            584,
+            995,
+            14,
+            14
+          ],
+          [
+            650,
+            995,
+            14,
+            14
+          ],
+          [
+            584,
+            1036,
+            14,
+            14
+          ],
+          [
+            650,
+            1036,
+            14,
+            14
+          ]
+        ],
+        "productionApproved": false,
+        "scriptedOnly": true
+      }
+    },
+    {
+      "name": "Archive arc-length endpoints and ash persistence on return",
+      "status": "PASS"
+    },
+    {
+      "name": "Temple carry/ground lamp states and second-reference pose retain pickup gap",
+      "status": "PASS"
+    },
+    {
+      "name": "No automatic play, narrow layout fits, zero browser diagnostics",
+      "status": "PASS"
+    }
+  ],
+  "productionApproved": false,
+  "humanReview": false,
+  "status": "PASS",
+  "errors": [],
+  "launchInfo": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-ze1QyT",
+    "args": [
+      "--headless=new",
+      "--disable-background-networking",
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding",
+      "--disable-component-update",
+      "--disable-extensions",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--hide-scrollbars",
+      "--mute-audio",
+      "--autoplay-policy=no-user-gesture-required",
+      "--enable-unsafe-swiftshader",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=0",
+      "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-ze1QyT",
+      "--window-size=1440,1100",
+      "about:blank"
+    ],
+    "pid": 30932,
+    "stdout": "",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:57965/devtools/browser/dc30d7d0-e85e-4b28-b726-782d956fedda\r\n",
+    "exitCode": 0,
+    "signal": null,
+    "profileRemoved": true,
+    "port": 57965
+  },
+  "endedAt": "2026-11-29T11:25:07.785Z"
+}

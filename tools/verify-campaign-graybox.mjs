@@ -1,14 +1,20 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { openBrowser, delay } from './lib/browser-cdp.mjs';
+import { createAcceptanceOutput, describeHeadlessRun, closeAcceptanceBrowsers } from './lib/headless-runtime.mjs';
 
 // Inspection is read-only. Movement, reset, dialogue and navigation use real input.
 const origin = process.env.ACCEPTANCE_URL ?? 'http://127.0.0.1:4179/';
 const url = new URL(origin); url.searchParams.set('campaignLab', '1');
-const output = resolve(process.env.ACCEPTANCE_OUTPUT ?? 'tests/evidence/campaign-graybox');
-mkdirSync(output, { recursive: true });
-const report = { url: url.href, status: 'RUNNING', checks: [], diagnostics: [], screenshots: [] };
+if (process.argv.length > 2) {
+  assert.deepEqual(process.argv.slice(2), ['--preflight'], 'Only --preflight is supported');
+  console.log(JSON.stringify(describeHeadlessRun({ url: url.href, name: 'campaign-graybox' }), null, 2));
+  process.exit(0);
+}
+const output = await createAcceptanceOutput('campaign-graybox');
+const report = { url: url.href, classification: 'spatial graybox runtime only; not production map acceptance',
+  status: 'RUNNING', checks: [], diagnostics: [], screenshots: [], launches: [], outputDirectory: output };
 const browsers = [];
 const check = (name, actual) => { report.checks.push({ name, result: 'PASS', actual }); console.log(`PASS ${name}`); };
 const capture = async (browser, name) => {
@@ -64,6 +70,7 @@ const goToLocation = async (browser, initial, locationId) => {
 
 try {
   const browser = await openBrowser(url.href); browsers.push(browser);
+  report.launches.push(browser.launchInfo);
   const initial = await labReady(browser);
   assert.equal(initial.encounters.length, 4);
   assert.equal(initial.encounters.filter(e => e.role === 'mini-boss').length, 3);
@@ -144,6 +151,7 @@ try {
   browsers.splice(browsers.indexOf(browser), 1);
 
   const normal = await openBrowser(origin); browsers.push(normal);
+  report.launches.push(normal.launchInfo);
   await normal.waitFor(s => s?.scene === 'TitleScene', 'unchanged default title');
   check('default URL still opens the existing title scene', true);
   assert.deepEqual(normal.errors, []);
@@ -152,6 +160,7 @@ try {
   browsers.splice(browsers.indexOf(normal), 1);
 
   const mobile = await openBrowser(url.href, { width: 960, height: 540, mobile: true }); browsers.push(mobile);
+  report.launches.push(mobile.launchInfo);
   const touchStart = await labReady(mobile);
   await mobile.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 3 });
   await clickDesign(mobile, touchStart.controls.left, true);
@@ -173,10 +182,12 @@ try {
   report.status = 'PASS';
 } catch (error) {
   report.status = 'FAIL'; report.error = error.stack ?? String(error);
+  if (error.launchInfo) report.launches.push(error.launchInfo);
   report.diagnostics = browsers.flatMap(b => b.errors);
   console.error(report.error); process.exitCode = 1;
 } finally {
+  await closeAcceptanceBrowsers(browsers, report);
   writeFileSync(join(output, 'browser-verification.json'), JSON.stringify(report, null, 2) + '\n');
-  for (const browser of browsers) await browser.close();
 }
 console.log(`${report.status}: ${report.checks.length} graybox browser checks`);
+console.log(`REPORT ${join(output, 'browser-verification.json')}`);

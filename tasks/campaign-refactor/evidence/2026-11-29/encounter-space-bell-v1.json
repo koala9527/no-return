@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "status": "proposal-not-approved",
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending",
+  "coordinateUnits": "v14-source-image-pixels",
+  "worldWidthHypothesis": 6144,
+  "source": { "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png", "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8", "width": 1254, "height": 1254 },
+  "structurePlan": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+  "unitId": "bell",
+  "designBasis": "Agent-authored occupancy and timing hypotheses to test whether the local structure can host the narrative; no AI, damage, victory, production spawn or image changes.",
+  "actors": [
+    { "id": "player-reference", "role": "player", "halfSizeWorld": 22, "basis": "existing-movement-AABB" },
+    { "id": "a-que-reference", "role": "stationary-spacing-reference", "layerId": "half", "position": [949, 579], "halfSizeWorld": 20, "basis": "old-enemy-reference-not-approved-spawn" }
+  ],
+  "props": [
+    { "id": "depressing-crossbeam", "layerId": "half", "bounds": [939, 576, 19, 7], "kind": "walkable-low-trigger-plank", "collision": false, "basis": "new-design", "note": "阿阙踩踏的低横木，按可踩触发板提案而非高墙。矩形在半层内；其宽厚/下沉行程尚未获得物理或美术验证。" },
+    { "id": "sheath-slot", "layerId": "half", "bounds": [939, 579, 3, 4], "kind": "interaction-marker", "collision": false, "basis": "new-design", "note": "横木西端卡槽候选，预留从西南脚边靠近。这里只留作用位置，不执行卡住/战果。" },
+    { "id": "hammer-pivot-projection", "layerId": "half", "position": [949, 563], "kind": "unvalidated-anchor", "collision": false, "basis": "new-design", "note": "槌绳/转轴的投影参照；下列矩形是所需扫掠占地，不由该点反推真实摆长或转动轨迹。不能称为已验证钟槌物理。" }
+  ],
+  "phases": [
+    { "id": "first-high", "label": "第一高摆的占地提案", "durationHypothesisMs": 450, "sweep": { "layerIds": ["stair"], "bounds": [933, 630, 33, 8], "heightLabel": "high", "kind": "required-projected-envelope-not-live-hazard" }, "playerWait": { "layerId": "stair", "position": [949, 646] }, "note": "在下段读横木及第一摆。高位未赋真实高度，不能以标签让人穿过其投影。" },
+    { "id": "first-cleared", "label": "第一摆离开，向上换位", "durationHypothesisMs": 500, "playerRoute": [{ "layerId": "stair", "position": [949, 646] }, { "layerId": "stair", "position": [949, 632] }], "note": "只有上一条扫掠投影全部撤离才按此候选换位，不把静态空白当作正在摆动时安全。" },
+    { "id": "second-high", "label": "第二高摆的占地提案", "durationHypothesisMs": 350, "sweep": { "layerIds": ["stair"], "bounds": [933, 616, 33, 8], "heightLabel": "high", "kind": "required-projected-envelope-not-live-hazard" }, "playerWait": { "layerId": "stair", "position": [949, 632] }, "note": "350ms只是快回摆的测试初值，不是已验证动作节拍。" },
+    { "id": "second-cleared", "label": "第二摆离开，走到末级前", "durationHypothesisMs": 700, "playerRoute": [{ "layerId": "stair", "position": [949, 632] }, { "layerId": "stair", "position": [949, 612] }], "note": "末级前改为y612；不是原y608量尺点。该点需要第三摆完整脚框余量检查。" },
+    { "id": "third-low", "label": "第三低摆的占地提案", "durationHypothesisMs": 450, "sweep": { "layerIds": ["stair", "half"], "bounds": [933, 598, 33, 8], "heightLabel": "low-knee", "kind": "required-projected-envelope-not-live-hazard" }, "playerWait": { "layerId": "stair", "position": [949, 612] }, "note": "接缝两侧明确属stair/half，不影响同XY的ground。低至膝盖的真实姿态/高度仍待制作，当前只查投影占地。" },
+    { "id": "last-cleared", "label": "末摆退净，跨入脚边卡槽侧", "durationHypothesisMs": 1200, "playerRoute": [{ "layerId": "stair", "position": [949, 612] }, { "layerId": "half", "position": [949, 590] }, { "layerId": "half", "position": [939, 590] }, { "layerId": "half", "position": [939, 591] }], "note": "全扫掠撤除后才走此路线；终点保留与阿阙参照体的距离。1200ms是行走预算假设，不能当Boss窗口已验收。" }
+  ],
+  "counterexamples": [
+    { "id": "old-y608-wait-conflicts", "layerId": "stair", "position": [949, 608], "againstPhase": "third-low", "expected": "full-footbox-overlaps-envelope", "note": "上轮y608只是可站位置；若采用本次第三摆投影，它会重叠，不能叫安全位。保留失败点，不缩小44脚框。" },
+    { "id": "ground-same-xy-not-targeted", "layerId": "ground", "position": [949, 602], "againstPhase": "third-low", "expected": "different-layer-not-targeted", "note": "底层点合法且与上层扫掠同XY，但候选作用层不包含ground；不是所有同XY物件都受影响。" }
+  ],
+  "limits": [
+    "全部新增道具/参照位/扫掠/相位用时属于待审设计；不是正文给出的数值，也不是从v14恢复出的现成机关。",
+    "矩形扫掠只提出必须容纳的动态占地，没有真实槌体、旋转/滑槽/绳长/高度求解；尚未证明这三条投影可以由同一机构产生。",
+    "Player移动仍使用无卡200世界单位/秒，不使用闪避无敌或F跳跃绕过规则。时间预算只含路径长度，不含读招/输入延迟/动作或剧情。",
+    "旧enemy40框只是双体参考；最终阿阙身体、动画、朝向、卡槽作用距离与玩家武器须在B阶段按批准地图另验。",
+    "不执行伤害/胜负/推进/奖励、生产出生或关卡触发。M01-M04与所有人工门槛保持未通过。"
+  ]
+}

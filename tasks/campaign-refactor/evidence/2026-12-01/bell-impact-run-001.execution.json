@@ -1,0 +1,72 @@
+{
+  "status": "GREEN",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "--test",
+    "--test-reporter=tap",
+    "tests/tools/bell-impact-law.test.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T06:13:53.654Z",
+  "endedAt": "2026-12-01T06:13:53.789Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "sourceHashesBefore": [
+    {
+      "path": "tools/lib/bell-impact-law.mjs",
+      "sha256": "544659edebaf379ab82a34250ed5497ede8bcd1b672dfe56189bf398b79beaa9"
+    },
+    {
+      "path": "tests/tools/bell-impact-law.test.mjs",
+      "sha256": "6dcc3c4834dd4e23c55ff800052c03d6af447218163ae4fadf957a80be808ae4"
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110"
+    },
+    {
+      "path": "tools/lib/bell-motion-session.mjs",
+      "sha256": "e581f451812b14ed29e0658bf87a83b4d3e9d30e9ebf71a1626e5fb17fc9569d"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"
+    },
+    {
+      "path": "tools/lib/bell-surface-walk.mjs",
+      "sha256": "98452817d338345bd37b06c57525081e01a60252139d23c3eb90bc7d7cc9f046"
+    }
+  ],
+  "sourceHashesAfter": [
+    {
+      "path": "tools/lib/bell-impact-law.mjs",
+      "sha256": "544659edebaf379ab82a34250ed5497ede8bcd1b672dfe56189bf398b79beaa9"
+    },
+    {
+      "path": "tests/tools/bell-impact-law.test.mjs",
+      "sha256": "6dcc3c4834dd4e23c55ff800052c03d6af447218163ae4fadf957a80be808ae4"
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110"
+    },
+    {
+      "path": "tools/lib/bell-motion-session.mjs",
+      "sha256": "e581f451812b14ed29e0658bf87a83b4d3e9d30e9ebf71a1626e5fb17fc9569d"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"
+    },
+    {
+      "path": "tools/lib/bell-surface-walk.mjs",
+      "sha256": "98452817d338345bd37b06c57525081e01a60252139d23c3eb90bc7d7cc9f046"
+    }
+  ],
+  "sourcesUnchanged": true,
+  "oldEvidenceBefore": [],
+  "oldEvidenceAfter": [],
+  "oldEvidenceUnchanged": true
+}

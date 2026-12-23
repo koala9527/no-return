@@ -1,0 +1,412 @@
+TAP version 13
+# Subtest: compile clones/freezes inputs and supplies only declared backwards-compatible defaults
+ok 1 - compile clones/freezes inputs and supplies only declared backwards-compatible defaults
+  ---
+  duration_ms: 2.556
+  type: 'test'
+  ...
+# Subtest: one 3D rope length, exposed endpoint and vertical-plane constraint survive carriage slide
+ok 2 - one 3D rope length, exposed endpoint and vertical-plane constraint survive carriage slide
+  ---
+  duration_ms: 1.2353
+  type: 'test'
+  ...
+# Subtest: known quarter/mid/three-quarter poses use continuous easing and clamp both time ends
+ok 3 - known quarter/mid/three-quarter poses use continuous easing and clamp both time ends
+  ---
+  duration_ms: 0.5161
+  type: 'test'
+  ...
+# Subtest: ramp top608 is independent of seam602, continuous at both seams and clamped on each side
+ok 4 - ramp top608 is independent of seam602, continuous at both seams and clamped on each side
+  ---
+  duration_ms: 0.3174
+  type: 'test'
+  ...
+# Subtest: actor volume keeps full44/full40 XY and min-to-max foot support plus standing88, not center Z
+ok 5 - actor volume keeps full44/full40 XY and min-to-max foot support plus standing88, not center Z
+  ---
+  duration_ms: 0.3684
+  type: 'test'
+  ...
+# Subtest: support patches include beam top244 with footprint-edge overlap and remain layer-specific
+ok 6 - support patches include beam top244 with footprint-edge overlap and remain layer-specific
+  ---
+  duration_ms: 0.2461
+  type: 'test'
+  ...
+# Subtest: motion envelope includes a support patch crossed between clear actor endpoints
+ok 7 - motion envelope includes a support patch crossed between clear actor endpoints
+  ---
+  duration_ms: 0.8987
+  type: 'test'
+  ...
+# Subtest: sphere/box contact uses world-scaled 3D corner distance and includes tangency
+ok 8 - sphere/box contact uses world-scaled 3D corner distance and includes tangency
+  ---
+  duration_ms: 0.4032
+  type: 'test'
+  ...
+# Subtest: same XY ground versus half changes numeric 3D overlap without a layer whitelist
+ok 9 - same XY ground versus half changes numeric 3D overlap without a layer whitelist
+  ---
+  duration_ms: 0.3538
+  type: 'test'
+  ...
+# Subtest: continuous bounds include positive sine peak
+ok 10 - continuous bounds include positive sine peak
+  ---
+  duration_ms: 0.3385
+  type: 'test'
+  ...
+# Subtest: continuous bounds include negative sine peak
+ok 11 - continuous bounds include negative sine peak
+  ---
+  duration_ms: 0.1371
+  type: 'test'
+  ...
+# Subtest: continuous bounds include cosine maximum gives lowest Z
+ok 12 - continuous bounds include cosine maximum gives lowest Z
+  ---
+  duration_ms: 0.1146
+  type: 'test'
+  ...
+# Subtest: continuous bounds include cosine minimum at180 gives highest Z
+ok 13 - continuous bounds include cosine minimum at180 gives highest Z
+  ---
+  duration_ms: 0.093
+  type: 'test'
+  ...
+# Subtest: sliding negative-axis multi-keyframe sweep encloses independent interior witnesses, including reversals
+ok 14 - sliding negative-axis multi-keyframe sweep encloses independent interior witnesses, including reversals
+  ---
+  duration_ms: 1.5393
+  type: 'test'
+  ...
+# Subtest: fast head passes through actor between two clear endpoints and still reports possible exposure
+ok 15 - fast head passes through actor between two clear endpoints and still reports possible exposure
+  ---
+  duration_ms: 0.4006
+  type: 'test'
+  ...
+# Subtest: X-then-Y endpoint envelope detects an intermediate corner contact with no endpoint contact
+ok 16 - X-then-Y endpoint envelope detects an intermediate corner contact with no endpoint contact
+  ---
+  duration_ms: 0.2009
+  type: 'test'
+  ...
+# Subtest: cross-seam ground->stair retains hazard at external time
+ok 17 - cross-seam ground->stair retains hazard at external time
+  ---
+  duration_ms: 0.1891
+  type: 'test'
+  ...
+# Subtest: cross-seam stair->ground retains hazard at external time
+ok 18 - cross-seam stair->ground retains hazard at external time
+  ---
+  duration_ms: 0.1165
+  type: 'test'
+  ...
+# Subtest: cross-seam stair->half retains hazard at external time
+ok 19 - cross-seam stair->half retains hazard at external time
+  ---
+  duration_ms: 0.1373
+  type: 'test'
+  ...
+# Subtest: cross-seam half->stair retains hazard at external time
+ok 20 - cross-seam half->stair retains hazard at external time
+  ---
+  duration_ms: 0.1321
+  type: 'test'
+  ...
+# Subtest: conservative sphere AABB can overlap a box corner while exact sphere never touches
+ok 21 - conservative sphere AABB can overlap a box corner while exact sphere never touches
+  ---
+  duration_ms: 0.4566
+  type: 'test'
+  ...
+# Subtest: endpoint envelope false positive on an X-then-Y path is diagnostic, not collision or damage
+ok 22 - endpoint envelope false positive on an X-then-Y path is diagnostic, not collision or damage
+  ---
+  duration_ms: 0.201
+  type: 'test'
+  ...
+# Subtest: head-only clear result cannot certify an assembly: exposed rope passes through body while head misses
+ok 23 - head-only clear result cannot certify an assembly: exposed rope passes through body while head misses
+  ---
+  duration_ms: 0.1993
+  type: 'test'
+  ...
+# Subtest: real source schema uses all carriage knots, exposed rope120, ramp608 and explicitly mapped beamtop244
+ok 24 - real source schema uses all carriage knots, exposed rope120, ramp608 and explicitly mapped beamtop244
+  ---
+  duration_ms: 1.0841
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects zero scale before sampling
+ok 25 - invalid schema rejects zero scale before sampling
+  ---
+  duration_ms: 0.2067
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects NaN scale before sampling
+ok 26 - invalid schema rejects NaN scale before sampling
+  ---
+  duration_ms: 0.1138
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects string radius before sampling
+ok 27 - invalid schema rejects string radius before sampling
+  ---
+  duration_ms: 0.1136
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects negative rope before sampling
+ok 28 - invalid schema rejects negative rope before sampling
+  ---
+  duration_ms: 0.0985
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects infinite body before sampling
+ok 29 - invalid schema rejects infinite body before sampling
+  ---
+  duration_ms: 0.1134
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects nonfinite pivot before sampling
+ok 30 - invalid schema rejects nonfinite pivot before sampling
+  ---
+  duration_ms: 0.1405
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects nonunit swing axis before sampling
+ok 31 - invalid schema rejects nonunit swing axis before sampling
+  ---
+  duration_ms: 0.1109
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects nonunit slide axis before sampling
+ok 32 - invalid schema rejects nonunit slide axis before sampling
+  ---
+  duration_ms: 0.1049
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects NaN slide before sampling
+ok 33 - invalid schema rejects NaN slide before sampling
+  ---
+  duration_ms: 0.1568
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects infinite slide before sampling
+ok 34 - invalid schema rejects infinite slide before sampling
+  ---
+  duration_ms: 0.132
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects rope endpoint mismatch before sampling
+ok 35 - invalid schema rejects rope endpoint mismatch before sampling
+  ---
+  duration_ms: 0.1105
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects head larger than rope before sampling
+ok 36 - invalid schema rejects head larger than rope before sampling
+  ---
+  duration_ms: 0.0955
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects ramp above seam in Y before sampling
+ok 37 - invalid schema rejects ramp above seam in Y before sampling
+  ---
+  duration_ms: 0.0981
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects ramp equals bottom before sampling
+ok 38 - invalid schema rejects ramp equals bottom before sampling
+  ---
+  duration_ms: 0.0967
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects nonfinite ramp before sampling
+ok 39 - invalid schema rejects nonfinite ramp before sampling
+  ---
+  duration_ms: 0.11
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects reversed elevation before sampling
+ok 40 - invalid schema rejects reversed elevation before sampling
+  ---
+  duration_ms: 0.0997
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects reversed seams before sampling
+ok 41 - invalid schema rejects reversed seams before sampling
+  ---
+  duration_ms: 0.0972
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects duplicate times before sampling
+ok 42 - invalid schema rejects duplicate times before sampling
+  ---
+  duration_ms: 0.125
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects first time nonzero before sampling
+ok 43 - invalid schema rejects first time nonzero before sampling
+  ---
+  duration_ms: 0.1012
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects nonfinite time before sampling
+ok 44 - invalid schema rejects nonfinite time before sampling
+  ---
+  duration_ms: 0.1483
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects duplicate IDs before sampling
+ok 45 - invalid schema rejects duplicate IDs before sampling
+  ---
+  duration_ms: 0.1463
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects missing keys before sampling
+ok 46 - invalid schema rejects missing keys before sampling
+  ---
+  duration_ms: 0.0916
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects angle outside range before sampling
+ok 47 - invalid schema rejects angle outside range before sampling
+  ---
+  duration_ms: 0.1158
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects NaN pivot height before sampling
+ok 48 - invalid schema rejects NaN pivot height before sampling
+  ---
+  duration_ms: 0.1194
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects unknown patch layer before sampling
+ok 49 - invalid schema rejects unknown patch layer before sampling
+  ---
+  duration_ms: 0.1306
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects zero patch width before sampling
+ok 50 - invalid schema rejects zero patch width before sampling
+  ---
+  duration_ms: 0.1067
+  type: 'test'
+  ...
+# Subtest: invalid schema rejects NaN patch height before sampling
+ok 51 - invalid schema rejects NaN patch height before sampling
+  ---
+  duration_ms: 0.1144
+  type: 'test'
+  ...
+# Subtest: invalid query/actor parameters throw, while allowed clamped and zero-width time queries stay finite
+ok 52 - invalid query/actor parameters throw, while allowed clamped and zero-width time queries stay finite
+  ---
+  duration_ms: 1.0488
+  type: 'test'
+  ...
+# Subtest: source plan bytes and pending approvals are unchanged; no full mechanism safety claim
+ok 53 - source plan bytes and pending approvals are unchanged; no full mechanism safety claim
+  ---
+  duration_ms: 0.4638
+  type: 'test'
+  ...
+# Subtest: fixed60Hz accumulator matches fragmented wall-time; resolver moves <=200/60 world per step
+ok 54 - fixed60Hz accumulator matches fragmented wall-time; resolver moves <=200/60 world per step
+  ---
+  duration_ms: 7.0903
+  type: 'test'
+  ...
+# Subtest: before explicit experiment start, walking does not trigger clock; start preserves actor position
+ok 55 - before explicit experiment start, walking does not trigger clock; start preserves actor position
+  ---
+  duration_ms: 1.1441
+  type: 'test'
+  ...
+# Subtest: idle advances mechanism and exposure without automatic layer jumps, and clamps background frames
+ok 56 - idle advances mechanism and exposure without automatic layer jumps, and clamps background frames
+  ---
+  duration_ms: 5.2309
+  type: 'test'
+  ...
+# Subtest: pause freezes actor, clock, diagnostics and clears fractional accumulator on resume
+ok 57 - pause freezes actor, clock, diagnostics and clears fractional accumulator on resume
+  ---
+  duration_ms: 1.0822
+  type: 'test'
+  ...
+# Subtest: ground->stair->half and return keep the same external clock and continuous head risk
+ok 58 - ground->stair->half and return keep the same external clock and continuous head risk
+  ---
+  duration_ms: 66.2097
+  type: 'test'
+  ...
+# Subtest: start/replay resets mechanism diagnostics while preserving current player and floor; reset returns ground
+ok 59 - start/replay resets mechanism diagnostics while preserving current player and floor; reset returns ground
+  ---
+  duration_ms: 18.553
+  type: 'test'
+  ...
+# Subtest: motion finishes at final pose; continued walking neither loops motion nor resets clock
+ok 60 - motion finishes at final pose; continued walking neither loops motion nor resets clock
+  ---
+  duration_ms: 1.0614
+  type: 'test'
+  ...
+# Subtest: fast head sweeps through player within one frame while both frame endpoints miss
+ok 61 - fast head sweeps through player within one frame while both frame endpoints miss
+  ---
+  duration_ms: 1.026
+  type: 'test'
+  ...
+# Subtest: optional assembly stub receives persistent time and full envelope; pause/cross-seam/start/reset counters
+ok 62 - optional assembly stub receives persistent time and full envelope; pause/cross-seam/start/reset counters
+  ---
+  duration_ms: 31.9161
+  type: 'test'
+  ...
+# Subtest: clear optional assembly stub never increments or upgrades head-only diagnostics to approval
+ok 63 - clear optional assembly stub never increments or upgrades head-only diagnostics to approval
+  ---
+  duration_ms: 1.0504
+  type: 'test'
+  ...
+# Subtest: guide-only stub history survives walking clear and isolates nested snapshot and callback data
+ok 64 - guide-only stub history survives walking clear and isolates nested snapshot and callback data
+  ---
+  duration_ms: 1.3731
+  type: 'test'
+  ...
+# Subtest: assembly history retains only latest24 ordered events and start/replay/reset clear it
+ok 65 - assembly history retains only latest24 ordered events and start/replay/reset clear it
+  ---
+  duration_ms: 1.6965
+  type: 'test'
+  ...
+# Subtest: snapshot/history copies and invalid advance arguments preserve the live session
+ok 66 - snapshot/history copies and invalid advance arguments preserve the live session
+  ---
+  duration_ms: 1.7461
+  type: 'test'
+  ...
+# Subtest: tests leave original proposal and stair plan bytes unchanged
+ok 67 - tests leave original proposal and stair plan bytes unchanged
+  ---
+  duration_ms: 1.1141
+  type: 'test'
+  ...
+1..67
+# tests 67
+# suites 0
+# pass 67
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 486.2647

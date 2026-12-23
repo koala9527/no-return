@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "goalTurn": 2,
+  "previousTurnClassification": "progress",
+  "previousTurnEvidence": "tasks/campaign-refactor/evidence/2026-11-28/verification-summary.json",
+  "currentTurnClassification": "no-production-progress-after-blocker-revalidation",
+  "head": "9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb",
+  "branch": "codex/story-campaign",
+  "existingWorktreeChangesPreserved": true,
+  "humanReviewSubmissionFound": false,
+  "humanApprovalFound": false,
+  "approvedMasterFound": false,
+  "imageService": {
+    "status": "terminal-failure",
+    "httpStatus": 503,
+    "output": null,
+    "liveHandle": null,
+    "evidence": "tasks/campaign-refactor/evidence/2026-11-28/imagegen-blood-night-v2-retry-02.json"
+  },
+  "localAcceptanceServer": { "port": 4179, "listening": false },
+  "consecutiveTurnsWithSameExternalBlocker": 2,
+  "goalStatus": "active",
+  "completionProven": false,
+  "milestones": { "A01": "accepted-reused", "A02": "accepted-reused", "M01": "waiting", "M02": "waiting", "M03": "waiting", "M04": "waiting", "B-G": "awaiting-map-dependencies" },
+  "requiredExternalChanges": [
+    "Actual human user/art map review tied to the provided candidates and requested spatial changes",
+    "Working image generation/editing channel or a corrected external image from the user/art reviewer"
+  ],
+  "fiveFirstTimePlayers": { "gate": "C03", "notCurrentMBlocker": true, "required": 5, "actual": 0 },
+  "nextAuditRule": "If this same blocker remains for the third consecutive goal turn and no meaningful authorized work remains, mark the full goal blocked; do not mark complete or shrink scope."
+}

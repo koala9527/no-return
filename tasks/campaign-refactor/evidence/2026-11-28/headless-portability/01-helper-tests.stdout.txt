@@ -1,0 +1,46 @@
+✔ explicit CHROME_PATH takes priority, including paths with spaces (2.0653ms)
+✔ bad explicit browser paths never silently fall back (0.6969ms)
+✔ Windows fallback locates installed Chrome and x86 Edge using this PC environment (0.5855ms)
+✔ Linux PATH and macOS application fallbacks are absolute, with no download (0.6694ms)
+✖ arguments require headless, isolated profile and loopback debugger while retaining rendering flags (1.1644ms)
+✔ explicit output refuses old reports and default outputs are unique (15.4007ms)
+✔ preflight inspects configuration without creating a directory or connecting (3.2742ms)
+✔ successful mocked launch owns a fresh profile and cleanup is awaited and idempotent (5.4884ms)
+✔ graceful exit avoids force termination and waits for profile removal (6.4641ms)
+✔ asynchronous spawn failure retains original error and removes only the new profile (75.3201ms)
+✔ synchronous spawn failure and startup timeout both clean their isolated profiles (119.2585ms)
+✔ early child exit retains stderr and exit code (62.2028ms)
+✔ invalid viewport or isolation overrides fail before allocating a profile (1.5987ms)
+✔ foreign debugger endpoints cannot be attached and startup cleanup still runs (142.5059ms)
+✔ cleanup failure is retained alongside the startup failure and profile is kept (134.0785ms)
+✔ CDP connection and initialization failures close the owned runtime (26.0204ms)
+✔ acceptance cleanup continues across failures and cannot leave a PASS report (0.9855ms)
+✔ real non-browser Node process tree is stopped after startup timeout (1229.5563ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 17
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1934.1261
+
+✖ failing tests:
+
+test at tests\tools\headless-runtime.test.mjs:57:1
+✖ arguments require headless, isolated profile and loopback debugger while retaining rendering flags (1.1644ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/headless-runtime.test.mjs:65:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /cannot override/,
+    operator: 'throws',
+    diff: 'simple'
+  }

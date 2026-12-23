@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-01T06:36:34.380Z",
+  "status": "CANDIDATE_WITH_UNRESOLVED_GEOMETRY_AND_INTERFACES",
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+      "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"
+    },
+    {
+      "path": "tools/lib/bell-held-geometry.mjs",
+      "sha256": "1edcc0d4c814779dfafc0d46e75c8fafe5b7c1076308476d1375bb63caf18d0d"
+    },
+    {
+      "path": "tools/lib/bell-impact-law.mjs",
+      "sha256": "544659edebaf379ab82a34250ed5497ede8bcd1b672dfe56189bf398b79beaa9"
+    },
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa"
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110"
+    },
+    {
+      "path": "tools/verify-bell-held-geometry.mjs",
+      "sha256": "ac10e49f029206e1a1437373654fedd104ba78194b103e0b7c617ddb2e986006"
+    }
+  ],
+  "method": {
+    "intervalMaxMs": 4,
+    "assembly": "split at all keys/impact boundaries; midpoint inflated by smoothstep scalar derivative bounds + 173world angular bound, or analytic impact max speed",
+    "body": "full40/44, moving body derivative bounds; stair floor Lipschitz inflation; conservative half floor240..336",
+    "shape": "sphere/capsule distance to containing AABB is separation proof only; penetration is exact solely when obstacle is an actual box",
+    "arms": "NOT scanned/certified continuously; independent finite-arm review remains required",
+    "corePlayer": "authored source route sampled as geometry, not input replay",
+    "postNpc": "inactive preparation remains unconnected; default operating root and following root explicitly hypothetical"
+  },
+  "intervals": 7551,
+  "refinements": 1124,
+  "possiblePairs": 33,
+  "groups": [
+    {
+      "clip": "pre",
+      "component": "head",
+      "obstacle": "cradle-plate",
+      "kind": "conservative-possible-contact",
+      "firstIntervalMs": [
+        1100,
+        1104
+      ],
+      "count": 9,
+      "minimumSampleClearanceWorld": 0.0008563265305951973,
+      "maximumInflationWorld": 0.3
+    },
+    {
+      "clip": "post",
+      "component": "head",
+      "obstacle": "cradle-plate",
+      "kind": "conservative-possible-contact",
+      "firstIntervalMs": [
+        4964,
+        4968
+      ],
+      "count": 21,
+      "minimumSampleClearanceWorld": 0.0002660740740907386,
+      "maximumInflationWorld": 0.3
+    },
+    {
+      "clip": "post",
+      "component": "head",
+      "obstacle": "bell-lower-band",
+      "kind": "conservative-possible-contact",
+      "firstIntervalMs": [
+        8396,
+        8400
+      ],
+      "count": 3,
+      "minimumSampleClearanceWorld": 0.015255260257163172,
+      "maximumInflationWorld": 0.06264971835175528
+    }
+  ],
+  "namedContactCounts": {
+    "headCradle": 0,
+    "carriageTrack": 8602
+  },
+  "limitations": [
+    "No component-component self-collision or new fixed-prop-vs-fixed-prop global certificate.",
+    "Curved shell, guide cells, flat cylinders and shaft retain bounding candidates; independent exact witnesses are separate.",
+    "Pillar17/15 rig and held24/24 rig do not stitch. Plate stepping, direct lap release and grounded support remain unsolved.",
+    "No human approval, production physics, audio, full gameplay or M01-M04 acceptance."
+  ],
+  "integrationBlocked": true,
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending"
+}

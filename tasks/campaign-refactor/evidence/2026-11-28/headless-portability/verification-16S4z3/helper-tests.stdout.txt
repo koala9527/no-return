@@ -1,0 +1,29 @@
+✔ explicit CHROME_PATH takes priority, including paths with spaces (1.8264ms)
+✔ bad explicit browser paths never silently fall back (0.5352ms)
+✔ Windows fallback locates installed Chrome and x86 Edge using this PC environment (0.4677ms)
+✔ Linux PATH and macOS application fallbacks are absolute, with no download (0.2961ms)
+✔ arguments require headless, isolated profile and loopback debugger while retaining rendering flags (0.7055ms)
+✔ explicit output refuses old reports and default outputs are unique (11.7126ms)
+✔ preflight inspects configuration without creating a directory or connecting (2.1652ms)
+✔ successful mocked launch owns a fresh profile and cleanup is awaited and idempotent (5.6759ms)
+✔ graceful exit avoids force termination and waits for profile removal (3.7085ms)
+✔ asynchronous spawn failure retains original error and removes only the new profile (57.2509ms)
+✔ synchronous spawn failure and startup timeout both clean their isolated profiles (119.3739ms)
+✔ early child exit retains stderr and exit code (63.0661ms)
+✔ invalid viewport or isolation overrides fail before allocating a profile (2.1737ms)
+✔ foreign debugger endpoints cannot be attached and startup cleanup still runs (122.8891ms)
+✔ cleanup failure is retained alongside the startup failure and profile is kept (126.3822ms)
+✔ startup interruption cleans up and removes its signal listeners (60.654ms)
+✔ timeout waits for actual child exit before deleting its profile (189.0193ms)
+✔ CDP connection and initialization failures close the owned runtime (20.9335ms)
+✔ successful mocked CDP keeps input behavior and graceful close; a crashed browser cannot close as PASS (2.7304ms)
+✔ acceptance cleanup continues across failures and cannot leave a PASS report (0.762ms)
+✔ real non-browser Node process tree is stopped after startup timeout (1209.4205ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2080.3952

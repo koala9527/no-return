@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "bell-v4-return-contact",
+  "date": "2026-12-01",
+    "status": "bounded-candidate-not-integrated-support-and-contact-pending",
+  "humanReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "M01Approved": false,
+  "scope": "Root return from actual pillar-v3 terminal pose, player yield, low-plate support transition, post moving-root and finite dual24 arm interface. No edits to pillar/slot/old routes or held/strike mechanism.",
+  "coordinates": {"xy":"1254-image pixels","z":"world up","worldPerImage":4.899521531100478,"worldWidthHypothesis":6144},
+  "sources": [
+    {"path":"tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3.json","sha256":"104773dc73489b3aadac18df3bdf75dd7210685f344311db8979f249d879179f"},
+    {"path":"tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3-final-verification.json","sha256":"418ed41a5eb46136bbb0a7860fdf52021d6fe88728c2b05cedae58209fa8e1f0"},
+    {"path":"tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v3.json","sha256":"bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc"},
+    {"path":"tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json","sha256":"7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"},
+    {"path":"tools/lib/bell-assembly-study.mjs","sha256":"e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa"},
+    {"path":"tools/lib/bell-mechanism-study.mjs","sha256":"c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110"},
+    {"path":"tools/lib/bell-impact-law.mjs","sha256":"544659edebaf379ab82a34250ed5497ede8bcd1b672dfe56189bf398b79beaa9"}
+  ],
+  "pillarEntry": {
+    "sourceLocalTimeMs":2000,
+    "postLocalTimeMs":0,
+    "rootImage":[977,599],
+    "soleWorld":240,
+    "lastPhase":"short-recovery-step-reversal",
+    "notTerminalRootImage":[979.05,601.05],
+    "terminalShoulderWorld":[4794.832535885167,2942.8133971291863,304],
+    "terminalElbowWorld":[4798.680989067976,2945.379032584393,320.3586956329259],
+    "terminalWristWorld":[4806.832535885167,2950.8133971291863,309],
+    "meaning":"Existing pillar-v3 final verification proves this root/sole/one-arm endpoint, not the contact-peak root. No implicit teleport."
+  },
+  "v4Dependency": {
+    "path":"tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+    "sha256":"59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c",
+    "exactOnDiskGeometryRequired":true,
+    "expectedMainProposalOnly":{"bellCenterImageApprox":[964.14202898,573.78671875],"cradleBoundsImage":[961,587,6,2],"cradleZApprox":[277.273,281.273],"postNpcX":975,"postNpcY":[588,584.4,588]},
+    "rule":"Approximate values are coordination context, never exact PASS inputs. Audit requires actual v4 JSON and records its hash. Main proposal is unapproved."
+  },
+  "rootTimeline": {
+    "time":"post-local milliseconds; post0 attaches to pillar-v3 local2000 after prior explicit prerequisites",
+    "interpolation":"For each segment independently q=3u^2-2u^3, u=clamp((t-t0)/(t1-t0),0,1); interpolate XYZ. Hold outside listed intervals. Never interpolate across a path corner in a single frame.",
+    "layerId":"half",
+    "fullNpcFootWorld":40,
+    "fullPlayerFootWorld":44,
+    "npc": [
+      {"id":"return-west","tMs":[0,200],"from":[977,599,240],"to":[975,599,240]},
+      {"id":"approach-board-south","tMs":[200,320],"from":[975,599,240],"to":[975,598,240]},
+      {"id":"candidate-step-up-before-overlap","tMs":[320,620],"from":[975,598,240],"to":[975,598,248]},
+      {"id":"return-to-board","tMs":[620,1200],"from":[975,598,248],"to":[975,588,248]},
+      {"id":"wait-for-player-and-assembly","tMs":[1200,2400],"from":[975,588,248],"to":[975,588,248]}
+    ],
+    "player": [
+      {"id":"yield-south","tMs":[0,300],"from":[963,596,240],"to":[963,602,240]},
+      {"id":"yield-west","tMs":[300,1300],"from":[963,602,240],"to":[936,602,240]},
+      {"id":"yield-north","tMs":[1300,2150],"from":[936,602,240],"to":[936,580,240]},
+      {"id":"wait-clear","tMs":[2150,2400],"from":[936,580,240],"to":[936,580,240]}
+    ],
+    "afterPreparation":"NPC post rootX=975, rootY driven by exact v4 post motion's head/pivotY588->584.4->588; sole248. Player holds936580. Consumer must use the audit's exported post root keys and preserve clock.",
+    "bodyEnvelope":"NPC full40 prism sole..sole+88 plus arm components. Player full44 conservative union240..336 while overlapping lowplate, otherwise240..328. Footprints never reduced.",
+    "supportTransitionLimit":"NPC pre-lift at975598 is a continuous collision-free kinematic candidate, not a grounded gait: sole is raised240->248 before full40 enters the board. Leg articulation and supporting foot contacts remain pending. A naive floor240 return penetrates the board and must remain RED.",
+    "playerInitialSupportLimit":"Player44 at963596 already overlaps lowplate corner. Root timeline gives planar clearance only for that departure; no invented sole choreography or certified support transfer."
+  },
+  "handInterface": {
+    "requestedRig":"each arm upper24/forearm24, finite radii from exact v4 JSON",
+    "pillarRig":"upper17/forearm15, different shoulder/rest/wrist geometry",
+    "entryCompatibility":"RED: fixed bone lengths and elbow pose cannot silently change17/15 to24/24 at post0. Preserve actual pillar endpoint. Any dual24 audit is a separate candidate, not a certified full-body stitch.",
+    "duringPreparation":"Exact prior right-arm pose can be translated with the root for route clearance; v4 folded arms audited separately. The independent dual24 envelope attaches shoulder/rest height60/38 above this candidate sole during preparation, while source v4 uses absolute308/286. Both entry poses are reported, not merged. No certification that the missing left-arm state or skeleton transition is continuous.",
+    "postGrip":"Read v4 hand phases and same-head handle targets. Test both reach<=48 and finite upper/forearm/wrist/hand volumes against guide, props, slot and player; named own-handle distal contact does not excuse whole forearm or other components.",
+    "rejectUnresolved":"Finite-arm interval overlap without a proven separation remains unresolved, not GREEN."
+  },
+  "validation": {
+    "script":"tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact-audit.mjs",
+    "result":"tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact-run-02.json",
+    "noBrowser":true,
+    "scopeLimit":"Candidate geometric timeline only; no held/strike physical approval, actor skeleton approval, animation, runtime or production gate."
+  }
+}

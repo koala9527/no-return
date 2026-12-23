@@ -1,0 +1,18 @@
+{
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "argv": [
+    "tasks/campaign-refactor/evidence/2026-12-01/verify-spatial-v7-final.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return\\",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T12:52:45.258Z",
+  "endedAt": "2026-12-01T12:52:48.279Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "scriptSha256Before": "af7af674f82b4bccfb3e6bb2828a48baf7ba4e3f49d7d0656a200008539b81c2",
+  "scriptSha256After": "af7af674f82b4bccfb3e6bb2828a48baf7ba4e3f49d7d0656a200008539b81c2",
+  "sourceUnchanged": true,
+  "stdoutSha256": "b991141f30a8ae060bd936f9860cf751524013f7d186203b3b2b0a8b2ad312d1",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

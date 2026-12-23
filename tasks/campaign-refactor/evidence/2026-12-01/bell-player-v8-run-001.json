@@ -1,0 +1,111 @@
+{
+  "frames": 451,
+  "failedFrames": 377,
+  "first": {
+    "body-sheath/player-v8-forearm-1//": {
+      "t": 0,
+      "kind": "body-sheath",
+      "body": "player-v8-forearm-1",
+      "gap": -0.20381532716084205
+    },
+    "foot-floor///": {
+      "t": 120,
+      "kind": "foot-floor",
+      "foot": "foot-0",
+      "minGap": -0.37827941538931886
+    },
+    "full44-unsupported///": {
+      "t": 5400,
+      "kind": "full44-unsupported",
+      "remaining": [
+        [
+          966,
+          601.083839699074,
+          0.15690104166662877,
+          8.98046875
+        ]
+      ]
+    },
+    "body-sheath/player-v8-lower-leg-1//": {
+      "t": 5620,
+      "kind": "body-sheath",
+      "body": "player-v8-lower-leg-1",
+      "gap": -0.414167292859585
+    },
+    "body-sheath/player-v8-upper-leg-1//": {
+      "t": 5680,
+      "kind": "body-sheath",
+      "body": "player-v8-upper-leg-1",
+      "gap": -0.6988157434668247
+    },
+    "sample-exception///": {
+      "t": 5700,
+      "kind": "sample-exception",
+      "message": "Invalid bell player v8: whole44 at seam"
+    }
+  },
+  "minima": {
+    "body-sheath/player-v8-forearm-1//": {
+      "t": 5560,
+      "kind": "body-sheath",
+      "body": "player-v8-forearm-1",
+      "gap": -0.6850568719021464
+    },
+    "body-sheath/player-v8-lower-leg-1//": {
+      "t": 5660,
+      "kind": "body-sheath",
+      "body": "player-v8-lower-leg-1",
+      "gap": -3.6645283536929347
+    },
+    "body-sheath/player-v8-upper-leg-1//": {
+      "t": 5680,
+      "kind": "body-sheath",
+      "body": "player-v8-upper-leg-1",
+      "gap": -0.6988157434668247
+    }
+  },
+  "counts": {
+    "body-sheath/player-v8-forearm-1//": 211,
+    "foot-floor///": 16,
+    "full44-unsupported///": 15,
+    "body-sheath/player-v8-lower-leg-1//": 4,
+    "body-sheath/player-v8-upper-leg-1//": 1,
+    "sample-exception///": 166
+  },
+  "boundaryJumps": [
+    {
+      "t": 5800,
+      "error": "Invalid bell player v8: whole44 at seam"
+    },
+    {
+      "t": 9000,
+      "error": "Invalid bell player v8: whole44 at seam"
+    },
+    {
+      "t": 6100,
+      "error": "Invalid bell player v8: whole44 at seam"
+    },
+    {
+      "t": 7500,
+      "error": "Invalid bell player v8: whole44 at seam"
+    },
+    {
+      "t": 8400,
+      "error": "Invalid bell player v8: whole44 at seam"
+    },
+    {
+      "t": 6400,
+      "error": "Invalid bell player v8: whole44 at seam"
+    },
+    {
+      "t": 7300,
+      "error": "Invalid bell player v8: whole44 at seam"
+    },
+    {
+      "t": 8100,
+      "error": "Invalid bell player v8: whole44 at seam"
+    }
+  ],
+  "sourceHash": "94465ccdad16babc9d30315ca255e5db43645894f3446ce38d11d47056789ad8",
+  "productionApproved": false
+}

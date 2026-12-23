@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-01T05:54:47.511Z",
+  "status": "RED-frozen-bounded-result",
+  "planSha256": "38bd5c7f8703a3724260427db036bd1d154a061ff04689dcd683e39a3b163bf7",
+  "mdSha256": "e0e1599f324760c996ea9e524e535cb1cd0aa1fd279a7d0ed9ae3d7406fb408b",
+  "geometryMatchesIteration2": true,
+  "original12KeysRetained": true,
+  "baselineChecks": [
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa",
+      "matches": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+      "matches": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.md",
+      "sha256": "0217ebf04fd11e4d440f9681321b785a9a3e22d03b08da08ba69ae4d53f63cbf",
+      "matches": true
+    }
+  ],
+  "sources": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+      "currentSha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+      "matches": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.md",
+      "sha256": "0217ebf04fd11e4d440f9681321b785a9a3e22d03b08da08ba69ae4d53f63cbf",
+      "currentSha256": "0217ebf04fd11e4d440f9681321b785a9a3e22d03b08da08ba69ae4d53f63cbf",
+      "matches": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v3.json",
+      "sha256": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc",
+      "currentSha256": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc",
+      "matches": true
+    },
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa",
+      "currentSha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa",
+      "matches": true
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110",
+      "currentSha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110",
+      "matches": true
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+      "currentSha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+      "matches": true
+    },
+    {
+      "path": "design/gdd/campaign-ten-chapters.md",
+      "sha256": "adf8e3badc5ffa0972064cc617de6f831566e51deadd4ac0d6c318ff36b35db7",
+      "currentSha256": "adf8e3badc5ffa0972064cc617de6f831566e51deadd4ac0d6c318ff36b35db7",
+      "matches": true
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "currentSha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "matches": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3.json",
+      "sha256": "38bd5c7f8703a3724260427db036bd1d154a061ff04689dcd683e39a3b163bf7",
+      "bytes": 30260
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3.md",
+      "sha256": "e0e1599f324760c996ea9e524e535cb1cd0aa1fd279a7d0ed9ae3d7406fb408b",
+      "bytes": 11321
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/01-audit-reconstructed.mjs",
+      "sha256": "0eed571fda61944f4c18d8e6334b38758f43e2113acdb5c36dbae4d2ec1e8e7a",
+      "bytes": 16787
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/01-proposal.json",
+      "sha256": "a10798c3f84e1c865bd0211212aeb673bfde58372805ddfc34af0510bd2c373e",
+      "bytes": 20677
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/01-result.json",
+      "sha256": "b800b9a8ff879c9fd7cdbf8ac6c145f451ed34f51795406acd865d9806276af0",
+      "bytes": 19778
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/01.stdout.txt",
+      "sha256": "5dbcbb24420e77bdad0a523c515d0fe2932a8576d44fafbe902039c5534b18a9",
+      "bytes": 17052
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/02-audit.mjs",
+      "sha256": "6f4b5492b24e93f552b7ae425b0b01c6c9e1b4ee8bd7b78d55e3c5c3628739de",
+      "bytes": 17191
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/02-proposal.json",
+      "sha256": "0e2ce04483fdd410b41c29e7c3e710cdb4aff2d0cf579db2a31726b0c108b76b",
+      "bytes": 22807
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/02-result.json",
+      "sha256": "02f4fd7a052c9f07275bff873deb55c45c45287cf565490590ae5805e5c87742",
+      "bytes": 600452
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/02.stdout.txt",
+      "sha256": "1dafa607e7eebdbc7db4aee4e2f5b61d28bc2d1d755c737e6d55f237c2b7d0cd",
+      "bytes": 615525
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/03-exact-result.json",
+      "sha256": "dc9cfbbb8dd38e3530c9059fd1352300c459da0b8c69b81e99b099806e14c733",
+      "bytes": 4398
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/03-exact.stdout.txt",
+      "sha256": "8b30c99cd116dd9eb3a92a74ec8267237d4db57ad1109c02e56b51fca4ca308b",
+      "bytes": 4606
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/04-final-exact-result.json",
+      "sha256": "7c32e9bf1efcfedcb3fc71d9e704de2a03667e18e6f943204b48d7f572afacfc",
+      "bytes": 4398
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/04-final-exact.stdout.txt",
+      "sha256": "7c32e9bf1efcfedcb3fc71d9e704de2a03667e18e6f943204b48d7f572afacfc",
+      "bytes": 4398
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/audit.mjs",
+      "sha256": "6f4b5492b24e93f552b7ae425b0b01c6c9e1b4ee8bd7b78d55e3c5c3628739de",
+      "bytes": 17191
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/author.mjs",
+      "sha256": "58cc25f4e3f98df4fa3befed94f714970989c05742212e5ddaebbb2ae017afe2",
+      "bytes": 12773
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3-evidence/exact-witnesses.mjs",
+      "sha256": "bd462a7debfa2b5b7cfaa37ea11d0bb24b62b5b134c0519047ae8aa4542f66e1",
+      "bytes": 4654
+    }
+  ],
+  "exactFailuresVerified": [
+    "north-send-brace-enters-NPC",
+    "north-send-guide-enters-cradle",
+    "west-bell-yoke-crosses-rope",
+    "west-bell-shell-crossed-by-guide"
+  ],
+  "jointSequenceVerified": false,
+  "integrationBlocked": true,
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending",
+  "attributionCorrection": {
+    "at": "2026-12-01T05:58:20.759Z",
+    "scope": "Attribution-only correction: main-agent coordination report relaying Parfit, not human-user instruction.",
+    "previousCurrentHashes": {
+      "jsonSha256": "c3b4b61bf0bbe0282b763e8e48aa32d0f2ce0c754fc62c88767edb05ee81e5bd",
+      "mdSha256": "82cf189d3eefb950aa608486621f0aaf877d3dbfe08fa15c8240a783723f3148"
+    },
+    "currentHashes": {
+      "jsonSha256": "38bd5c7f8703a3724260427db036bd1d154a061ff04689dcd683e39a3b163bf7",
+      "mdSha256": "e0e1599f324760c996ea9e524e535cb1cd0aa1fd279a7d0ed9ae3d7406fb408b"
+    },
+    "geometryAndFourREDConclusionsUnchanged": true,
+    "historicalGeometryEvidenceRewritten": false,
+    "historicalEvidenceBinding": "Existing geometry/exact-result files keep their original input hashes and original bytes; this attribution edit is not a new geometry execution.",
+    "historicalArtifactHashesVerified": 15
+  }
+}

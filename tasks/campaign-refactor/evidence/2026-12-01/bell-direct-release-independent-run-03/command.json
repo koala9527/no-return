@@ -1,0 +1,57 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "--test",
+    "tests/tools/bell-direct-release.test.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T09:43:50.995Z",
+  "sources": [
+    {
+      "path": "tests/tools/bell-direct-release.test.mjs",
+      "snapshot": "00-bell-direct-release.test.mjs",
+      "sha256": "53497809dac2deb0b9bb2062d2fe7d7e4259819620d605f061860dec7ee8aac1"
+    },
+    {
+      "path": "tools/lib/bell-character-profile.mjs",
+      "snapshot": "01-bell-character-profile.mjs",
+      "sha256": "d906b219f7e9c4d9ae29f0520e4f9884baad1828e1dd35bb82478422a3edd0bc"
+    },
+    {
+      "path": "tools/lib/bell-direct-release.mjs",
+      "snapshot": "02-bell-direct-release.mjs",
+      "sha256": "46b36274ace1dd64c3016dc5f41ee06587619c819b301dc435f63175779e6214"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-profile-v6.json",
+      "snapshot": "03-bell-character-profile-v6.json",
+      "sha256": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-v6.json",
+      "snapshot": "04-direct-release-v6.json",
+      "sha256": "c3bd636eafdd90a470facd1646b14a1478861ce1b15a8519d992326253a8f092"
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "snapshot": "05-bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110"
+    },
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "snapshot": "06-bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa"
+    },
+    {
+      "path": "tools/lib/bell-held-geometry.mjs",
+      "snapshot": "07-bell-held-geometry.mjs",
+      "sha256": "96b54ae526e18b276c96bc0fa2334aa9192604b47959c4cc59670e4e673c44b9"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+      "snapshot": "08-bell-held-strike-v4.json",
+      "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c"
+    }
+  ]
+}

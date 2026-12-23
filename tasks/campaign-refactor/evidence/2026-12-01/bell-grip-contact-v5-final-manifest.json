@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-01T07:54:15.067Z",
+  "sourceBindingsUnchanged": true,
+  "intervalCoverageVerified": true,
+  "exitCode": 0,
+  "files": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-audit.mjs",
+      "sha256": "1ca0ea8842bd4de2482e585894003526f1e145d5347ceae87b5490adcd89bce1"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-review.md",
+      "sha256": "294291a3cbd4b17cf66ef8d87f37d1368d877a4aa9ca078de3fcb6c54e5c9dd8"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-run-01.command.json",
+      "sha256": "1a2102997353c4411e874f136b162a29969a6e515f24f6600a21343bc2912833"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-run-01.exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-run-01.manifest.json",
+      "sha256": "5f41d59dc0caa70919299d58d213871a8398e3040c7a52d8c0f8d8a5b62b8a48"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-run-01.source.mjs",
+      "sha256": "1ca0ea8842bd4de2482e585894003526f1e145d5347ceae87b5490adcd89bce1"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-run-01.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-run-01.stdout.json",
+      "sha256": "52683197b00ad5169829056dd943ef8eea7b6f822f59002b74f72901be39c1fa"
+    }
+  ]
+}

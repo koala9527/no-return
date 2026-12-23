@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "version": "v10",
+  "prompt": "局部修图：上方大院的东南角呈一个「┘」形，底边横墙的最右端有一小截向上竖起的墙。这截短竖墙位于右侧小亭屋的下方、钟楼院的左上方。只把这个「┘」形的向上短竖段削短到原来的四分之一，留下约一块墙砖高度，让亭屋下面已有的空隙向下扩大为宽阔通道。必须保留整条底边横墙；保留小亭屋以及它北面的连接墙，北面不要出现缺口。不要删除亭屋本身。改变只限这个东南角短竖墙，其他全部照原图：底部上下两段阶梯与空白平台、药圃道路、钟楼、所有建筑和植被保持。保持水墨宣纸俯视风格，不加文字、图标、人物或标记。输出完整地图。",
+  "referenced_image_paths": [
+    "C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v8.png"
+  ],
+  "transparent_background": false,
+  "generatedSource": "C:/Users/lzorz/.codex/generated_images/01a21fd1-1e8a-74a0-9fa3-f344213eb2b8/call_80e08ee38cc741ef9dcbe81fc1ef6ec4.png",
+  "serviceResult": "SUCCEEDED",
+  "agentVisualResult": "southeast-wall-shortened-pending-independent-review",
+  "observations": [
+    "The southeastern short vertical wall has visibly shortened and the opening below the east pavilion widened southward.",
+    "The east pavilion and its northern wall connection appear retained, unlike v9.",
+    "The lower stair landing, herb lane and bell yard appear retained. Collision, actor scale, full strict overhead and human approval remain unverified."
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "recordedAt": "2026-11-28T11:06:16.138Z",
+  "inputs": [
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v8.png",
+      "sha256": "d94c14a5edfb0e43579d56fb8140ada52d8d9092085b9efbdb244f62ff9a17ef"
+    }
+  ],
+  "original": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v10.png",
+  "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v10.png",
+  "sha256": "8b74e31d541deedc1d3f07bcb08bd912c4a770f1bdf6083641b12d9e3ad90c2e",
+  "originalSha256": "8b74e31d541deedc1d3f07bcb08bd912c4a770f1bdf6083641b12d9e3ad90c2e",
+  "originalFormat": "png",
+  "width": 1254,
+  "height": 1254,
+  "decodedRgbSha256": "ec82dc457d40c2121994ce4747cc7f4aaebe33da32e5634c4f5f56c295719095",
+  "pngConversionPixelIdentical": true,
+  "highResolutionApproved": false,
+  "collisionVerified": false,
+  "maskVerified": false
+}

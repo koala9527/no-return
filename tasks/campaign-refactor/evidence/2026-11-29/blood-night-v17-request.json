@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "chapterId": "01",
+  "title": "血夜",
+  "version": "v17",
+  "outputStem": "01-blood-night-v17",
+  "artifactRole": "roof-open-interior-ground-study-not-approved-master",
+  "prompt": "Use case: precise-object-edit. Edit the supplied complete overhead ink map. Make ONE narrowly scoped correction: remove the tiny pseudo-Chinese letter-like marks drawn INSIDE the two long bookcases along the western wall of the western archive room. Replace only those marks with a few plain unlabelled book-spine rectangles and sparse flat gray ink. On the 1254-square input these two shelf footprints are approximately x134–159, y493–570 and x134–159, y585–681. Keep both complete dark shelf outlines, their original lengths, widths, all shelf ends and original placement exactly as in this input. Keep all five circular archive column tops, especially the small northwest top at approximately (140,485) and southwest top at (140,689), in their original places and sizes. Do not redraw or simplify the archive floor grid, central desk, surrounding walls or thresholds. Preserve every other region of the entire map as closely as possible: temple altar and columns, bell platform and south stair, north and south gate interiors, roofs, all stones, bamboo, fallen timber, paths, eastern opening, herb loop and open lower T landing. This is not a new layout or a floor redesign. Same square framing, warm rice-paper and black-gray ink, overhead camera. Output one full map with no text, labels, numbers, arrows, people, UI, inset or comparison panel. The coordinates locate the requested edit only; never draw them.",
+  "referenced_image_paths": [
+    "C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png"
+  ],
+  "transparent_background": false,
+  "generatedSource": "C:/Users/lzorz/.codex/generated_images/01a21fd1-1e8a-74a0-9fa3-f344213eb2b8/call_539b5316adab4537b1a5eb4d535c3b20.png",
+  "serviceResult": "SUCCEEDED",
+  "agentVisualResult": "shelf-glyph-cleanup-visible-pending-independent-review",
+  "observations": [
+    "The two west archive shelves now contain simple parallel book-spine rectangles, without the previous letter-like markings.",
+    "At full-map view the five archive column tops, two complete shelf runs and desk appear retained. Precise static comparison remains a separate independent review; no pixel registration is inferred.",
+    "Dense floor grids intentionally remain from v14. All pre-existing indoor extent, layer, contact and navigation questions remain open."
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false
+}

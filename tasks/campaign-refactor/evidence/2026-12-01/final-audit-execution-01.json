@@ -1,0 +1,13 @@
+{
+  "command": [
+    "node",
+    "tasks/campaign-refactor/evidence/2026-12-01/verify-retry-contact-final.mjs"
+  ],
+  "startedAt": "2026-12-01T02:37:43.204Z",
+  "endedAt": "2026-12-01T02:37:45.006Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "{\"status\":\"PASS\",\"sourceBindings\":68,\"classification\":\"progress\",\"complete\":false}\n",
+  "stderr": ""
+}

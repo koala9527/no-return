@@ -1,0 +1,158 @@
+{
+  "createdAt": "2026-11-29T11:44:19.936Z",
+  "classification": "progress",
+  "previousTurnClassification": "progress",
+  "goalStatusObserved": "active",
+  "consecutiveBlockedTurns": 0,
+  "complete": false,
+  "branch": "codex/story-campaign",
+  "head": "9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb",
+  "remoteObserved": "9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb\trefs/heads/codex/story-campaign",
+  "workingTreeStatus": "## codex/story-campaign...origin/codex/story-campaign\n M design/validation/ink-maps-2026-11-20/README.md\n M src/scenes/campaign-map-tile-lab-scene.ts\n M tasks/campaign-refactor/active-execution.md\n M tasks/campaign-refactor/plan.md\n M tasks/campaign-refactor/todo.md\n M tools/lib/browser-cdp.mjs\n M tools/verify-campaign-graybox.mjs\n M tools/verify-map-tile-lab.mjs\n M vite.config.ts\n?? design/validation/ink-maps-2026-11-20/revisions-2026-11-28/\n?? design/validation/ink-maps-2026-11-20/revisions-2026-11-29/\n?? tasks/campaign-refactor/evidence/2026-11-28/\n?? tasks/campaign-refactor/evidence/2026-11-29/\n?? tasks/campaign-refactor/execution-2026-11-28.md\n?? tasks/campaign-refactor/execution-2026-11-29.md\n?? tasks/campaign-refactor/review-2026-11-28/\n?? tests/tools/bell-stair-study.test.mjs\n?? tests/tools/campaign-production-gate.test.mjs\n?? tests/tools/headless-runtime.test.mjs\n?? tests/tools/interior-study.test.mjs\n?? tools/build-campaign-interior-study.mjs\n?? tools/build-campaign-review.mjs\n?? tools/build-campaign-scale-study.mjs\n?? tools/build-encounter-space-review.mjs\n?? tools/campaign-production-gate.mjs\n?? tools/lib/bell-stair-study.mjs\n?? tools/lib/headless-runtime.mjs\n?? tools/lib/interior-study.mjs\n?? tools/serve-acceptance.mjs\n?? tools/verify-bell-space.mjs\n?? tools/verify-bell-stair-study.mjs\n?? tools/verify-campaign-interior-study.mjs\n?? tools/verify-encounter-space-review.mjs\n?? tools/verify-map-dual-actors.mjs",
+  "committedOrPushed": false,
+  "results": {
+    "unitTests": "110/110",
+    "stairHeadless": "9/9",
+    "stairSamples": 298,
+    "phasePageQA": "6/6",
+    "bellGeometryPhases": 6,
+    "retainedBellCounterexamples": 2,
+    "allCurrentBindingsMatch": true
+  },
+  "retainedLimits": [
+    "M01-M04 not accepted",
+    "World6144 unapproved",
+    "No approved HD master or production16+16",
+    "Door pillar-cover baseline gap7px; proposed recess margin0.2598px per side",
+    "Archive single-person bottlenecks; no real attack timing",
+    "Temple table-lamp pickup contact unresolved",
+    "Bell mechanism sweeps not derived from one physical hammer; pillar and sheath contacts unresolved",
+    "Layer-to-layer required visibility and persistent hazards unimplemented",
+    "External routes/herb-garden/side-key unresolved",
+    "No B-G implementation acceptance"
+  ],
+  "approvals": {
+    "user": "pending",
+    "art": "pending",
+    "productionApproved": false,
+    "actualFirstTimePlayers": 0,
+    "required": 5
+  },
+  "desktopOrExistingBrowserUsed": false,
+  "sourceBindings": [
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb"
+    },
+    {
+      "path": "tools/build-campaign-interior-study.mjs",
+      "sha256": "e636ba6d1ae8d7db4c2a7d7e03caf27f5f31555b93bbbe2e4e0fa1b4c7f5eb17"
+    },
+    {
+      "path": "tools/verify-bell-stair-study.mjs",
+      "sha256": "575e2e9083fb2755ff571d31f354ee271fd513d79f4fd7cf7edd672c37709e27"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-stair-study.json",
+      "sha256": "9d149517cc90ab3ab371e746a87423e8604a7f37f622899ff4d9d77f79bafcfe"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-stair-study.html",
+      "sha256": "1563a1a5ce6ecda5e9d23ef2d8da8d21989de25ed222267b5e56532f8ccee40b"
+    },
+    {
+      "path": "tools/build-encounter-space-review.mjs",
+      "sha256": "f395eec988ffaa57e4a614752864e11993d43f60d2819f1e40d0599d35cd404f"
+    },
+    {
+      "path": "tools/verify-encounter-space-review.mjs",
+      "sha256": "f9daf4bbfd2ae57aecb36d856b75082b77ae4c8fa516c80b0f08d20e2774a1fb"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/encounter-space-review.html",
+      "sha256": "615f69df841c260aa9f3a34342b19ac2da41cf72c8cc295b11bf053db898a696"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/encounter-space-review.json",
+      "sha256": "576b395fadfa12b39aa810e7fcceced10bb9b434bca335acc36acd2afe556108"
+    }
+  ],
+  "bindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.md",
+      "sha256": "3ac62e7f09c909ee91b43503fa380922a5b83418b53eaa59351cded3904c109e"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-bell-v1.json",
+      "sha256": "0ee0af967209fa28b711c4f49b4dc0750d8529b282ef26b3d145a983477bc848"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-gate-archive-v1.json",
+      "sha256": "785e343e1e212a7989441dc450188f8abff5487db06965b337da5a52fdc1a062"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-gate-archive-v1.md",
+      "sha256": "5bb286d5a59777b2b32642e196314f6df4179e31e23fea0dd41853e2e4f7f972"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-temple-bell-review-v1.json",
+      "sha256": "57d7e5705c5ab23f43f5ef1404c9d5bc1cf8143da58cb6df2d3a9b3279428740"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-temple-bell-review-v1.md",
+      "sha256": "4e7e877fe9db47ee6324ae5ccdc9c1c01ad24479e79160246c00df3b0ba441ba"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-renderer-independent.md",
+      "sha256": "45f879d734334a89f8464760b82c8ffc631d3389af0a7b1013a228c29c82df52"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-unit/run-004.execution.json",
+      "sha256": "1c4016fac538999a7288accbb4ca0bc1aa24f79b6fec284ea8f13334beef30bd"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-runtime-03/verification.json",
+      "sha256": "fc1bd318f7b6f9687f25b481a558ff1f1466d5c43b6c699a70dd68ac63a3bc7c"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-page-02/verification.json",
+      "sha256": "5075a7a869dbdec67c29ee90d6ec7cf24b6366bb80b2ea462715cf044ac31eba"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-space-geometry-02/verification.json",
+      "sha256": "484e08429ce6266e11b4cf13207645ad31c40aa43015551acbd99e974fa8565c"
+    },
+    {
+      "path": "tasks/campaign-refactor/active-execution.md",
+      "sha256": "01664a82519256bea262b40efa3619b915ca708c4ca2f89e2231bf5eff20ad7b"
+    },
+    {
+      "path": "tasks/campaign-refactor/plan.md",
+      "sha256": "5d02a2f48c4a796841d4ec0dcbff3f425eaa238ba79640264b9e535dba12e6c3"
+    },
+    {
+      "path": "tasks/campaign-refactor/todo.md",
+      "sha256": "af2efd62666e8c8daa1cb79112ffd155393b5751f421a1ba439d31ad12c51172"
+    },
+    {
+      "path": "tasks/campaign-refactor/execution-2026-11-29.md",
+      "sha256": "093778906633fb24793cec5a10093e978d23057528689a9bdfd300ba1fb54197"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/index.html",
+      "sha256": "c1bc91a1a697162f3b23e67a3ec3b972b4b21410c8a0e69c2eef3dc8aba24447"
+    },
+    {
+      "path": "tools/build-campaign-review.mjs",
+      "sha256": "29bcfb0894edfaa3f177d4f40be80dc444e766fbc1c1ec74340ac450559a3f8e"
+    }
+  ]
+}

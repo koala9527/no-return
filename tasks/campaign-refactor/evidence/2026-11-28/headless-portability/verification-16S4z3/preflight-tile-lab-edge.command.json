@@ -1,0 +1,18 @@
+{
+  "label": "preflight-tile-lab-edge",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "tools/verify-map-tile-lab.mjs",
+    "--preflight"
+  ],
+  "cwd": "C:\\Code\\no-return",
+  "env": {
+    "CHROME_PATH": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "ACCEPTANCE_URL": "http://127.0.0.1:4179/",
+    "ACCEPTANCE_OUTPUT": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\headless-portability\\verification-16S4z3\\tile-lab-edge-not-created"
+  },
+  "expectedExitCode": 0,
+  "exitCode": 0,
+  "signal": null,
+  "browserLaunched": false
+}

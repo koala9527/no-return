@@ -1,0 +1,26 @@
+{
+  "frames": 451,
+  "failedFrames": 2,
+  "first": {
+    "body-sheath/player-v8-upper-arm-1//": {
+      "t": 5560,
+      "kind": "body-sheath",
+      "body": "player-v8-upper-arm-1",
+      "gap": -0.11045987723848771
+    }
+  },
+  "minima": {
+    "body-sheath/player-v8-upper-arm-1//": {
+      "t": 5580,
+      "kind": "body-sheath",
+      "body": "player-v8-upper-arm-1",
+      "gap": -0.3810427028538861
+    }
+  },
+  "counts": {
+    "body-sheath/player-v8-upper-arm-1//": 2
+  },
+  "boundaryJumps": [],
+  "sourceHash": "0c06e63be9d5849818f463e89673a4cb467b4f10480e3f1a384a118def43a0a0",
+  "productionApproved": false
+}

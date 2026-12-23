@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "bell-pillar-grip-v3",
+  "chapterId": "01-blood-night",
+  "date": "2026-12-01",
+  "status": "candidate-geometry-only",
+  "humanReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "M01Approved": false,
+  "scope": "Only leaving the low plate, a recovery step, finite-volume pillar bracing, hand withdrawal and the short recovery-step reversal. No slot insertion, held mallet, strike, AI, combat, staircase or old static-return certification.",
+  "sources": [
+    {"path":"tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json","sha256":"7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"},
+    {"path":"design/narrative/01-blood-night.md","sha256":"775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"},
+    {"path":"design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png","sha256":"390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"},
+    {"path":"src/gameplay/collision/move-resolver.ts","sha256":"3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"},
+    {"path":"src/gameplay/collision/overlap.ts","sha256":"917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"},
+    {"path":"tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v3.json","sha256":"bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc"}
+  ],
+  "coordinates": {
+    "xy": "original 1254-square v14 image pixels; +x east, +y south",
+    "z": "world units upward, not image pixels",
+    "worldWidthHypothesis": 6144,
+    "imageWidth": 1254,
+    "geometryUsesWorldUnitsAfterConversion": true,
+    "worldAndAllLimbDimensionsAreUnapprovedHypotheses": true
+  },
+  "baseline": {
+    "layerId": "half",
+    "deckBoundsImage": [910,540,74,68],
+    "deckZWorld": [228,240],
+    "halfRailZWorld": [240,300],
+    "columnZWorld": [0,680],
+    "targetColumnId": "bell-half-column-se",
+    "targetColumnBoundsImage": [984,608,13,13],
+    "copyAllHalfObstaclesFromBoundMechanismSource": true,
+    "lowPlate": {
+      "boundsImage": [966,583,14,10],
+      "neutralZWorld": [244,248],
+      "press2ZWorld": [242,246],
+      "press4ZWorld": [240,244],
+      "duringThisAction": "neutral, mechanically fixed by the upstream jam candidate; initial sole height248",
+      "correctionSource": "main-agent proposed v3 vertical revision; unapproved",
+      "notContactV2SolidBeam": true,
+      "supportContact": "NPC sole bottom may touch the plate TOP only while XY overlaps; no penetration, side passage or named exemption of body interior"
+    },
+    "player": {
+      "feetImage": [963,596],
+      "fullFootboxSizeWorld": [44,44],
+      "conservativeBodyZWorld": [240,336],
+      "meaning": "Union over floor240 and neutral plate248 support hypotheses plus height88; used as an obstacle to NPC/arm. Does not certify player's actual foot support on the partially overlapping plate."
+    },
+    "insertedShaftObstacle": {
+      "fromImageWorldZ": [959.01953125,590.5,246],
+      "toImageWorldZ": [968,590.5,246],
+      "radiusWorld": 1,
+      "status": "Bound bell-slot-v3 retained terminal state; no insertion/slot validation here",
+      "collisionEnvelope": "The complete capsule AABB is used conservatively; no tool exemption for NPC or its arm"
+    },
+    "floorCheekObstacle": {
+      "boundsImage": [964.8,589.8,1.2,1.4],
+      "zWorld": [240,250],
+      "meaning": "Bound bell-slot-v3 fixed receiver, retained throughout. Its entire outer AABB is conservative here; no actor clearance is borrowed from the bore."
+    },
+    "movingMechanism": "Must be parked and independently cleared by main/Hubble throughout this action. This report does not certify mallet/rope/rack or held/strike interfaces."
+  },
+  "npc": {
+    "fullFootboxSizeWorld": [40,40],
+    "bodyHeightProxyWorld": 88,
+    "rootOriginalImage": [[975,588],[977,599]],
+    "contactRootImage": [979.05,601.05],
+    "rootRevision": "Keep the original waypoint977599, then add a short SE recovery step. Never shrink40 or move the column/rails. Endpoint is a candidate, not a production spawn.",
+    "soleHeight": "248 until the entire40-wide swept footprint has cleared plate south edge y593; then smoothstep to240 by original waypoint977599. It does not lower through the plate. The subsequent recovery/contact/withdraw phases stay at240.",
+    "supportLimit": "The final part of the eight-world descent is an unsupported kinematic drop. Full movement footprint is not a measured sole or a skeletal gait. Balance, support force, safe fall and animation remain pending."
+  },
+  "rigHypothesis": {
+    "provenance": "Explicit new design proportions against the existing88-world proxy, not measured humans, approved sprites or a fitted skeleton",
+    "shoulderOffsetFromRootWorld": [8,8,64],
+    "shoulderMeaning": "Fixed forward/east displaced shoulder in a bent/leaning candidate pose; body height88 is a conservative envelope, not a rigid upright pose claim",
+    "upperArmLengthWorld": 17,
+    "forearmLengthWorld": 15,
+    "upperArmRadiusWorld": 2.25,
+    "forearmRadiusWorld": 1.75,
+    "wristRadiusWorld": 1.5,
+    "wristNeckEndRelativeToWristWorld": [0,3,2],
+    "palmWidthWorld": 5,
+    "palmThicknessWorld": 3,
+    "palmHeightWorld": 8,
+    "palmBoundsRelativeToWristWorld": [-2.5,2,2,2.5,5,10],
+    "restWristOffsetFromShoulderWorld": [12,8,5],
+    "elbowInternalAngleCandidateDegrees": [45,150],
+    "ik": "Exact unequal two-link IK, fixed17/15 lengths, pole = projected world up. No length stretching, discontinuous pole swap or shoulder teleport.",
+    "palmOrientation": "Fixed vertical palm; contact face normal [0,+1,0]; support pillar outward normal [0,-1,0]. Wrist neck is a finite radius1.5 capsule joining wrist to wrist+[0,3,2], at the lower palm edge, not attaching a forearm to the back of the palm. Fingers are included in this single conservative palm/hand box, not independently articulated.",
+    "selfContactLimit": "Adjacent limb volumes intentionally join at shoulder/elbow/wrist. Torso is an exposure envelope, not a skeleton mesh; joint limits other than stated elbow interval and body self-collision are not certified. No such joint overlap exempts rail/column/player contacts."
+  },
+  "namedContact": {
+    "id": "aque-palm-to-se-column-north-face",
+    "targetColumnId": "bell-half-column-se",
+    "surfaceCenterImageWorldZ": [985,608,310],
+    "surfaceOutwardNormalWorld": [0,-1,0],
+    "palmOutwardNormalWorld": [0,1,0],
+    "patchWidthWorld": 5,
+    "patchHeightWorld": 8,
+    "patchZWorld": [306,314],
+    "wristRelativeToSurfaceCenterWorld": [0,-5,-6],
+    "precontactNormalClearanceWorld": 3,
+    "contactTimesMs": [1000,1300],
+    "permission": "Only the palm's south face may coincide with this north-column patch. No column interior overlap, no rail contact, no target-column exemption for upper arm/forearm/wrist; equality is contact, positive penetration fails."
+  },
+  "phases": [
+    {"id":"leave-plate-lose-balance","tMs":[0,600],"root":"975588-to-977599","wrist":"rest-relative-to-shoulder","contact":false},
+    {"id":"additional-recovery-step-and-raise","tMs":[600,850],"root":"977599-to-revised-contact-root","wrist":"rest-at-original-end-to-precontact","contact":false},
+    {"id":"normal-approach","tMs":[850,1000],"root":"fixed-contact-root","wrist":"precontact-to-target","contact":"only at terminal time1000"},
+    {"id":"brace","tMs":[1000,1300],"root":"fixed-contact-root","wrist":"fixed-target","contact":true},
+    {"id":"normal-release","tMs":[1300,1450],"root":"fixed-contact-root","wrist":"target-to-precontact","contact":"only at initial time1300"},
+    {"id":"retract-hand","tMs":[1450,1750],"root":"fixed-contact-root","wrist":"precontact-to-rest-at-contact-root","contact":false},
+    {"id":"short-recovery-step-reversal","tMs":[1750,2000],"root":"revised-contact-root-to-977599","wrist":"rest-relative-to-shoulder","contact":false}
+  ],
+  "interpolation": "Each phase uses smoothstep(u)=3u^2-2u^3, same u for the prescribed root and wrist. Sole height during the first phase uses a second smoothstep only after full plate clearance. Contact/release endpoints preserve position and zero velocity; no automatic layer switch.",
+  "retainedFailures": [
+    {"id":"old-z280-hand-rail","oldPointImageWorldZ":[984,608,280],"finiteHandRadiusWorld":2,"expected":"RED: intersects east and south rails; column designation does not permit either"},
+    {"id":"raised-point-only-is-insufficient","surfaceCenterImageWorldZ":[985,608,303],"expected":"RED: point is above300 but finite palm bottom299 penetrates rails"},
+    {"id":"original-root-human-proportion-arm-too-short","rootImage":[977,599],"expected":"RED: raised-surface wrist is beyond17+15; even a straight arm cannot reach"},
+    {"id":"column-normal-overshoot","overshootWorld":0.01,"expected":"RED: named palm contact cannot authorize entering the column by0.01"}
+  ],
+  "validation": {
+    "script": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3-audit.mjs",
+    "redEvidence": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3-red.json",
+    "greenEvidence": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3-green.json",
+    "continuousMethod": "Outward-padded interval arithmetic over complete time intervals, including fixed-length two-link IK; adaptive subdivision until conservative full component boxes separate. Analytic support/top-face and target-palm plane constraints handle exact boundary contact without erasing solids. Dense pose samples are diagnostics only.",
+    "productionMeaning": "A successful geometric replay does not prove balance, physical load, human anatomy, joint skinning, animation, camera readability or runtime integration."
+  }
+}

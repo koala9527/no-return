@@ -1,0 +1,2428 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "01",
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "recordedAt": "2026-11-29T06:06:07.585Z",
+  "workspaceRoot": "C:/Code/no-return",
+  "status": "source-audit-not-approval",
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "worldSizeApproved": false,
+  "collisionVerified": false,
+  "runtimeExecuted": false,
+  "scope": "Read-only source ruler audit; only this JSON and companion Markdown are authored. No browser, desktop, image edits, package generation or production wiring.",
+  "units": {
+    "texture-px": "source actor frame pixel",
+    "image-px": "original 1254-square map PNG coordinate",
+    "world-px": "logical game distance used by movement/collision/reach, not meters",
+    "design-px": "1280x720 game canvas/camera units, not CSS device pixels",
+    "logic-frame": "fixed simulation frame at 60 Hz"
+  },
+  "sourceFiles": [
+    {
+      "path": "design/gdd/campaign-ten-chapters.md",
+      "sha256": "adf8e3badc5ffa0972064cc617de6f831566e51deadd4ac0d6c318ff36b35db7",
+      "lineCount": 213
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+      "lineCount": 166
+    },
+    {
+      "path": "src/config/animation-config.ts",
+      "sha256": "62e07333ad4b16042363119c1fbb4ad8052b654e697f8e328e9dd1ff76cd580d",
+      "lineCount": 33
+    },
+    {
+      "path": "src/config/camera-config.ts",
+      "sha256": "5a034ed6ef2ae3a3f8c3a1025ba24edd38c5b10d56e7f153869edb6f043bf241",
+      "lineCount": 41
+    },
+    {
+      "path": "src/config/card-config.ts",
+      "sha256": "e36cef3711883d0c62af7468c14573f654d12b6ab255470e44dd590d4428f4a7",
+      "lineCount": 56
+    },
+    {
+      "path": "src/config/chapter-one-config.ts",
+      "sha256": "cd60620c10fed927213a766ff1ae603835b9f9183fc00f51ee0b019319ea0632",
+      "lineCount": 183
+    },
+    {
+      "path": "src/config/chapter-one-graybox.ts",
+      "sha256": "6ec381f6c69f953e759b362c4d5fa01432c36f0da6f7a753ad61daf9673d5a36",
+      "lineCount": 110
+    },
+    {
+      "path": "src/config/feel-config.ts",
+      "sha256": "6c52e12a1b1f2fd28a142eb8a0df073515f3bc09337f70f50239b025967e09f4",
+      "lineCount": 132
+    },
+    {
+      "path": "src/config/game-config.ts",
+      "sha256": "e2b55de88e3ce699011f2837f7696651907e5f4291288d6b16780b3bf2b10fde",
+      "lineCount": 19
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488",
+      "lineCount": 90
+    },
+    {
+      "path": "src/config/weapon-config.ts",
+      "sha256": "d257b6dfa7c704b61ae416414bf3bf83ec0a8ccc2d7a4f0a96821e39dd152b2b",
+      "lineCount": 49
+    },
+    {
+      "path": "src/core/frame-clock.ts",
+      "sha256": "1aeb09e3b6c0a16b042d6780c5a03660690a8035c7cbf22d8422be4f6e284eed",
+      "lineCount": 195
+    },
+    {
+      "path": "src/gameplay/animation/action-choreography.ts",
+      "sha256": "deba79c8cd169b49f913c928b051dbdbef7d8e5cddf5201a4801b7a2e460c21b",
+      "lineCount": 170
+    },
+    {
+      "path": "src/gameplay/animation/fighter-avatar.ts",
+      "sha256": "4d8b4f741f39b3de070b66d23395b177785eb272187ded9a8c3ca995fb30d480",
+      "lineCount": 157
+    },
+    {
+      "path": "src/gameplay/camera/camera-controller.ts",
+      "sha256": "6c5c4f1b86b6fad45277a171b274e0c12474adfff716ef4e1a4084ac3ab6de18",
+      "lineCount": 167
+    },
+    {
+      "path": "src/gameplay/cards/card-run.ts",
+      "sha256": "6cb5cb628d66e6641ed9c74ed4e479952e8ac3f374f2fcac1aefca310941c0ef",
+      "lineCount": 141
+    },
+    {
+      "path": "src/gameplay/collision/attack-sector.ts",
+      "sha256": "65b5bfcb89d004ad491ddf5dd8dc1b46272c38c07d83f148c8d05ccbb3bf6e05",
+      "lineCount": 28
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602",
+      "lineCount": 54
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce",
+      "lineCount": 36
+    },
+    {
+      "path": "src/gameplay/environment/hazard-field.ts",
+      "sha256": "42f418e6d799152639406970d758ef6c1a7ad8d0d5493c6b1bf265dfc0a171f0",
+      "lineCount": 69
+    },
+    {
+      "path": "src/gameplay/level/campaign-contract.ts",
+      "sha256": "ddbfa256338b6b18be6c5e5b2a39e787680721ced786fcd3a792fabf0983a9bc",
+      "lineCount": 209
+    },
+    {
+      "path": "src/gameplay/level/campaign-graybox.ts",
+      "sha256": "956ef99f84470985a9d0d2cad77a99a6e64a7b0b3ae733e7ca6c6016cb1027c1",
+      "lineCount": 152
+    },
+    {
+      "path": "src/gameplay/player/movement.ts",
+      "sha256": "20e1120f303d4b6007fca6e0bc9863f3f8207112691bf8a0f213f724bb7972fd",
+      "lineCount": 51
+    },
+    {
+      "path": "src/gameplay/player/player-controller.ts",
+      "sha256": "f9ab2bf85564c928c5fe7a56d3a84b9d9bd68d2ff71babb4b106249b3a2327fd",
+      "lineCount": 500
+    },
+    {
+      "path": "src/scenes/battle-scene.ts",
+      "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd",
+      "lineCount": 1788
+    },
+    {
+      "path": "src/scenes/campaign-map-lab-scene.ts",
+      "sha256": "2f479ad2fe362a2ce04faf98e4a38ab44854effa27f622023975c3aab552b838",
+      "lineCount": 287
+    },
+    {
+      "path": "src/scenes/campaign-map-tile-lab-scene.ts",
+      "sha256": "4b0483c69d4ff4c49232d9a546ecf929ff2deec14d2e708ca739229d487236c8",
+      "lineCount": 669
+    },
+    {
+      "path": "src/scenes/preload-scene.ts",
+      "sha256": "0d65e76f06a43008efaa428d06135b7456593016176c614a1f31322df62f1ce5",
+      "lineCount": 214
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/blood-night-v11-layout-review-r2.json",
+      "sha256": "a42a2bfcfc609476e8c67b7b8c7a44d0bc51ebaa21d1214ee2c5647f124b35b5",
+      "lineCount": 522
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/blood-night-v11-result.json",
+      "sha256": "8c566b95233da42b4446a677150be3cd1150938caf206ff6e84ebd0b576e0d4a",
+      "lineCount": 43
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/blood-night-v13-result.json",
+      "sha256": "c42a5f6201aa6ad61e2a3481fe53a54ce9896d73fa1b11061869327ccc9bda4c",
+      "lineCount": 51
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/blood-night-v14-result.json",
+      "sha256": "5b573a89d47abb1da0e3205c71a258925fd7fc38ad9208a043e465acfae23f55",
+      "lineCount": 49
+    }
+  ],
+  "assets": {
+    "maps": [
+      {
+        "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v11.png",
+        "absolutePath": "C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v11.png",
+        "sha256": "37d5f4a852f201668bee0fb62f30d87bc68b9e4761b0b42c82384c3929c1df00",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 2100486,
+        "verification": "actual file SHA-256 and PNG IHDR dimensions; not a visual or collision validation",
+        "version": "v11",
+        "record": "tasks/campaign-refactor/evidence/2026-11-28/blood-night-v11-result.json",
+        "recordMatches": true,
+        "artifactRole": "candidate-not-approved",
+        "userReview": "pending",
+        "artReview": "pending",
+        "productionApproved": false,
+        "approvedWalkableGeometry": null,
+        "missingGeometryMeaning": "unknown; never means the entire image is walkable"
+      },
+      {
+        "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v13.png",
+        "absolutePath": "C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v13.png",
+        "sha256": "44c9057cfe6f58a5c032e7feff12d701e2c2000232812ee441e678f761cd7bda",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 2073017,
+        "verification": "actual file SHA-256 and PNG IHDR dimensions; not a visual or collision validation",
+        "version": "v13",
+        "record": "tasks/campaign-refactor/evidence/2026-11-29/blood-night-v13-result.json",
+        "recordMatches": true,
+        "artifactRole": "candidate-not-approved",
+        "userReview": "pending",
+        "artReview": "pending",
+        "productionApproved": false,
+        "approvedWalkableGeometry": null,
+        "missingGeometryMeaning": "unknown; never means the entire image is walkable"
+      },
+      {
+        "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+        "absolutePath": "C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+        "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 2121213,
+        "verification": "actual file SHA-256 and PNG IHDR dimensions; not a visual or collision validation",
+        "version": "v14",
+        "record": "tasks/campaign-refactor/evidence/2026-11-29/blood-night-v14-result.json",
+        "recordMatches": true,
+        "artifactRole": "roof-open-interior-ground-study-not-approved-master",
+        "userReview": "pending",
+        "artReview": "pending",
+        "productionApproved": false,
+        "approvedWalkableGeometry": null,
+        "missingGeometryMeaning": "unknown; never means the entire image is walkable"
+      }
+    ],
+    "playerSpritesheet": {
+      "path": "public/art/actors/player/sheet-transparent.png",
+      "absolutePath": "C:/Code/no-return/public/art/actors/player/sheet-transparent.png",
+      "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e",
+      "width": 512,
+      "height": 512,
+      "bytes": 187908,
+      "verification": "actual file SHA-256 and PNG IHDR dimensions; not a visual or collision validation",
+      "runtimeUrl": "/art/actors/player/sheet-transparent.png",
+      "textureKey": "fighter_directional",
+      "frameColumns": 4,
+      "frameRows": 4,
+      "evidence": [
+        {
+          "path": "src/scenes/preload-scene.ts",
+          "line": 53,
+          "endLine": 56
+        }
+      ]
+    },
+    "longSaberTexture": {
+      "path": "public/art/weapon-long_saber.png",
+      "absolutePath": "C:/Code/no-return/public/art/weapon-long_saber.png",
+      "sha256": "ea4f5eb7216252551a172c3ba100aaf1f866611890efeacbc0f2b07de5d95926",
+      "width": 48,
+      "height": 48,
+      "bytes": 1516,
+      "verification": "actual file SHA-256 and PNG IHDR dimensions; not a visual or collision validation",
+      "runtimeUrl": "/art/weapon-long_saber.png",
+      "usage": "optional actual independent weapon texture; visual longest side 72 is not gameplay reach"
+    }
+  },
+  "parameters": [
+    {
+      "parameter": "logic.framesPerSecond",
+      "value": 60,
+      "unit": "logic-frame/s",
+      "kind": "source",
+      "scope": "battle-controller",
+      "evidence": [
+        {
+          "path": "src/core/frame-clock.ts",
+          "line": 16,
+          "endLine": 16
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 16,
+          "endLine": 16
+        }
+      ],
+      "notes": "Fixed simulation frames; pause/hitstop are not additional movement time."
+    },
+    {
+      "parameter": "avatar.frameSize",
+      "value": [
+        128,
+        128
+      ],
+      "unit": "texture-px",
+      "kind": "source",
+      "scope": "neutral-player-render",
+      "evidence": [
+        {
+          "path": "src/config/animation-config.ts",
+          "line": 14,
+          "endLine": 14
+        },
+        {
+          "path": "src/scenes/preload-scene.ts",
+          "line": 53,
+          "endLine": 56
+        }
+      ],
+      "notes": "Single frame, not the full 512-square spritesheet."
+    },
+    {
+      "parameter": "avatar.displayScale",
+      "value": 1.16,
+      "unit": "world-px/texture-px",
+      "kind": "source",
+      "scope": "neutral-player-render",
+      "evidence": [
+        {
+          "path": "src/config/animation-config.ts",
+          "line": 16,
+          "endLine": 16
+        },
+        {
+          "path": "src/gameplay/animation/fighter-avatar.ts",
+          "line": 55,
+          "endLine": 57
+        }
+      ],
+      "notes": "Neutral pose; render choreography changes scale and offset separately."
+    },
+    {
+      "parameter": "avatar.originInFrame",
+      "value": [
+        64,
+        114
+      ],
+      "unit": "texture-px",
+      "kind": "derived",
+      "scope": "neutral-player-render",
+      "evidence": [
+        {
+          "path": "src/config/animation-config.ts",
+          "line": 14,
+          "endLine": 16
+        },
+        {
+          "path": "src/gameplay/animation/fighter-avatar.ts",
+          "line": 55,
+          "endLine": 57
+        }
+      ],
+      "notes": "Feet anchor; x is half the frame width.",
+      "formula": "[128 * 0.5, 114]"
+    },
+    {
+      "parameter": "avatar.normalizedOrigin",
+      "value": [
+        0.5,
+        0.890625
+      ],
+      "unit": "ratio",
+      "kind": "derived",
+      "scope": "neutral-player-render",
+      "evidence": [
+        {
+          "path": "src/gameplay/animation/fighter-avatar.ts",
+          "line": 55,
+          "endLine": 57
+        },
+        {
+          "path": "src/config/animation-config.ts",
+          "line": 14,
+          "endLine": 16
+        }
+      ],
+      "notes": "Use as transform origin after cropping a frame.",
+      "formula": "[0.5, 114/128]"
+    },
+    {
+      "parameter": "avatar.neutralDisplaySize",
+      "value": [
+        148.48,
+        148.48
+      ],
+      "unit": "world-px",
+      "kind": "derived",
+      "scope": "neutral-player-render",
+      "evidence": [
+        {
+          "path": "src/config/animation-config.ts",
+          "line": 14,
+          "endLine": 16
+        },
+        {
+          "path": "src/gameplay/animation/fighter-avatar.ts",
+          "line": 55,
+          "endLine": 57
+        }
+      ],
+      "notes": "148.48 square includes transparent padding; not collision or opaque bounds.",
+      "formula": "[128,128] * 1.16"
+    },
+    {
+      "parameter": "avatar.neutralFrameRectRelativeToFeet",
+      "value": [
+        -74.24,
+        -132.23999999999998,
+        148.48,
+        148.48
+      ],
+      "unit": "world-px; [x,y,width,height]",
+      "kind": "derived",
+      "scope": "neutral-player-render",
+      "evidence": [
+        {
+          "path": "src/config/animation-config.ts",
+          "line": 14,
+          "endLine": 16
+        },
+        {
+          "path": "src/gameplay/animation/fighter-avatar.ts",
+          "line": 55,
+          "endLine": 57
+        }
+      ],
+      "notes": "Container scale=1, no lift, pose rotation, squash or knockback.",
+      "formula": "[-64,-114,128,128] * 1.16"
+    },
+    {
+      "parameter": "avatar.directionRows",
+      "value": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "unit": "row-index-order",
+      "kind": "source",
+      "scope": "directional-render",
+      "evidence": [
+        {
+          "path": "src/gameplay/animation/action-choreography.ts",
+          "line": 66,
+          "endLine": 70
+        },
+        {
+          "path": "src/gameplay/animation/fighter-avatar.ts",
+          "line": 120,
+          "endLine": 120
+        }
+      ],
+      "notes": "Four columns per row; static down-facing frame is frame 0."
+    },
+    {
+      "parameter": "avatar.staticFrameSourceRect",
+      "value": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "unit": "texture-px; [x,y,width,height]",
+      "kind": "derived",
+      "scope": "static-ruler-choice",
+      "evidence": [
+        {
+          "path": "src/scenes/preload-scene.ts",
+          "line": 53,
+          "endLine": 56
+        },
+        {
+          "path": "src/gameplay/animation/action-choreography.ts",
+          "line": 45,
+          "endLine": 56
+        },
+        {
+          "path": "src/gameplay/animation/action-choreography.ts",
+          "line": 66,
+          "endLine": 70
+        }
+      ],
+      "notes": "Suggested neutral down-facing crop for a ruler, not an animation capture."
+    },
+    {
+      "parameter": "avatar.shadowWidth",
+      "value": 76,
+      "unit": "world-px-at-container-scale-1",
+      "kind": "source",
+      "scope": "render-only",
+      "evidence": [
+        {
+          "path": "src/config/animation-config.ts",
+          "line": 17,
+          "endLine": 17
+        },
+        {
+          "path": "src/gameplay/animation/fighter-avatar.ts",
+          "line": 102,
+          "endLine": 105
+        }
+      ],
+      "notes": "Not foot collision width."
+    },
+    {
+      "parameter": "avatar.weaponDisplayLongestSide",
+      "value": 72,
+      "unit": "world-px",
+      "kind": "source",
+      "scope": "render-only",
+      "evidence": [
+        {
+          "path": "src/config/animation-config.ts",
+          "line": 20,
+          "endLine": 20
+        },
+        {
+          "path": "src/gameplay/animation/fighter-avatar.ts",
+          "line": 151,
+          "endLine": 154
+        }
+      ],
+      "notes": "FitWeapon rescales texture longest side; not weapon reach."
+    },
+    {
+      "parameter": "collision.playerHalfSize",
+      "value": [
+        22,
+        22
+      ],
+      "unit": "world-px",
+      "kind": "source",
+      "scope": "battle-static-obstacles",
+      "evidence": [
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 62,
+          "endLine": 62
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 309,
+          "endLine": 309
+        },
+        {
+          "path": "src/gameplay/collision/move-resolver.ts",
+          "line": 40,
+          "endLine": 51
+        }
+      ],
+      "notes": "Axis-aligned box at logical feet, despite constant named PLAYER_RADIUS."
+    },
+    {
+      "parameter": "collision.playerAabbRelativeToFeet",
+      "value": [
+        -22,
+        -22,
+        44,
+        44
+      ],
+      "unit": "world-px; [x,y,width,height]",
+      "kind": "derived",
+      "scope": "battle-static-obstacles",
+      "evidence": [
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 62,
+          "endLine": 62
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 309,
+          "endLine": 309
+        },
+        {
+          "path": "src/gameplay/collision/move-resolver.ts",
+          "line": 45,
+          "endLine": 49
+        }
+      ],
+      "notes": "Do not multiply by avatar displayScale.",
+      "formula": "[-r,-r,2*r,2*r], r=22"
+    },
+    {
+      "parameter": "collision.enemyAabbRelativeToFeet",
+      "value": [
+        -20,
+        -20,
+        40,
+        40
+      ],
+      "unit": "world-px; [x,y,width,height]",
+      "kind": "derived",
+      "scope": "battle-static-obstacles",
+      "evidence": [
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 63,
+          "endLine": 63
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 769,
+          "endLine": 769
+        },
+        {
+          "path": "src/gameplay/collision/move-resolver.ts",
+          "line": 45,
+          "endLine": 49
+        }
+      ],
+      "notes": "Existing enemy body baseline, not a newly approved A Que body."
+    },
+    {
+      "parameter": "hurt.meleePlayerTargetRadius",
+      "value": 22,
+      "unit": "world-px",
+      "kind": "source",
+      "scope": "battle-melee-target-test",
+      "evidence": [
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 62,
+          "endLine": 62
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 966,
+          "endLine": 972
+        },
+        {
+          "path": "src/gameplay/collision/attack-sector.ts",
+          "line": 15,
+          "endLine": 26
+        }
+      ],
+      "notes": "Distance slack; target center must also be within angular half arc. A dashed circle is illustrative, not exact sector-circle intersection."
+    },
+    {
+      "parameter": "hurt.meleeEnemyTargetRadius",
+      "value": 20,
+      "unit": "world-px",
+      "kind": "source",
+      "scope": "battle-melee-target-test",
+      "evidence": [
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 63,
+          "endLine": 63
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 949,
+          "endLine": 956
+        },
+        {
+          "path": "src/gameplay/collision/attack-sector.ts",
+          "line": 15,
+          "endLine": 26
+        }
+      ],
+      "notes": "Distance slack for existing enemy."
+    },
+    {
+      "parameter": "hurt.hazardPlayerAabbRelativeToFeet",
+      "value": [
+        -22,
+        -22,
+        44,
+        44
+      ],
+      "unit": "world-px; [x,y,width,height]",
+      "kind": "derived",
+      "scope": "battle-environment-hazards",
+      "evidence": [
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 996,
+          "endLine": 999
+        },
+        {
+          "path": "src/gameplay/environment/hazard-field.ts",
+          "line": 59,
+          "endLine": 66
+        }
+      ],
+      "notes": "Separate from melee distance-and-angle semantics; strict AABB overlap."
+    },
+    {
+      "parameter": "movement.baseSpeed",
+      "value": 200,
+      "unit": "world-px/s",
+      "kind": "source",
+      "scope": "battle-no-cards",
+      "evidence": [
+        {
+          "path": "src/config/player-config.ts",
+          "line": 12,
+          "endLine": 12
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 283,
+          "endLine": 298
+        }
+      ],
+      "notes": "Full directional input, steady speed."
+    },
+    {
+      "parameter": "movement.accelFrames",
+      "value": 3,
+      "unit": "logic-frame",
+      "kind": "source",
+      "scope": "battle-controller",
+      "evidence": [
+        {
+          "path": "src/config/player-config.ts",
+          "line": 14,
+          "endLine": 14
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 288,
+          "endLine": 288
+        }
+      ],
+      "notes": "Each step approaches target by base/3, not instant full speed."
+    },
+    {
+      "parameter": "movement.minimumBaseSpeed",
+      "value": 50,
+      "unit": "world-px/s",
+      "kind": "source",
+      "scope": "battle-controller",
+      "evidence": [
+        {
+          "path": "src/config/player-config.ts",
+          "line": 16,
+          "endLine": 16
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 286,
+          "endLine": 286
+        }
+      ],
+      "notes": "Lower clamp after moveMultiplier; not normal speed."
+    },
+    {
+      "parameter": "movement.lightStepMultiplier",
+      "value": 1.1,
+      "unit": "ratio",
+      "kind": "source",
+      "scope": "battle-equipped-light-step",
+      "evidence": [
+        {
+          "path": "src/config/card-config.ts",
+          "line": 36,
+          "endLine": 36
+        },
+        {
+          "path": "src/gameplay/cards/card-run.ts",
+          "line": 27,
+          "endLine": 45
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 311,
+          "endLine": 311
+        }
+      ],
+      "notes": "Only when the current equipment yields this modifier."
+    },
+    {
+      "parameter": "movement.lightStepSpeed",
+      "value": 220,
+      "unit": "world-px/s",
+      "kind": "derived",
+      "scope": "battle-equipped-light-step",
+      "evidence": [
+        {
+          "path": "src/config/player-config.ts",
+          "line": 12,
+          "endLine": 12
+        },
+        {
+          "path": "src/config/card-config.ts",
+          "line": 36,
+          "endLine": 36
+        },
+        {
+          "path": "src/gameplay/cards/card-run.ts",
+          "line": 27,
+          "endLine": 45
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 286,
+          "endLine": 286
+        }
+      ],
+      "notes": "Conditional value; not an independent base speed.",
+      "formula": "200 * 1.1"
+    },
+    {
+      "parameter": "movement.blockMultiplier",
+      "value": 0.4,
+      "unit": "ratio",
+      "kind": "source",
+      "scope": "battle-no-cards",
+      "evidence": [
+        {
+          "path": "src/config/player-config.ts",
+          "line": 19,
+          "endLine": 23
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 284,
+          "endLine": 284
+        }
+      ],
+      "notes": "Additional card blockMoveBonus can change it."
+    },
+    {
+      "parameter": "movement.blockSpeed",
+      "value": 80,
+      "unit": "world-px/s",
+      "kind": "derived",
+      "scope": "battle-no-cards-steady-block",
+      "evidence": [
+        {
+          "path": "src/config/player-config.ts",
+          "line": 12,
+          "endLine": 12
+        },
+        {
+          "path": "src/config/player-config.ts",
+          "line": 22,
+          "endLine": 22
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 284,
+          "endLine": 289
+        }
+      ],
+      "notes": "Subject to movement acceleration.",
+      "formula": "200 * 0.4"
+    },
+    {
+      "parameter": "movement.grayboxSpeed",
+      "value": 260,
+      "unit": "world-px/s",
+      "kind": "source",
+      "scope": "story-graybox-only",
+      "evidence": [
+        {
+          "path": "src/config/chapter-one-graybox.ts",
+          "line": 10,
+          "endLine": 10
+        },
+        {
+          "path": "src/gameplay/level/campaign-graybox.ts",
+          "line": 139,
+          "endLine": 148
+        }
+      ],
+      "notes": "Separate walker, not PlayerController combat."
+    },
+    {
+      "parameter": "movement.tileLabSpeed",
+      "value": 260,
+      "unit": "world-px/s",
+      "kind": "source",
+      "scope": "tile-lab-no-collision",
+      "evidence": [
+        {
+          "path": "src/scenes/campaign-map-tile-lab-scene.ts",
+          "line": 189,
+          "endLine": 198
+        },
+        {
+          "path": "src/scenes/campaign-map-tile-lab-scene.ts",
+          "line": 249,
+          "endLine": 249
+        }
+      ],
+      "notes": "Direct position update; cannot validate passage."
+    },
+    {
+      "parameter": "movement.tileLabMaxDeltaMs",
+      "value": 50,
+      "unit": "ms",
+      "kind": "source",
+      "scope": "tile-lab-no-collision",
+      "evidence": [
+        {
+          "path": "src/scenes/campaign-map-tile-lab-scene.ts",
+          "line": 190,
+          "endLine": 190
+        }
+      ],
+      "notes": "Independent delta clamp, not battle fixed-frame logic."
+    },
+    {
+      "parameter": "dodge.speed",
+      "value": 500,
+      "unit": "world-px/s",
+      "kind": "source",
+      "scope": "battle-no-cards",
+      "evidence": [
+        {
+          "path": "src/config/player-config.ts",
+          "line": 50,
+          "endLine": 51
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 277,
+          "endLine": 279
+        }
+      ],
+      "notes": "Active movement only; collision resolver still applies."
+    },
+    {
+      "parameter": "dodge.startup",
+      "value": 3,
+      "unit": "logic-frame",
+      "kind": "source",
+      "scope": "battle-no-cards",
+      "evidence": [
+        {
+          "path": "src/config/player-config.ts",
+          "line": 40,
+          "endLine": 41
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 247,
+          "endLine": 258
+        }
+      ],
+      "notes": "No dodge movement during startup."
+    },
+    {
+      "parameter": "dodge.active",
+      "value": 6,
+      "unit": "logic-frame",
+      "kind": "source",
+      "scope": "battle-no-cards",
+      "evidence": [
+        {
+          "path": "src/config/player-config.ts",
+          "line": 44,
+          "endLine": 45
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 247,
+          "endLine": 258
+        }
+      ],
+      "notes": "Movement duration, not invulnerability duration."
+    },
+    {
+      "parameter": "dodge.recovery",
+      "value": 8,
+      "unit": "logic-frame",
+      "kind": "source",
+      "scope": "battle-no-cards",
+      "evidence": [
+        {
+          "path": "src/config/player-config.ts",
+          "line": 46,
+          "endLine": 47
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 247,
+          "endLine": 258
+        }
+      ],
+      "notes": "No dodge movement during recovery."
+    },
+    {
+      "parameter": "dodge.cooldown",
+      "value": 20,
+      "unit": "logic-frame",
+      "kind": "source",
+      "scope": "battle-no-cards",
+      "evidence": [
+        {
+          "path": "src/config/player-config.ts",
+          "line": 48,
+          "endLine": 49
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 100,
+          "endLine": 102
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 239,
+          "endLine": 239
+        }
+      ],
+      "notes": "Counters and action state both gate availability; cards reduce cooldown."
+    },
+    {
+      "parameter": "dodge.invincibleWindow",
+      "value": [
+        3,
+        13
+      ],
+      "unit": "logic-frame; half-open [start,end)",
+      "kind": "derived",
+      "scope": "battle-no-cards",
+      "evidence": [
+        {
+          "path": "src/config/player-config.ts",
+          "line": 41,
+          "endLine": 43
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 445,
+          "endLine": 448
+        }
+      ],
+      "notes": "10 frames, includes part of stationary recovery; not the movement segment.",
+      "formula": "[startup, startup+iframeDuration)"
+    },
+    {
+      "parameter": "dodge.unobstructedDistance",
+      "value": 50,
+      "unit": "world-px",
+      "kind": "derived",
+      "scope": "battle-no-cards",
+      "evidence": [
+        {
+          "path": "src/config/player-config.ts",
+          "line": 45,
+          "endLine": 45
+        },
+        {
+          "path": "src/config/player-config.ts",
+          "line": 51,
+          "endLine": 51
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 247,
+          "endLine": 258
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 277,
+          "endLine": 298
+        }
+      ],
+      "notes": "Source arithmetic, not a runtime result.",
+      "formula": "500 * 6 / 60"
+    },
+    {
+      "parameter": "dodge.twoWindDistance",
+      "value": 59,
+      "unit": "world-px",
+      "kind": "derived",
+      "scope": "battle-at-least-two-equipped-wind-cards",
+      "evidence": [
+        {
+          "path": "src/config/card-config.ts",
+          "line": 22,
+          "endLine": 22
+        },
+        {
+          "path": "src/gameplay/cards/card-run.ts",
+          "line": 40,
+          "endLine": 43
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 278,
+          "endLine": 278
+        }
+      ],
+      "notes": "Example modifier from current catalog, not campaign-wide maximum.",
+      "formula": "500 * 1.18 * 6 / 60"
+    },
+    {
+      "parameter": "dash.speed",
+      "value": 600,
+      "unit": "world-px/s",
+      "kind": "source",
+      "scope": "battle-no-cards",
+      "evidence": [
+        {
+          "path": "src/config/player-config.ts",
+          "line": 55,
+          "endLine": 59
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 280,
+          "endLine": 282
+        }
+      ],
+      "notes": "Active phase only."
+    },
+    {
+      "parameter": "dash.phases",
+      "value": [
+        3,
+        8,
+        10
+      ],
+      "unit": "logic-frame; [startup,active,recovery]",
+      "kind": "source",
+      "scope": "battle-no-cards",
+      "evidence": [
+        {
+          "path": "src/config/player-config.ts",
+          "line": 34,
+          "endLine": 34
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 312,
+          "endLine": 313
+        }
+      ],
+      "notes": "Action phases."
+    },
+    {
+      "parameter": "dash.unobstructedDistance",
+      "value": 80,
+      "unit": "world-px",
+      "kind": "derived",
+      "scope": "battle-no-cards",
+      "evidence": [
+        {
+          "path": "src/config/player-config.ts",
+          "line": 34,
+          "endLine": 34
+        },
+        {
+          "path": "src/config/player-config.ts",
+          "line": 55,
+          "endLine": 59
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 280,
+          "endLine": 298
+        }
+      ],
+      "notes": "Source arithmetic, collision can truncate it.",
+      "formula": "600 * 8 / 60"
+    },
+    {
+      "parameter": "dash.roamingDragonDistance",
+      "value": 89.6,
+      "unit": "world-px",
+      "kind": "derived",
+      "scope": "battle-equipped-roaming-dragon",
+      "evidence": [
+        {
+          "path": "src/config/card-config.ts",
+          "line": 38,
+          "endLine": 38
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 281,
+          "endLine": 281
+        }
+      ],
+      "notes": "Example modifier, not assumed default.",
+      "formula": "600 * 1.12 * 8 / 60"
+    },
+    {
+      "parameter": "weapon.long_saber.reach",
+      "value": 60,
+      "unit": "world-px",
+      "kind": "source",
+      "scope": "battle-no-reach-card",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 12,
+          "endLine": 16
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 949,
+          "endLine": 956
+        }
+      ],
+      "notes": "Playtest placeholder; attack center is the logical position."
+    },
+    {
+      "parameter": "weapon.long_saber.arc",
+      "value": 60,
+      "unit": "degree-full-angle",
+      "kind": "source",
+      "scope": "battle-no-arc-card",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 12,
+          "endLine": 16
+        },
+        {
+          "path": "src/gameplay/collision/attack-sector.ts",
+          "line": 21,
+          "endLine": 26
+        }
+      ],
+      "notes": "Target center must be inside half of this full angle."
+    },
+    {
+      "parameter": "weapon.long_saber.ordinaryAttackPhases",
+      "value": [
+        4,
+        3,
+        12
+      ],
+      "unit": "logic-frame; [startup,active,recovery]",
+      "kind": "source",
+      "scope": "battle-no-frame-card",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 12,
+          "endLine": 16
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 301,
+          "endLine": 307
+        }
+      ],
+      "notes": "Ordinary attack; not all action types."
+    },
+    {
+      "parameter": "weapon.long_saber.enemyCenterDistanceLimit",
+      "value": 80,
+      "unit": "world-px",
+      "kind": "derived",
+      "scope": "existing-enemy-radius-20",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 12,
+          "endLine": 16
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 954,
+          "endLine": 954
+        },
+        {
+          "path": "src/gameplay/collision/attack-sector.ts",
+          "line": 18,
+          "endLine": 18
+        }
+      ],
+      "notes": "Radial condition only; angle, active phase and combat resolution also apply.",
+      "formula": "60 + 20"
+    },
+    {
+      "parameter": "weapon.short_knife.reach",
+      "value": 45,
+      "unit": "world-px",
+      "kind": "source",
+      "scope": "battle-no-reach-card",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 18,
+          "endLine": 22
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 949,
+          "endLine": 956
+        }
+      ],
+      "notes": "Playtest placeholder; attack center is the logical position."
+    },
+    {
+      "parameter": "weapon.short_knife.arc",
+      "value": 50,
+      "unit": "degree-full-angle",
+      "kind": "source",
+      "scope": "battle-no-arc-card",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 18,
+          "endLine": 22
+        },
+        {
+          "path": "src/gameplay/collision/attack-sector.ts",
+          "line": 21,
+          "endLine": 26
+        }
+      ],
+      "notes": "Target center must be inside half of this full angle."
+    },
+    {
+      "parameter": "weapon.short_knife.ordinaryAttackPhases",
+      "value": [
+        3,
+        2,
+        8
+      ],
+      "unit": "logic-frame; [startup,active,recovery]",
+      "kind": "source",
+      "scope": "battle-no-frame-card",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 18,
+          "endLine": 22
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 301,
+          "endLine": 307
+        }
+      ],
+      "notes": "Ordinary attack; not all action types."
+    },
+    {
+      "parameter": "weapon.short_knife.enemyCenterDistanceLimit",
+      "value": 65,
+      "unit": "world-px",
+      "kind": "derived",
+      "scope": "existing-enemy-radius-20",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 18,
+          "endLine": 22
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 954,
+          "endLine": 954
+        },
+        {
+          "path": "src/gameplay/collision/attack-sector.ts",
+          "line": 18,
+          "endLine": 18
+        }
+      ],
+      "notes": "Radial condition only; angle, active phase and combat resolution also apply.",
+      "formula": "45 + 20"
+    },
+    {
+      "parameter": "weapon.dual_blades.reach",
+      "value": 50,
+      "unit": "world-px",
+      "kind": "source",
+      "scope": "battle-no-reach-card",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 24,
+          "endLine": 28
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 949,
+          "endLine": 956
+        }
+      ],
+      "notes": "Playtest placeholder; attack center is the logical position."
+    },
+    {
+      "parameter": "weapon.dual_blades.arc",
+      "value": 45,
+      "unit": "degree-full-angle",
+      "kind": "source",
+      "scope": "battle-no-arc-card",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 24,
+          "endLine": 28
+        },
+        {
+          "path": "src/gameplay/collision/attack-sector.ts",
+          "line": 21,
+          "endLine": 26
+        }
+      ],
+      "notes": "Target center must be inside half of this full angle."
+    },
+    {
+      "parameter": "weapon.dual_blades.ordinaryAttackPhases",
+      "value": [
+        3,
+        2,
+        10
+      ],
+      "unit": "logic-frame; [startup,active,recovery]",
+      "kind": "source",
+      "scope": "battle-no-frame-card",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 24,
+          "endLine": 28
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 301,
+          "endLine": 307
+        }
+      ],
+      "notes": "Ordinary attack; not all action types."
+    },
+    {
+      "parameter": "weapon.dual_blades.enemyCenterDistanceLimit",
+      "value": 70,
+      "unit": "world-px",
+      "kind": "derived",
+      "scope": "existing-enemy-radius-20",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 24,
+          "endLine": 28
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 954,
+          "endLine": 954
+        },
+        {
+          "path": "src/gameplay/collision/attack-sector.ts",
+          "line": 18,
+          "endLine": 18
+        }
+      ],
+      "notes": "Radial condition only; angle, active phase and combat resolution also apply.",
+      "formula": "50 + 20"
+    },
+    {
+      "parameter": "weapon.spear.reach",
+      "value": 90,
+      "unit": "world-px",
+      "kind": "source",
+      "scope": "battle-no-reach-card",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 30,
+          "endLine": 34
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 949,
+          "endLine": 956
+        }
+      ],
+      "notes": "Playtest placeholder; attack center is the logical position."
+    },
+    {
+      "parameter": "weapon.spear.arc",
+      "value": 30,
+      "unit": "degree-full-angle",
+      "kind": "source",
+      "scope": "battle-no-arc-card",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 30,
+          "endLine": 34
+        },
+        {
+          "path": "src/gameplay/collision/attack-sector.ts",
+          "line": 21,
+          "endLine": 26
+        }
+      ],
+      "notes": "Target center must be inside half of this full angle."
+    },
+    {
+      "parameter": "weapon.spear.ordinaryAttackPhases",
+      "value": [
+        6,
+        3,
+        14
+      ],
+      "unit": "logic-frame; [startup,active,recovery]",
+      "kind": "source",
+      "scope": "battle-no-frame-card",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 30,
+          "endLine": 34
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 301,
+          "endLine": 307
+        }
+      ],
+      "notes": "Ordinary attack; not all action types."
+    },
+    {
+      "parameter": "weapon.spear.enemyCenterDistanceLimit",
+      "value": 110,
+      "unit": "world-px",
+      "kind": "derived",
+      "scope": "existing-enemy-radius-20",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 30,
+          "endLine": 34
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 954,
+          "endLine": 954
+        },
+        {
+          "path": "src/gameplay/collision/attack-sector.ts",
+          "line": 18,
+          "endLine": 18
+        }
+      ],
+      "notes": "Radial condition only; angle, active phase and combat resolution also apply.",
+      "formula": "90 + 20"
+    },
+    {
+      "parameter": "weapon.heavy_saber.reach",
+      "value": 70,
+      "unit": "world-px",
+      "kind": "source",
+      "scope": "battle-no-reach-card",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 36,
+          "endLine": 40
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 949,
+          "endLine": 956
+        }
+      ],
+      "notes": "Playtest placeholder; attack center is the logical position."
+    },
+    {
+      "parameter": "weapon.heavy_saber.arc",
+      "value": 70,
+      "unit": "degree-full-angle",
+      "kind": "source",
+      "scope": "battle-no-arc-card",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 36,
+          "endLine": 40
+        },
+        {
+          "path": "src/gameplay/collision/attack-sector.ts",
+          "line": 21,
+          "endLine": 26
+        }
+      ],
+      "notes": "Target center must be inside half of this full angle."
+    },
+    {
+      "parameter": "weapon.heavy_saber.ordinaryAttackPhases",
+      "value": [
+        14,
+        4,
+        24
+      ],
+      "unit": "logic-frame; [startup,active,recovery]",
+      "kind": "source",
+      "scope": "battle-no-frame-card",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 36,
+          "endLine": 40
+        },
+        {
+          "path": "src/gameplay/player/player-controller.ts",
+          "line": 301,
+          "endLine": 307
+        }
+      ],
+      "notes": "Ordinary attack; not all action types."
+    },
+    {
+      "parameter": "weapon.heavy_saber.enemyCenterDistanceLimit",
+      "value": 90,
+      "unit": "world-px",
+      "kind": "derived",
+      "scope": "existing-enemy-radius-20",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 36,
+          "endLine": 40
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 954,
+          "endLine": 954
+        },
+        {
+          "path": "src/gameplay/collision/attack-sector.ts",
+          "line": 18,
+          "endLine": 18
+        }
+      ],
+      "notes": "Radial condition only; angle, active phase and combat resolution also apply.",
+      "formula": "70 + 20"
+    },
+    {
+      "parameter": "weapon.startingWeapon",
+      "value": "long_saber",
+      "unit": "weapon-id",
+      "kind": "source",
+      "scope": "existing-battle",
+      "evidence": [
+        {
+          "path": "src/config/weapon-config.ts",
+          "line": 44,
+          "endLine": 45
+        }
+      ],
+      "notes": "Baseline ruler; not approval of a new encounter loadout."
+    },
+    {
+      "parameter": "weapon.longEdgeReachBonus",
+      "value": 10,
+      "unit": "world-px",
+      "kind": "source",
+      "scope": "battle-equipped-long-edge",
+      "evidence": [
+        {
+          "path": "src/config/card-config.ts",
+          "line": 39,
+          "endLine": 39
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 953,
+          "endLine": 953
+        }
+      ],
+      "notes": "Show independently from base weapon reach."
+    },
+    {
+      "parameter": "camera.designViewport",
+      "value": [
+        1280,
+        720
+      ],
+      "unit": "design-px",
+      "kind": "source",
+      "scope": "battle",
+      "evidence": [
+        {
+          "path": "src/config/game-config.ts",
+          "line": 13,
+          "endLine": 15
+        },
+        {
+          "path": "src/config/camera-config.ts",
+          "line": 7,
+          "endLine": 7
+        }
+      ],
+      "notes": "CSS viewport may resize this; not the map image dimensions."
+    },
+    {
+      "parameter": "camera.deadzone",
+      "value": [
+        480,
+        270
+      ],
+      "unit": "design-px-configured",
+      "kind": "source",
+      "scope": "battle",
+      "evidence": [
+        {
+          "path": "src/config/camera-config.ts",
+          "line": 9,
+          "endLine": 9
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 464,
+          "endLine": 464
+        }
+      ],
+      "notes": "Not a safe arena area."
+    },
+    {
+      "parameter": "camera.exploreZoom",
+      "value": 1,
+      "unit": "ratio",
+      "kind": "source",
+      "scope": "battle",
+      "evidence": [
+        {
+          "path": "src/config/feel-config.ts",
+          "line": 95,
+          "endLine": 95
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 826,
+          "endLine": 831
+        }
+      ],
+      "notes": "Target zoom."
+    },
+    {
+      "parameter": "camera.combatZoom",
+      "value": 1.055,
+      "unit": "ratio",
+      "kind": "source",
+      "scope": "battle",
+      "evidence": [
+        {
+          "path": "src/config/feel-config.ts",
+          "line": 95,
+          "endLine": 95
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 826,
+          "endLine": 831
+        }
+      ],
+      "notes": "Transitioned target, not constant from first combat frame."
+    },
+    {
+      "parameter": "camera.nominalCombatWorldView",
+      "value": [
+        1213.2701421800948,
+        682.4644549763034
+      ],
+      "unit": "world-px",
+      "kind": "derived",
+      "scope": "battle-nominal-full-viewport",
+      "evidence": [
+        {
+          "path": "src/config/game-config.ts",
+          "line": 13,
+          "endLine": 15
+        },
+        {
+          "path": "src/config/feel-config.ts",
+          "line": 95,
+          "endLine": 95
+        }
+      ],
+      "notes": "HUD, lookahead, tracking and actual camera.worldView need runtime observation.",
+      "formula": "[1280,720]/1.055"
+    },
+    {
+      "parameter": "camera.lookaheadDistance",
+      "value": 100,
+      "unit": "world-px",
+      "kind": "source",
+      "scope": "battle-camera-controller",
+      "evidence": [
+        {
+          "path": "src/config/camera-config.ts",
+          "line": 20,
+          "endLine": 20
+        },
+        {
+          "path": "src/gameplay/camera/camera-controller.ts",
+          "line": 80,
+          "endLine": 83
+        }
+      ],
+      "notes": "Not a reaction-space guarantee."
+    },
+    {
+      "parameter": "camera.followLerpExplore",
+      "value": 0.1,
+      "unit": "ratio-per-step",
+      "kind": "source",
+      "scope": "battle",
+      "evidence": [
+        {
+          "path": "src/config/camera-config.ts",
+          "line": 11,
+          "endLine": 11
+        }
+      ],
+      "notes": "Rendering/tracking parameter."
+    },
+    {
+      "parameter": "camera.followLerpCombat",
+      "value": 0.04,
+      "unit": "ratio-per-step",
+      "kind": "source",
+      "scope": "battle",
+      "evidence": [
+        {
+          "path": "src/config/camera-config.ts",
+          "line": 13,
+          "endLine": 13
+        }
+      ],
+      "notes": "Rendering/tracking parameter."
+    },
+    {
+      "parameter": "camera.grayboxViewport",
+      "value": [
+        1280,
+        425
+      ],
+      "unit": "design-px",
+      "kind": "source",
+      "scope": "story-graybox",
+      "evidence": [
+        {
+          "path": "src/scenes/campaign-map-lab-scene.ts",
+          "line": 235,
+          "endLine": 237
+        },
+        {
+          "path": "src/config/game-config.ts",
+          "line": 13,
+          "endLine": 13
+        }
+      ],
+      "notes": "Viewport starts at screen y=110."
+    },
+    {
+      "parameter": "camera.grayboxFollowZoom",
+      "value": 0.85,
+      "unit": "ratio",
+      "kind": "source",
+      "scope": "story-graybox",
+      "evidence": [
+        {
+          "path": "src/scenes/campaign-map-lab-scene.ts",
+          "line": 237,
+          "endLine": 237
+        }
+      ],
+      "notes": "Different from the battle camera."
+    },
+    {
+      "parameter": "camera.grayboxNominalFollowWorldView",
+      "value": [
+        1505.8823529411766,
+        500
+      ],
+      "unit": "world-px",
+      "kind": "derived",
+      "scope": "story-graybox",
+      "evidence": [
+        {
+          "path": "src/scenes/campaign-map-lab-scene.ts",
+          "line": 235,
+          "endLine": 240
+        }
+      ],
+      "notes": "Not proof of battle readability.",
+      "formula": "[1280,425]/0.85"
+    },
+    {
+      "parameter": "camera.tileLabZoom",
+      "value": 0.5,
+      "unit": "ratio",
+      "kind": "source",
+      "scope": "tile-lab-no-collision",
+      "evidence": [
+        {
+          "path": "src/scenes/campaign-map-tile-lab-scene.ts",
+          "line": 354,
+          "endLine": 354
+        }
+      ],
+      "notes": "Old observation slice, not the static ruler zoom."
+    },
+    {
+      "parameter": "graybox.provisionalWorldSize",
+      "value": [
+        8192,
+        8192
+      ],
+      "unit": "world-px",
+      "kind": "source",
+      "scope": "independently-authored-graybox",
+      "evidence": [
+        {
+          "path": "src/config/chapter-one-graybox.ts",
+          "line": 4,
+          "endLine": 5
+        },
+        {
+          "path": "src/config/chapter-one-graybox.ts",
+          "line": 25,
+          "endLine": 25
+        }
+      ],
+      "notes": "Explicitly provisional, not fitted to generated artwork; no coordinate projection."
+    },
+    {
+      "parameter": "graybox.actorHalfSize",
+      "value": [
+        22,
+        22
+      ],
+      "unit": "world-px",
+      "kind": "derived",
+      "scope": "story-graybox",
+      "evidence": [
+        {
+          "path": "src/config/chapter-one-graybox.ts",
+          "line": 25,
+          "endLine": 25
+        },
+        {
+          "path": "src/gameplay/level/campaign-graybox.ts",
+          "line": 143,
+          "endLine": 143
+        }
+      ],
+      "notes": "actorRadius is used for both AABB half axes."
+    },
+    {
+      "parameter": "graybox.maxStep",
+      "value": 4,
+      "unit": "world-px",
+      "kind": "source",
+      "scope": "story-graybox",
+      "evidence": [
+        {
+          "path": "src/gameplay/level/campaign-graybox.ts",
+          "line": 24,
+          "endLine": 24
+        },
+        {
+          "path": "src/gameplay/level/campaign-graybox.ts",
+          "line": 141,
+          "endLine": 141
+        }
+      ],
+      "notes": "Substep bound; battle movement uses a different call pattern."
+    },
+    {
+      "parameter": "graybox.maxDeltaMs",
+      "value": 250,
+      "unit": "ms",
+      "kind": "source",
+      "scope": "story-graybox",
+      "evidence": [
+        {
+          "path": "src/gameplay/level/campaign-graybox.ts",
+          "line": 23,
+          "endLine": 23
+        },
+        {
+          "path": "src/gameplay/level/campaign-graybox.ts",
+          "line": 139,
+          "endLine": 139
+        }
+      ],
+      "notes": "Walker input clamp."
+    },
+    {
+      "parameter": "graybox.hammerPhaseData",
+      "value": [
+        54,
+        18,
+        36
+      ],
+      "unit": "logic-frame; [startup,active,recovery]",
+      "kind": "source",
+      "scope": "story-data-only-not-executed-hammer",
+      "evidence": [
+        {
+          "path": "src/config/chapter-one-graybox.ts",
+          "line": 79,
+          "endLine": 79
+        },
+        {
+          "path": "src/gameplay/level/campaign-contract.ts",
+          "line": 15,
+          "endLine": 15
+        }
+      ],
+      "notes": "One triplet; no per-swing timing, sweep geometry, elevation or slot interaction."
+    },
+    {
+      "parameter": "graybox.hammerPhaseSeconds",
+      "value": [
+        0.9,
+        0.3,
+        0.6
+      ],
+      "unit": "s-at-60Hz",
+      "kind": "derived",
+      "scope": "story-data-only-not-executed-hammer",
+      "evidence": [
+        {
+          "path": "src/config/chapter-one-graybox.ts",
+          "line": 79,
+          "endLine": 79
+        },
+        {
+          "path": "src/config/player-config.ts",
+          "line": 6,
+          "endLine": 6
+        }
+      ],
+      "notes": "Only a numeric conversion, not an implemented encounter.",
+      "formula": "[54,18,36]/60"
+    },
+    {
+      "parameter": "scale.candidateWorldWidths",
+      "value": [
+        4096,
+        6144,
+        8192
+      ],
+      "unit": "world-px",
+      "kind": "proposal",
+      "scope": "static-comparison-only",
+      "evidence": [],
+      "notes": "User-requested what-if widths; none approved."
+    }
+  ],
+  "legacyLayout": {
+    "path": "tasks/campaign-refactor/evidence/2026-11-28/blood-night-v11-layout-review-r2.json",
+    "sha256": "a42a2bfcfc609476e8c67b7b8c7a44d0bc51ebaa21d1214ee2c5647f124b35b5",
+    "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v11.png",
+    "sourceSha256": "37d5f4a852f201668bee0fb62f30d87bc68b9e4761b0b42c82384c3929c1df00",
+    "width": 1254,
+    "height": 1254,
+    "revision": 2,
+    "coordinateSystem": "image-px; continuous geometric coordinates; no extra half-pixel offset for ruler dimensions",
+    "geometry": [
+      {
+        "id": "arena-archive",
+        "geometry": {
+          "type": "bbox",
+          "bbox": [
+            237,
+            531,
+            83,
+            116
+          ]
+        },
+        "sourceVersion": "v11",
+        "sourceSha256": "37d5f4a852f201668bee0fb62f30d87bc68b9e4761b0b42c82384c3929c1df00",
+        "status": "proposal-not-approved",
+        "appliesToV13": false,
+        "appliesToV14": false,
+        "approvedCollisionGeometry": false
+      },
+      {
+        "id": "arena-bell",
+        "geometry": {
+          "type": "bbox",
+          "bbox": [
+            884,
+            631,
+            129,
+            43
+          ]
+        },
+        "sourceVersion": "v11",
+        "sourceSha256": "37d5f4a852f201668bee0fb62f30d87bc68b9e4761b0b42c82384c3929c1df00",
+        "status": "proposal-not-approved",
+        "appliesToV13": false,
+        "appliesToV14": false,
+        "approvedCollisionGeometry": false
+      },
+      {
+        "id": "arena-temple",
+        "geometry": {
+          "type": "polygon",
+          "points": [
+            [
+              494,
+              365
+            ],
+            [
+              756,
+              365
+            ],
+            [
+              756,
+              455
+            ],
+            [
+              738,
+              455
+            ],
+            [
+              738,
+              507
+            ],
+            [
+              576,
+              507
+            ],
+            [
+              576,
+              435
+            ],
+            [
+              494,
+              435
+            ]
+          ]
+        },
+        "sourceVersion": "v11",
+        "sourceSha256": "37d5f4a852f201668bee0fb62f30d87bc68b9e4761b0b42c82384c3929c1df00",
+        "status": "proposal-not-approved",
+        "appliesToV13": false,
+        "appliesToV14": false,
+        "approvedCollisionGeometry": false
+      }
+    ],
+    "templePolygonAreaImagePxSquared": 30364,
+    "notForAutomaticProjection": true
+  },
+  "candidateConversions": [
+    {
+      "worldWidth": 4096,
+      "worldHeight": 4096,
+      "worldSizeApproved": false,
+      "worldPxPerImagePx": 3.266347687400319,
+      "imagePxPerWorldPx": 0.30615234375,
+      "referenceVersion": "v11-r2-only-not-v13-v14-layout",
+      "bellWorldDimensions": [
+        421.35885167464113,
+        140.45295055821373
+      ],
+      "archiveWorldDimensions": [
+        271.10685805422645,
+        378.896331738437
+      ],
+      "templeWorldBoundingBoxDimensions": [
+        855.7830940988836,
+        463.8213716108453
+      ],
+      "templePolygonWorldArea": 323954.34235581703,
+      "templeNorthFullWidthStripDepthWorld": 228.64433811802232,
+      "templeBottomStripWidthWorld": 529.1483253588517,
+      "conditionalEmptyBellRectangle": {
+        "assumption": "bbox is entirely obstacle-free ground bounded by parallel non-crossable sides; this is NOT established",
+        "playerCenterVerticalSpan": 96.45295055821373,
+        "centeredVerticalTravelToEitherEdge": 48.226475279106864,
+        "centeredVerticalTravelMinusBaseDodge": -1.7735247208931355,
+        "passFail": null
+      },
+      "overlaysInOriginalImagePixels": {
+        "neutralAvatarFrameSide": 45.457499999999996,
+        "neutralAvatarFrameRectRelativeToFeet": [
+          -22.728749999999998,
+          -40.48558593749999,
+          45.457499999999996,
+          45.457499999999996
+        ],
+        "footAabbSide": 13.470703125,
+        "meleePlayerTargetRadius": 6.7353515625,
+        "longSaberReach": 18.369140625,
+        "longSaberEnemyCenterDistanceLimit": 24.4921875,
+        "dodgeDisplacement": 15.3076171875,
+        "dashDisplacement": 24.4921875,
+        "nominalCombatView": [
+          371.4454976303318,
+          208.93809241706163
+        ]
+      },
+      "unobstructedSteadyTravelSecondsPer100ImagePx": {
+        "battleBase200": 1.6331738437001595,
+        "battleLightStep220": 1.4847034942728723,
+        "graybox260": 1.2562875720770459
+      },
+      "units": {
+        "dimensions": "world-px unless explicitly image pixels",
+        "area": "world-px^2",
+        "travel": "s; no acceleration, obstacles, combat or pause"
+      }
+    },
+    {
+      "worldWidth": 6144,
+      "worldHeight": 6144,
+      "worldSizeApproved": false,
+      "worldPxPerImagePx": 4.899521531100478,
+      "imagePxPerWorldPx": 0.2041015625,
+      "referenceVersion": "v11-r2-only-not-v13-v14-layout",
+      "bellWorldDimensions": [
+        632.0382775119617,
+        210.67942583732057
+      ],
+      "archiveWorldDimensions": [
+        406.6602870813397,
+        568.3444976076555
+      ],
+      "templeWorldBoundingBoxDimensions": [
+        1283.6746411483252,
+        695.7320574162679
+      ],
+      "templePolygonWorldArea": 728897.2703005883,
+      "templeNorthFullWidthStripDepthWorld": 342.96650717703346,
+      "templeBottomStripWidthWorld": 793.7224880382774,
+      "conditionalEmptyBellRectangle": {
+        "assumption": "bbox is entirely obstacle-free ground bounded by parallel non-crossable sides; this is NOT established",
+        "playerCenterVerticalSpan": 166.67942583732057,
+        "centeredVerticalTravelToEitherEdge": 83.33971291866028,
+        "centeredVerticalTravelMinusBaseDodge": 33.33971291866028,
+        "passFail": null
+      },
+      "overlaysInOriginalImagePixels": {
+        "neutralAvatarFrameSide": 30.305,
+        "neutralAvatarFrameRectRelativeToFeet": [
+          -15.1525,
+          -26.990390624999996,
+          30.305,
+          30.305
+        ],
+        "footAabbSide": 8.98046875,
+        "meleePlayerTargetRadius": 4.490234375,
+        "longSaberReach": 12.24609375,
+        "longSaberEnemyCenterDistanceLimit": 16.328125,
+        "dodgeDisplacement": 10.205078125,
+        "dashDisplacement": 16.328125,
+        "nominalCombatView": [
+          247.63033175355451,
+          139.29206161137444
+        ]
+      },
+      "unobstructedSteadyTravelSecondsPer100ImagePx": {
+        "battleBase200": 2.449760765550239,
+        "battleLightStep220": 2.2270552414093086,
+        "graybox260": 1.8844313581155687
+      },
+      "units": {
+        "dimensions": "world-px unless explicitly image pixels",
+        "area": "world-px^2",
+        "travel": "s; no acceleration, obstacles, combat or pause"
+      }
+    },
+    {
+      "worldWidth": 8192,
+      "worldHeight": 8192,
+      "worldSizeApproved": false,
+      "worldPxPerImagePx": 6.532695374800638,
+      "imagePxPerWorldPx": 0.153076171875,
+      "referenceVersion": "v11-r2-only-not-v13-v14-layout",
+      "bellWorldDimensions": [
+        842.7177033492823,
+        280.90590111642746
+      ],
+      "archiveWorldDimensions": [
+        542.2137161084529,
+        757.792663476874
+      ],
+      "templeWorldBoundingBoxDimensions": [
+        1711.5661881977671,
+        927.6427432216906
+      ],
+      "templePolygonWorldArea": 1295817.3694232681,
+      "templeNorthFullWidthStripDepthWorld": 457.28867623604464,
+      "templeBottomStripWidthWorld": 1058.2966507177034,
+      "conditionalEmptyBellRectangle": {
+        "assumption": "bbox is entirely obstacle-free ground bounded by parallel non-crossable sides; this is NOT established",
+        "playerCenterVerticalSpan": 236.90590111642746,
+        "centeredVerticalTravelToEitherEdge": 118.45295055821373,
+        "centeredVerticalTravelMinusBaseDodge": 68.45295055821373,
+        "passFail": null
+      },
+      "overlaysInOriginalImagePixels": {
+        "neutralAvatarFrameSide": 22.728749999999998,
+        "neutralAvatarFrameRectRelativeToFeet": [
+          -11.364374999999999,
+          -20.242792968749995,
+          22.728749999999998,
+          22.728749999999998
+        ],
+        "footAabbSide": 6.7353515625,
+        "meleePlayerTargetRadius": 3.36767578125,
+        "longSaberReach": 9.1845703125,
+        "longSaberEnemyCenterDistanceLimit": 12.24609375,
+        "dodgeDisplacement": 7.65380859375,
+        "dashDisplacement": 12.24609375,
+        "nominalCombatView": [
+          185.7227488151659,
+          104.46904620853081
+        ]
+      },
+      "unobstructedSteadyTravelSecondsPer100ImagePx": {
+        "battleBase200": 3.266347687400319,
+        "battleLightStep220": 2.9694069885457446,
+        "graybox260": 2.5125751441540918
+      },
+      "units": {
+        "dimensions": "world-px unless explicitly image pixels",
+        "area": "world-px^2",
+        "travel": "s; no acceleration, obstacles, combat or pause"
+      }
+    }
+  ],
+  "rulerContract": {
+    "physicsEnabled": false,
+    "approvalOutput": false,
+    "assumptions": [
+      "Map is displayed with unchanged aspect ratio and no crop; account separately for object-fit letterbox offset.",
+      "Treat selected marker as logical feet position; neutral sprite excludes choreography and knockback.",
+      "Source image is bound by SHA, never just version label or dimensions."
+    ],
+    "formulas": {
+      "worldLengthToCss": "worldLength * displayedMapCssWidth / candidateWorldWidth",
+      "imagePointToCss": "imagePoint * displayedMapCssWidth / 1254 + displayedMapOffsetCss",
+      "frameCrop": "[frameColumn * 128, directionRow * 128, 128, 128]",
+      "spriteDisplaySideCss": "128 * 1.16 * displayedMapCssWidth / candidateWorldWidth",
+      "footBoxSideCss": "44 * displayedMapCssWidth / candidateWorldWidth",
+      "longSaberReachCss": "60 * displayedMapCssWidth / candidateWorldWidth",
+      "saberCenterLimitAgainstExistingEnemyCss": "(60 + 20) * displayedMapCssWidth / candidateWorldWidth"
+    },
+    "requiredDistinctLabels": [
+      "neutral avatar render frame, includes transparent padding",
+      "logical feet point",
+      "movement static-obstacle AABB 44x44",
+      "melee target radius reference 22; actual center-angle test",
+      "hazard hurt AABB 44x44",
+      "weapon reach 60; separately target-center distance limit 80",
+      "200 base / 220 with light-step / 260 graybox or no-collision tile lab"
+    ],
+    "prohibitedInferences": [
+      "No ground from roof footprint, prompt locating box or image brightness.",
+      "No inherited v11-r2 arena/route approvals on v13 or v14.",
+      "No collision or spawn validity from static overlay.",
+      "Do not apply displayScale to collision/reach.",
+      "Do not apply battle camera zoom a second time to full-map ruler overlays.",
+      "No gap-closing or graybox-coordinate projection.",
+      "No world-size approval or arbitrary percentage threshold."
+    ]
+  },
+  "bellAssessment": {
+    "status": "unproven-story-and-mechanics",
+    "narrativeEvidence": [
+      {
+        "path": "design/narrative/01-blood-night.md",
+        "line": 89,
+        "endLine": 89
+      },
+      {
+        "path": "design/narrative/01-blood-night.md",
+        "line": 101,
+        "endLine": 111
+      },
+      {
+        "path": "design/gdd/campaign-ten-chapters.md",
+        "line": 54,
+        "endLine": 54
+      },
+      {
+        "path": "design/gdd/campaign-ten-chapters.md",
+        "line": 182,
+        "endLine": 182
+      }
+    ],
+    "conclusion": "The v11-r2 outdoor court cannot be established as a faithful implementation of the upstairs three-swing encounter by scale conversion. v14 offers newly proposed floors, not recovered or approved walkable space.",
+    "missingRuntimeDefinitions": [
+      "stair-to-half-storey topology and floor membership",
+      "hammer pivot, length, thickness and each of three swept volumes",
+      "two-high-one-low rules, tells and per-swing time windows",
+      "safe waiting space, last-stair visibility and reachable crossbeam slot after the final sweep",
+      "layer-aware hits and route to descend/receive the side-door key"
+    ],
+    "existingImplementation": "graybox moves triplet 54/18/36; hazards empty; walking/dialogue scene only",
+    "searchCoverage": "Scoped src search for three-swing-hammer found only config definition and encounter reference; no claim of exhaustive all-system formal proof",
+    "noApprovedScale": true
+  },
+  "runtimeEvidenceRequired": [
+    "Selected image hash plus independently authored floor/obstacle/layer geometry.",
+    "Actual PlayerController with collision resolver and chosen equipment; record complete body paths, corner/door clearance and dodge/dash truncation.",
+    "Executable three-swing encounter with per-frame swept danger, safe waits, last-step approach and reachable slot during recovery.",
+    "Actual camera.worldView and HUD/roof/actor occlusion through the attack and zoom transition.",
+    "Four encounter loops, checkpoints, retries, key gating and route travel/dialogue/fight times."
+  ],
+  "coverageLimits": [
+    "No game/browser/physics or automated test suite was run.",
+    "50/80 distances and all scale conversions are source-derived unobstructed arithmetic, not observed runtime outcomes.",
+    "No new visual inspection or floor tracing of v13/v14 was performed.",
+    "Asset checks are byte SHA and PNG IHDR dimensions, not segmentation/alpha occupancy validation.",
+    "Current source constants include playtest placeholders; approvals remain human pending."
+  ],
+  "readOnlyValidation": {
+    "checkedAt": "2026-11-29T06:06:49.971Z",
+    "parameterCount": 80,
+    "sourceFileCount": 32,
+    "markdownLinksChecked": 64,
+    "sourceHashDriftSinceParameterSnapshot": [],
+    "invalidMarkdownLinks": [],
+    "uniqueParameterIds": true,
+    "unitRoundTrip44Px": true,
+    "approvalFlagsPending": true,
+    "method": "JSON parse, link existence/line bounds, source hash comparison and arithmetic only; no gameplay execution or test suite"
+  }
+}

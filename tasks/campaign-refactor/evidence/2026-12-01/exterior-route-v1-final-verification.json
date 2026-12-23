@@ -1,0 +1,327 @@
+{
+  "kind": "frozen-exterior-route-v1-cli-final",
+  "recordedAt": "2026-12-01T09:56:45.113Z",
+  "status": "proposal-not-approved",
+  "frozenPlan": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1.json",
+    "sha256": "c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc",
+    "changesAfterRun004": false
+  },
+  "source": {
+    "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+    "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+    "width": 1254,
+    "height": 1254
+  },
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending",
+  "testResult": {
+    "pass": 25,
+    "fail": 0,
+    "retainedRed": 4,
+    "technicalStatus": "PASS-CANDIDATE-ONLY",
+    "productionStatus": "waiting",
+    "userReview": "pending",
+    "artReview": "pending"
+  },
+  "actualCommand": "node tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-check.mjs exterior-route-v1-run-004",
+  "exitCode": 0,
+  "finalReport": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-004.json",
+    "sha256": "51afd4b5b5180943187a78eb517d82ad0f5dc5bc799435de0b344ba649f0cda1"
+  },
+  "sourceBindingsRechecked": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1.json",
+      "sha256": "c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc",
+      "currentSha256": "c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc",
+      "matches": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-build.mjs",
+      "sha256": "ca14d21fabd2bf146ec41bf86b5ee5e2bc86d319523984a99c0fcef74b52740d",
+      "currentSha256": "ca14d21fabd2bf146ec41bf86b5ee5e2bc86d319523984a99c0fcef74b52740d",
+      "matches": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-check.mjs",
+      "sha256": "780f60db09ff43ccd1353d26afed135c703f361a613e9bdc3cd7815fcab91a50",
+      "currentSha256": "780f60db09ff43ccd1353d26afed135c703f361a613e9bdc3cd7815fcab91a50",
+      "matches": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+      "currentSha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+      "matches": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21",
+      "currentSha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21",
+      "matches": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/gate-pillar-clearance-v2.json",
+      "sha256": "276e0ae62677e0de4a3b37e14062cea5d2bf5531672b70c77ea6c1ecb38319cb",
+      "currentSha256": "276e0ae62677e0de4a3b37e14062cea5d2bf5531672b70c77ea6c1ecb38319cb",
+      "matches": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/blood-night-v11-layout-review-r2.json",
+      "sha256": "a42a2bfcfc609476e8c67b7b8c7a44d0bc51ebaa21d1214ee2c5647f124b35b5",
+      "currentSha256": "a42a2bfcfc609476e8c67b7b8c7a44d0bc51ebaa21d1214ee2c5647f124b35b5",
+      "matches": true
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+      "currentSha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+      "matches": true
+    },
+    {
+      "path": "design/gdd/campaign-ten-chapters.md",
+      "sha256": "adf8e3badc5ffa0972064cc617de6f831566e51deadd4ac0d6c318ff36b35db7",
+      "currentSha256": "adf8e3badc5ffa0972064cc617de6f831566e51deadd4ac0d6c318ff36b35db7",
+      "matches": true
+    },
+    {
+      "path": "src/config/chapter-one-graybox.ts",
+      "sha256": "6ec381f6c69f953e759b362c4d5fa01432c36f0da6f7a753ad61daf9673d5a36",
+      "currentSha256": "6ec381f6c69f953e759b362c4d5fa01432c36f0da6f7a753ad61daf9673d5a36",
+      "matches": true
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602",
+      "currentSha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602",
+      "matches": true
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce",
+      "currentSha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce",
+      "matches": true
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488",
+      "currentSha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488",
+      "matches": true
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3",
+      "currentSha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3",
+      "matches": true
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb",
+      "currentSha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb",
+      "matches": true
+    },
+    {
+      "path": "tools/lib/bell-surface-walk.mjs",
+      "sha256": "98452817d338345bd37b06c57525081e01a60252139d23c3eb90bc7d7cc9f046",
+      "currentSha256": "98452817d338345bd37b06c57525081e01a60252139d23c3eb90bc7d7cc9f046",
+      "matches": true
+    },
+    {
+      "path": "tools/lib/chapter-route-study.mjs",
+      "sha256": "ea108fcc86859695743a6074eeef151f6bda3e62fadc4331801ee53ba5ed89c5",
+      "currentSha256": "ea108fcc86859695743a6074eeef151f6bda3e62fadc4331801ee53ba5ed89c5",
+      "matches": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+      "currentSha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+      "matches": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/red-return-route.txt",
+      "sha256": "da02bfd04621ab24acc029809c4c75cd24873d65a217f10c6caa995d7ef971f5",
+      "currentSha256": "da02bfd04621ab24acc029809c4c75cd24873d65a217f10c6caa995d7ef971f5",
+      "matches": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/red-route-handoff.txt",
+      "sha256": "8012c7b16554ac61bf9d8b10d3f760ae81b76f3c7e05601655137c8d2453475f",
+      "currentSha256": "8012c7b16554ac61bf9d8b10d3f760ae81b76f3c7e05601655137c8d2453475f",
+      "matches": true
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "currentSha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "matches": true
+    }
+  ],
+  "priorRuns": [
+    {
+      "id": "001",
+      "exitCode": 1,
+      "pass": 17,
+      "fail": 5
+    },
+    {
+      "id": "002",
+      "exitCode": 0,
+      "pass": 23,
+      "fail": 0
+    },
+    {
+      "id": "003",
+      "exitCode": 0,
+      "pass": 25,
+      "fail": 0
+    },
+    {
+      "id": "004",
+      "exitCode": 0,
+      "pass": 25,
+      "fail": 0
+    }
+  ],
+  "contract": {
+    "mergedProposal": "plan.proposal",
+    "unitId": "chapter",
+    "southStart": [
+      623,
+      1224
+    ],
+    "groundFirst": true,
+    "walkConnections": 4,
+    "landmarks": 11,
+    "itinerarySteps": 20,
+    "closedGateProbe": true,
+    "waypointToleranceImage": 0.3
+  },
+  "verificationKind": "CLI actual TS move resolver and surface/chapter session; no browser/desktop/human run",
+  "warnings": [
+    {
+      "id": "U01",
+      "status": "pending",
+      "topic": "正文药圃隔墙邻接",
+      "detail": "v14药圃在东南，藏经楼在西侧；外路连通不满足隔一堵墙听咳。窗沟保留，但不能把胡婶移到此处并称已忠实；需另审藏经楼邻接避难区或正式空间修订。"
+    },
+    {
+      "id": "U02",
+      "status": "pending",
+      "topic": "排水沟/担架",
+      "detail": "外围可见山路不等于正文墙下排水沟。仅提供[947,1000]交接口至[623,1224]救伤候选线；担架宽度/转弯/沟剖面未给，44单人通过不替代。"
+    },
+    {
+      "id": "U03",
+      "status": "pending",
+      "topic": "侧钥剧情门控",
+      "detail": "侧门F只空间测试；殿前中央南阶可绕行，不阻故事顺序，也不自动发钥匙。南门开门后交通没有验证首战封锁。"
+    },
+    {
+      "id": "U04",
+      "status": "pending",
+      "topic": "图像/高差/遮挡",
+      "detail": "v14是1254开顶研究，平台下地面仍需独立美术；南长阶/院阶除钟楼短梯外没有高度模型；不能将2D连通称真实全地形或HD通过。"
+    },
+    {
+      "id": "U05",
+      "status": "pending",
+      "topic": "场内动态",
+      "detail": "仅继承静态室内/南门开启实体；炭盆、双人、灯、钟槌/横木/槽/扶柱/救险时间线均未纳入本外路通行验收。四场仍留原室内，未搬到院里。"
+    }
+  ],
+  "ownArtifacts": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-build.mjs",
+      "sha256": "ca14d21fabd2bf146ec41bf86b5ee5e2bc86d319523984a99c0fcef74b52740d",
+      "bytes": 20118
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-check.mjs",
+      "sha256": "780f60db09ff43ccd1353d26afed135c703f361a613e9bdc3cd7815fcab91a50",
+      "bytes": 16595
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-001-plan.json",
+      "sha256": "86956eb164ce3e46f96cf7318aad55a78b8a0c2c61d152cffdfbaa7e03f37783",
+      "bytes": 138996
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-001.json",
+      "sha256": "65f197757ae9fe9b779281ba3f60512d385cfcc34adc4845cbc68b0bc60839db",
+      "bytes": 43159
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-002-build.mjs",
+      "sha256": "68bbf42ca99d0f72d6df63843e1a65ca9c74cc4efa122889511e0b5d08229879",
+      "bytes": 19879
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-002-check.mjs",
+      "sha256": "4cb79e3d47a52718752a42b7ddedb30f47e92066e2fea18a0f251562a6c39c71",
+      "bytes": 13921
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-002-plan.json",
+      "sha256": "7d8d451a670fe78742b4e0d9ab3a0139a32b7f6c54a96fd198341ea4a5d46cf0",
+      "bytes": 239200
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-002.json",
+      "sha256": "0a4eaa0f7a36ea3fb784a8590e848b47e7b7ed177d5cd0314adf5c55b202be97",
+      "bytes": 62385
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-003-build.mjs",
+      "sha256": "68bbf42ca99d0f72d6df63843e1a65ca9c74cc4efa122889511e0b5d08229879",
+      "bytes": 19879
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-003-check.mjs",
+      "sha256": "57b0ebf19b001edfb7db10f3b6b9044f42035974dbfef8b2538d6c31961806fc",
+      "bytes": 16121
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-003-plan.json",
+      "sha256": "7d8d451a670fe78742b4e0d9ab3a0139a32b7f6c54a96fd198341ea4a5d46cf0",
+      "bytes": 239200
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-003.json",
+      "sha256": "db344fa313d7dc1cf0d3513ae818050bdfdc8275b5feaa8fa73862c316cc0a79",
+      "bytes": 63313
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-004-build.mjs",
+      "sha256": "ca14d21fabd2bf146ec41bf86b5ee5e2bc86d319523984a99c0fcef74b52740d",
+      "bytes": 20118
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-004-check.mjs",
+      "sha256": "780f60db09ff43ccd1353d26afed135c703f361a613e9bdc3cd7815fcab91a50",
+      "bytes": 16595
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-004-plan.json",
+      "sha256": "c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc",
+      "bytes": 239562
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-run-004.json",
+      "sha256": "51afd4b5b5180943187a78eb517d82ad0f5dc5bc799435de0b344ba649f0cda1",
+      "bytes": 64077
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1.json",
+      "sha256": "c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc",
+      "bytes": 239562
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1.md",
+      "sha256": "8e9e2ce504d9b60615d658957a5bd7f9139bf3fc258330d60c6e025f4ccd81de",
+      "bytes": 10005
+    }
+  ]
+}

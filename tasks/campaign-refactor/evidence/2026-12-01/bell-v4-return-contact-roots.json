@@ -1,0 +1,465 @@
+{
+  "activeInV4": false,
+  "samplerExport": "sampleReturnRoots(t)",
+  "postTimeAttachesToPillarLocalMs": 2000,
+  "preparation": {
+    "time": "post-local milliseconds; post0 attaches to pillar-v3 local2000 after prior explicit prerequisites",
+    "interpolation": "For each segment independently q=3u^2-2u^3, u=clamp((t-t0)/(t1-t0),0,1); interpolate XYZ. Hold outside listed intervals. Never interpolate across a path corner in a single frame.",
+    "layerId": "half",
+    "fullNpcFootWorld": 40,
+    "fullPlayerFootWorld": 44,
+    "npc": [
+      {
+        "id": "return-west",
+        "tMs": [
+          0,
+          200
+        ],
+        "from": [
+          977,
+          599,
+          240
+        ],
+        "to": [
+          975,
+          599,
+          240
+        ]
+      },
+      {
+        "id": "approach-board-south",
+        "tMs": [
+          200,
+          320
+        ],
+        "from": [
+          975,
+          599,
+          240
+        ],
+        "to": [
+          975,
+          598,
+          240
+        ]
+      },
+      {
+        "id": "candidate-step-up-before-overlap",
+        "tMs": [
+          320,
+          620
+        ],
+        "from": [
+          975,
+          598,
+          240
+        ],
+        "to": [
+          975,
+          598,
+          248
+        ]
+      },
+      {
+        "id": "return-to-board",
+        "tMs": [
+          620,
+          1200
+        ],
+        "from": [
+          975,
+          598,
+          248
+        ],
+        "to": [
+          975,
+          588,
+          248
+        ]
+      },
+      {
+        "id": "wait-for-player-and-assembly",
+        "tMs": [
+          1200,
+          2400
+        ],
+        "from": [
+          975,
+          588,
+          248
+        ],
+        "to": [
+          975,
+          588,
+          248
+        ]
+      }
+    ],
+    "player": [
+      {
+        "id": "yield-south",
+        "tMs": [
+          0,
+          300
+        ],
+        "from": [
+          963,
+          596,
+          240
+        ],
+        "to": [
+          963,
+          602,
+          240
+        ]
+      },
+      {
+        "id": "yield-west",
+        "tMs": [
+          300,
+          1300
+        ],
+        "from": [
+          963,
+          602,
+          240
+        ],
+        "to": [
+          936,
+          602,
+          240
+        ]
+      },
+      {
+        "id": "yield-north",
+        "tMs": [
+          1300,
+          2150
+        ],
+        "from": [
+          936,
+          602,
+          240
+        ],
+        "to": [
+          936,
+          580,
+          240
+        ]
+      },
+      {
+        "id": "wait-clear",
+        "tMs": [
+          2150,
+          2400
+        ],
+        "from": [
+          936,
+          580,
+          240
+        ],
+        "to": [
+          936,
+          580,
+          240
+        ]
+      }
+    ],
+    "afterPreparation": "NPC post rootX=975, rootY driven by exact v4 post motion's head/pivotY588->584.4->588; sole248. Player holds936580. Consumer must use the audit's exported post root keys and preserve clock.",
+    "bodyEnvelope": "NPC full40 prism sole..sole+88 plus arm components. Player full44 conservative union240..336 while overlapping lowplate, otherwise240..328. Footprints never reduced.",
+    "supportTransitionLimit": "NPC pre-lift at975598 is a continuous collision-free kinematic candidate, not a grounded gait: sole is raised240->248 before full40 enters the board. Leg articulation and supporting foot contacts remain pending. A naive floor240 return penetrates the board and must remain RED.",
+    "playerInitialSupportLimit": "Player44 at963596 already overlaps lowplate corner. Root timeline gives planar clearance only for that departure; no invented sole choreography or certified support transfer."
+  },
+  "postRootKeys": [
+    {
+      "postTimeMs": 2400,
+      "npc": {
+        "rootImage": [
+          975,
+          588
+        ],
+        "soleWorld": 248,
+        "layer": "half",
+        "fullFootWorld": 40
+      },
+      "player": {
+        "rootImage": [
+          936,
+          580
+        ],
+        "nominalFloorWorld": 240,
+        "layer": "half",
+        "fullFootWorld": 44
+      },
+      "candidateOnly": true,
+      "v4NpcPreparationActive": false
+    },
+    {
+      "postTimeMs": 5000,
+      "npc": {
+        "rootImage": [
+          975,
+          588
+        ],
+        "soleWorld": 248,
+        "layer": "half",
+        "fullFootWorld": 40
+      },
+      "player": {
+        "rootImage": [
+          936,
+          580
+        ],
+        "nominalFloorWorld": 240,
+        "layer": "half",
+        "fullFootWorld": 44
+      },
+      "candidateOnly": true,
+      "v4NpcPreparationActive": false
+    },
+    {
+      "postTimeMs": 5800,
+      "npc": {
+        "rootImage": [
+          975,
+          588
+        ],
+        "soleWorld": 248,
+        "layer": "half",
+        "fullFootWorld": 40
+      },
+      "player": {
+        "rootImage": [
+          936,
+          580
+        ],
+        "nominalFloorWorld": 240,
+        "layer": "half",
+        "fullFootWorld": 44
+      },
+      "candidateOnly": true,
+      "v4NpcPreparationActive": false
+    },
+    {
+      "postTimeMs": 6400,
+      "npc": {
+        "rootImage": [
+          975,
+          588
+        ],
+        "soleWorld": 248,
+        "layer": "half",
+        "fullFootWorld": 40
+      },
+      "player": {
+        "rootImage": [
+          936,
+          580
+        ],
+        "nominalFloorWorld": 240,
+        "layer": "half",
+        "fullFootWorld": 44
+      },
+      "candidateOnly": true,
+      "v4NpcPreparationActive": false
+    },
+    {
+      "postTimeMs": 7000,
+      "npc": {
+        "rootImage": [
+          975,
+          588
+        ],
+        "soleWorld": 248,
+        "layer": "half",
+        "fullFootWorld": 40
+      },
+      "player": {
+        "rootImage": [
+          936,
+          580
+        ],
+        "nominalFloorWorld": 240,
+        "layer": "half",
+        "fullFootWorld": 44
+      },
+      "candidateOnly": true,
+      "v4NpcPreparationActive": false
+    },
+    {
+      "postTimeMs": 7600,
+      "npc": {
+        "rootImage": [
+          975,
+          588
+        ],
+        "soleWorld": 248,
+        "layer": "half",
+        "fullFootWorld": 40
+      },
+      "player": {
+        "rootImage": [
+          936,
+          580
+        ],
+        "nominalFloorWorld": 240,
+        "layer": "half",
+        "fullFootWorld": 44
+      },
+      "candidateOnly": true,
+      "v4NpcPreparationActive": false
+    },
+    {
+      "postTimeMs": 8400,
+      "npc": {
+        "rootImage": [
+          975,
+          584.4
+        ],
+        "soleWorld": 248,
+        "layer": "half",
+        "fullFootWorld": 40
+      },
+      "player": {
+        "rootImage": [
+          936,
+          580
+        ],
+        "nominalFloorWorld": 240,
+        "layer": "half",
+        "fullFootWorld": 44
+      },
+      "candidateOnly": true,
+      "v4NpcPreparationActive": false
+    },
+    {
+      "postTimeMs": 9200,
+      "npc": {
+        "rootImage": [
+          975,
+          588
+        ],
+        "soleWorld": 248,
+        "layer": "half",
+        "fullFootWorld": 40
+      },
+      "player": {
+        "rootImage": [
+          936,
+          580
+        ],
+        "nominalFloorWorld": 240,
+        "layer": "half",
+        "fullFootWorld": 44
+      },
+      "candidateOnly": true,
+      "v4NpcPreparationActive": false
+    },
+    {
+      "postTimeMs": 9400,
+      "npc": {
+        "rootImage": [
+          975,
+          588
+        ],
+        "soleWorld": 248,
+        "layer": "half",
+        "fullFootWorld": 40
+      },
+      "player": {
+        "rootImage": [
+          936,
+          580
+        ],
+        "nominalFloorWorld": 240,
+        "layer": "half",
+        "fullFootWorld": 44
+      },
+      "candidateOnly": true,
+      "v4NpcPreparationActive": false
+    },
+    {
+      "postTimeMs": 10000,
+      "npc": {
+        "rootImage": [
+          975,
+          588
+        ],
+        "soleWorld": 248,
+        "layer": "half",
+        "fullFootWorld": 40
+      },
+      "player": {
+        "rootImage": [
+          936,
+          580
+        ],
+        "nominalFloorWorld": 240,
+        "layer": "half",
+        "fullFootWorld": 44
+      },
+      "candidateOnly": true,
+      "v4NpcPreparationActive": false
+    },
+    {
+      "postTimeMs": 10600,
+      "npc": {
+        "rootImage": [
+          975,
+          588
+        ],
+        "soleWorld": 248,
+        "layer": "half",
+        "fullFootWorld": 40
+      },
+      "player": {
+        "rootImage": [
+          936,
+          580
+        ],
+        "nominalFloorWorld": 240,
+        "layer": "half",
+        "fullFootWorld": 44
+      },
+      "candidateOnly": true,
+      "v4NpcPreparationActive": false
+    },
+    {
+      "postTimeMs": 11200,
+      "npc": {
+        "rootImage": [
+          975,
+          588
+        ],
+        "soleWorld": 248,
+        "layer": "half",
+        "fullFootWorld": 40
+      },
+      "player": {
+        "rootImage": [
+          936,
+          580
+        ],
+        "nominalFloorWorld": 240,
+        "layer": "half",
+        "fullFootWorld": 44
+      },
+      "candidateOnly": true,
+      "v4NpcPreparationActive": false
+    }
+  ],
+  "impactLaw": {
+    "startMs": 7600,
+    "contactMs": 8400,
+    "endMs": 9200,
+    "distanceWorld": 17.63827751196183,
+    "approachMs": 800,
+    "returnMs": 800,
+    "incomingSpeedWorldPerSecond": 30,
+    "restitution": 0.25,
+    "mapping": "pivot/head/rope/guide/handles all translate in global image -Y by displacementWorld/S; theta32 and pivotZ428 remain fixed",
+    "impactMeaning": "Prescribed hard contact with finite incoming speed; restitution changes speed at contact. No mass/torque/force/audio implementation.",
+    "overlayRule": "Override old post7600..9400 north send keys. Hold returned pose at y588,z428 for9200..9400, then preserve old lowering/rest keys."
+  },
+  "doNotReplaceWithOldSmoothstepSend": true
+}

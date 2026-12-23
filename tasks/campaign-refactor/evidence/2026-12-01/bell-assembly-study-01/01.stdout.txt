@@ -1,0 +1,181 @@
+PASS exact component inventory and unique stable IDs across all keys
+PASS rope is 120world to sphere surface; same pivot slide and lift
+PASS guide analytic arc extrema and hollow slot, including both Y faces
+PASS head-clear guide-not-clear RED remains reproducible
+PASS old y608 head contact and ground/half same-XY distinction remain numeric
+PASS static frame and rails participate, even without moving overlap
+PASS all moving components expose their own independent geometry witness
+PASS intervals split every key and never exceed4ms; zero time and final hold
+PASS between-endpoint sweep is exposed without endpoint overlap
+PASS derivative inflation covers independent nonlinear probes, not just midpoint
+FAIL all advertised derivative bounds finite; overflow motion rejected at compile
+AssertionError [ERR_ASSERTION]: Missing expected exception.
+    at file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-12-01/bell-assembly-study-01/verify.mjs:151:10
+    at test (file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-12-01/bell-assembly-study-01/verify.mjs:31:9)
+    at file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-12-01/bell-assembly-study-01/verify.mjs:149:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+PASS reject nonfinite/malformed/mismatched inputs and executable rack field
+PASS diagnostics cannot approve plan or resolve retained story/contact contradictions
+{
+  "at": "2026-12-01T04:16:21.860Z",
+  "scope": "independent limited CLI geometry and API witnesses; no game/browser/full regression",
+  "sources": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.md",
+      "sha256": "0217ebf04fd11e4d440f9681321b785a9a3e22d03b08da08ba69ae4d53f63cbf"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-contact-v2.json",
+      "sha256": "269fec5790b6deb66e174dd7ca8f9829db2d5fc063b2629e43cb6bf881b54c17"
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110"
+    },
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "sha256": "93993cf9e3862cd9c8795d07abaa5969bdc37f3a72f9963dd9b93946098a46f3"
+    }
+  ],
+  "witnesses": {
+    "inventory": {
+      "moving": 108,
+      "static": 135,
+      "supportReferences": 72
+    },
+    "headClearGuideNotClear": {
+      "timeMs": 7500,
+      "componentIds": [
+        "guide-0--8",
+        "guide-0--6",
+        "guide-0--4",
+        "guide-0--2",
+        "guide-0-0",
+        "guide-0-2",
+        "guide-0-4",
+        "guide-0-6",
+        "guide-1--8",
+        "guide-1--6",
+        "guide-1--4",
+        "guide-1--2",
+        "guide-1-0",
+        "guide-1-2",
+        "guide-1-4",
+        "guide-1-6"
+      ]
+    },
+    "endpointMiss": [
+      "head",
+      "rope",
+      "head-guide-link"
+    ],
+    "continuousProbeCount": 90,
+    "contactMismatch": {
+      "mechanismBeam": [
+        966,
+        583,
+        14,
+        10
+      ],
+      "contactBeam": [
+        969,
+        594,
+        10,
+        2
+      ],
+      "mechanismPlayer": [
+        963,
+        595
+      ],
+      "contactPlayer": [
+        963,
+        590
+      ],
+      "mechanismNPC": [
+        975,
+        588
+      ],
+      "contactNPC": [
+        977,
+        601
+      ],
+      "pillarHandTarget": [
+        984,
+        608,
+        280
+      ],
+      "railZ": [
+        240,
+        300
+      ],
+      "closed": false
+    }
+  },
+  "passed": 12,
+  "failed": 1,
+  "results": [
+    {
+      "name": "exact component inventory and unique stable IDs across all keys",
+      "pass": true
+    },
+    {
+      "name": "rope is 120world to sphere surface; same pivot slide and lift",
+      "pass": true
+    },
+    {
+      "name": "guide analytic arc extrema and hollow slot, including both Y faces",
+      "pass": true
+    },
+    {
+      "name": "head-clear guide-not-clear RED remains reproducible",
+      "pass": true
+    },
+    {
+      "name": "old y608 head contact and ground/half same-XY distinction remain numeric",
+      "pass": true
+    },
+    {
+      "name": "static frame and rails participate, even without moving overlap",
+      "pass": true
+    },
+    {
+      "name": "all moving components expose their own independent geometry witness",
+      "pass": true
+    },
+    {
+      "name": "intervals split every key and never exceed4ms; zero time and final hold",
+      "pass": true
+    },
+    {
+      "name": "between-endpoint sweep is exposed without endpoint overlap",
+      "pass": true
+    },
+    {
+      "name": "derivative inflation covers independent nonlinear probes, not just midpoint",
+      "pass": true
+    },
+    {
+      "name": "all advertised derivative bounds finite; overflow motion rejected at compile",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Missing expected exception.\n    at file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-12-01/bell-assembly-study-01/verify.mjs:151:10\n    at test (file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-12-01/bell-assembly-study-01/verify.mjs:31:9)\n    at file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-12-01/bell-assembly-study-01/verify.mjs:149:1\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)"
+    },
+    {
+      "name": "reject nonfinite/malformed/mismatched inputs and executable rack field",
+      "pass": true
+    },
+    {
+      "name": "diagnostics cannot approve plan or resolve retained story/contact contradictions",
+      "pass": true
+    }
+  ],
+  "productionApproved": false,
+  "physicsVerified": false,
+  "userReview": "pending",
+  "artReview": "pending"
+}

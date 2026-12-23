@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "goalTurn": 3,
+  "previousTurnClassification": "no-progress-after-external-blocker-revalidation",
+  "consecutiveTurnsWithSameExternalBlocker": 3,
+  "humanReviewSubmissionFound": false,
+  "approvedMasterFound": false,
+  "productionGate": {
+    "report": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/continuation-03-report.json",
+    "exitCode": 1,
+    "technical": "passed",
+    "production": "waiting",
+    "issueCount": 43,
+    "milestones": { "M01": "waiting", "M02": "waiting", "M03": "waiting", "M04": "waiting" }
+  },
+  "imageGeneration": {
+    "latestKnownResult": "terminal HTTP 503, no output",
+    "evidence": "tasks/campaign-refactor/evidence/2026-11-28/imagegen-blood-night-v2-retry-02.json",
+    "retriedThisTurn": false,
+    "liveJobHandle": null
+  },
+  "localAcceptanceServer": { "port": 4179, "listening": false },
+  "blockedAudit": {
+    "passed": true,
+    "reason": "No real user/art review or corrected approved master. The review packet and presently independent verification work are complete. Advancing production maps or B-G would bypass the explicit M dependencies; further status-only checks cannot resolve human input or the unavailable image channel.",
+    "requiredExternalChanges": ["Real user/art feedback on the existing review packet", "Working image editing channel or an externally supplied corrected master"],
+    "notCurrentBlocker": "At least five real first-time players remains a later independent C03 gate."
+  },
+  "goalUpdate": {
+    "tool": "update_goal",
+    "requestedStatus": "blocked",
+    "returnedStatus": "blocked",
+    "scope": "Full original A-G objective retained",
+    "complete": false,
+    "paused": false
+  },
+  "workPreserved": true,
+  "committedThisContinuation": false,
+  "pushedThisContinuation": false
+}

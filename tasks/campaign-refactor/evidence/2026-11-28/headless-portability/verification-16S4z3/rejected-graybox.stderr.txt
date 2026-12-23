@@ -1,0 +1,5 @@
+Error: CHROME_PATH must name an existing absolute browser executable (without shell quotes): C:\Code\no-return\tasks\campaign-refactor\evidence\2026-11-28\headless-portability\verification-16S4z3\absent-browser.exe
+    at resolveBrowserExecutable (file:///C:/Code/no-return/tools/lib/headless-runtime.mjs:21:13)
+    at launchHeadlessBrowser (file:///C:/Code/no-return/tools/lib/headless-runtime.mjs:120:22)
+    at openBrowser (file:///C:/Code/no-return/tools/lib/browser-cdp.mjs:10:25)
+    at file:///C:/Code/no-return/tools/verify-campaign-graybox.mjs:72:25

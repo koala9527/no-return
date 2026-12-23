@@ -1,0 +1,9 @@
+PASS two independent sprites are registered without production or NPC claims
+PASS player moves independently while both actors sort in front of the roof
+PASS rear actor sorts before the roof while front actor retains later display depth
+PASS Tab switches real keyboard control and the companion crosses behind the same roof
+PASS actor-to-actor order reverses as the companion walks past the stationary player
+PASS reverse companion traversal restores independent front and rear roof layers
+PASS reverse player traversal restores front-side order and overtakes the companion
+PASS isolated browser diagnostics are empty
+PASS: 8 candidate dual-actor checks; C:\Code\no-return\tasks\campaign-refactor\evidence\2026-11-28\dual-actors\runtime-02

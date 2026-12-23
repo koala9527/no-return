@@ -1,0 +1,461 @@
+{
+  "status": "initial-candidate-measured-not-approved",
+  "samples": [
+    {
+      "t": 0,
+      "phase": "seated-lap-grip",
+      "head": {
+        "x": 949,
+        "y": 591.8579710239613,
+        "z": 301.27326653810036
+      },
+      "root": [
+        948.9999999999999,
+        585,
+        248
+      ],
+      "targets": true,
+      "diagnostics": [],
+      "feet": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "seat": {
+        "supportId": "v6-seat-pan",
+        "pelvisBottomZWorld": 270,
+        "surfaceZWorld": 272,
+        "gapWorld": -2,
+        "pelvisProjectionContained": true,
+        "geometricContact": false,
+        "loadApproved": false
+      },
+      "bodyDims": {
+        "upperArm": 20,
+        "forearm": 18,
+        "upperLeg": 24,
+        "lowerLeg": 32,
+        "torsoLength": 26,
+        "neckLength": 4,
+        "headRadius": 8,
+        "hipHalfWidth": 5,
+        "shoulderHalfWidth": 10,
+        "upperArmRadius": 2.5,
+        "forearmRadius": 2.25,
+        "upperLegRadius": 3,
+        "lowerLegRadius": 2.5,
+        "pelvisRadius": 6,
+        "torsoRadius": 7,
+        "neckRadius": 2,
+        "handRadius": 3,
+        "footLength": 12,
+        "footWidth": 8,
+        "footHeight": 3,
+        "movementHeight": 102
+      },
+      "counts": [
+        110,
+        150,
+        73,
+        17
+      ]
+    },
+    {
+      "t": 800,
+      "phase": "direct-release-and-withdraw",
+      "head": {
+        "x": 949,
+        "y": 591.8579710239613,
+        "z": 301.27326653810036
+      },
+      "root": [
+        948.9999999999999,
+        585,
+        248
+      ],
+      "targets": true,
+      "diagnostics": [],
+      "feet": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "seat": {
+        "supportId": "v6-seat-pan",
+        "pelvisBottomZWorld": 270,
+        "surfaceZWorld": 272,
+        "gapWorld": -2,
+        "pelvisProjectionContained": true,
+        "geometricContact": false,
+        "loadApproved": false
+      },
+      "bodyDims": {
+        "upperArm": 20,
+        "forearm": 18,
+        "upperLeg": 24,
+        "lowerLeg": 32,
+        "torsoLength": 26,
+        "neckLength": 4,
+        "headRadius": 8,
+        "hipHalfWidth": 5,
+        "shoulderHalfWidth": 10,
+        "upperArmRadius": 2.5,
+        "forearmRadius": 2.25,
+        "upperLegRadius": 3,
+        "lowerLegRadius": 2.5,
+        "pelvisRadius": 6,
+        "torsoRadius": 7,
+        "neckRadius": 2,
+        "handRadius": 3,
+        "footLength": 12,
+        "footWidth": 8,
+        "footHeight": 3,
+        "movementHeight": 102
+      },
+      "counts": [
+        110,
+        150,
+        73,
+        17
+      ]
+    },
+    {
+      "t": 1200,
+      "phase": "first-stair-swing",
+      "head": {
+        "x": 949,
+        "y": 596.2959092545415,
+        "z": 290.19426036064976
+      },
+      "root": [
+        948.9999999999999,
+        585,
+        248
+      ],
+      "targets": true,
+      "diagnostics": [],
+      "feet": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "seat": {
+        "supportId": "v6-seat-pan",
+        "pelvisBottomZWorld": 270,
+        "surfaceZWorld": 272,
+        "gapWorld": -2,
+        "pelvisProjectionContained": true,
+        "geometricContact": false,
+        "loadApproved": false
+      },
+      "bodyDims": {
+        "upperArm": 20,
+        "forearm": 18,
+        "upperLeg": 24,
+        "lowerLeg": 32,
+        "torsoLength": 26,
+        "neckLength": 4,
+        "headRadius": 8,
+        "hipHalfWidth": 5,
+        "shoulderHalfWidth": 10,
+        "upperArmRadius": 2.5,
+        "forearmRadius": 2.25,
+        "upperLegRadius": 3,
+        "lowerLegRadius": 2.5,
+        "pelvisRadius": 6,
+        "torsoRadius": 7,
+        "neckRadius": 2,
+        "handRadius": 3,
+        "footLength": 12,
+        "footWidth": 8,
+        "footHeight": 3,
+        "movementHeight": 102
+      },
+      "counts": [
+        110,
+        150,
+        73,
+        17
+      ]
+    },
+    {
+      "t": 1600,
+      "phase": "first-stair-swing",
+      "head": {
+        "x": 949,
+        "y": 607,
+        "z": 280
+      },
+      "root": [
+        948.9999999999999,
+        585,
+        248
+      ],
+      "targets": true,
+      "diagnostics": [],
+      "feet": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "seat": {
+        "supportId": "v6-seat-pan",
+        "pelvisBottomZWorld": 270,
+        "surfaceZWorld": 272,
+        "gapWorld": -2,
+        "pelvisProjectionContained": true,
+        "geometricContact": false,
+        "loadApproved": false
+      },
+      "bodyDims": {
+        "upperArm": 20,
+        "forearm": 18,
+        "upperLeg": 24,
+        "lowerLeg": 32,
+        "torsoLength": 26,
+        "neckLength": 4,
+        "headRadius": 8,
+        "hipHalfWidth": 5,
+        "shoulderHalfWidth": 10,
+        "upperArmRadius": 2.5,
+        "forearmRadius": 2.25,
+        "upperLegRadius": 3,
+        "lowerLegRadius": 2.5,
+        "pelvisRadius": 6,
+        "torsoRadius": 7,
+        "neckRadius": 2,
+        "handRadius": 3,
+        "footLength": 12,
+        "footWidth": 8,
+        "footHeight": 3,
+        "movementHeight": 102
+      },
+      "counts": [
+        110,
+        150,
+        73,
+        17
+      ]
+    },
+    {
+      "t": 2400,
+      "phase": "first-swing-end-hold",
+      "head": {
+        "x": 949,
+        "y": 622.1420289760387,
+        "z": 301.27326653810036
+      },
+      "root": [
+        948.9999999999999,
+        585,
+        248
+      ],
+      "targets": true,
+      "diagnostics": [],
+      "feet": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "seat": {
+        "supportId": "v6-seat-pan",
+        "pelvisBottomZWorld": 270,
+        "surfaceZWorld": 272,
+        "gapWorld": -2,
+        "pelvisProjectionContained": true,
+        "geometricContact": false,
+        "loadApproved": false
+      },
+      "bodyDims": {
+        "upperArm": 20,
+        "forearm": 18,
+        "upperLeg": 24,
+        "lowerLeg": 32,
+        "torsoLength": 26,
+        "neckLength": 4,
+        "headRadius": 8,
+        "hipHalfWidth": 5,
+        "shoulderHalfWidth": 10,
+        "upperArmRadius": 2.5,
+        "forearmRadius": 2.25,
+        "upperLegRadius": 3,
+        "lowerLegRadius": 2.5,
+        "pelvisRadius": 6,
+        "torsoRadius": 7,
+        "neckRadius": 2,
+        "handRadius": 3,
+        "footLength": 12,
+        "footWidth": 8,
+        "footHeight": 3,
+        "movementHeight": 102
+      },
+      "counts": [
+        110,
+        150,
+        73,
+        17
+      ]
+    },
+    {
+      "t": 2600,
+      "phase": "first-swing-end-hold",
+      "head": {
+        "x": 949,
+        "y": 622.1420289760387,
+        "z": 301.27326653810036
+      },
+      "root": [
+        948.9999999999999,
+        585,
+        248
+      ],
+      "targets": true,
+      "diagnostics": [],
+      "feet": [
+        {
+          "id": "foot-0",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "supportId": "foot-beam-neutral-reference",
+          "soleZWorld": 248,
+          "surfaceZWorld": 248,
+          "gapWorld": 0,
+          "fullFootProjectionContained": true,
+          "geometricContact": true,
+          "loadApproved": false
+        }
+      ],
+      "seat": {
+        "supportId": "v6-seat-pan",
+        "pelvisBottomZWorld": 270,
+        "surfaceZWorld": 272,
+        "gapWorld": -2,
+        "pelvisProjectionContained": true,
+        "geometricContact": false,
+        "loadApproved": false
+      },
+      "bodyDims": {
+        "upperArm": 20,
+        "forearm": 18,
+        "upperLeg": 24,
+        "lowerLeg": 32,
+        "torsoLength": 26,
+        "neckLength": 4,
+        "headRadius": 8,
+        "hipHalfWidth": 5,
+        "shoulderHalfWidth": 10,
+        "upperArmRadius": 2.5,
+        "forearmRadius": 2.25,
+        "upperLegRadius": 3,
+        "lowerLegRadius": 2.5,
+        "pelvisRadius": 6,
+        "torsoRadius": 7,
+        "neckRadius": 2,
+        "handRadius": 3,
+        "footLength": 12,
+        "footWidth": 8,
+        "footHeight": 3,
+        "movementHeight": 102
+      },
+      "counts": [
+        110,
+        150,
+        73,
+        17
+      ]
+    }
+  ]
+}

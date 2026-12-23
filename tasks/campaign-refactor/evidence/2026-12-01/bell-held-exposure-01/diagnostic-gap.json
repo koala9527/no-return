@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-01T08:03:39.667Z",
+  "status": "bounded-additive-diagnostic-evidence",
+  "coordinateUnits": {
+    "xy": "source-image-px",
+    "z": "world"
+  },
+  "worldPerImage": 4.899521531100478,
+  "legacyGap": {
+    "meaning": "Old inspector has no permanent handles: exact centerline tip witness is missed. This is the consuming session coverage gap, not a claim that old assembly formula is wrong.",
+    "timeMs": 1300,
+    "point": [
+      954.9189453125,
+      632.3671875,
+      190.1818181818182
+    ],
+    "actorEnvelope": {
+      "min": [
+        954.91486328125,
+        632.36310546875,
+        190.16181818181818
+      ],
+      "max": [
+        954.92302734375,
+        632.37126953125,
+        190.2018181818182
+      ]
+    },
+    "old": {
+      "fromMs": 1300,
+      "toMs": 1300,
+      "possibleExposure": false,
+      "componentIds": [],
+      "kind": "conservative-continuous-assembly-AABB-exposure-not-damage",
+      "intervalCount": 1
+    },
+    "updated": {
+      "fromMs": 1300,
+      "toMs": 1300,
+      "possibleExposure": true,
+      "componentIds": [
+        "permanent-handle-0"
+      ],
+      "kind": "conservative-continuous-held-core-AABB-exposure-not-damage",
+      "intervalCount": 1
+    },
+    "newEnvelope": [
+      {
+        "id": "permanent-handle-0",
+        "bounds": {
+          "min": [
+            952.0615234374966,
+            631.9589843749977,
+            188.1818181818175
+          ],
+          "max": [
+            955.3271484375034,
+            632.7753906250023,
+            192.18181818181887
+          ]
+        },
+        "angularRadiusWorld": 142.97202523570826,
+        "capsuleRadiusWorld": 2,
+        "padding": [
+          3.394003827983383e-12,
+          2.2480697858817678e-12,
+          6.827669742712963e-13
+        ],
+        "possibleExposure": true,
+        "boundsMeaning": "conservative-continuous-AABB-not-material"
+      },
+      {
+        "id": "permanent-handle-1",
+        "bounds": {
+          "min": [
+            952.0615234374966,
+            635.2246093749977,
+            188.1818181818175
+          ],
+          "max": [
+            955.3271484375034,
+            636.0410156250023,
+            192.18181818181887
+          ]
+        },
+        "angularRadiusWorld": 142.97202523570826,
+        "capsuleRadiusWorld": 2,
+        "padding": [
+          3.394003827983383e-12,
+          2.2596716164891006e-12,
+          6.827669742712963e-13
+        ],
+        "possibleExposure": false,
+        "boundsMeaning": "conservative-continuous-AABB-not-material"
+      }
+    ]
+  },
+  "midIntervalWitness": {
+    "fromMs": 1175,
+    "toMs": 1425,
+    "exactIntermediateCenterlineWitness": {
+      "timeMs": 1300,
+      "point": [
+        954.9189453125,
+        632.3671875,
+        190.1818181818182
+      ]
+    },
+    "actorEnvelope": {
+      "min": [
+        954.91486328125,
+        632.36310546875,
+        190.16181818181818
+      ],
+      "max": [
+        954.92302734375,
+        632.37126953125,
+        190.2018181818182
+      ]
+    },
+    "endpoints": [
+      {
+        "timeMs": 1175,
+        "handles": [
+          {
+            "id": "permanent-handle-0",
+            "bounds": {
+              "min": [
+                945.1160101904186,
+                631.958984375,
+                185.3110165256196
+              ],
+              "max": [
+                948.3103333621282,
+                632.775390625,
+                192.1854267974329
+              ]
+            },
+            "touchesActor": false
+          },
+          {
+            "id": "permanent-handle-1",
+            "bounds": {
+              "min": [
+                945.1160101904186,
+                635.224609375,
+                185.3110165256196
+              ],
+              "max": [
+                948.3103333621282,
+                636.041015625,
+                192.1854267974329
+              ]
+            },
+            "touchesActor": false
+          }
+        ]
+      },
+      {
+        "timeMs": 1425,
+        "handles": [
+          {
+            "id": "permanent-handle-0",
+            "bounds": {
+              "min": [
+                958.8050148377586,
+                631.958984375,
+                196.32958923423723
+              ],
+              "max": [
+                961.9993380094681,
+                632.775390625,
+                203.20399950605054
+              ]
+            },
+            "touchesActor": false
+          },
+          {
+            "id": "permanent-handle-1",
+            "bounds": {
+              "min": [
+                958.8050148377586,
+                635.224609375,
+                196.32958923423723
+              ],
+              "max": [
+                961.9993380094681,
+                636.041015625,
+                203.20399950605054
+              ]
+            },
+            "touchesActor": false
+          }
+        ]
+      }
+    ],
+    "updated": {
+      "fromMs": 1175,
+      "toMs": 1425,
+      "possibleExposure": true,
+      "componentIds": [
+        "permanent-handle-0",
+        "head"
+      ],
+      "kind": "conservative-continuous-held-core-AABB-exposure-not-damage",
+      "intervalCount": 63
+    },
+    "handleHitIntervals": [
+      {
+        "fromMs": 1290.079365079365,
+        "toMs": 1294.047619047619,
+        "ids": [
+          "permanent-handle-0"
+        ]
+      },
+      {
+        "fromMs": 1294.047619047619,
+        "toMs": 1298.015873015873,
+        "ids": [
+          "permanent-handle-0"
+        ]
+      },
+      {
+        "fromMs": 1298.015873015873,
+        "toMs": 1301.984126984127,
+        "ids": [
+          "permanent-handle-0"
+        ]
+      },
+      {
+        "fromMs": 1301.984126984127,
+        "toMs": 1305.952380952381,
+        "ids": [
+          "permanent-handle-0"
+        ]
+      },
+      {
+        "fromMs": 1305.952380952381,
+        "toMs": 1309.920634920635,
+        "ids": [
+          "permanent-handle-0"
+        ]
+      },
+      {
+        "fromMs": 1309.920634920635,
+        "toMs": 1313.888888888889,
+        "ids": [
+          "permanent-handle-0"
+        ]
+      },
+      {
+        "fromMs": 1313.888888888889,
+        "toMs": 1317.857142857143,
+        "ids": [
+          "permanent-handle-0"
+        ]
+      },
+      {
+        "fromMs": 1317.857142857143,
+        "toMs": 1321.8253968253969,
+        "ids": [
+          "permanent-handle-0"
+        ]
+      },
+      {
+        "fromMs": 1321.8253968253969,
+        "toMs": 1325.7936507936508,
+        "ids": [
+          "permanent-handle-0"
+        ]
+      },
+      {
+        "fromMs": 1325.7936507936508,
+        "toMs": 1329.7619047619048,
+        "ids": [
+          "permanent-handle-0"
+        ]
+      },
+      {
+        "fromMs": 1329.7619047619048,
+        "toMs": 1333.7301587301588,
+        "ids": [
+          "permanent-handle-0"
+        ]
+      },
+      {
+        "fromMs": 1333.7301587301588,
+        "toMs": 1337.6984126984128,
+        "ids": [
+          "permanent-handle-0"
+        ]
+      },
+      {
+        "fromMs": 1337.6984126984128,
+        "toMs": 1341.6666666666667,
+        "ids": [
+          "permanent-handle-0"
+        ]
+      },
+      {
+        "fromMs": 1341.6666666666667,
+        "toMs": 1345.6349206349207,
+        "ids": [
+          "permanent-handle-0"
+        ]
+      },
+      {
+        "fromMs": 1345.6349206349207,
+        "toMs": 1349.6031746031747,
+        "ids": [
+          "permanent-handle-0"
+        ]
+      },
+      {
+        "fromMs": 1349.6031746031747,
+        "toMs": 1353.5714285714287,
+        "ids": [
+          "permanent-handle-0"
+        ]
+      }
+    ],
+    "claim": "Exact point witness proves an intermediate handle contact for this synthetic tiny envelope; other AABB positives are still only possibleExposure."
+  },
+  "rotationBound": {
+    "ropeLengthWorld": 140,
+    "maximumTangentWorld": 29,
+    "angularRadiusWorld": 142.97202523570826,
+    "capsuleRadiusWorld": 2,
+    "reason": "140 normal and29 tangent rotate orthogonally together; both capsule endpoints and full segment use the maximum endpoint radius. Spherical thickness is included in midpoint AABB."
+  },
+  "conservativeLimitation": {
+    "bellCavityActor": {
+      "min": [
+        964.1320289760387,
+        573.77671875,
+        299.9
+      ],
+      "max": [
+        964.1520289760387,
+        573.79671875,
+        300.1
+      ]
+    },
+    "result": {
+      "fromMs": 0,
+      "toMs": 0,
+      "possibleExposure": true,
+      "componentIds": [
+        "bell-lower-band"
+      ],
+      "kind": "conservative-continuous-held-core-AABB-exposure-not-damage",
+      "intervalCount": 1
+    },
+    "note": "The tiny envelope is in hollow bell cavity but fixed exterior AABB flags it; this is intentional conservative diagnostics, not damage/exact contact."
+  },
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false
+}

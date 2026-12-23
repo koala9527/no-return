@@ -1,0 +1,35 @@
+✔ exports exactly 16 paired PNG tiles and maps independent world coordinates (593.3513ms)
+✔ reassembles every colour and mask pixel without resizing, loss, gaps or overlaps (412.1653ms)
+✔ records caller validation purpose while reporting native pixels and crop-only processing (258.1855ms)
+✔ rejects a 10px-wide mother image without 4-way divisibility (144.636ms)
+✔ rejects a 1px-wide mother image without 4-way divisibility (145.6463ms)
+✔ rejects mismatched full-size mask before creating output (154.3812ms)
+✔ rejects mid-gray mask pixels (150.4394ms)
+✔ rejects coloured mask pixels (144.4138ms)
+✔ rejects transparent mask pixels (152.9115ms)
+✔ rejects JPEG mask even when its filename ends with png (146.6992ms)
+✔ rejects fractional world bounds (148.7288ms)
+✔ rejects invalid chapter ID (144.2277ms)
+✔ rejects out-of-bounds anchor (147.7863ms)
+✔ refuses to overwrite an existing output directory and leaves it intact (144.2051ms)
+✔ verify rejects missing tile (385.8938ms)
+✔ verify rejects extra tile (373.057ms)
+✔ verify rejects extra root image (372.7233ms)
+✔ verify rejects duplicate coordinates (394.5432ms)
+✔ verify rejects duplicate filename (390.2851ms)
+✔ verify rejects escaped file path (389.8434ms)
+✔ verify rejects misaligned world coordinate (370.9613ms)
+✔ verify rejects changed file hash (376.0645ms)
+✔ verify rejects wrong PNG encoding with updated hash (379.3455ms)
+✔ verify rejects wrong tile dimensions with updated hash (386.9772ms)
+✔ verify rejects wrong mask pixel with updated file hash (386.3508ms)
+✔ verify rejects swapped mask content even when file hashes are updated (433.3842ms)
+✔ rejects unknown command, unknown flags and missing values (392.4386ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8078.1771

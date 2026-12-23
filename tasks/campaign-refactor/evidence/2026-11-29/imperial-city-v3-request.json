@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "chapterId": "05",
+  "title": "皇城",
+  "version": "v3",
+  "outputStem": "05-imperial-city-v3",
+  "prompt": "Edit target: the provided Imperial City chapter map. Preserve the exact four-district arrangement, rotated courtyard footprints, all connecting passage openings, left oval loop, right long corridor, northern palace roof and southeastern pair of desks. Correct the projection of the existing drawing to a true 90-degree orthographic overhead plan. The diagonal rotation of the courts is intentional and must remain: it is NOT isometric perspective. Remove visible vertical faces/thick elevated side walls, front-facing gate facades and pillar lengths; show only roof planes, narrow wall-top strokes and paving at ground level. Roof ridges should sit centrally in their roof footprints, without the large south-facing vertical fascia visible on the northeast palace. In the northwest archive court, show the six standing screens only as narrow top edges and small pivots, never as full upright rectangular faces. Keep their existing location and leave walkable space between them. Keep stair treads as flat overhead strips without elevation faces. At the central plaza soften the dense radiating pavement outlines into very pale sparse stone seams so the combat read area remains light. Preserve warm rice paper and Chinese black-gray ink; reduce broad ochre fill, keep irregular brush grain rather than crisp CAD/vector lines. Do not create four equal square courts, do not impose a new symmetric cross plan, and do not move the districts. No people, text, stamps, arrows, labels, annotations, numbers, UI, border or comparison panels. Deliver one full square environment map. This is a camera/style correction candidate; retain route connectivity and chapter identity.",
+  "referenced_image_paths": ["C:/Code/no-return/design/validation/ink-maps-2026-11-20/05-imperial-city.png"],
+  "transparent_background": false,
+  "generatedSource": "C:/Users/lzorz/.codex/generated_images/01a21fd1-1e8a-74a0-9fa3-f344213eb2b8/call_96ae2fc94d2548448d58c6187eff752a.png",
+  "serviceResult": "SUCCEEDED",
+  "agentVisualResult": "projection-improved-pending-independent-review",
+  "observations": [
+    "Diagonal courts, western loop, eastern corridor and pair of desks are retained; central paving is lighter.",
+    "Roof surfaces appear more symmetrical and front elevations reduced; thick courtyard edge bands and upright screen traces remain to be checked.",
+    "Three small versus one large usable arena, exact route access and screen mechanics are not validated. This is an M01 style/layout candidate, not chapter-five production."
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false
+}

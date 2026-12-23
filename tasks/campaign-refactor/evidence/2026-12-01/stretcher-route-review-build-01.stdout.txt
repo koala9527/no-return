@@ -1,0 +1,1 @@
+{"output":"C:\\Code\\no-return\\tasks\\campaign-refactor\\review-2026-11-28","sourceBindings":9,"certificate":"PASS-CANDIDATE-GEOMETRY","durationMs":98222.009569378,"productionApproved":false}

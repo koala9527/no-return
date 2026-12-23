@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-01T06:40:15.604Z",
+  "status": "bounded-geometry-witnesses-not-continuous-audit",
+  "units": {
+    "xy": "original-image-px",
+    "z": "world",
+    "distance": "world"
+  },
+  "worldPerImage": 4.899521531100478,
+  "oldRed": [
+    {
+      "id": "v3-RED1",
+      "source": "bell-held-strike-v3-evidence/01-proposal.json",
+      "clip": "post",
+      "timeMs": 8400,
+      "point": [
+        976,
+        589.8,
+        320
+      ],
+      "npcBounds": {
+        "min": [
+          970.91796875,
+          583.91796875,
+          240
+        ],
+        "max": [
+          979.08203125,
+          592.08203125,
+          336
+        ]
+      },
+      "strictInteriorMarginsWorld": [
+        15.10047846889952,
+        11.180861244019361,
+        16
+      ],
+      "meaning": "side-brace centerline point strictly inside original full40 NPC; not merely AABB overlap"
+    },
+    {
+      "id": "v3-RED2",
+      "source": "bell-held-strike-v3-evidence/01-proposal.json",
+      "clip": "post",
+      "timeMs": 8400,
+      "point": [
+        962.3655090848218,
+        589.8,
+        280.9191813195413
+      ],
+      "guideRadiusWorld": 161,
+      "guideRadialBandWorld": [
+        159,
+        163
+      ],
+      "angleDegrees": 24,
+      "plateBounds": {
+        "min": [
+          961,
+          586,
+          277.27326653810036
+        ],
+        "max": [
+          967,
+          590,
+          281.27326653810036
+        ]
+      },
+      "strictInteriorMarginsWorld": [
+        6.690341161997904,
+        0.9799043062203184,
+        0.35408521855907793
+      ],
+      "meaning": "annular guide material point strictly inside depth4 cradle"
+    },
+    {
+      "id": "v3-RED3",
+      "source": "bell-held-strike-v3-evidence/02-proposal.json",
+      "clip": "pre",
+      "timeMs": 0,
+      "point": [
+        957.4174295314817,
+        588,
+        354
+      ],
+      "ropeLengthParameterWorld": 77.82577462189836,
+      "ropeSolidLengthWorld": 120,
+      "combinedRadiiWorld": 5.5,
+      "meaning": "point lies on both rope and yoke crossbar finite centerlines"
+    },
+    {
+      "id": "v3-RED4",
+      "source": "bell-held-strike-v3-evidence/02-proposal.json",
+      "clip": "pre",
+      "timeMs": 1550,
+      "point": [
+        949,
+        593.4,
+        283.09438775510205
+      ],
+      "guideRadiusWorld": 171,
+      "guideRadialBandWorld": [
+        169,
+        173
+      ],
+      "bellRadialWorld": 29.80601394684132,
+      "bellWallRadiiWorld": [
+        28,
+        32
+      ],
+      "bellWallHeightWorld": [
+        280,
+        316
+      ],
+      "meaning": "guide material point lies in actual hollow bell wall, not its empty cavity"
+    }
+  ],
+  "correspondingV4Only": {
+    "timeMs": 8400,
+    "bodyBraceSeparationWorld": 4.457416267942472,
+    "cradleGuideSeparationWorld": 1.91961722488016,
+    "pre0RopeYokeAabbSeparationWorld": 64.13827751196183,
+    "oldRED4PointNewBellRadialWorld": 121.40158616965508,
+    "wholeSequenceClearance": false
+  },
+  "contact": {
+    "timeMs": 8400,
+    "head": {
+      "x": 964.1420289760387,
+      "y": 584.4,
+      "z": 309.27326653810036
+    },
+    "bellCenter": [
+      964.1420289760387,
+      573.78671875
+    ],
+    "radialCenterDistanceWorld": 52,
+    "headRadiusWorld": 20,
+    "wallOuterRadiusWorld": 32,
+    "classification": "analytic-side-tangency-not-penetration",
+    "physicsVerified": false
+  },
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending"
+}

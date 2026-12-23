@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "chapterId": "01",
+  "title": "血夜",
+  "version": "v13",
+  "outputStem": "01-blood-night-v13",
+  "prompt": "Use case: precise-object-edit. Image 1 (blood-night v12) is the edit target and defines the entire final map. Image 2 (v11) is ONLY a reference for two missing clusters of loose objects inside the small southern gate courtyard. Restore only those two clusters onto Image 1: the northwest cluster near x518–566 y888–944 and the northeast cluster near x704–737 y884–937, in the 1254×1254 reference coordinate system. Match the reference clusters' count, size, location and overhead footprints: a long low box with several small blocks at northwest, and a long narrow box/board with neighboring small blocks at northeast. Render their top surfaces in the same black-gray ink and warm rice-paper style. Do not restore any building fronts, gate pillars, front-facing door panels, herb-shelter posts or the ambiguous tiny square below that shelter. Preserve Image 1 everywhere else, especially the flattened main hall/gates/shelter, widened eastern main-court opening, east pavilion and its north wall, bell court, herb garden path, and open T-shaped stair landing at the bottom. No new objects outside the two marked-by-description courtyard regions, no moved walls, no closed openings, no changed roads, no people, text, numbers, annotations, arrows, UI or comparison panels. Output one full square map, maintaining the original framing. The coordinates are locating aids only; draw no coordinate markings.",
+  "referenced_image_paths": [
+    "C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v12.png",
+    "C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v11.png"
+  ],
+  "transparent_background": false,
+  "generatedSource": "C:/Users/lzorz/.codex/generated_images/01a21fd1-1e8a-74a0-9fa3-f344213eb2b8/call_f643eaaea40c4fa8a7b5c11da6605c04.png",
+  "serviceResult": "SUCCEEDED",
+  "agentVisualResult": "gate-courtyard-objects-restored-pending-independent-review",
+  "observations": [
+    "Two loose-object clusters are visible again in the northwest and northeast of the southern gate courtyard, corresponding to the v11 reference.",
+    "Flattened gate fronts, main-hall fascia and herb shelter appear retained from v12; the widened east opening and southern T landing remain visibly open.",
+    "This is a local candidate repair only. Exact object footprints, projection and non-target drift need independent review; no routes, collision, world size or production status are approved."
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false
+}

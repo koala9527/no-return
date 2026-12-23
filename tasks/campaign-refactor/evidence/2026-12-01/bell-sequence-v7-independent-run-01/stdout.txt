@@ -1,0 +1,18 @@
+✔ v7 binds the frozen v6 body/base and stays an unapproved scripted candidate (2.6085ms)
+✔ all actual bones retain one v6 profile; feet track plate while the pelvis remains seated (194.1677ms)
+✔ every boundary preserves actual joints, same mechanism endpoints, plate and sheath position (23.7102ms)
+✔ held same head releases directly, return is faster and the third swing is lower at a shared angle (5.8932ms)
+✔ complete v6 inventory survives explicit guide and receiver redesign; rigid sheath is additive (244.9149ms)
+✔ finite NPC and all ordinary moving capsules have no forbidden solid intersections at checked poses (253.0046ms)
+✔ NPC/head/moving capsules clear exact static/support boxes without treating drilled outer boxes as solid (4260.8919ms)
+✔ active full44 scripted slot approach has supported feet and no explicit-solid or moving-capsule overlap (17.6718ms)
+✔ new bore admits the complete shaft and spherical cap; retained compression equals geometric clearance (3.0341ms)
+✔ finite input/clamping and clone boundaries preserve old data and repeatable results (13.6406ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5398.5567

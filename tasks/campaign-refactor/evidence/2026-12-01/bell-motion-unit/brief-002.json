@@ -1,0 +1,149 @@
+{
+  "status": "GREEN",
+  "createdAt": "2026-12-01T04:52:37.791Z",
+  "run": "run-002",
+  "mechanism": {
+    "tests": 53,
+    "passed": 53,
+    "failed": 0
+  },
+  "session": {
+    "tests": 14,
+    "passed": 14,
+    "failed": 0
+  },
+  "total": {
+    "tests": 67,
+    "passed": 67,
+    "failed": 0,
+    "skipped": 0,
+    "exitCode": 0
+  },
+  "priorBrief001": {
+    "status": "GREEN",
+    "tests": 65,
+    "failed": 0
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "--test",
+    "--test-reporter=tap",
+    "tests/tools/bell-mechanism-study.test.mjs",
+    "tests/tools/bell-motion-session.test.mjs"
+  ],
+  "sourceHashes": [
+    {
+      "path": "tests/tools/bell-mechanism-study.test.mjs",
+      "sha256": "456eae06e0aa6f5ef001a28ecc9e6a9159201d4edce0f53e9ccc1bc919f3ecf4"
+    },
+    {
+      "path": "tests/tools/bell-motion-session.test.mjs",
+      "sha256": "424d2f7b7deb416325cf4ebc1421c1b5b9754b7476131acc1dbe12d84b8e40f8"
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110"
+    },
+    {
+      "path": "tools/lib/bell-motion-session.mjs",
+      "sha256": "e581f451812b14ed29e0658bf87a83b4d3e9d30e9ebf71a1626e5fb17fc9569d"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/gameplay/collision/types.ts",
+      "sha256": "ac54b1d122cdf3fbc1fe9a310814f5117ae7717dab94678b49461807c50a0a15"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21"
+    }
+  ],
+  "sourcesUnchangedDuringRun": true,
+  "newTests": [
+    {
+      "name": "guide-only stub history survives walking clear and isolates nested snapshot and callback data",
+      "coverage": [
+        "Head far away: head exposure remains0 and exactContact false; guide stub alone records an event.",
+        "Real resolver moves actor away; latest callback becomes clear, but prior event retains fromMs/toMs, layers, both positions, componentIds and kind.",
+        "Callback componentIds and returned snapshot nested fields/arrays cannot mutate retained event or live session."
+      ]
+    },
+    {
+      "name": "assembly history retains only latest24 ordered events and start/replay/reset clear it",
+      "coverage": [
+        "30 positive fixed-step events retain only events7..30, with correct order, time and real walking positions.",
+        "Explicit start/replay preserves actor position/layer while clearing history, count and latest exposure; fresh event starts at time0.",
+        "Reset clears history, count and latest exposure and returns ground spawn."
+      ]
+    }
+  ],
+  "oldPreIntegrationRedHashes": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-pre-integration/bell-mechanism-study.before.mjs",
+      "sha256": "7151e5a0cd9ca8a978cfc8cb4b4a2755c35df9d8c03198450e1c6883b80eda9e"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-pre-integration/verification.json",
+      "sha256": "221214be1dfc894642a5439794f96615ba9740744d7e1132b0a78579df7eaa01"
+    }
+  ],
+  "oldRedUnchanged": true,
+  "oldRedMatchesBrief001": true,
+  "priorEvidenceHashes": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/brief-001.json",
+      "sha256": "f38dd4919683362578ef6a32cabef76e5926d5d13219de8147d95297ee83326f"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/brief-001.md",
+      "sha256": "9d6c02a5250f3b0a703e764c18c42ed346ade02d3982f6bd5ae902e71588c70c"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/run-001.execution.json",
+      "sha256": "7d3b92ebaae0d919b832e7019a69089ba12cdd6d55f0e9478fcc3c31d68c5258"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/run-001.exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/run-001.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/run-001.stdout.txt",
+      "sha256": "ed99e69eca3b6835f800dc0fb89852b3a6ae403ada1f8340d105eb37474c966c"
+    }
+  ],
+  "priorEvidenceUnchanged": true,
+  "implementationDefectsObserved": [],
+  "scope": "Two new P3 evidence-history tests only. Existing test assertions preserved. Joint run of these two authorized new test files; no old suites rerun.",
+  "assemblyScope": "Injected guide-only callback fixture verifies diagnostic history and isolation only; no actual assembly module or assembly geometry certified.",
+  "startMotionSemantics": "Explicit experiment/replay resets clock and diagnostics while preserving player position/layer, not a Boss trigger or game outcome.",
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending"
+}

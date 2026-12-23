@@ -1,0 +1,1 @@
+warning: in the working copy of 'tools/lib/browser-cdp.mjs', LF will be replaced by CRLF the next time Git touches it

@@ -1,0 +1,5 @@
+PASS Bound complete components, fixed props and full40/44 candidate status
+PASS Native clip selection, manual review seek and reset preserve independent clips
+PASS Native timed playback emits one contact and translates the full carrier with authored NPC
+PASS Pause freezes time; terminal hold never auto-joins another action
+PASS Reset clears events, focus loss pauses inspection and diagnostics remain empty

@@ -1,0 +1,65 @@
+✖ polygon RED: actual polygon partition can certify unchanged mask pixels (255.9634ms)
+✖ polygon RED: concave cutout cannot be claimed by its full bounding box (237.8572ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 650.7085
+
+✖ failing tests:
+
+test at tests\tools\campaign-production-gate.test.mjs:444:1
+✖ polygon RED: actual polygon partition can certify unchanged mask pixels (255.9634ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     code: 'MASK_PROVENANCE',
+  +     message: 'Exact mask ownership semantics required; polygon/fragment ownership is not implemented and bounding boxes alone cannot certify it',
+  +     path: 'pilot.mask',
+  +     stage: 'M03'
+  +   },
+  +   {
+  +     code: 'RUNTIME_PLAN',
+  +     message: 'Runtime coverage requires validated occlusion groups',
+  +     path: 'pilot.runtime.plan',
+  +     stage: 'M04'
+  +   },
+  +   {
+  +     code: 'RUNTIME_COVERAGE',
+  +     message: 'Incomplete production runtime coverage: validated plan required',
+  +     path: 'pilot.runtime',
+  +     stage: 'M04'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/campaign-production-gate.test.mjs:448:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { stage: 'M03', code: 'MASK_PROVENANCE', path: 'pilot.mask', message: 'Exact mask ownership semantics required; polygon/fragment ownership is not implemented and bounding boxes alone cannot certify it' }, { stage: 'M04', code: 'RUNTIME_PLAN', path: 'pilot.runtime.plan', message: 'Runtime coverage requires validated occlusion groups' }, { stage: 'M04', code: 'RUNTIME_COVERAGE', path: 'pilot.runtime', message: 'Incomplete production runtime coverage: validated plan required' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\tools\campaign-production-gate.test.mjs:455:1
+✖ polygon RED: concave cutout cannot be claimed by its full bounding box (237.8572ms)
+  AssertionError [ERR_ASSERTION]: [{"stage":"M03","code":"MASK_PROVENANCE","path":"pilot.mask","message":"Exact mask ownership semantics required; polygon/fragment ownership is not implemented and bounding boxes alone cannot certify it"}]
+      at waiting (file:///C:/Code/no-return/tests/tools/campaign-production-gate.test.mjs:119:23)
+      at TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/campaign-production-gate.test.mjs:463:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

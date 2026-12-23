@@ -1,0 +1,11 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "--test",
+    "tests/tools/headless-runtime.test.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return",
+  "exitCode": 1,
+  "signal": null,
+  "browserLaunched": false
+}

@@ -1,0 +1,2951 @@
+{
+  "kind": "CLI-continuous-full44-exterior-candidate-check",
+  "recordedAt": "2026-12-01T09:36:40.462Z",
+  "bindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1.json",
+      "sha256": "7d8d451a670fe78742b4e0d9ab3a0139a32b7f6c54a96fd198341ea4a5d46cf0"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-build.mjs",
+      "sha256": "68bbf42ca99d0f72d6df63843e1a65ca9c74cc4efa122889511e0b5d08229879"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1-check.mjs",
+      "sha256": "4cb79e3d47a52718752a42b7ddedb30f47e92066e2fea18a0f251562a6c39c71"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/gate-pillar-clearance-v2.json",
+      "sha256": "276e0ae62677e0de4a3b37e14062cea5d2bf5531672b70c77ea6c1ecb38319cb"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/blood-night-v11-layout-review-r2.json",
+      "sha256": "a42a2bfcfc609476e8c67b7b8c7a44d0bc51ebaa21d1214ee2c5647f124b35b5"
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+    },
+    {
+      "path": "design/gdd/campaign-ten-chapters.md",
+      "sha256": "adf8e3badc5ffa0972064cc617de6f831566e51deadd4ac0d6c318ff36b35db7"
+    },
+    {
+      "path": "src/config/chapter-one-graybox.ts",
+      "sha256": "6ec381f6c69f953e759b362c4d5fa01432c36f0da6f7a753ad61daf9673d5a36"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb"
+    },
+    {
+      "path": "tools/lib/bell-surface-walk.mjs",
+      "sha256": "98452817d338345bd37b06c57525081e01a60252139d23c3eb90bc7d7cc9f046"
+    },
+    {
+      "path": "tools/lib/chapter-route-study.mjs",
+      "sha256": "ea108fcc86859695743a6074eeef151f6bda3e62fadc4331801ee53ba5ed89c5"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/red-return-route.txt",
+      "sha256": "da02bfd04621ab24acc029809c4c75cd24873d65a217f10c6caa995d7ef971f5"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-20/restart/graybox-data/red-route-handoff.txt",
+      "sha256": "8012c7b16554ac61bf9d8b10d3f760ae81b76f3c7e05601655137c8d2453475f"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    }
+  ],
+  "checks": [
+    {
+      "name": "source hashes, pending approval, deterministic generator and source PNG",
+      "status": "PASS"
+    },
+    {
+      "name": "one chapter unit, exact full44, no F layer mapping, four continuous seams",
+      "status": "PASS"
+    },
+    {
+      "name": "south start and every landmark full box legal on its own layer",
+      "status": "PASS"
+    },
+    {
+      "name": "each explicit ground portal full opening envelope supported, closed gate excluded",
+      "status": "PASS"
+    },
+    {
+      "name": "exact swept full-box 01-south-entry-to-court",
+      "status": "PASS",
+      "segments": 5,
+      "minimumAabbClearanceImage": 5.509765625,
+      "minimumAabbClearanceWorld": 26.995215311004785
+    },
+    {
+      "name": "exact swept full-box 02-court-to-archive",
+      "status": "PASS",
+      "segments": 25,
+      "minimumAabbClearanceImage": 2.509765625,
+      "minimumAabbClearanceWorld": 12.296650717703349
+    },
+    {
+      "name": "exact swept full-box 03-archive-to-bell",
+      "status": "PASS",
+      "segments": 39,
+      "minimumAabbClearanceImage": 2.509765625,
+      "minimumAabbClearanceWorld": 12.296650717703349
+    },
+    {
+      "name": "exact swept full-box 04-bell-stair-out-and-back",
+      "status": "PASS",
+      "segments": 20,
+      "minimumAabbClearanceImage": 1.509765625,
+      "minimumAabbClearanceWorld": 7.3971291866028706
+    },
+    {
+      "name": "exact swept full-box 05-bell-to-side-key",
+      "status": "PASS",
+      "segments": 7,
+      "minimumAabbClearanceImage": 3.509765625,
+      "minimumAabbClearanceWorld": 17.196172248803826
+    },
+    {
+      "name": "exact swept full-box 06-side-key-to-temple",
+      "status": "PASS",
+      "segments": 7,
+      "minimumAabbClearanceImage": 6.509765625,
+      "minimumAabbClearanceWorld": 31.89473684210526
+    },
+    {
+      "name": "exact swept full-box 07-temple-to-court",
+      "status": "PASS",
+      "segments": 20,
+      "minimumAabbClearanceImage": 7.509765625,
+      "minimumAabbClearanceWorld": 36.79425837320574
+    },
+    {
+      "name": "exact swept full-box 08-herb-loop-to-south-landing",
+      "status": "PASS",
+      "segments": 22,
+      "minimumAabbClearanceImage": 0.509765625,
+      "minimumAabbClearanceWorld": 2.4976076555023923
+    },
+    {
+      "name": "exact swept full-box 09-evacuation-exit",
+      "status": "PASS",
+      "segments": 1,
+      "minimumAabbClearanceImage": 5.509765625,
+      "minimumAabbClearanceWorld": 26.995215311004785
+    },
+    {
+      "name": "exact swept full-box 10-herb-return-to-court",
+      "status": "PASS",
+      "segments": 22,
+      "minimumAabbClearanceImage": 0.509765625,
+      "minimumAabbClearanceWorld": 2.4976076555023923
+    },
+    {
+      "name": "exact swept full-box 11-court-back-to-south-start",
+      "status": "PASS",
+      "segments": 5,
+      "minimumAabbClearanceImage": 5.509765625,
+      "minimumAabbClearanceWorld": 26.995215311004785
+    },
+    {
+      "name": "single session south→archive→bell→half→side gate→temple→herb→south, no reset/teleport",
+      "status": "PASS",
+      "frames": 8046,
+      "seconds": 134.1000000000135,
+      "visits": [
+        "south-start",
+        "south-landing",
+        "gate-south",
+        "court",
+        "gate-north",
+        "archive",
+        "bell-ground",
+        "bell-half",
+        "side-key",
+        "temple",
+        "herb-road"
+      ],
+      "transitions": [
+        "ground-enter-stair",
+        "stair-enter-half",
+        "half-return-stair",
+        "stair-return-ground"
+      ],
+      "final": {
+        "x": 623,
+        "y": 1224
+      }
+    },
+    {
+      "name": "same session herb reverse return and south exit, no reset",
+      "status": "PASS",
+      "final": {
+        "x": 623,
+        "y": 1224
+      },
+      "frames": 9877
+    },
+    {
+      "name": "consumer runtimeItinerary including half stairs, gate return/close/reopen and herb reverse",
+      "status": "PASS",
+      "trace": [
+        {
+          "id": "01-south-entry-to-court",
+          "final": {
+            "x": 623,
+            "y": 950
+          },
+          "layer": "ground",
+          "action": null,
+          "frames": 407
+        },
+        {
+          "id": "02-court-to-archive",
+          "final": {
+            "x": 204.00000000000003,
+            "y": 580
+          },
+          "layer": "ground",
+          "action": null,
+          "frames": 1194
+        },
+        {
+          "id": "03-archive-to-bell",
+          "final": {
+            "x": 949,
+            "y": 699
+          },
+          "layer": "ground",
+          "action": null,
+          "frames": 1854
+        },
+        {
+          "id": "04-bell-3-ground",
+          "final": {
+            "x": 949,
+            "y": 660
+          },
+          "layer": "ground",
+          "action": null,
+          "frames": 59
+        },
+        {
+          "id": "04-bell-4-stair",
+          "final": {
+            "x": 949,
+            "y": 608.0025537275877
+          },
+          "layer": "stair",
+          "action": null,
+          "frames": 120
+        },
+        {
+          "id": "04-bell-5-half",
+          "final": {
+            "x": 949,
+            "y": 585
+          },
+          "layer": "half",
+          "action": null,
+          "frames": 254
+        },
+        {
+          "id": "04-bell-6-stair",
+          "final": {
+            "x": 949,
+            "y": 645.9978132861279
+          },
+          "layer": "stair",
+          "action": null,
+          "frames": 125
+        },
+        {
+          "id": "04-bell-7-ground",
+          "final": {
+            "x": 949,
+            "y": 699
+          },
+          "layer": "ground",
+          "action": null,
+          "frames": 83
+        },
+        {
+          "id": "05-bell-to-side-key",
+          "final": {
+            "x": 824,
+            "y": 468
+          },
+          "layer": "ground",
+          "action": null,
+          "frames": 712
+        },
+        {
+          "id": "06-open-side-gate",
+          "final": {
+            "x": 824,
+            "y": 468
+          },
+          "layer": "ground",
+          "action": {
+            "changed": true,
+            "gateOpen": true,
+            "storyKeyAwarded": false
+          },
+          "frames": 0
+        },
+        {
+          "id": "06-side-gate-out-and-back",
+          "final": {
+            "x": 824,
+            "y": 468
+          },
+          "layer": "ground",
+          "action": null,
+          "frames": 130
+        },
+        {
+          "id": "06-close-side-gate-from-east",
+          "final": {
+            "x": 824,
+            "y": 468
+          },
+          "layer": "ground",
+          "action": {
+            "changed": true,
+            "gateOpen": false,
+            "storyKeyAwarded": false
+          },
+          "frames": 0
+        },
+        {
+          "id": "06-reopen-side-gate",
+          "final": {
+            "x": 824,
+            "y": 468
+          },
+          "layer": "ground",
+          "action": {
+            "changed": true,
+            "gateOpen": true,
+            "storyKeyAwarded": false
+          },
+          "frames": 0
+        },
+        {
+          "id": "06-side-key-to-temple",
+          "final": {
+            "x": 625,
+            "y": 236
+          },
+          "layer": "ground",
+          "action": null,
+          "frames": 638
+        },
+        {
+          "id": "07-temple-to-court",
+          "final": {
+            "x": 623,
+            "y": 950
+          },
+          "layer": "ground",
+          "action": null,
+          "frames": 1175
+        },
+        {
+          "id": "08-herb-loop-to-south-landing",
+          "final": {
+            "x": 623,
+            "y": 1152
+          },
+          "layer": "ground",
+          "action": null,
+          "frames": 1319
+        },
+        {
+          "id": "09-evacuation-exit",
+          "final": {
+            "x": 623,
+            "y": 1224
+          },
+          "layer": "ground",
+          "action": null,
+          "frames": 106
+        },
+        {
+          "id": "10-return-up-to-T-landing",
+          "final": {
+            "x": 623,
+            "y": 1152
+          },
+          "layer": "ground",
+          "action": null,
+          "frames": 106
+        },
+        {
+          "id": "10-herb-return-to-court",
+          "final": {
+            "x": 623,
+            "y": 950
+          },
+          "layer": "ground",
+          "action": null,
+          "frames": 1319
+        },
+        {
+          "id": "11-court-back-to-south-start",
+          "final": {
+            "x": 623,
+            "y": 1224
+          },
+          "layer": "ground",
+          "action": null,
+          "frames": 406
+        }
+      ],
+      "frames": 10007,
+      "seconds": 166.78333333332782,
+      "visited": 11
+    },
+    {
+      "name": "closed side gate blocks actual movement, remote F rejects, local F opens without story key",
+      "status": "PASS"
+    },
+    {
+      "name": "sameXY bell ground remains ground; half floor cannot cover outside deck",
+      "status": "PASS"
+    },
+    {
+      "name": "retained RED: unmerged old model has no legal court/full-chapter start",
+      "status": "PASS"
+    },
+    {
+      "name": "retained RED: old x851 bell-west squeeze hits boulder with full44",
+      "status": "PASS"
+    },
+    {
+      "name": "roof, herb beds, timber and internal floor holes remain blocked",
+      "status": "PASS"
+    }
+  ],
+  "routeWitnesses": [
+    {
+      "id": "01-south-entry-to-court",
+      "trace": [
+        {
+          "target": [
+            623,
+            1224
+          ],
+          "actual": {
+            "x": 623,
+            "y": 1224
+          },
+          "layerId": "ground",
+          "frames": 0,
+          "totalFrames": 0
+        },
+        {
+          "target": [
+            623,
+            1152
+          ],
+          "actual": {
+            "x": 623,
+            "y": 1152
+          },
+          "layerId": "ground",
+          "frames": 107,
+          "totalFrames": 107
+        },
+        {
+          "target": [
+            623,
+            1105
+          ],
+          "actual": {
+            "x": 623,
+            "y": 1105
+          },
+          "layerId": "ground",
+          "frames": 70,
+          "totalFrames": 177
+        },
+        {
+          "target": [
+            623,
+            1024
+          ],
+          "actual": {
+            "x": 623,
+            "y": 1024
+          },
+          "layerId": "ground",
+          "frames": 120,
+          "totalFrames": 297
+        },
+        {
+          "target": [
+            623,
+            982
+          ],
+          "actual": {
+            "x": 623,
+            "y": 982
+          },
+          "layerId": "ground",
+          "frames": 62,
+          "totalFrames": 359
+        },
+        {
+          "target": [
+            623,
+            950
+          ],
+          "actual": {
+            "x": 623,
+            "y": 950
+          },
+          "layerId": "ground",
+          "frames": 48,
+          "totalFrames": 407
+        }
+      ]
+    },
+    {
+      "id": "02-court-to-archive",
+      "trace": [
+        {
+          "target": [
+            623,
+            950
+          ],
+          "actual": {
+            "x": 623,
+            "y": 950
+          },
+          "layerId": "ground",
+          "frames": 0,
+          "totalFrames": 407
+        },
+        {
+          "target": [
+            623,
+            914
+          ],
+          "actual": {
+            "x": 623,
+            "y": 914
+          },
+          "layerId": "ground",
+          "frames": 53,
+          "totalFrames": 460
+        },
+        {
+          "target": [
+            624,
+            914
+          ],
+          "actual": {
+            "x": 624,
+            "y": 914
+          },
+          "layerId": "ground",
+          "frames": 2,
+          "totalFrames": 462
+        },
+        {
+          "target": [
+            624,
+            860
+          ],
+          "actual": {
+            "x": 624,
+            "y": 860
+          },
+          "layerId": "ground",
+          "frames": 80,
+          "totalFrames": 542
+        },
+        {
+          "target": [
+            624,
+            832
+          ],
+          "actual": {
+            "x": 624,
+            "y": 832
+          },
+          "layerId": "ground",
+          "frames": 42,
+          "totalFrames": 584
+        },
+        {
+          "target": [
+            624,
+            808
+          ],
+          "actual": {
+            "x": 624,
+            "y": 808
+          },
+          "layerId": "ground",
+          "frames": 36,
+          "totalFrames": 620
+        },
+        {
+          "target": [
+            624,
+            786
+          ],
+          "actual": {
+            "x": 624,
+            "y": 786
+          },
+          "layerId": "ground",
+          "frames": 33,
+          "totalFrames": 653
+        },
+        {
+          "target": [
+            580,
+            786
+          ],
+          "actual": {
+            "x": 580,
+            "y": 786
+          },
+          "layerId": "ground",
+          "frames": 65,
+          "totalFrames": 718
+        },
+        {
+          "target": [
+            580,
+            774
+          ],
+          "actual": {
+            "x": 580,
+            "y": 774
+          },
+          "layerId": "ground",
+          "frames": 18,
+          "totalFrames": 736
+        },
+        {
+          "target": [
+            530,
+            774
+          ],
+          "actual": {
+            "x": 530,
+            "y": 774
+          },
+          "layerId": "ground",
+          "frames": 74,
+          "totalFrames": 810
+        },
+        {
+          "target": [
+            530,
+            762
+          ],
+          "actual": {
+            "x": 530,
+            "y": 762
+          },
+          "layerId": "ground",
+          "frames": 18,
+          "totalFrames": 828
+        },
+        {
+          "target": [
+            438,
+            762
+          ],
+          "actual": {
+            "x": 438,
+            "y": 762
+          },
+          "layerId": "ground",
+          "frames": 136,
+          "totalFrames": 964
+        },
+        {
+          "target": [
+            438,
+            748
+          ],
+          "actual": {
+            "x": 438,
+            "y": 748
+          },
+          "layerId": "ground",
+          "frames": 21,
+          "totalFrames": 985
+        },
+        {
+          "target": [
+            414,
+            748
+          ],
+          "actual": {
+            "x": 414,
+            "y": 748
+          },
+          "layerId": "ground",
+          "frames": 36,
+          "totalFrames": 1021
+        },
+        {
+          "target": [
+            414,
+            704
+          ],
+          "actual": {
+            "x": 414,
+            "y": 704
+          },
+          "layerId": "ground",
+          "frames": 65,
+          "totalFrames": 1086
+        },
+        {
+          "target": [
+            420,
+            704
+          ],
+          "actual": {
+            "x": 420,
+            "y": 704
+          },
+          "layerId": "ground",
+          "frames": 9,
+          "totalFrames": 1095
+        },
+        {
+          "target": [
+            420,
+            644
+          ],
+          "actual": {
+            "x": 420,
+            "y": 644
+          },
+          "layerId": "ground",
+          "frames": 89,
+          "totalFrames": 1184
+        },
+        {
+          "target": [
+            400,
+            644
+          ],
+          "actual": {
+            "x": 400,
+            "y": 644
+          },
+          "layerId": "ground",
+          "frames": 30,
+          "totalFrames": 1214
+        },
+        {
+          "target": [
+            400,
+            615
+          ],
+          "actual": {
+            "x": 400,
+            "y": 615
+          },
+          "layerId": "ground",
+          "frames": 43,
+          "totalFrames": 1257
+        },
+        {
+          "target": [
+            380,
+            615
+          ],
+          "actual": {
+            "x": 380,
+            "y": 615
+          },
+          "layerId": "ground",
+          "frames": 30,
+          "totalFrames": 1287
+        },
+        {
+          "target": [
+            380,
+            589
+          ],
+          "actual": {
+            "x": 380,
+            "y": 589
+          },
+          "layerId": "ground",
+          "frames": 39,
+          "totalFrames": 1326
+        },
+        {
+          "target": [
+            348,
+            589
+          ],
+          "actual": {
+            "x": 348,
+            "y": 589
+          },
+          "layerId": "ground",
+          "frames": 48,
+          "totalFrames": 1374
+        },
+        {
+          "target": [
+            281,
+            589
+          ],
+          "actual": {
+            "x": 281,
+            "y": 589
+          },
+          "layerId": "ground",
+          "frames": 99,
+          "totalFrames": 1473
+        },
+        {
+          "target": [
+            240,
+            589
+          ],
+          "actual": {
+            "x": 240,
+            "y": 589
+          },
+          "layerId": "ground",
+          "frames": 61,
+          "totalFrames": 1534
+        },
+        {
+          "target": [
+            240,
+            580
+          ],
+          "actual": {
+            "x": 240,
+            "y": 580
+          },
+          "layerId": "ground",
+          "frames": 14,
+          "totalFrames": 1548
+        },
+        {
+          "target": [
+            204,
+            580
+          ],
+          "actual": {
+            "x": 204.00000000000003,
+            "y": 580
+          },
+          "layerId": "ground",
+          "frames": 53,
+          "totalFrames": 1601
+        }
+      ]
+    },
+    {
+      "id": "03-archive-to-bell",
+      "trace": [
+        {
+          "target": [
+            204,
+            580
+          ],
+          "actual": {
+            "x": 204.00000000000003,
+            "y": 580
+          },
+          "layerId": "ground",
+          "frames": 0,
+          "totalFrames": 1601
+        },
+        {
+          "target": [
+            240,
+            580
+          ],
+          "actual": {
+            "x": 240,
+            "y": 580
+          },
+          "layerId": "ground",
+          "frames": 53,
+          "totalFrames": 1654
+        },
+        {
+          "target": [
+            240,
+            589
+          ],
+          "actual": {
+            "x": 240,
+            "y": 589
+          },
+          "layerId": "ground",
+          "frames": 14,
+          "totalFrames": 1668
+        },
+        {
+          "target": [
+            281,
+            589
+          ],
+          "actual": {
+            "x": 281,
+            "y": 589
+          },
+          "layerId": "ground",
+          "frames": 61,
+          "totalFrames": 1729
+        },
+        {
+          "target": [
+            348,
+            589
+          ],
+          "actual": {
+            "x": 348,
+            "y": 589
+          },
+          "layerId": "ground",
+          "frames": 99,
+          "totalFrames": 1828
+        },
+        {
+          "target": [
+            380,
+            589
+          ],
+          "actual": {
+            "x": 380,
+            "y": 589
+          },
+          "layerId": "ground",
+          "frames": 48,
+          "totalFrames": 1876
+        },
+        {
+          "target": [
+            380,
+            615
+          ],
+          "actual": {
+            "x": 380,
+            "y": 615
+          },
+          "layerId": "ground",
+          "frames": 39,
+          "totalFrames": 1915
+        },
+        {
+          "target": [
+            400,
+            615
+          ],
+          "actual": {
+            "x": 400,
+            "y": 615
+          },
+          "layerId": "ground",
+          "frames": 30,
+          "totalFrames": 1945
+        },
+        {
+          "target": [
+            400,
+            644
+          ],
+          "actual": {
+            "x": 400,
+            "y": 644
+          },
+          "layerId": "ground",
+          "frames": 43,
+          "totalFrames": 1988
+        },
+        {
+          "target": [
+            420,
+            644
+          ],
+          "actual": {
+            "x": 420,
+            "y": 644
+          },
+          "layerId": "ground",
+          "frames": 30,
+          "totalFrames": 2018
+        },
+        {
+          "target": [
+            420,
+            704
+          ],
+          "actual": {
+            "x": 420,
+            "y": 704
+          },
+          "layerId": "ground",
+          "frames": 89,
+          "totalFrames": 2107
+        },
+        {
+          "target": [
+            414,
+            704
+          ],
+          "actual": {
+            "x": 414,
+            "y": 704
+          },
+          "layerId": "ground",
+          "frames": 9,
+          "totalFrames": 2116
+        },
+        {
+          "target": [
+            414,
+            748
+          ],
+          "actual": {
+            "x": 414,
+            "y": 748
+          },
+          "layerId": "ground",
+          "frames": 65,
+          "totalFrames": 2181
+        },
+        {
+          "target": [
+            438,
+            748
+          ],
+          "actual": {
+            "x": 438,
+            "y": 748
+          },
+          "layerId": "ground",
+          "frames": 36,
+          "totalFrames": 2217
+        },
+        {
+          "target": [
+            438,
+            762
+          ],
+          "actual": {
+            "x": 438,
+            "y": 762
+          },
+          "layerId": "ground",
+          "frames": 21,
+          "totalFrames": 2238
+        },
+        {
+          "target": [
+            530,
+            762
+          ],
+          "actual": {
+            "x": 530,
+            "y": 762
+          },
+          "layerId": "ground",
+          "frames": 136,
+          "totalFrames": 2374
+        },
+        {
+          "target": [
+            530,
+            774
+          ],
+          "actual": {
+            "x": 530,
+            "y": 774
+          },
+          "layerId": "ground",
+          "frames": 18,
+          "totalFrames": 2392
+        },
+        {
+          "target": [
+            580,
+            774
+          ],
+          "actual": {
+            "x": 580,
+            "y": 774
+          },
+          "layerId": "ground",
+          "frames": 74,
+          "totalFrames": 2466
+        },
+        {
+          "target": [
+            580,
+            786
+          ],
+          "actual": {
+            "x": 580,
+            "y": 786
+          },
+          "layerId": "ground",
+          "frames": 18,
+          "totalFrames": 2484
+        },
+        {
+          "target": [
+            624,
+            786
+          ],
+          "actual": {
+            "x": 624,
+            "y": 786
+          },
+          "layerId": "ground",
+          "frames": 65,
+          "totalFrames": 2549
+        },
+        {
+          "target": [
+            650,
+            786
+          ],
+          "actual": {
+            "x": 650,
+            "y": 786
+          },
+          "layerId": "ground",
+          "frames": 39,
+          "totalFrames": 2588
+        },
+        {
+          "target": [
+            650,
+            768
+          ],
+          "actual": {
+            "x": 650,
+            "y": 768
+          },
+          "layerId": "ground",
+          "frames": 27,
+          "totalFrames": 2615
+        },
+        {
+          "target": [
+            708,
+            768
+          ],
+          "actual": {
+            "x": 708,
+            "y": 768
+          },
+          "layerId": "ground",
+          "frames": 86,
+          "totalFrames": 2701
+        },
+        {
+          "target": [
+            708,
+            780
+          ],
+          "actual": {
+            "x": 708,
+            "y": 780
+          },
+          "layerId": "ground",
+          "frames": 18,
+          "totalFrames": 2719
+        },
+        {
+          "target": [
+            740,
+            780
+          ],
+          "actual": {
+            "x": 740,
+            "y": 780
+          },
+          "layerId": "ground",
+          "frames": 48,
+          "totalFrames": 2767
+        },
+        {
+          "target": [
+            740,
+            800
+          ],
+          "actual": {
+            "x": 740,
+            "y": 800
+          },
+          "layerId": "ground",
+          "frames": 30,
+          "totalFrames": 2797
+        },
+        {
+          "target": [
+            780,
+            800
+          ],
+          "actual": {
+            "x": 780,
+            "y": 800
+          },
+          "layerId": "ground",
+          "frames": 59,
+          "totalFrames": 2856
+        },
+        {
+          "target": [
+            780,
+            830
+          ],
+          "actual": {
+            "x": 780,
+            "y": 830
+          },
+          "layerId": "ground",
+          "frames": 45,
+          "totalFrames": 2901
+        },
+        {
+          "target": [
+            815,
+            830
+          ],
+          "actual": {
+            "x": 815,
+            "y": 830
+          },
+          "layerId": "ground",
+          "frames": 52,
+          "totalFrames": 2953
+        },
+        {
+          "target": [
+            815,
+            852
+          ],
+          "actual": {
+            "x": 815,
+            "y": 852
+          },
+          "layerId": "ground",
+          "frames": 33,
+          "totalFrames": 2986
+        },
+        {
+          "target": [
+            850,
+            852
+          ],
+          "actual": {
+            "x": 850,
+            "y": 852
+          },
+          "layerId": "ground",
+          "frames": 52,
+          "totalFrames": 3038
+        },
+        {
+          "target": [
+            850,
+            866
+          ],
+          "actual": {
+            "x": 850,
+            "y": 866
+          },
+          "layerId": "ground",
+          "frames": 21,
+          "totalFrames": 3059
+        },
+        {
+          "target": [
+            894,
+            866
+          ],
+          "actual": {
+            "x": 894,
+            "y": 866
+          },
+          "layerId": "ground",
+          "frames": 65,
+          "totalFrames": 3124
+        },
+        {
+          "target": [
+            894,
+            850
+          ],
+          "actual": {
+            "x": 894,
+            "y": 850
+          },
+          "layerId": "ground",
+          "frames": 24,
+          "totalFrames": 3148
+        },
+        {
+          "target": [
+            920,
+            850
+          ],
+          "actual": {
+            "x": 920,
+            "y": 850
+          },
+          "layerId": "ground",
+          "frames": 39,
+          "totalFrames": 3187
+        },
+        {
+          "target": [
+            920,
+            824
+          ],
+          "actual": {
+            "x": 920,
+            "y": 824
+          },
+          "layerId": "ground",
+          "frames": 39,
+          "totalFrames": 3226
+        },
+        {
+          "target": [
+            936,
+            824
+          ],
+          "actual": {
+            "x": 936,
+            "y": 824
+          },
+          "layerId": "ground",
+          "frames": 24,
+          "totalFrames": 3250
+        },
+        {
+          "target": [
+            936,
+            780
+          ],
+          "actual": {
+            "x": 936,
+            "y": 780
+          },
+          "layerId": "ground",
+          "frames": 65,
+          "totalFrames": 3315
+        },
+        {
+          "target": [
+            949,
+            780
+          ],
+          "actual": {
+            "x": 949,
+            "y": 780
+          },
+          "layerId": "ground",
+          "frames": 20,
+          "totalFrames": 3335
+        },
+        {
+          "target": [
+            949,
+            699
+          ],
+          "actual": {
+            "x": 949,
+            "y": 699
+          },
+          "layerId": "ground",
+          "frames": 120,
+          "totalFrames": 3455
+        }
+      ]
+    },
+    {
+      "id": "04-bell-stair-out-and-back",
+      "trace": [
+        {
+          "target": [
+            949,
+            699
+          ],
+          "actual": {
+            "x": 949,
+            "y": 699
+          },
+          "layerId": "ground",
+          "frames": 0,
+          "totalFrames": 3455
+        },
+        {
+          "target": [
+            949,
+            673
+          ],
+          "actual": {
+            "x": 949,
+            "y": 673
+          },
+          "layerId": "ground",
+          "frames": 39,
+          "totalFrames": 3494
+        },
+        {
+          "target": [
+            949,
+            660
+          ],
+          "actual": {
+            "x": 949,
+            "y": 660
+          },
+          "layerId": "ground",
+          "frames": 20,
+          "totalFrames": 3514
+        },
+        {
+          "target": [
+            949,
+            646
+          ],
+          "actual": {
+            "x": 949,
+            "y": 646.0017473256348
+          },
+          "layerId": "stair",
+          "frames": 29,
+          "totalFrames": 3543
+        },
+        {
+          "target": [
+            949,
+            625
+          ],
+          "actual": {
+            "x": 949,
+            "y": 625.0021835083553
+          },
+          "layerId": "stair",
+          "frames": 50,
+          "totalFrames": 3593
+        },
+        {
+          "target": [
+            949,
+            608
+          ],
+          "actual": {
+            "x": 949,
+            "y": 608.0025537275877
+          },
+          "layerId": "stair",
+          "frames": 41,
+          "totalFrames": 3634
+        },
+        {
+          "target": [
+            949,
+            590
+          ],
+          "actual": {
+            "x": 949,
+            "y": 590
+          },
+          "layerId": "half",
+          "frames": 27,
+          "totalFrames": 3661
+        },
+        {
+          "target": [
+            926,
+            590
+          ],
+          "actual": {
+            "x": 926,
+            "y": 590
+          },
+          "layerId": "half",
+          "frames": 34,
+          "totalFrames": 3695
+        },
+        {
+          "target": [
+            926,
+            555
+          ],
+          "actual": {
+            "x": 926,
+            "y": 555
+          },
+          "layerId": "half",
+          "frames": 52,
+          "totalFrames": 3747
+        },
+        {
+          "target": [
+            970,
+            555
+          ],
+          "actual": {
+            "x": 970,
+            "y": 555
+          },
+          "layerId": "half",
+          "frames": 65,
+          "totalFrames": 3812
+        },
+        {
+          "target": [
+            970,
+            585
+          ],
+          "actual": {
+            "x": 970,
+            "y": 585
+          },
+          "layerId": "half",
+          "frames": 45,
+          "totalFrames": 3857
+        },
+        {
+          "target": [
+            949,
+            585
+          ],
+          "actual": {
+            "x": 949,
+            "y": 585
+          },
+          "layerId": "half",
+          "frames": 31,
+          "totalFrames": 3888
+        },
+        {
+          "target": [
+            949,
+            608
+          ],
+          "actual": {
+            "x": 949,
+            "y": 608
+          },
+          "layerId": "stair",
+          "frames": 34,
+          "totalFrames": 3922
+        },
+        {
+          "target": [
+            949,
+            625
+          ],
+          "actual": {
+            "x": 949,
+            "y": 624.9974550475342
+          },
+          "layerId": "stair",
+          "frames": 41,
+          "totalFrames": 3963
+        },
+        {
+          "target": [
+            949,
+            646
+          ],
+          "actual": {
+            "x": 949,
+            "y": 645.9978132861279
+          },
+          "layerId": "stair",
+          "frames": 50,
+          "totalFrames": 4013
+        },
+        {
+          "target": [
+            949,
+            660
+          ],
+          "actual": {
+            "x": 949,
+            "y": 660
+          },
+          "layerId": "ground",
+          "frames": 25,
+          "totalFrames": 4038
+        },
+        {
+          "target": [
+            949,
+            699
+          ],
+          "actual": {
+            "x": 949,
+            "y": 699
+          },
+          "layerId": "ground",
+          "frames": 58,
+          "totalFrames": 4096
+        }
+      ]
+    },
+    {
+      "id": "05-bell-to-side-key",
+      "trace": [
+        {
+          "target": [
+            949,
+            699
+          ],
+          "actual": {
+            "x": 949,
+            "y": 699
+          },
+          "layerId": "ground",
+          "frames": 0,
+          "totalFrames": 4096
+        },
+        {
+          "target": [
+            949,
+            673
+          ],
+          "actual": {
+            "x": 949,
+            "y": 673
+          },
+          "layerId": "ground",
+          "frames": 39,
+          "totalFrames": 4135
+        },
+        {
+          "target": [
+            886,
+            673
+          ],
+          "actual": {
+            "x": 886.0000000000001,
+            "y": 673
+          },
+          "layerId": "ground",
+          "frames": 93,
+          "totalFrames": 4228
+        },
+        {
+          "target": [
+            886,
+            560
+          ],
+          "actual": {
+            "x": 886,
+            "y": 560
+          },
+          "layerId": "ground",
+          "frames": 167,
+          "totalFrames": 4395
+        },
+        {
+          "target": [
+            949,
+            560
+          ],
+          "actual": {
+            "x": 948.9999999999999,
+            "y": 560
+          },
+          "layerId": "ground",
+          "frames": 93,
+          "totalFrames": 4488
+        },
+        {
+          "target": [
+            949,
+            488
+          ],
+          "actual": {
+            "x": 949,
+            "y": 488
+          },
+          "layerId": "ground",
+          "frames": 106,
+          "totalFrames": 4594
+        },
+        {
+          "target": [
+            949,
+            468
+          ],
+          "actual": {
+            "x": 949,
+            "y": 468
+          },
+          "layerId": "ground",
+          "frames": 30,
+          "totalFrames": 4624
+        },
+        {
+          "target": [
+            824,
+            468
+          ],
+          "actual": {
+            "x": 824,
+            "y": 468
+          },
+          "layerId": "ground",
+          "frames": 184,
+          "totalFrames": 4808
+        }
+      ]
+    },
+    {
+      "id": "06-side-key-to-temple",
+      "trace": [
+        {
+          "target": [
+            824,
+            468
+          ],
+          "actual": {
+            "x": 824,
+            "y": 468
+          },
+          "layerId": "ground",
+          "frames": 0,
+          "totalFrames": 4808
+        },
+        {
+          "target": [
+            780,
+            468
+          ],
+          "actual": {
+            "x": 780,
+            "y": 468
+          },
+          "layerId": "ground",
+          "frames": 65,
+          "totalFrames": 4873
+        },
+        {
+          "target": [
+            690,
+            468
+          ],
+          "actual": {
+            "x": 690,
+            "y": 468
+          },
+          "layerId": "ground",
+          "frames": 133,
+          "totalFrames": 5006
+        },
+        {
+          "target": [
+            690,
+            420
+          ],
+          "actual": {
+            "x": 690,
+            "y": 420
+          },
+          "layerId": "ground",
+          "frames": 71,
+          "totalFrames": 5077
+        },
+        {
+          "target": [
+            625,
+            420
+          ],
+          "actual": {
+            "x": 625.0000000000001,
+            "y": 420
+          },
+          "layerId": "ground",
+          "frames": 96,
+          "totalFrames": 5173
+        },
+        {
+          "target": [
+            625,
+            358
+          ],
+          "actual": {
+            "x": 625,
+            "y": 358
+          },
+          "layerId": "ground",
+          "frames": 92,
+          "totalFrames": 5265
+        },
+        {
+          "target": [
+            625,
+            292
+          ],
+          "actual": {
+            "x": 625,
+            "y": 292
+          },
+          "layerId": "ground",
+          "frames": 98,
+          "totalFrames": 5363
+        },
+        {
+          "target": [
+            625,
+            236
+          ],
+          "actual": {
+            "x": 625,
+            "y": 236
+          },
+          "layerId": "ground",
+          "frames": 83,
+          "totalFrames": 5446
+        }
+      ]
+    },
+    {
+      "id": "07-temple-to-court",
+      "trace": [
+        {
+          "target": [
+            625,
+            236
+          ],
+          "actual": {
+            "x": 625,
+            "y": 236
+          },
+          "layerId": "ground",
+          "frames": 0,
+          "totalFrames": 5446
+        },
+        {
+          "target": [
+            625,
+            358
+          ],
+          "actual": {
+            "x": 625,
+            "y": 358
+          },
+          "layerId": "ground",
+          "frames": 180,
+          "totalFrames": 5626
+        },
+        {
+          "target": [
+            625,
+            420
+          ],
+          "actual": {
+            "x": 625,
+            "y": 420
+          },
+          "layerId": "ground",
+          "frames": 92,
+          "totalFrames": 5718
+        },
+        {
+          "target": [
+            625,
+            541
+          ],
+          "actual": {
+            "x": 625,
+            "y": 541
+          },
+          "layerId": "ground",
+          "frames": 178,
+          "totalFrames": 5896
+        },
+        {
+          "target": [
+            625,
+            582
+          ],
+          "actual": {
+            "x": 625,
+            "y": 582
+          },
+          "layerId": "ground",
+          "frames": 61,
+          "totalFrames": 5957
+        },
+        {
+          "target": [
+            614,
+            582
+          ],
+          "actual": {
+            "x": 614,
+            "y": 582
+          },
+          "layerId": "ground",
+          "frames": 17,
+          "totalFrames": 5974
+        },
+        {
+          "target": [
+            614,
+            624
+          ],
+          "actual": {
+            "x": 614,
+            "y": 624
+          },
+          "layerId": "ground",
+          "frames": 62,
+          "totalFrames": 6036
+        },
+        {
+          "target": [
+            612,
+            624
+          ],
+          "actual": {
+            "x": 612,
+            "y": 624
+          },
+          "layerId": "ground",
+          "frames": 3,
+          "totalFrames": 6039
+        },
+        {
+          "target": [
+            612,
+            682
+          ],
+          "actual": {
+            "x": 612,
+            "y": 682
+          },
+          "layerId": "ground",
+          "frames": 86,
+          "totalFrames": 6125
+        },
+        {
+          "target": [
+            637,
+            682
+          ],
+          "actual": {
+            "x": 637,
+            "y": 682
+          },
+          "layerId": "ground",
+          "frames": 37,
+          "totalFrames": 6162
+        },
+        {
+          "target": [
+            637,
+            728
+          ],
+          "actual": {
+            "x": 637,
+            "y": 728
+          },
+          "layerId": "ground",
+          "frames": 68,
+          "totalFrames": 6230
+        },
+        {
+          "target": [
+            650,
+            728
+          ],
+          "actual": {
+            "x": 650,
+            "y": 728
+          },
+          "layerId": "ground",
+          "frames": 20,
+          "totalFrames": 6250
+        },
+        {
+          "target": [
+            650,
+            768
+          ],
+          "actual": {
+            "x": 650,
+            "y": 768
+          },
+          "layerId": "ground",
+          "frames": 59,
+          "totalFrames": 6309
+        },
+        {
+          "target": [
+            650,
+            786
+          ],
+          "actual": {
+            "x": 650,
+            "y": 786
+          },
+          "layerId": "ground",
+          "frames": 27,
+          "totalFrames": 6336
+        },
+        {
+          "target": [
+            624,
+            786
+          ],
+          "actual": {
+            "x": 624,
+            "y": 786
+          },
+          "layerId": "ground",
+          "frames": 39,
+          "totalFrames": 6375
+        },
+        {
+          "target": [
+            624,
+            808
+          ],
+          "actual": {
+            "x": 624,
+            "y": 808
+          },
+          "layerId": "ground",
+          "frames": 33,
+          "totalFrames": 6408
+        },
+        {
+          "target": [
+            624,
+            832
+          ],
+          "actual": {
+            "x": 624,
+            "y": 832
+          },
+          "layerId": "ground",
+          "frames": 36,
+          "totalFrames": 6444
+        },
+        {
+          "target": [
+            624,
+            860
+          ],
+          "actual": {
+            "x": 624,
+            "y": 860
+          },
+          "layerId": "ground",
+          "frames": 42,
+          "totalFrames": 6486
+        },
+        {
+          "target": [
+            624,
+            914
+          ],
+          "actual": {
+            "x": 624,
+            "y": 914
+          },
+          "layerId": "ground",
+          "frames": 80,
+          "totalFrames": 6566
+        },
+        {
+          "target": [
+            623,
+            914
+          ],
+          "actual": {
+            "x": 623,
+            "y": 914
+          },
+          "layerId": "ground",
+          "frames": 2,
+          "totalFrames": 6568
+        },
+        {
+          "target": [
+            623,
+            950
+          ],
+          "actual": {
+            "x": 623,
+            "y": 950
+          },
+          "layerId": "ground",
+          "frames": 53,
+          "totalFrames": 6621
+        }
+      ]
+    },
+    {
+      "id": "08-herb-loop-to-south-landing",
+      "trace": [
+        {
+          "target": [
+            623,
+            950
+          ],
+          "actual": {
+            "x": 623,
+            "y": 950
+          },
+          "layerId": "ground",
+          "frames": 0,
+          "totalFrames": 6621
+        },
+        {
+          "target": [
+            690,
+            950
+          ],
+          "actual": {
+            "x": 690,
+            "y": 950
+          },
+          "layerId": "ground",
+          "frames": 99,
+          "totalFrames": 6720
+        },
+        {
+          "target": [
+            690,
+            940
+          ],
+          "actual": {
+            "x": 690,
+            "y": 940
+          },
+          "layerId": "ground",
+          "frames": 15,
+          "totalFrames": 6735
+        },
+        {
+          "target": [
+            750,
+            940
+          ],
+          "actual": {
+            "x": 750,
+            "y": 940
+          },
+          "layerId": "ground",
+          "frames": 89,
+          "totalFrames": 6824
+        },
+        {
+          "target": [
+            790,
+            940
+          ],
+          "actual": {
+            "x": 790,
+            "y": 940
+          },
+          "layerId": "ground",
+          "frames": 59,
+          "totalFrames": 6883
+        },
+        {
+          "target": [
+            790,
+            930
+          ],
+          "actual": {
+            "x": 790,
+            "y": 930
+          },
+          "layerId": "ground",
+          "frames": 15,
+          "totalFrames": 6898
+        },
+        {
+          "target": [
+            906,
+            930
+          ],
+          "actual": {
+            "x": 906,
+            "y": 930
+          },
+          "layerId": "ground",
+          "frames": 171,
+          "totalFrames": 7069
+        },
+        {
+          "target": [
+            906,
+            947
+          ],
+          "actual": {
+            "x": 906,
+            "y": 947
+          },
+          "layerId": "ground",
+          "frames": 25,
+          "totalFrames": 7094
+        },
+        {
+          "target": [
+            930,
+            947
+          ],
+          "actual": {
+            "x": 930,
+            "y": 947
+          },
+          "layerId": "ground",
+          "frames": 36,
+          "totalFrames": 7130
+        },
+        {
+          "target": [
+            930,
+            965
+          ],
+          "actual": {
+            "x": 930,
+            "y": 965
+          },
+          "layerId": "ground",
+          "frames": 27,
+          "totalFrames": 7157
+        },
+        {
+          "target": [
+            947,
+            965
+          ],
+          "actual": {
+            "x": 947,
+            "y": 965
+          },
+          "layerId": "ground",
+          "frames": 25,
+          "totalFrames": 7182
+        },
+        {
+          "target": [
+            947,
+            1030
+          ],
+          "actual": {
+            "x": 947,
+            "y": 1029.9999999999998
+          },
+          "layerId": "ground",
+          "frames": 96,
+          "totalFrames": 7278
+        },
+        {
+          "target": [
+            935,
+            1030
+          ],
+          "actual": {
+            "x": 935,
+            "y": 1030
+          },
+          "layerId": "ground",
+          "frames": 18,
+          "totalFrames": 7296
+        },
+        {
+          "target": [
+            935,
+            1072
+          ],
+          "actual": {
+            "x": 935,
+            "y": 1072
+          },
+          "layerId": "ground",
+          "frames": 62,
+          "totalFrames": 7358
+        },
+        {
+          "target": [
+            905,
+            1072
+          ],
+          "actual": {
+            "x": 905,
+            "y": 1072
+          },
+          "layerId": "ground",
+          "frames": 45,
+          "totalFrames": 7403
+        },
+        {
+          "target": [
+            905,
+            1100
+          ],
+          "actual": {
+            "x": 905,
+            "y": 1100
+          },
+          "layerId": "ground",
+          "frames": 42,
+          "totalFrames": 7445
+        },
+        {
+          "target": [
+            880,
+            1100
+          ],
+          "actual": {
+            "x": 880,
+            "y": 1100
+          },
+          "layerId": "ground",
+          "frames": 37,
+          "totalFrames": 7482
+        },
+        {
+          "target": [
+            880,
+            1118
+          ],
+          "actual": {
+            "x": 880,
+            "y": 1118
+          },
+          "layerId": "ground",
+          "frames": 27,
+          "totalFrames": 7509
+        },
+        {
+          "target": [
+            830,
+            1118
+          ],
+          "actual": {
+            "x": 830,
+            "y": 1118
+          },
+          "layerId": "ground",
+          "frames": 74,
+          "totalFrames": 7583
+        },
+        {
+          "target": [
+            830,
+            1136
+          ],
+          "actual": {
+            "x": 830,
+            "y": 1136
+          },
+          "layerId": "ground",
+          "frames": 27,
+          "totalFrames": 7610
+        },
+        {
+          "target": [
+            770,
+            1136
+          ],
+          "actual": {
+            "x": 770,
+            "y": 1136
+          },
+          "layerId": "ground",
+          "frames": 89,
+          "totalFrames": 7699
+        },
+        {
+          "target": [
+            770,
+            1152
+          ],
+          "actual": {
+            "x": 770,
+            "y": 1151.9999999999998
+          },
+          "layerId": "ground",
+          "frames": 24,
+          "totalFrames": 7723
+        },
+        {
+          "target": [
+            623,
+            1152
+          ],
+          "actual": {
+            "x": 623,
+            "y": 1152
+          },
+          "layerId": "ground",
+          "frames": 217,
+          "totalFrames": 7940
+        }
+      ]
+    },
+    {
+      "id": "09-evacuation-exit",
+      "trace": [
+        {
+          "target": [
+            623,
+            1152
+          ],
+          "actual": {
+            "x": 623,
+            "y": 1152
+          },
+          "layerId": "ground",
+          "frames": 0,
+          "totalFrames": 7940
+        },
+        {
+          "target": [
+            623,
+            1224
+          ],
+          "actual": {
+            "x": 623,
+            "y": 1224
+          },
+          "layerId": "ground",
+          "frames": 106,
+          "totalFrames": 8046
+        }
+      ]
+    },
+    {
+      "id": "10-herb-return-to-court",
+      "trace": [
+        {
+          "target": [
+            623,
+            1152
+          ],
+          "actual": {
+            "x": 623,
+            "y": 1152
+          },
+          "layerId": "ground",
+          "frames": 0,
+          "totalFrames": 8152
+        },
+        {
+          "target": [
+            770,
+            1152
+          ],
+          "actual": {
+            "x": 770,
+            "y": 1152
+          },
+          "layerId": "ground",
+          "frames": 217,
+          "totalFrames": 8369
+        },
+        {
+          "target": [
+            770,
+            1136
+          ],
+          "actual": {
+            "x": 770,
+            "y": 1136.0000000000002
+          },
+          "layerId": "ground",
+          "frames": 24,
+          "totalFrames": 8393
+        },
+        {
+          "target": [
+            830,
+            1136
+          ],
+          "actual": {
+            "x": 830,
+            "y": 1136
+          },
+          "layerId": "ground",
+          "frames": 89,
+          "totalFrames": 8482
+        },
+        {
+          "target": [
+            830,
+            1118
+          ],
+          "actual": {
+            "x": 830,
+            "y": 1118
+          },
+          "layerId": "ground",
+          "frames": 27,
+          "totalFrames": 8509
+        },
+        {
+          "target": [
+            880,
+            1118
+          ],
+          "actual": {
+            "x": 880,
+            "y": 1118
+          },
+          "layerId": "ground",
+          "frames": 74,
+          "totalFrames": 8583
+        },
+        {
+          "target": [
+            880,
+            1100
+          ],
+          "actual": {
+            "x": 880,
+            "y": 1100
+          },
+          "layerId": "ground",
+          "frames": 27,
+          "totalFrames": 8610
+        },
+        {
+          "target": [
+            905,
+            1100
+          ],
+          "actual": {
+            "x": 905,
+            "y": 1100
+          },
+          "layerId": "ground",
+          "frames": 37,
+          "totalFrames": 8647
+        },
+        {
+          "target": [
+            905,
+            1072
+          ],
+          "actual": {
+            "x": 905,
+            "y": 1072
+          },
+          "layerId": "ground",
+          "frames": 42,
+          "totalFrames": 8689
+        },
+        {
+          "target": [
+            935,
+            1072
+          ],
+          "actual": {
+            "x": 935,
+            "y": 1072
+          },
+          "layerId": "ground",
+          "frames": 45,
+          "totalFrames": 8734
+        },
+        {
+          "target": [
+            935,
+            1030
+          ],
+          "actual": {
+            "x": 935,
+            "y": 1030
+          },
+          "layerId": "ground",
+          "frames": 62,
+          "totalFrames": 8796
+        },
+        {
+          "target": [
+            947,
+            1030
+          ],
+          "actual": {
+            "x": 947,
+            "y": 1030
+          },
+          "layerId": "ground",
+          "frames": 18,
+          "totalFrames": 8814
+        },
+        {
+          "target": [
+            947,
+            965
+          ],
+          "actual": {
+            "x": 947,
+            "y": 965
+          },
+          "layerId": "ground",
+          "frames": 96,
+          "totalFrames": 8910
+        },
+        {
+          "target": [
+            930,
+            965
+          ],
+          "actual": {
+            "x": 930,
+            "y": 965
+          },
+          "layerId": "ground",
+          "frames": 25,
+          "totalFrames": 8935
+        },
+        {
+          "target": [
+            930,
+            947
+          ],
+          "actual": {
+            "x": 930,
+            "y": 947
+          },
+          "layerId": "ground",
+          "frames": 27,
+          "totalFrames": 8962
+        },
+        {
+          "target": [
+            906,
+            947
+          ],
+          "actual": {
+            "x": 906,
+            "y": 947
+          },
+          "layerId": "ground",
+          "frames": 36,
+          "totalFrames": 8998
+        },
+        {
+          "target": [
+            906,
+            930
+          ],
+          "actual": {
+            "x": 906,
+            "y": 930
+          },
+          "layerId": "ground",
+          "frames": 25,
+          "totalFrames": 9023
+        },
+        {
+          "target": [
+            790,
+            930
+          ],
+          "actual": {
+            "x": 790,
+            "y": 930
+          },
+          "layerId": "ground",
+          "frames": 171,
+          "totalFrames": 9194
+        },
+        {
+          "target": [
+            790,
+            940
+          ],
+          "actual": {
+            "x": 790,
+            "y": 940
+          },
+          "layerId": "ground",
+          "frames": 15,
+          "totalFrames": 9209
+        },
+        {
+          "target": [
+            750,
+            940
+          ],
+          "actual": {
+            "x": 750,
+            "y": 940
+          },
+          "layerId": "ground",
+          "frames": 59,
+          "totalFrames": 9268
+        },
+        {
+          "target": [
+            690,
+            940
+          ],
+          "actual": {
+            "x": 690,
+            "y": 940
+          },
+          "layerId": "ground",
+          "frames": 89,
+          "totalFrames": 9357
+        },
+        {
+          "target": [
+            690,
+            950
+          ],
+          "actual": {
+            "x": 690,
+            "y": 950
+          },
+          "layerId": "ground",
+          "frames": 15,
+          "totalFrames": 9372
+        },
+        {
+          "target": [
+            623,
+            950
+          ],
+          "actual": {
+            "x": 623,
+            "y": 950
+          },
+          "layerId": "ground",
+          "frames": 99,
+          "totalFrames": 9471
+        }
+      ]
+    },
+    {
+      "id": "11-court-back-to-south-start",
+      "trace": [
+        {
+          "target": [
+            623,
+            950
+          ],
+          "actual": {
+            "x": 623,
+            "y": 950
+          },
+          "layerId": "ground",
+          "frames": 0,
+          "totalFrames": 9471
+        },
+        {
+          "target": [
+            623,
+            982
+          ],
+          "actual": {
+            "x": 623,
+            "y": 982
+          },
+          "layerId": "ground",
+          "frames": 48,
+          "totalFrames": 9519
+        },
+        {
+          "target": [
+            623,
+            1024
+          ],
+          "actual": {
+            "x": 623,
+            "y": 1024
+          },
+          "layerId": "ground",
+          "frames": 62,
+          "totalFrames": 9581
+        },
+        {
+          "target": [
+            623,
+            1105
+          ],
+          "actual": {
+            "x": 623,
+            "y": 1105
+          },
+          "layerId": "ground",
+          "frames": 120,
+          "totalFrames": 9701
+        },
+        {
+          "target": [
+            623,
+            1152
+          ],
+          "actual": {
+            "x": 623,
+            "y": 1152
+          },
+          "layerId": "ground",
+          "frames": 70,
+          "totalFrames": 9771
+        },
+        {
+          "target": [
+            623,
+            1224
+          ],
+          "actual": {
+            "x": 623,
+            "y": 1224
+          },
+          "layerId": "ground",
+          "frames": 106,
+          "totalFrames": 9877
+        }
+      ]
+    }
+  ],
+  "retainedRed": [
+    {
+      "kind": "old-interior-disconnection",
+      "position": [
+        623,
+        1224
+      ],
+      "legalInAnyOldGround": false
+    },
+    {
+      "kind": "old-interior-disconnection",
+      "position": [
+        623,
+        950
+      ],
+      "legalInAnyOldGround": false
+    },
+    {
+      "kind": "old-interior-disconnection",
+      "position": [
+        949,
+        488
+      ],
+      "legalInAnyOldGround": false
+    },
+    {
+      "kind": "old-layout-centerline-full-box-blocked",
+      "position": [
+        851,
+        551
+      ],
+      "obstacle": {
+        "id": "ex-bell-west-boulder",
+        "bounds": [
+          798,
+          524,
+          55,
+          47
+        ],
+        "basis": "manual-visible-feature-envelope",
+        "note": "旧x851缝的保守石包络；需美术复核边界，不能称精密测量。"
+      },
+      "note": "Against current conservative manually authored envelope, not a measured raster collision."
+    }
+  ],
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending",
+  "runtimeMeaning": "Headless JS session with actual TS resolveMove, not browser, human, Phaser or production runtime.",
+  "limits": [
+    {
+      "id": "U01",
+      "status": "pending",
+      "topic": "正文药圃隔墙邻接",
+      "detail": "v14药圃在东南，藏经楼在西侧；外路连通不满足隔一堵墙听咳。窗沟保留，但不能把胡婶移到此处并称已忠实；需另审藏经楼邻接避难区或正式空间修订。"
+    },
+    {
+      "id": "U02",
+      "status": "pending",
+      "topic": "排水沟/担架",
+      "detail": "外围可见山路不等于正文墙下排水沟。仅提供[947,1000]交接口至[623,1224]救伤候选线；担架宽度/转弯/沟剖面未给，44单人通过不替代。"
+    },
+    {
+      "id": "U03",
+      "status": "pending",
+      "topic": "侧钥剧情门控",
+      "detail": "侧门F只空间测试；殿前中央南阶可绕行，不阻故事顺序，也不自动发钥匙。南门开门后交通没有验证首战封锁。"
+    },
+    {
+      "id": "U04",
+      "status": "pending",
+      "topic": "图像/高差/遮挡",
+      "detail": "v14是1254开顶研究，平台下地面仍需独立美术；南长阶/院阶除钟楼短梯外没有高度模型；不能将2D连通称真实全地形或HD通过。"
+    },
+    {
+      "id": "U05",
+      "status": "pending",
+      "topic": "场内动态",
+      "detail": "仅继承静态室内/南门开启实体；炭盆、双人、灯、钟槌/横木/槽/扶柱/救险时间线均未纳入本外路通行验收。四场仍留原室内，未搬到院里。"
+    }
+  ],
+  "summary": {
+    "pass": 23,
+    "fail": 0,
+    "retainedRed": 4,
+    "technicalStatus": "PASS-CANDIDATE-ONLY",
+    "productionStatus": "waiting",
+    "userReview": "pending",
+    "artReview": "pending"
+  }
+}

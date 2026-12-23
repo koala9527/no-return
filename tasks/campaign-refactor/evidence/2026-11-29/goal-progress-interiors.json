@@ -1,0 +1,112 @@
+{
+  "date": "2026-11-29",
+  "observedAt": "2026-11-29T07:54:32.927Z",
+  "kind": "continuation-progress-audit",
+  "previousTurn": "progress",
+  "currentTurn": "progress",
+  "consecutiveBlockedTurns": 0,
+  "goalStatusLastObserved": "active",
+  "goalChanged": false,
+  "firstIncompleteTask": "M01",
+  "acceptedUnchanged": [
+    "A01",
+    "A02"
+  ],
+  "mapMilestonesApproved": [],
+  "humanApprovalsReceived": 0,
+  "firstTimePlayers": {
+    "required": 5,
+    "actual": 0
+  },
+  "productionApproved": false,
+  "progress": [
+    "five-interior-ground-study-v14-generated",
+    "texture-v15-regression-recorded",
+    "precision-v16-failure-preserved",
+    "independent-story-grounding-and-source-size-audits",
+    "interactive-source-size-study-built-reviewed-and-headless-verified"
+  ],
+  "validation": {
+    "reviewPage": {
+      "status": "PASS",
+      "checks": 6,
+      "profileRemoved": true
+    },
+    "scaleStudy": {
+      "status": "PASS",
+      "checks": 5,
+      "profileRemoved": true
+    },
+    "newImageLineages": [
+      "interior-image-lineage.json",
+      "interior-v15-lineage.json",
+      "interior-v16-lineage.json"
+    ]
+  },
+  "bindings": [
+    {
+      "path": "tools/build-campaign-scale-study.mjs",
+      "sha256": "b5c8a1648ce06f37e2ef6764236045231f313c508cfdcd5df7d28b181e174e35"
+    },
+    {
+      "path": "tools/build-campaign-review.mjs",
+      "sha256": "4c3eb545d82ec910a15df2c8374a15c3ebce81f5fa2ae0ddd208c53f44b1dec6"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/index.html",
+      "sha256": "63f238fd2481a7c8a91030798467c4a8968f08176cdba472a25414ab735b937f"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/packet.json",
+      "sha256": "99e8524c243e99381ecc3e7b35bccfd72e3dee9e41911b3b74b81f97d9faed14"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/scale-study.html",
+      "sha256": "ad3a5a2539f4649d3c3729ca01f8b4415b163460e5bde5ab90f3e1587c71c3b5"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/scale-study.json",
+      "sha256": "c09e403ced27d4ee95bb2844ea961b8d61aadbbe55b03b7c304095135b4c944c"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-grounding-review.md",
+      "sha256": "c52caf6999b182016ce0a9c9aacc92e302249bb0b36c6d490503a260fc8d2565"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/spatial-scale-source-audit.json",
+      "sha256": "1c4cbc15524d18592bc58f8bc924d5e3eb4ef44bec33baa59231db9802724881"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/visual-review-01-v14-independent.md",
+      "sha256": "f717fcb50327e94db171f7c7192a703eab44b54efc9a58fe0205e306adcb7375"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/visual-review-01-v15-independent.md",
+      "sha256": "9cc6d22ea46a1b08b9e32a7621217981ffa6123c685a2b36a08a0d80314ba554"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/visual-review-01-v16-independent.md",
+      "sha256": "94d426e95de7caf77f434f61bdaf06dcbbe9e23540a1952fce0f1a66ad716a34"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/review-page-revisions-v16/review-page-qa.json",
+      "sha256": "a4d746afa5ed84f341ded2841f37fe2f76244b06b9ccb5636fd4e48b9e2c7ea8"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/scale-study-qa-v16/verification.json",
+      "sha256": "4d04ce4110a0f95f129c65f358df9d750384f7a9e82aeef7a94acd781740b5ba"
+    }
+  ],
+  "usedComputerUse": false,
+  "usedDesktop": false,
+  "controlledExistingBrowser": false,
+  "committed": false,
+  "pushed": false,
+  "limits": [
+    "interior-footprints-and-thresholds-not-approved",
+    "v15-lost-columns-and-v16-footprint-drift",
+    "no-layer-collision-spawn-physics-or-HD-acceptance",
+    "16-plus-16-contract-retained",
+    "B-through-G-retain-original-dependencies"
+  ]
+}

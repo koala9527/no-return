@@ -1,0 +1,18 @@
+{
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "argv": [
+    "tools/build-campaign-review.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return\\",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T12:43:42.362Z",
+  "endedAt": "2026-12-01T12:43:43.045Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "scriptSha256Before": "e9acbae6a49935a854df56ef5c607bb92f0909c97898ab5ee3bd266ddaad7b44",
+  "scriptSha256After": "e9acbae6a49935a854df56ef5c607bb92f0909c97898ab5ee3bd266ddaad7b44",
+  "sourceUnchanged": true,
+  "stdoutSha256": "f7612dd1c6e5c706cd1e1f05afb30fe7e6be38cffcee949e47e845d4ca50f8c6",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

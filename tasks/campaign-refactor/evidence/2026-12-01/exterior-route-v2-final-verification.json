@@ -1,0 +1,123 @@
+{
+  "recordedAt": "2026-12-01T10:32:51.749Z",
+  "kind": "bounded-adjacency-design-options-final",
+  "proposal": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-proposal.json",
+    "sha256": "adca0febccf86c712f295af4b7c3c428edd6f36d6f3af4cf7dff1c457577e196"
+  },
+  "source": {
+    "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+    "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+    "width": 1254,
+    "height": 1254
+  },
+  "frozenV1": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1.json",
+    "sha256": "c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc",
+    "modified": false,
+    "superseded": false,
+    "actualSha256": "c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc",
+    "unchanged": true
+  },
+  "sourceChecks": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1.json",
+      "sha256": "c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc",
+      "unchanged": true
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "unchanged": true
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+      "unchanged": true
+    },
+    {
+      "path": "design/gdd/campaign-ten-chapters.md",
+      "sha256": "adf8e3badc5ffa0972064cc617de6f831566e51deadd4ac0d6c318ff36b35db7",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-grounding-review.md",
+      "sha256": "c52caf6999b182016ce0a9c9aacc92e302249bb0b36c6d490503a260fc8d2565",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-independent.md",
+      "sha256": "4e21d403e01c5be4508efd889f8e63129957713acfbf52f53e41f39b91e5b264",
+      "unchanged": true
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602",
+      "unchanged": true
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce",
+      "unchanged": true
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3",
+      "unchanged": true
+    }
+  ],
+  "files": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-adjacency-build.mjs",
+      "sha256": "eefb395c8a1bd9326e436c08312bdcf93650f2f311ad96f671bb1c1f105b4feb"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-draft-001-adjacency-build.mjs",
+      "sha256": "686698eabafe9711ae4401d0f868c50da67f84b4b78cd53247fc3ece90aa6aaa"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-draft-001-proposal.json",
+      "sha256": "6cb725fe7af50148f54f13a5fa40235297fcecc81f837e14449c318455ed63ea"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-proposal.json",
+      "sha256": "adca0febccf86c712f295af4b7c3c428edd6f36d6f3af4cf7dff1c457577e196"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-proposal.md",
+      "sha256": "8ba6587173e275bf07bbe155cfa70fe10019baccf7157395d0562e6fb15c856e"
+    }
+  ],
+  "command": "node tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v2-adjacency-build.mjs --revise-preserved",
+  "exitCode": 0,
+  "summary": {
+    "pass": 8,
+    "fail": 0,
+    "retainedDesignRed": 1,
+    "correctedDraftRed": 1,
+    "status": "bounded-proposal-only",
+    "fullRescueRouteApproved": false
+  },
+  "recommendation": {
+    "optionId": "A-east-court-satellite-herb-rescue",
+    "authority": "agent-recommendation-not-human-decision",
+    "reason": "利用已注册东廊地面及已提议分室窗墙，只加分圃/救护与真实沟设计，保留全部主要建筑、室内战斗、原东南药圃与v1主路。",
+    "nextConcreteStep": "供人类/美术审阅A的局部补画与分圃解释；若接受，再另做一个担架转角/沟口完整几何样板，不能直接用本案覆盖运行v1。",
+    "noClaim": "未批准新图、未实现NPC搬运、未闭合担架沟、未证明钟楼视线、未将A接入生产。"
+  },
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending",
+  "integrationStatus": "none; v1 runtime preserved",
+  "browserUsed": false,
+  "limitations": [
+    "No acoustic proof or bell sightline test.",
+    "Single-person sweep and static occupancy only; carried-litter elbow remains RED.",
+    "Both options require explicit unapproved art/structure changes."
+  ]
+}

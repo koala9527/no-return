@@ -1,0 +1,26 @@
+[
+  {
+    "path": "tasks/campaign-refactor/evidence/2026-11-21/graybox-route-smoke/browser-verification.json",
+    "sha256": "d52d80ddafdcd05d096c0ae1aba77c6bcf75e8a19eb54aa9ff8c07c4f02f834c",
+    "status": "FAIL",
+    "checks": 11,
+    "diagnostics": 0,
+    "unchanged": true
+  },
+  {
+    "path": "tasks/campaign-refactor/evidence/2026-11-21/graybox-route-smoke-settled/browser-verification.json",
+    "sha256": "fe18225c894dcf1f54127bf4225bb55a4a122d02a50bb8a4160ea2215ce12dd4",
+    "status": "PASS",
+    "checks": 17,
+    "diagnostics": 0,
+    "unchanged": true
+  },
+  {
+    "path": "tasks/campaign-refactor/evidence/2026-11-21/map-tile-lab-ink-silhouette/browser-verification.json",
+    "sha256": "ca73863e4d9d43a913a7b0a8f732b03c0facff528c568da4f6b4498a31a26123",
+    "status": "PASS",
+    "checks": 6,
+    "diagnostics": 0,
+    "unchanged": true
+  }
+]

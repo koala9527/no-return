@@ -1,0 +1,1 @@
+{"out":"tasks/campaign-refactor/evidence/2026-12-01/bell-rescue-v8-author-06","status":"PASS","samples":1901,"ikCount":0,"unsupportedCount":0,"belowCount":0,"boundary":[],"inventoryMismatches":0,"exactCollisionPairs":[],"conservativePairs":[]}

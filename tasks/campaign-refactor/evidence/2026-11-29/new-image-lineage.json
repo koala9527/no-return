@@ -1,0 +1,39 @@
+{
+  "kind": "image-file-lineage-verification-only",
+  "date": "2026-11-29",
+  "status": "PASS",
+  "entries": [
+    {
+      "chapterId": "01",
+      "version": "v13",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v13.png",
+      "sha256": "44c9057cfe6f58a5c032e7feff12d701e2c2000232812ee441e678f761cd7bda",
+      "width": 1254,
+      "height": 1254,
+      "originalFormat": "png",
+      "requestSha256": "fb8def9fc8eb6d9220553ba059156aacead31ba4046fa3167aecf311c142dc4d",
+      "resultSha256": "c42a5f6201aa6ad61e2a3481fe53a54ce9896d73fa1b11061869327ccc9bda4c",
+      "inputHashesUnchanged": true,
+      "pngPixelsMatchOriginal": true,
+      "divisibleBy4": false
+    },
+    {
+      "chapterId": "05",
+      "version": "v3",
+      "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/05-imperial-city-v3.png",
+      "sha256": "8a96a7c4afd56bda6bf4b440424c34aaad238f9bb1b91c0ff638c72a54d6572a",
+      "width": 1254,
+      "height": 1254,
+      "originalFormat": "png",
+      "requestSha256": "4658550fbf16cf1ad4531195aa6ff909c2490d5bc4bc137abc4ad63536a5c443",
+      "resultSha256": "628b4edff1d1f99f8931b126d2cacebb4de47a9233f365996f3f1c2e98656730",
+      "inputHashesUnchanged": true,
+      "pngPixelsMatchOriginal": true,
+      "divisibleBy4": false
+    }
+  ],
+  "productionApproved": false,
+  "humanReview": "pending",
+  "visualReviewPassed": false,
+  "note": "File and pixel preservation only. No world size, art, HD, mask, collision, spawn or runtime approval."
+}

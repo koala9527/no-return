@@ -1,0 +1,20 @@
+{
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "argv": [
+    "tools/verify-bell-direct-release-review.mjs",
+    "--out",
+    "tasks/campaign-refactor/evidence/2026-12-01/direct-release-review-runtime-01"
+  ],
+  "cwd": "C:\\Code\\no-return\\",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T10:13:31.704Z",
+  "endedAt": "2026-12-01T10:13:36.105Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "scriptSha256Before": "0c1aa48de77b9bbf38c6b81f8897ff77c3fe331ef6609b5f134200ea6f87755a",
+  "scriptSha256After": "0c1aa48de77b9bbf38c6b81f8897ff77c3fe331ef6609b5f134200ea6f87755a",
+  "sourceUnchanged": true,
+  "stdoutSha256": "539b35e8eb24e0eb4d5fc59f3da0fb5ff77dd6f7c121268ed64abcf1a5cb4fc9",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

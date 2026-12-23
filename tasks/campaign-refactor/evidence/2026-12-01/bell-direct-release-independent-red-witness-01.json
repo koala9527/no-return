@@ -1,0 +1,50 @@
+{
+  "status": "RED-exact-solid-witness",
+  "timeMs": 0,
+  "witnessWorld": [
+    4642.0819448056345,
+    2888.1782286075304,
+    284.0261102302993
+  ],
+  "witnessImageXYWorldZ": [
+    947.4561781878688,
+    589.4816892372792,
+    284.0261102302993
+  ],
+  "parts": [
+    {
+      "id": "upper-leg-1",
+      "fromWorld": [
+        4642.645933014353,
+        2860.70021555094,
+        284
+      ],
+      "toWorld": [
+        4642.645933014353,
+        2884.70021555094,
+        284
+      ],
+      "radiusWorld": 4,
+      "witnessDistanceToCenterlineWorld": 3.5235407285164495,
+      "strictlyInside": true
+    },
+    {
+      "id": "head-guide-link",
+      "fromWorld": [
+        4649.645933014353,
+        2890.2823256291435,
+        286.0084008072847
+      ],
+      "toWorld": [
+        4623.188516746412,
+        2886.042971515278,
+        279.22401603803326
+      ],
+      "radiusWorld": 1,
+      "witnessDistanceToCenterlineWorld": 0.8808851821292988,
+      "strictlyInside": true
+    }
+  ],
+  "run02Preserved": true,
+  "notes": "Point is strictly inside both capsules. No AABB inference; no physics/load claim."
+}

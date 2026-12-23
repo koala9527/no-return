@@ -1,0 +1,45 @@
+{
+  "recordedAt": "2026-12-01T05:44:59.812Z",
+  "checks": {
+    "finalProposalBound": true,
+    "finalScriptBound": true,
+    "allSourcesStillMatch": true,
+    "correctedAttribution": true,
+    "noIncorrectMDAttribution": true,
+    "allSeventeenPass": true,
+    "allContinuousIntervalsCertified": true
+  },
+  "files": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3.json",
+      "sha256": "104773dc73489b3aadac18df3bdf75dd7210685f344311db8979f249d879179f",
+      "bytes": 9725
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3.md",
+      "sha256": "c122aad846f2263ac62cc5a48872ea17656b7f2e0b275e17adf3eca5689463dd",
+      "bytes": 11840
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3-audit.mjs",
+      "sha256": "32ffe40ceea4403694ce2622c9f68bd9c8e67173d385170bf6d50ba45e214df3",
+      "bytes": 22012
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3-red.json",
+      "sha256": "6c0b4ee760a2093d2d3a68db9ed3fa72f4dddc58cb9aeb8b81dde54aae9b38ab",
+      "bytes": 7154
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3-green.json",
+      "sha256": "9d32e7b85feb52f9b50b0a1ac4bd0ac48f4095578b9debed07bba52cd9d0bf33",
+      "bytes": 61329
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3-final-verification.json",
+      "sha256": "418ed41a5eb46136bbb0a7860fdf52021d6fe88728c2b05cedae58209fa8e1f0",
+      "bytes": 61307
+    }
+  ],
+  "noBrowserOrRuntimeVerification": true
+}

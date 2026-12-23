@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "status": "proposal-not-approved",
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "baseProposal": {
+    "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+    "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+  },
+  "source": {
+    "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+    "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+    "width": 1254,
+    "height": 1254
+  },
+  "unitId": "bell",
+  "coordinateUnits": "v14-source-image-pixels",
+  "worldWidthHypothesis": 6144,
+  "actorHalfSizeWorld": 22,
+  "newLayer": {
+    "id": "stair",
+    "label": "钟楼短梯（连续步行的候选连接层）",
+    "floors": [{ "id": "bell-continuous-stair", "bounds": [933, 596, 33, 70] }],
+    "obstacles": [
+      { "id": "stair-west-edge", "kind": "stair-rail", "bounds": [924, 611, 7, 53], "basis": "visible-feature", "note": "依据v14短梯边构件的人工矩形包络；不声称栏高或承载已验证。" },
+      { "id": "stair-east-edge", "kind": "stair-rail", "bounds": [967, 611, 7, 53], "basis": "visible-feature", "note": "保留短梯东边构件；梯侧的floor补集仍阻挡。" }
+    ],
+    "thresholds": [],
+    "start": [949, 625],
+    "route": [{ "x": 949, "y": 625 }, { "x": 949, "y": 646 }, { "x": 949, "y": 608 }, { "x": 949, "y": 625 }],
+    "notes": [
+      "独立stair层新增连续地面，底层和半层原有floor/墙柱不变。完整44²脚框在地面并集内才能走。",
+      "y652为底层接缝、y602为半层接缝，通口x933–966。只有跨越对应接缝的步行才切层，XY保持连续，不按F映射位置。",
+      "stair.start只供构造合法性检查；真实预览从ground外口进入，不提供任意选层/放置角色。",
+      "楼梯按平面投影200世界单位/秒试走；实际层高、斜长、升降动画和行走速度调节仍未定义。"
+    ]
+  },
+  "walkConnections": [
+    { "id": "ground-enter-stair", "fromLayer": "ground", "toLayer": "stair", "axis": "y", "at": 652, "direction": -1, "span": [933, 966] },
+    { "id": "stair-return-ground", "fromLayer": "stair", "toLayer": "ground", "axis": "y", "at": 652, "direction": 1, "span": [933, 966] },
+    { "id": "stair-enter-half", "fromLayer": "stair", "toLayer": "half", "axis": "y", "at": 602, "direction": -1, "span": [933, 966] },
+    { "id": "half-return-stair", "fromLayer": "half", "toLayer": "stair", "axis": "y", "at": 602, "direction": 1, "span": [933, 966] }
+  ],
+  "routeWitness": [
+    { "x": 949, "y": 699, "layerId": "ground", "meaning": "南侧局部入口" },
+    { "x": 949, "y": 673, "layerId": "ground", "meaning": "底层回退" },
+    { "x": 949, "y": 660, "layerId": "ground", "meaning": "上梯前" },
+    { "x": 949, "y": 646, "layerId": "stair", "meaning": "下段可停位" },
+    { "x": 949, "y": 625, "layerId": "stair", "meaning": "此前被F跳过的梯中段" },
+    { "x": 949, "y": 608, "layerId": "stair", "meaning": "末级前等待候选" },
+    { "x": 949, "y": 590, "layerId": "half", "meaning": "跨入半层；未放阿阙/横木" },
+    { "x": 926, "y": 590, "layerId": "half", "meaning": "西侧回旋" },
+    { "x": 926, "y": 555, "layerId": "half", "meaning": "西北" },
+    { "x": 970, "y": 555, "layerId": "half", "meaning": "东北" },
+    { "x": 970, "y": 585, "layerId": "half", "meaning": "东侧" },
+    { "x": 949, "y": 585, "layerId": "half", "meaning": "下梯前" },
+    { "x": 949, "y": 608, "layerId": "stair", "meaning": "原路下梯" },
+    { "x": 949, "y": 625, "layerId": "stair", "meaning": "中段返程" },
+    { "x": 949, "y": 646, "layerId": "stair", "meaning": "下段返程" },
+    { "x": 949, "y": 660, "layerId": "ground", "meaning": "回底层" },
+    { "x": 949, "y": 699, "layerId": "ground", "meaning": "回局部起点" }
+  ],
+  "notes": [
+    "所有原图以外的空间语义为Agent设计假设；这次用v14可见短梯位置补连续层，没有改图。原F版JSON/page/evidence保留。",
+    "接缝跨度为完整通口而非中心范围；切层时角色左右边必须都在span内，接缝完整脚框须在两层均合法。",
+    "底层平台下(949,560)/(949,602)仍属于ground；没有走到下接缝就不会进入stair或half。",
+    "末级前(949,608)只是可以站立的候选，是否躲过两高一低还需实际槌体/投影/时序；不能叫安全点。",
+    "新增梯段覆盖部分平台下层投影，layer身份保持独立；不是统一合并地面，也没有跨层伤害规则。"
+  ],
+  "remaining": [
+    "横木、卡槽、钟槌及滑槽的真实几何/动态资产",
+    "两高一低的三段可读地纹、扫掠/等待时序和末摆退净窗口",
+    "阿阙脚边空地、扶柱、下楼取钥的双人路径",
+    "真实层高、连续爬梯表现及正确上下层遮挡",
+    "外部长阶/东崖/药圃灯/疏散沟的全章关系",
+    "用户/美术批准、世界尺度、高清16+16和生产接线"
+  ]
+}

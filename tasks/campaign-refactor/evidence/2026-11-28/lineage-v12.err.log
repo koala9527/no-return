@@ -1,0 +1,15 @@
+node:internal/fs/promises:1345
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: EEXIST: file already exists, open 'C:\Code\no-return\tasks\campaign-refactor\evidence\2026-11-28\image-revisions-lineage.json'
+    at async open (node:internal/fs/promises:1345:25)
+    at async writeFile (node:internal/fs/promises:1965:14)
+    at async file:///C:/Code/no-return/tasks/campaign-refactor/evidence/2026-11-28/verify-image-revision-lineage.mjs:41:1 {
+  errno: -4075,
+  code: 'EEXIST',
+  syscall: 'open',
+  path: 'C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\image-revisions-lineage.json'
+}
+
+Node.js v24.21.0

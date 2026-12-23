@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: requested Hermite values and analytic derivatives have nonzero incoming contact velocity
+ok 1 - requested Hermite values and analytic derivatives have nonzero incoming contact velocity
+  ---
+  duration_ms: 1.6409
+  type: 'test'
+  ...
+# Subtest: continuous maximum speed uses analytic interior extrema, including faster middle retreat
+ok 2 - continuous maximum speed uses analytic interior extrema, including faster middle retreat
+  ---
+  duration_ms: 0.1943
+  type: 'test'
+  ...
+# Subtest: monotone boundary ratio3 yields exact cubics without exceedingD; next larger ratios reject
+ok 3 - monotone boundary ratio3 yields exact cubics without exceedingD; next larger ratios reject
+  ---
+  duration_ms: 0.6055
+  type: 'test'
+  ...
+# Subtest: contact crossing interval emits once across adjacent frames, even when an entire cycle is skipped
+ok 4 - contact crossing interval emits once across adjacent frames, even when an entire cycle is skipped
+  ---
+  duration_ms: 0.2419
+  type: 'test'
+  ...
+# Subtest: invalid parameters and times reject; compiled coefficients/bounds are immutable and neverNaN
+ok 5 - invalid parameters and times reject; compiled coefficients/bounds are immutable and neverNaN
+  ---
+  duration_ms: 0.5968
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 78.7878

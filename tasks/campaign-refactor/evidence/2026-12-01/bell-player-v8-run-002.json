@@ -1,0 +1,151 @@
+{
+  "frames": 451,
+  "failedFrames": 69,
+  "first": {
+    "body-sheath/player-v8-clavicle//": {
+      "t": 5740,
+      "kind": "body-sheath",
+      "body": "player-v8-clavicle",
+      "gap": -0.3251842791912827
+    },
+    "body-sheath/player-v8-upper-arm-1//": {
+      "t": 5740,
+      "kind": "body-sheath",
+      "body": "player-v8-upper-arm-1",
+      "gap": -0.7823843359488296
+    },
+    "body-sheath/player-v8-upper-leg-1//": {
+      "t": 5820,
+      "kind": "body-sheath",
+      "body": "player-v8-upper-leg-1",
+      "gap": -0.5137945005555729
+    },
+    "body-sheath/player-v8-lower-leg-1//": {
+      "t": 5840,
+      "kind": "body-sheath",
+      "body": "player-v8-lower-leg-1",
+      "gap": -2.056885759097967
+    },
+    "body-sheath/player-v8-torso//": {
+      "t": 5880,
+      "kind": "body-sheath",
+      "body": "player-v8-torso",
+      "gap": -0.901590409515924
+    },
+    "body-sheath/player-v8-lower-leg-0//": {
+      "t": 5920,
+      "kind": "body-sheath",
+      "body": "player-v8-lower-leg-0",
+      "gap": -1.417218533134144
+    },
+    "body-sheath/player-v8-upper-leg-0//": {
+      "t": 5940,
+      "kind": "body-sheath",
+      "body": "player-v8-upper-leg-0",
+      "gap": -1.8375854676507362
+    },
+    "body-sheath/player-v8-neck//": {
+      "t": 5960,
+      "kind": "body-sheath",
+      "body": "player-v8-neck",
+      "gap": -0.35204138241301086
+    },
+    "body-sheath/player-v8-character-head//": {
+      "t": 6000,
+      "kind": "body-sheath",
+      "body": "player-v8-character-head",
+      "gap": -0.4078721826754812
+    },
+    "body-sheath/player-v8-forearm-1//": {
+      "t": 6080,
+      "kind": "body-sheath",
+      "body": "player-v8-forearm-1",
+      "gap": -0.018967272358672016
+    },
+    "IK///arm-1": {
+      "t": 8120,
+      "kind": "IK",
+      "id": "arm-1",
+      "status": "RED-unreachable-target",
+      "targetErrorWorld": 0.33942802314443454
+    }
+  },
+  "minima": {
+    "body-sheath/player-v8-clavicle//": {
+      "t": 5940,
+      "kind": "body-sheath",
+      "body": "player-v8-clavicle",
+      "gap": -3.897877215585595
+    },
+    "body-sheath/player-v8-upper-arm-1//": {
+      "t": 5740,
+      "kind": "body-sheath",
+      "body": "player-v8-upper-arm-1",
+      "gap": -0.7823843359488296
+    },
+    "body-sheath/player-v8-upper-leg-1//": {
+      "t": 5860,
+      "kind": "body-sheath",
+      "body": "player-v8-upper-leg-1",
+      "gap": -4.202611641536383
+    },
+    "body-sheath/player-v8-lower-leg-1//": {
+      "t": 5860,
+      "kind": "body-sheath",
+      "body": "player-v8-lower-leg-1",
+      "gap": -2.887155247571312
+    },
+    "body-sheath/player-v8-torso//": {
+      "t": 5960,
+      "kind": "body-sheath",
+      "body": "player-v8-torso",
+      "gap": -5.354502209350579
+    },
+    "body-sheath/player-v8-lower-leg-0//": {
+      "t": 5960,
+      "kind": "body-sheath",
+      "body": "player-v8-lower-leg-0",
+      "gap": -3.4723179144893277
+    },
+    "body-sheath/player-v8-upper-leg-0//": {
+      "t": 5980,
+      "kind": "body-sheath",
+      "body": "player-v8-upper-leg-0",
+      "gap": -3.8843277797406097
+    },
+    "body-sheath/player-v8-neck//": {
+      "t": 6000,
+      "kind": "body-sheath",
+      "body": "player-v8-neck",
+      "gap": -1.1938942187437611
+    },
+    "body-sheath/player-v8-character-head//": {
+      "t": 6100,
+      "kind": "body-sheath",
+      "body": "player-v8-character-head",
+      "gap": -5.338241701685918
+    },
+    "body-sheath/player-v8-forearm-1//": {
+      "t": 6200,
+      "kind": "body-sheath",
+      "body": "player-v8-forearm-1",
+      "gap": -0.32869814860782176
+    }
+  },
+  "counts": {
+    "body-sheath/player-v8-clavicle//": 7,
+    "body-sheath/player-v8-upper-arm-1//": 3,
+    "body-sheath/player-v8-upper-leg-1//": 5,
+    "body-sheath/player-v8-lower-leg-1//": 2,
+    "body-sheath/player-v8-torso//": 14,
+    "body-sheath/player-v8-lower-leg-0//": 5,
+    "body-sheath/player-v8-upper-leg-0//": 4,
+    "body-sheath/player-v8-neck//": 5,
+    "body-sheath/player-v8-character-head//": 10,
+    "body-sheath/player-v8-forearm-1//": 8,
+    "IK///arm-1": 45
+  },
+  "boundaryJumps": [],
+  "sourceHash": "c2adfd40be450473954aa31cf6076ce9f313cf399fe6423dd5318553e7347398",
+  "productionApproved": false
+}

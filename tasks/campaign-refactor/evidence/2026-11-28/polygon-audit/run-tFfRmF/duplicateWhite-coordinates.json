@@ -1,0 +1,5 @@
+{
+  "classification": "read-only audit of unapproved 4K candidate; not production or M01-M04 acceptance",
+  "coordinateConvention": "zero-based integer pixel indices, top-left origin; pixelCenter=(x+0.5,y+0.5)",
+  "points": []
+}

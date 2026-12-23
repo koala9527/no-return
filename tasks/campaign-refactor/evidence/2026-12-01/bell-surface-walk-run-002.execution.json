@@ -1,0 +1,219 @@
+{
+  "status": "GREEN",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "--test",
+    "--test-reporter=tap",
+    "tests/tools/bell-surface-walk.test.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T05:37:19.580Z",
+  "endedAt": "2026-12-01T05:37:20.162Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "sourceHashesBefore": [
+    {
+      "path": "tools/lib/bell-surface-walk.mjs",
+      "sha256": "98452817d338345bd37b06c57525081e01a60252139d23c3eb90bc7d7cc9f046"
+    },
+    {
+      "path": "tests/tools/bell-surface-walk.test.mjs",
+      "sha256": "e5172d2d9cc0443a061f7d55c94d167a7aac376e2704289478e0530bce3824e1"
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488"
+    },
+    {
+      "path": "src/gameplay/player/player-controller.ts",
+      "sha256": "f9ab2bf85564c928c5fe7a56d3a84b9d9bd68d2ff71babb4b106249b3a2327fd"
+    },
+    {
+      "path": "src/gameplay/player/movement.ts",
+      "sha256": "20e1120f303d4b6007fca6e0bc9863f3f8207112691bf8a0f213f724bb7972fd"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb"
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110"
+    },
+    {
+      "path": "tools/lib/bell-motion-session.mjs",
+      "sha256": "e581f451812b14ed29e0658bf87a83b4d3e9d30e9ebf71a1626e5fb17fc9569d"
+    },
+    {
+      "path": "tools/build-bell-motion-study.mjs",
+      "sha256": "02506406f7532abd142f9f8a23eeb41162838849cb33bc7a785abe93a2316816"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-motion-study.html",
+      "sha256": "270c304c43de1b624f8c5d1136319272e3a8f08b3bedc6b21b7819bb4ca09bed"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-motion-study.json",
+      "sha256": "91fbba2dfa3c8f9439be563162c47bdb8fa2f015f59747d79b279f2b9e774f2c"
+    }
+  ],
+  "sourceHashesAfter": [
+    {
+      "path": "tools/lib/bell-surface-walk.mjs",
+      "sha256": "98452817d338345bd37b06c57525081e01a60252139d23c3eb90bc7d7cc9f046"
+    },
+    {
+      "path": "tests/tools/bell-surface-walk.test.mjs",
+      "sha256": "e5172d2d9cc0443a061f7d55c94d167a7aac376e2704289478e0530bce3824e1"
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488"
+    },
+    {
+      "path": "src/gameplay/player/player-controller.ts",
+      "sha256": "f9ab2bf85564c928c5fe7a56d3a84b9d9bd68d2ff71babb4b106249b3a2327fd"
+    },
+    {
+      "path": "src/gameplay/player/movement.ts",
+      "sha256": "20e1120f303d4b6007fca6e0bc9863f3f8207112691bf8a0f213f724bb7972fd"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb"
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110"
+    },
+    {
+      "path": "tools/lib/bell-motion-session.mjs",
+      "sha256": "e581f451812b14ed29e0658bf87a83b4d3e9d30e9ebf71a1626e5fb17fc9569d"
+    },
+    {
+      "path": "tools/build-bell-motion-study.mjs",
+      "sha256": "02506406f7532abd142f9f8a23eeb41162838849cb33bc7a785abe93a2316816"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-motion-study.html",
+      "sha256": "270c304c43de1b624f8c5d1136319272e3a8f08b3bedc6b21b7819bb4ca09bed"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-motion-study.json",
+      "sha256": "91fbba2dfa3c8f9439be563162c47bdb8fa2f015f59747d79b279f2b9e774f2c"
+    }
+  ],
+  "sourcesUnchanged": true,
+  "baselineChanges": [],
+  "oldEvidenceBefore": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-surface-walk-baseline-001.json",
+      "sha256": "bf2ebbdb522b252ddcd686a6b66e1679c7d13270e6c4cdf508983215fc086f5f"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-surface-walk-run-001.execution.json",
+      "sha256": "43a572247be75f0e8370a20b77447b41e70325034577458a8073c3b0df7c0f55"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-surface-walk-run-001.exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-surface-walk-run-001.source.mjs",
+      "sha256": "a572ba27392d1f9fb3fd4bf534e3b865a4aaedee6a1135e72bc07385b35f48e9"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-surface-walk-run-001.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-surface-walk-run-001.stdout.txt",
+      "sha256": "cdc084708b4e7995cfc2b91bc449daed5b519babf579bb52f6c84e9fc083ef7b"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-surface-walk-run-001.test.mjs",
+      "sha256": "951f2462fcbcad79d024021f1323b2299b01851099000d073e1d0ef6433fc2cb"
+    }
+  ],
+  "oldEvidenceAfter": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-surface-walk-baseline-001.json",
+      "sha256": "bf2ebbdb522b252ddcd686a6b66e1679c7d13270e6c4cdf508983215fc086f5f"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-surface-walk-run-001.execution.json",
+      "sha256": "43a572247be75f0e8370a20b77447b41e70325034577458a8073c3b0df7c0f55"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-surface-walk-run-001.exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-surface-walk-run-001.source.mjs",
+      "sha256": "a572ba27392d1f9fb3fd4bf534e3b865a4aaedee6a1135e72bc07385b35f48e9"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-surface-walk-run-001.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-surface-walk-run-001.stdout.txt",
+      "sha256": "cdc084708b4e7995cfc2b91bc449daed5b519babf579bb52f6c84e9fc083ef7b"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-surface-walk-run-001.test.mjs",
+      "sha256": "951f2462fcbcad79d024021f1323b2299b01851099000d073e1d0ef6433fc2cb"
+    }
+  ],
+  "oldEvidenceUnchanged": true
+}

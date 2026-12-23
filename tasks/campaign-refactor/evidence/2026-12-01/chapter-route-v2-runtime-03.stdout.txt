@@ -1,0 +1,50 @@
+PASS Bound image, full44 source movement, continuous chapter model and no remote gate use
+PASS Pause freezes chapter motion and clock
+PASS WASD diagonal budget, R, focus-loss clearing and geometry toggle use native input
+ROUTE 01-south-entry-to-court
+PASS Continuous native route 01-south-entry-to-court
+ROUTE 02-court-to-archive
+PASS Continuous native route 02-court-to-archive
+ROUTE 03-archive-to-bell
+PASS Continuous native route 03-archive-to-bell
+ROUTE 04-bell-3-ground
+PASS Continuous native route 04-bell-3-ground
+ROUTE 04-bell-4-stair
+PASS Continuous native route 04-bell-4-stair
+ROUTE 04-bell-5-half
+PASS Continuous native route 04-bell-5-half
+ROUTE 04-bell-6-stair
+PASS Continuous native route 04-bell-6-stair
+ROUTE 04-bell-7-ground
+PASS Continuous native route 04-bell-7-ground
+ROUTE 05-bell-to-side-key
+PASS Continuous native route 05-bell-to-side-key
+ROUTE 06-open-side-gate
+PASS Closed experimental side gate independently blocks full44 foot
+PASS Closing gate on full44 body rejects atomically and leaves passage open
+PASS Continuous native route 06-open-side-gate
+ROUTE 06-side-gate-out-and-back
+PASS Continuous native route 06-side-gate-out-and-back
+ROUTE 06-close-side-gate-from-east
+PASS Continuous native route 06-close-side-gate-from-east
+ROUTE 06-reopen-side-gate
+PASS Continuous native route 06-reopen-side-gate
+ROUTE 06-side-key-to-temple
+PASS Continuous native route 06-side-key-to-temple
+ROUTE 07-temple-to-court
+PASS Continuous native route 07-temple-to-court
+ROUTE 08-herb-loop-to-south-landing
+PASS Continuous native route 08-herb-loop-to-south-landing
+ROUTE 09-evacuation-exit
+PASS Continuous native route 09-evacuation-exit
+ROUTE 10-return-up-to-T-landing
+PASS Continuous native route 10-return-up-to-T-landing
+ROUTE 10-herb-return-to-court
+PASS Continuous native route 10-herb-return-to-court
+ROUTE 11-court-back-to-south-start
+PASS Continuous native route 11-court-back-to-south-start
+PASS Main route, branch and bell ascent/descent retain a single continuous player
+PASS Overview, narrow layout and reset preserve candidate-only state with zero diagnostics
+PASS Real touch pads support one/two fingers, partial release and cancellation without stuck input
+PASS Runtime retains trusted input events and exact helper-source bindings
+{"status":"PASS","checks":29,"observations":1244,"out":"C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-01\\chapter-route-v2-runtime-03"}

@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-01T12:18:32.955Z",
+  "reason": "Before P3 UI label and external clock check fix; original run unchanged",
+  "files": [
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/stretcher-route-review.html",
+      "sha256": "36974e5ab75dae0e02ee90c39c1cc21ea082ad0bc62a866586d345f51fbb4462",
+      "snapshot": "source-snapshots/0-stretcher-route-review.html"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/stretcher-route-review.json",
+      "sha256": "20e5ea62ecda8f6d493b00688d7c85f9097365846109b05356e133980c9004e5",
+      "snapshot": "source-snapshots/1-stretcher-route-review.json"
+    },
+    {
+      "path": "tools/build-stretcher-route-review.mjs",
+      "sha256": "e654dc925f2469cf0fbbe57bbf0e518c1b969f337fe612196e4153b7b999d3c9",
+      "snapshot": "source-snapshots/2-build-stretcher-route-review.mjs"
+    },
+    {
+      "path": "tools/verify-stretcher-route-review.mjs",
+      "sha256": "4d09ad5b3fd283c53624052db98e8b005efc477f3d5c2a861c82ce2579676322",
+      "snapshot": "source-snapshots/3-verify-stretcher-route-review.mjs"
+    },
+    {
+      "path": "tools/lib/browser-cdp.mjs",
+      "sha256": "0b989b828061a1409940f3d6151ac5488334087ee24d770086cebd1968c29eb1",
+      "snapshot": "source-snapshots/4-browser-cdp.mjs"
+    },
+    {
+      "path": "tools/lib/headless-runtime.mjs",
+      "sha256": "bbf66a4c96c024aac71b17b9ae5b6c43dc869f3130e79e6e30172e6222523765",
+      "snapshot": "source-snapshots/5-headless-runtime.mjs"
+    }
+  ]
+}

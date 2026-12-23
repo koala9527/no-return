@@ -1,0 +1,9 @@
+Command: node tasks/campaign-refactor/evidence/2026-11-29/verify-interior-study-final.mjs
+Observed exit code: 1
+Node: v24.21.0
+TypeError: unit.priorLogsAfter is not iterable
+Location: verify-interior-study-final.mjs:21
+
+The final evidence-audit script used the wrong field name. The actual independent
+execution record has priorLogs, not priorLogsAfter. Corrected the audit field;
+no runtime, geometry, test log, proposal or image was changed for this failure.

@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 1,
+  "id": "bell-three-swings-slot-v7",
+  "date": "2026-12-01",
+  "status": "proposal-not-approved",
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "profileId": "aque-unified-candidate-v6",
+  "profileSource": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-profile-v6.json",
+    "sha256": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2"
+  },
+  "baseSource": {
+    "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-v6.json",
+    "sha256": "beb7988ab715ebeabddf03b76edb1508dda78b67c9624da3bc31ae894d8c038a"
+  },
+  "sourceBindings": [
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+    },
+    {
+      "path": "tools/lib/bell-character-profile.mjs",
+      "sha256": "d906b219f7e9c4d9ae29f0520e4f9884baad1828e1dd35bb82478422a3edd0bc"
+    },
+    {
+      "path": "tools/lib/bell-direct-release.mjs",
+      "sha256": "7d76fe92fd093313549a32d1374e288f4b2d7c4d04e36ad21cd38226b9589984"
+    }
+  ],
+  "worldPerImage": 4.899521531100478,
+  "motion": {
+    "worldPerImage": 4.899521531100478,
+    "pivotImage": [
+      949,
+      607
+    ],
+    "horizontalAxis": [
+      0,
+      1
+    ],
+    "slideAxis": [
+      0,
+      -1
+    ],
+    "ropeLengthWorld": 140,
+    "headRadiusWorld": 20,
+    "headShape": "sphere",
+    "ropeLengthSemantics": "pivot-to-head-center; exposed taut rope length=140-20=120world to nearest sphere surface",
+    "exposedRopeLengthWorld": 120,
+    "ropeRadiusWorld": 1.5,
+    "keyframes": [
+      {
+        "id": "v7-key-0",
+        "timeMs": 0,
+        "angleDegrees": -32,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      },
+      {
+        "id": "v7-key-1",
+        "timeMs": 600,
+        "angleDegrees": -32,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      },
+      {
+        "id": "v7-key-2",
+        "timeMs": 800,
+        "angleDegrees": -32,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      },
+      {
+        "id": "v7-key-3",
+        "timeMs": 2400,
+        "angleDegrees": 32,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      },
+      {
+        "id": "v7-key-4",
+        "timeMs": 3200,
+        "angleDegrees": -20,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      },
+      {
+        "id": "v7-key-5",
+        "timeMs": 3500,
+        "angleDegrees": -20,
+        "pivotHeightWorld": 408,
+        "slideWorld": 0
+      },
+      {
+        "id": "v7-key-6",
+        "timeMs": 4700,
+        "angleDegrees": 32,
+        "pivotHeightWorld": 408,
+        "slideWorld": 0
+      },
+      {
+        "id": "v7-key-7",
+        "timeMs": 5200,
+        "angleDegrees": 45,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      },
+      {
+        "id": "v7-key-8",
+        "timeMs": 5500,
+        "angleDegrees": 45,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      },
+      {
+        "id": "v7-key-9",
+        "timeMs": 9000,
+        "angleDegrees": 45,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      }
+    ],
+    "floor": {
+      "groundHeightWorld": 0,
+      "halfHeightWorld": 240,
+      "stairBottomY": 652,
+      "stairTopY": 602,
+      "rampTopY": 608,
+      "deckThicknessWorld": 12,
+      "stairFormula": "240*clamp((652-y)/(652-608),0,1); y608..602 is flat upper landing; seam remains602",
+      "basis": "new-design-height-hypothesis; all XY floors/rails/columns retained",
+      "stairHeadGeometryMeaning": "旧half-stair-head XY矩形只标可支撑覆盖；其y>608部分与ramp共用同一表面，不另造240高平板；y<=608为240平顶，原half deck y<=608 unchanged."
+    },
+    "actorBodyHeightWorld": 102,
+    "npcBodyHeightWorld": 102,
+    "easing": "s(u)=3*u*u-2*u*u*u",
+    "interpolation": "smoothstep per explicit key; cam Z agrees with actual plate pressure before insertion, third descent12world over second press2world.",
+    "pivotFormula": "[949,607,420-6*max(actualPlateDepthWorld-2,0)]",
+    "headFormula": "pivot+[0,140*sin(theta)/S,-140*cos(theta)]",
+    "ropeEndFormula": "pivot+[0,120*sin(theta)/S,-120*cos(theta)]",
+    "basis": "v7 prescribed three-swing pressure-cam candidate",
+    "revisionNote": "First1600ms,-32..32; fast return800ms,32..-20; third1200ms,-20..32 at pivot408; continuous park/unload to45deg/pivot420. No pre-release hoist. One head/rope/guide throughout.",
+    "peakAngularSpeedDegreesPerSecond": {
+      "first": 60,
+      "return": 97.5,
+      "third": 65,
+      "park": 39,
+      "formula": "1.5*abs(deltaDegrees)/durationSeconds"
+    }
+  },
+  "guide": {
+    "id": "same-undergroove",
+    "basis": "new-design",
+    "plane": "Internal canonical XZ descriptor; OUTPUT rotates+90deg to YZ, guide offset becomes west5.4imagepx",
+    "yOffsetImage": 5.4,
+    "yThicknessWorld": 4,
+    "angleRangeDegrees": [
+      -48,
+      48
+    ],
+    "solidRadialBandsWorld": [
+      [
+        147,
+        151
+      ],
+      [
+        157,
+        161
+      ]
+    ],
+    "slotRadialRangeWorld": [
+      151,
+      157
+    ],
+    "followerCenterRadiusWorld": 154,
+    "followerRadiusWorld": 1.5,
+    "headConnection": {
+      "fromRadiusWorld": 140,
+      "toRadiusWorld": 154,
+      "fromYOffsetImage": 0,
+      "toYOffsetImage": 5.4,
+      "rodRadiusWorld": 1,
+      "note": "Same finite radius1 link from same head centerR140 to followerR154 at west5.4imagepx. Shorter guide explicitly authored for lowered third swing; no limb exemptions."
+    },
+    "formula": "guide(phi)=[943.6,607+R*sin(phi)/S,pivotZ-R*cos(phi)]",
+    "followerFormula": "same theta, R154",
+    "sideBraces": {
+      "xOffsetsImage": [
+        -27,
+        27
+      ],
+      "yOffsetImage": 5.4,
+      "zRelativeWorld": [
+        -120,
+        12
+      ],
+      "radiusWorld": 2,
+      "endpointTies": "Same four finite side braces/ties; ties now end at R154/±48deg. All components remain visible."
+    },
+    "topCrossbar": {
+      "boundsRelativeImage": [
+        -27,
+        5,
+        54,
+        0.8
+      ],
+      "zRelativeWorld": [
+        10,
+        14
+      ]
+    },
+    "rackLink": {
+      "fromRelative": [
+        0,
+        0,
+        12
+      ],
+      "toRelative": [
+        0,
+        5.4,
+        12
+      ],
+      "radiusWorld": 2
+    },
+    "note": "v7 same two radial bands and six-world slot, all radial radii reduced12world so pivot408 minimum retains guide bottom247 above floor240. OldR166/outer173 lowered result235 is RED retained in author evidence. Not load or art approval.",
+    "slotClearanceWorldEachSide": 1.5,
+    "mechanicalDegreesOfFreedom": {
+      "headRodToFollower": "same theta, finite radius1 link; deterministic coupling",
+      "followerRadial": 154,
+      "outerBandMax": 161,
+      "headAttachmentRadius": [
+        140,
+        140
+      ],
+      "noSeparateHeadPerPhase": true
+    },
+    "bottomAtZeroAngleWorld": 247
+  },
+  "plate": {
+    "id": "foot-beam-neutral-reference",
+    "bounds": [
+      942,
+      587,
+      14,
+      10
+    ],
+    "neutralZWorld": [
+      244,
+      248
+    ],
+    "deckZWorld": 240,
+    "maxStrokeWorld": 4,
+    "pressureKeys": [
+      {
+        "timeMs": 0,
+        "depthWorld": 0
+      },
+      {
+        "timeMs": 600,
+        "depthWorld": 0
+      },
+      {
+        "timeMs": 800,
+        "depthWorld": 2
+      },
+      {
+        "timeMs": 3200,
+        "depthWorld": 2
+      },
+      {
+        "timeMs": 3500,
+        "depthWorld": 4
+      },
+      {
+        "timeMs": 4700,
+        "depthWorld": 4
+      },
+      {
+        "timeMs": 5200,
+        "depthWorld": 2
+      },
+      {
+        "timeMs": 5500,
+        "depthWorld": 0
+      },
+      {
+        "timeMs": 7500,
+        "depthWorld": 0
+      },
+      {
+        "timeMs": 8000,
+        "depthWorld": 2
+      },
+      {
+        "timeMs": 8600,
+        "depthWorld": 2
+      },
+      {
+        "timeMs": 9000,
+        "depthWorld": 0
+      }
+    ],
+    "easing": "smoothstep",
+    "cam": {
+      "freeDepthWorld": 2,
+      "pivotDropPerDepthWorld": 6
+    },
+    "basis": "same14x10 footprint and4 thickness; two successive2world depressions; feet ride actual top, fixed pelvis remains on seat. Rebound and latch are authored kinematics."
+  },
+  "npc": {
+    "releaseTimeMs": 800,
+    "withdrawEndMs": 1200,
+    "root": [
+      949,
+      585.5061963380336,
+      248
+    ],
+    "feet": "same finite feet XY; soles follow actual plate top each sample, IK preserves24/32",
+    "pelvis": "same seat/pelvis position; no shrinking and no translating chair",
+    "profileDimensions": "one frozen v6 profile20/18 arms24/32 legs; no per-action dimensions"
+  },
+  "slot": {
+    "id": "new-current-plate-slot-v7",
+    "receiverId": "retained-v5-receiver-envelope",
+    "receiverBounds": [
+      956.8,
+      594.8,
+      1.2,
+      1.4
+    ],
+    "receiverZWorld": [
+      240,
+      250
+    ],
+    "oldReceiverBounds": [
+      964.8,
+      589.8,
+      1.2,
+      1.4
+    ],
+    "bore": {
+      "axis": "x",
+      "centerYZ": [
+        595.5,
+        246
+      ],
+      "xRange": [
+        954.2958984375,
+        958.2
+      ],
+      "radiusWorld": 1.4,
+      "materialMeaning": "cylindrical void subtracted from moving plate and relocated fixed cheek; plate bore centerZ follows actual plate depth; receiver bore stays fixed"
+    },
+    "sheath": {
+      "id": "v7-retained-sheath",
+      "lengthWorld": 44,
+      "radiusWorld": 1,
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "initialTip": [
+        959,
+        595.5,
+        246
+      ],
+      "finalTip": [
+        954.5,
+        595.5,
+        246
+      ]
+    },
+    "readyTimeMs": 5500,
+    "insertStartMs": 6400,
+    "insertEndMs": 7300,
+    "latchCompressionWorld": 0.4,
+    "retainedThroughMs": 9000,
+    "basis": "new east-side -X bore and permanently retained shaft during this clip. Same receiverID explicitly relocated and bored; no v5 slot certificate transferred. Latch compression1.4-1=.4world, not an invented perfectly rigid zero-stroke stop. No force threshold."
+  },
+  "player": {
+    "fullSizeWorld": 44,
+    "bodyHeightWorld": 102,
+    "activeFromMs": 5500,
+    "route": [
+      {
+        "timeMs": 5500,
+        "position": [
+          960.8,
+          603,
+          240
+        ]
+      },
+      {
+        "timeMs": 6400,
+        "position": [
+          965,
+          601.5,
+          240
+        ]
+      },
+      {
+        "timeMs": 9000,
+        "position": [
+          965,
+          601.5,
+          240
+        ]
+      }
+    ],
+    "anchor": [
+      965,
+      601.5
+    ],
+    "basis": "full44 conservative upright envelope over original half deck; new slot-side anchor and scripted short approach only. No player skeletal reach, earlier stair dodge or input success certified."
+  },
+  "phases": [
+    {
+      "id": "seated-lap",
+      "fromMs": 0,
+      "toMs": 600
+    },
+    {
+      "id": "first-press",
+      "fromMs": 600,
+      "toMs": 800
+    },
+    {
+      "id": "direct-release-withdraw",
+      "fromMs": 800,
+      "toMs": 1200
+    },
+    {
+      "id": "first-outgoing",
+      "fromMs": 1200,
+      "toMs": 2400
+    },
+    {
+      "id": "fast-return",
+      "fromMs": 2400,
+      "toMs": 3200
+    },
+    {
+      "id": "second-press-lower",
+      "fromMs": 3200,
+      "toMs": 3500
+    },
+    {
+      "id": "third-lower-swing",
+      "fromMs": 3500,
+      "toMs": 4700
+    },
+    {
+      "id": "clear-shadow-unload",
+      "fromMs": 4700,
+      "toMs": 5500
+    },
+    {
+      "id": "enter-slot-window",
+      "fromMs": 5500,
+      "toMs": 6400
+    },
+    {
+      "id": "insert-new-slot",
+      "fromMs": 6400,
+      "toMs": 7300
+    },
+    {
+      "id": "sheath-retained",
+      "fromMs": 7300,
+      "toMs": 7500
+    },
+    {
+      "id": "attempt-press-blocked",
+      "fromMs": 7500,
+      "toMs": 8600
+    },
+    {
+      "id": "release-blocked-pressure",
+      "fromMs": 8600,
+      "toMs": 9000
+    }
+  ],
+  "componentPolicy": "Retain every v6 moving/static/support ID; explicit radial guide resize, moving plate with bore, receiver relocation. Add one finite permanent sheath ID. No hidden discarded parts.",
+  "remaining": [
+    {
+      "id": "player-first-two-dodges",
+      "status": "pending",
+      "note": "Only slot-side full44 approach is authored; previous first/return staircase dodge is not declared safe."
+    },
+    {
+      "id": "slot-player-hand-pose",
+      "status": "pending",
+      "note": "Tool has deterministic finite insertion; full44 anchor checked separately. No arbitrary reach or old finite-arm certificate."
+    },
+    {
+      "id": "pillar-send-bell-return",
+      "status": "pending",
+      "note": "NPC remains seated and finite, feet follow board. Stand/reach pillar/send/strike/return not stitched; new v7 stops at slot interface."
+    },
+    {
+      "id": "load-art",
+      "status": "pending",
+      "note": "Authored geometry and kinematics only; user/art and structural load remain unapproved."
+    }
+  ],
+  "limits": [
+    "No old v5 full-flow approval transferred.",
+    "Finite diagnostics and sample checks, no new real-dynamics requirement.",
+    "Initial full40 NPC envelope and finite bones retained. Playerfull44 envelope separate from feet/anatomy.",
+    "Full fixed prop inventory retained; all redesigns have explicit old v6 source hash."
+  ]
+}

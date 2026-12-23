@@ -1,19 +1,18 @@
 import assert from 'node:assert/strict';
-import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { openBrowser, delay } from './lib/browser-cdp.mjs';
+import { createAcceptanceOutput, describeHeadlessRun, closeAcceptanceBrowsers } from './lib/headless-runtime.mjs';
 
 const origin = process.env.ACCEPTANCE_URL ?? 'http://127.0.0.1:5173/';
 const url = new URL(origin);
 url.searchParams.set('campaignTileLab', '1');
-const requestedOutput = process.env.ACCEPTANCE_OUTPUT;
-const output = requestedOutput
-  ? resolve(requestedOutput)
-  : await mkdtemp(join(tmpdir(), 'no-return-map-tile-lab-'));
-// Never overwrite prior screenshots or reports: an explicit output must be a
-// new directory. The default mkdtemp path is already exclusive.
-if (requestedOutput) await mkdir(output, { recursive: false });
+if (process.argv.length > 2) {
+  assert.deepEqual(process.argv.slice(2), ['--preflight'], 'Only --preflight is supported');
+  console.log(JSON.stringify(describeHeadlessRun({ url: url.href, name: 'map-tile-lab' }), null, 2));
+  process.exit(0);
+}
+const output = await createAcceptanceOutput('map-tile-lab');
 const report = {
   url: url.href,
   classification: 'candidate runtime evidence only; not M04 acceptance',
@@ -21,6 +20,7 @@ const report = {
   checks: [],
   diagnostics: [],
   screenshots: [],
+  launches: [],
 };
 const browsers = [];
 
@@ -83,6 +83,7 @@ function groupDepths(state, groupId) {
 try {
   const browser = await openBrowser(url.href, { width: 1280, height: 720 });
   browsers.push(browser);
+  report.launches.push(browser.launchInfo);
   let state = await waitForLab(browser);
 
   assert.equal(state.scene, 'CampaignMapTileLabScene');
@@ -187,13 +188,14 @@ try {
 } catch (error) {
   report.status = 'FAIL';
   report.error = error.stack ?? String(error);
+  if (error.launchInfo) report.launches.push(error.launchInfo);
   report.diagnostics = browsers.flatMap(browser => browser.errors);
   console.error(report.error);
   process.exitCode = 1;
 } finally {
+  await closeAcceptanceBrowsers(browsers, report);
   report.outputDirectory = output;
   await writeFile(join(output, 'browser-verification.json'), `${JSON.stringify(report, null, 2)}\n`);
-  for (const browser of browsers) await browser.close();
 }
 
 console.log(`${report.status}: ${report.checks.length} candidate map tile lab checks`);

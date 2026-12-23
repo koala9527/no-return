@@ -1,0 +1,46 @@
+✔ bound input sources stay explicit candidates; no old body measurement or approval is inherited (9.9005ms)
+✔ one set of actual arm/leg lengths across presets, blends and release; finite hands/feet are retained (29.483ms)
+✔ unreachable requests disclose error while preserving bones; per-action dimensions are rejected (0.5925ms)
+✔ phase boundaries are spatially continuous for every finite joint and complete mechanism component (6.3789ms)
+✔ initial same head is tangent to both finite thighs and both hands meet their own permanent grips (0.3988ms)
+✔ first swing starts at the held pose with fixed pivot; no old-v4 hoist/reposition staging (0.9511ms)
+✔ all old moving IDs, fixed props and original floor/rail/column inventories survive; changes are explicit (135.4783ms)
+✔ actual finite soles and pelvis geometrically meet declared plate/seat; no load approval implied (1.4791ms)
+✖ new solid seat legs do not penetrate the separate solid foot plate without an authored opening (1.0112ms)
+✔ finite character capsules do not penetrate exact support/static boxes at checked first-swing poses (681.5008ms)
+✔ same head does not penetrate finite character capsules during hold/release/first swing (2.8804ms)
+✔ head has no exact fixed/support box penetration; zero-width proxies cannot hide obstacles (8.6487ms)
+✔ finite limbs versus rope/link/braces/opposite handle have no actual solid intersection at checked poses (68.2641ms)
+✔ guide/rope/link capsule segments do not enter exact static/support boxes in the first slice (452.4233ms)
+✔ clamped ends, invalid inputs and snapshots preserve sources and deterministic results (9.4425ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1629.8751
+
+✖ failing tests:
+
+test at tests\tools\bell-direct-release.test.mjs:212:1
+✖ new solid seat legs do not penetrate the separate solid foot plate without an authored opening (1.0112ms)
+  AssertionError [ERR_ASSERTION]: exact solid box intersections; no hole/join in sampled geometry: [{"id":"v6-seat-leg-2","min":[946.2,585.2,244],"max":[946.8000000000001,585.8000000000001,248]},{"id":"v6-seat-leg-3","min":[951.2,585.2,244],"max":[951.8000000000001,585.8000000000001,248]}]
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/bell-direct-release.test.mjs:218:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

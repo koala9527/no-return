@@ -1,0 +1,35 @@
+{
+  "status": "RED",
+  "date": "2026-12-01T03:58:04.175Z",
+  "source": "tools/lib/bell-mechanism-study.mjs",
+  "sha256": "7151e5a0cd9ca8a978cfc8cb4b4a2755c35df9d8c03198450e1c6883b80eda9e",
+  "checks": [
+    {
+      "name": "slide at third center",
+      "observed": 634,
+      "expected": 600
+    },
+    {
+      "name": "ramp top at608",
+      "observed": 211.2,
+      "expected": 240
+    },
+    {
+      "name": "full foot slope body",
+      "observed": {
+        "min": [
+          944.509765625,
+          629.509765625,
+          86.39999999999999
+        ],
+        "max": [
+          953.490234375,
+          638.490234375,
+          174.39999999999998
+        ]
+      },
+      "expected": "min floor under full44 to max floor+88"
+    }
+  ],
+  "scope": "Pre-integration schema mismatch; not runtime/human approval"
+}

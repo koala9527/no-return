@@ -1,0 +1,5600 @@
+{
+  "schemaVersion": 1,
+  "id": "temple-lamp-contact-v2",
+  "date": "2026-11-29",
+  "status": "reviewable-contact-design-with-conditional-planar-verification",
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "animationVerified": false,
+  "physicalReachVerified": false,
+  "verticalClearanceVerified": false,
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-temple-bell-review-v1.json",
+      "sha256": "57d7e5705c5ab23f43f5ef1404c9d5bc1cf8143da58cb6df2d3a9b3279428740"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+    },
+    {
+      "path": "src/scenes/battle-scene.ts",
+      "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    }
+  ],
+  "source": {
+    "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+    "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+    "width": 1254,
+    "height": 1254
+  },
+  "baseEncounter": {
+    "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-temple-bell-review-v1.json",
+    "sha256": "57d7e5705c5ab23f43f5ef1404c9d5bc1cf8143da58cb6df2d3a9b3279428740",
+    "originalTwelveRoutesUnchanged": true
+  },
+  "coordinates": {
+    "units": "v14-original-image-pixels",
+    "width": 1254,
+    "height": 1254,
+    "origin": "top-left",
+    "xAxis": "right",
+    "yAxis": "down",
+    "boundsFormat": "x,y,width,height",
+    "angleConvention": "0=east,90=south,clockwise-positive",
+    "worldHypothesis": {
+      "x": 0,
+      "y": 0,
+      "width": 6144,
+      "height": 6144,
+      "approved": false
+    },
+    "worldPerImage": 4.899521531100478,
+    "allNewNumericGeometry": "Agent-authored candidate hypotheses; not narrative measurements or recovered image geometry"
+  },
+  "scope": {
+    "writeFiles": [
+      "tasks/campaign-refactor/evidence/2026-11-29/temple-lamp-contact-v2.json",
+      "tasks/campaign-refactor/evidence/2026-11-29/temple-lamp-contact-v2.md"
+    ],
+    "noSourceOrAssetChanges": true
+  },
+  "visualAssessment": {
+    "actuallyViewed": [
+      "whole v14 via view_image",
+      "in-memory 6x crop x555,y150,w140,h83"
+    ],
+    "observed": "供桌有明显顶面、前缘/支脚，外面一圈较大的矩形台座；前沿位于原整体障碍南缘附近。画面没有确认上台踏步、可站表面/高度或扶手。",
+    "approximateTableVisibleBounds": [
+      590,
+      172,
+      72,
+      25
+    ],
+    "approximateOuterPlinthBounds": [
+      570,
+      168,
+      111,
+      43
+    ],
+    "approximateBoundsAreNotSegmentation": true,
+    "conclusion": "32图像px差距部分由把桌与台座合成整体阻挡产生，当前候选确实缺少取灯接触。图像不足以证明台座可踩，亦不能凭距离断言真实手臂必定够不到。原桌上灯625184也是Agent参照，不是v14已存在灯。",
+    "noWalkThroughTable": true,
+    "assessmentOfMergedObstacle": "当前最南接近脚点中心至少y215.082；到旧灯y184仍约152.29世界单位。整体阻挡确实放大接近距离，但可走台基是未证实的替代假设，不据此改地面。"
+  },
+  "retainedV1Gap": {
+    "station": "table",
+    "carrierFeet": [
+      625,
+      216
+    ],
+    "lampCenter": [
+      625,
+      184
+    ],
+    "distanceWorld": 156.7846889952153,
+    "status": "unresolved",
+    "note": "原v1不改；v2换初始器物布置，是新设计，不将旧失败改写成成功。60刀长不是臂长。",
+    "originalFeet": [
+      625,
+      216
+    ],
+    "originalLampCenter": [
+      625,
+      184
+    ],
+    "imageDistance": 32,
+    "worldDistance": 156.7846889952153,
+    "closedForOriginalV1": false,
+    "simplifiedNearestSafeSouthCenterY": 215.08203125,
+    "nearestSafeSouthCenterToOldLampWorld": 152.28708133971293
+  },
+  "alternatives": [
+    {
+      "id": "A-integral-front-leaf",
+      "selected": true,
+      "summary": "供桌南侧新增有支撑的连体承灯台面伸至台座前沿，演员始终台座外；现有整体脚框障碍保持。",
+      "changesNarrativeLocation": false,
+      "changesVisibleFurniture": true,
+      "semanticCondition": "必须画成供桌连续构件，有结构连接与支撑，不是临时改称供桌的独立小几。真实人类/美术仍待审。"
+    },
+    {
+      "id": "B-confirm-walkable-plinth",
+      "selected": false,
+      "summary": "若未来审阅确认可站台座/踏步，可拆分台基可走地面与桌体阻挡并另画上台路径。",
+      "reasonNotChosen": "v14不足以确定高度、踏步和上台脚框，不能据浅色面解锁；本轮不拆原整体阻挡。"
+    },
+    {
+      "id": "C-independent-front-stool",
+      "selected": false,
+      "summary": "在台座外加独立承灯小几",
+      "reasonNotChosen": "会把正文“从供桌移灯”改成从另一个物件取灯，语义变更需明确批准；本版不采用。"
+    }
+  ],
+  "selectedDesign": {
+    "id": "A-integral-front-leaf",
+    "support": {
+      "id": "new-integral-altar-front-leaf",
+      "bounds": [
+        621,
+        188,
+        12,
+        23
+      ],
+      "supportBraceBounds": [
+        623,
+        204,
+        8,
+        7
+      ],
+      "parentObstacleId": "temple-altar-and-plinth",
+      "kind": "new-visible-integral-table-leaf-and-brace",
+      "parentCollisionUnchanged": true,
+      "topBoundsWorldSize": [
+        58.794258373205736,
+        112.688995215311
+      ],
+      "construction": "北端连接可见供桌南沿，向南跨台座伸出；前端由台座范围内的新支撑托住。不是无支撑悬空板，不允许演员走上去。",
+      "heightWorld": null,
+      "rendering": "new asset/artwork required; not already in v14",
+      "supportId": "new-integral-altar-front-leaf"
+    },
+    "initialLamp": {
+      "centerImage": [
+        627,
+        208
+      ],
+      "baseWorldSide": 18,
+      "baseImageSide": 3.673828125,
+      "outerEnvelopeWorldSideHypothesis": 26,
+      "outerEnvelopeImageSide": 5.306640625,
+      "baseBoundsImage": {
+        "x": 625.1630859375,
+        "y": 206.1630859375,
+        "width": 3.673828125,
+        "height": 3.673828125
+      },
+      "outerBoundsImage": {
+        "x": 624.3466796875,
+        "y": 205.3466796875,
+        "width": 5.306640625,
+        "height": 5.306640625
+      },
+      "supportedBy": "new-integral-altar-front-leaf",
+      "handlePointImage": [
+        627,
+        207.18359375
+      ],
+      "handleOffsetImage": [
+        0,
+        -0.81640625
+      ],
+      "handleOffsetWorld": [
+        0,
+        -4
+      ]
+    },
+    "dimensionBasis": [
+      {
+        "parameter": "lamp base 18 world",
+        "basis": "继承v1底座，不缩灯底座换通过。"
+      },
+      {
+        "parameter": "lamp outer 26 world square",
+        "basis": "新增保守提灯灯罩/把手投影参照，比18底座每侧多4世界单位；未量真实灯资产。所有外部扫掠用此更大框。"
+      },
+      {
+        "parameter": "hand contact marker radius 3 world",
+        "basis": "纯审阅触点容差/显示包络，不是已测手掌、骨架或整条手臂。"
+      },
+      {
+        "parameter": "handle offset (0,-4) world",
+        "basis": "新增可见灯把的平面投影点；把高/臂高未定义。"
+      },
+      {
+        "parameter": "support 12x23 image",
+        "basis": "锚定可见供桌前缘至台座南缘，保持全部新支撑在原[570,168,111,43]障碍内；不依据人体倒推批准尺寸。"
+      }
+    ],
+    "actors": {
+      "shen": {
+        "aabbWorld": [
+          40,
+          40
+        ],
+        "approachStart": [
+          625,
+          228
+        ],
+        "pickupFeet": [
+          625,
+          216
+        ],
+        "returnFeet": [
+          625,
+          228
+        ],
+        "basis": "unchanged old-enemy ruler; not spawn"
+      },
+      "player": {
+        "aabbWorld": [
+          44,
+          44
+        ],
+        "whilePickup": [
+          625,
+          358
+        ],
+        "basis": "unchanged player ruler; later all v1 positions preserved"
+      }
+    },
+    "contact": {
+      "feet": [
+        625,
+        216
+      ],
+      "restHand": [
+        628,
+        214
+      ],
+      "supportHandle": [
+        627,
+        207.18359375
+      ],
+      "requiredEquality": "grasp makes handPoint equal lampCenter + handleOffset at unchanged XY",
+      "footToLampImage": 8.246211251235321,
+      "footToLampWorld": 40.40248957543047,
+      "footToHandleWorld": 44.293685124216054,
+      "maximumRecordedFootToHandWorld": 44.293685124216054,
+      "armLengthWorld": null,
+      "shoulderAnchor": null,
+      "anatomyClaim": "none; logical foot-to-hand distance is not arm length",
+      "liftConvention": {
+        "value0": "base resting on named support",
+        "value1": "proposed lift above that support, magnitude unresolved",
+        "isPhysicalZ": false,
+        "whenSupportReleases": "after grasp; on beginning upward lift, with XY unchanged",
+        "whenSupportReacquires": "at end of lowering; separate later release phase"
+      },
+      "carryJoin": {
+        "feet": [
+          625,
+          216
+        ],
+        "lamp": [
+          629,
+          214
+        ],
+        "hand": [
+          629,
+          213.18359375
+        ],
+        "matchesV1CarryOffset": [
+          4,
+          -2
+        ],
+        "equalityChecked": true
+      },
+      "selfContactRule": "携灯者自身手部/身体与灯投影允许接触；不是删角色碰撞。对其他人、墙柱、门槛持续检查。"
+    }
+  },
+  "phaseModel": {
+    "basis": "候选连续二维姿态轨迹＋符号支撑/抓持状态；无时长、没有AI/伤害/动画求解",
+    "initialState": {
+      "actors": {
+        "shen": [
+          625,
+          228
+        ],
+        "player": [
+          625,
+          358
+        ]
+      },
+      "lampCenter": [
+        627,
+        208
+      ],
+      "lampSupport": "new-integral-altar-front-leaf",
+      "lampLift": 0,
+      "handContact": false,
+      "handPoint": [
+        628,
+        226
+      ]
+    },
+    "main": [
+      {
+        "id": "approach-front-leaf",
+        "kind": "actor-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              625,
+              228
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            627,
+            208
+          ],
+          "lampSupport": "new-integral-altar-front-leaf",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            628,
+            226
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              625,
+              216
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            627,
+            208
+          ],
+          "lampSupport": "new-integral-altar-front-leaf",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            628,
+            214
+          ]
+        },
+        "actor": "shen",
+        "feetPolyline": [
+          [
+            625,
+            228
+          ],
+          [
+            625,
+            216
+          ]
+        ],
+        "otherActorStationary": [
+          625,
+          358
+        ],
+        "sourceRouteId": null
+      },
+      {
+        "id": "reach-handle",
+        "kind": "hand-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              625,
+              216
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            627,
+            208
+          ],
+          "lampSupport": "new-integral-altar-front-leaf",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            628,
+            214
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              625,
+              216
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            627,
+            208
+          ],
+          "lampSupport": "new-integral-altar-front-leaf",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            627,
+            207.18359375
+          ]
+        },
+        "handPolyline": [
+          [
+            628,
+            214
+          ],
+          [
+            627,
+            207.18359375
+          ]
+        ],
+        "allowedProjectionOverlapWith": [
+          "temple-altar-and-plinth"
+        ],
+        "note": "台面支撑不释放，脚框留台座外；只描述手部接触，不是骨架/臂长通过。"
+      },
+      {
+        "id": "grasp-supported-handle",
+        "kind": "contact",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              625,
+              216
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            627,
+            208
+          ],
+          "lampSupport": "new-integral-altar-front-leaf",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            627,
+            207.18359375
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              625,
+              216
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            627,
+            208
+          ],
+          "lampSupport": "new-integral-altar-front-leaf",
+          "lampLift": 0,
+          "handContact": true,
+          "handPoint": [
+            627,
+            207.18359375
+          ]
+        },
+        "requiredEqualHandAndHandle": true,
+        "lampRemainsSupported": true
+      },
+      {
+        "id": "lift-clear-of-front-leaf",
+        "kind": "lift",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              625,
+              216
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            627,
+            208
+          ],
+          "lampSupport": "new-integral-altar-front-leaf",
+          "lampLift": 0,
+          "handContact": true,
+          "handPoint": [
+            627,
+            207.18359375
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              625,
+              216
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            627,
+            208
+          ],
+          "lampSupport": null,
+          "lampLift": 1,
+          "handContact": true,
+          "handPoint": [
+            627,
+            207.18359375
+          ]
+        },
+        "planarLampStationary": true,
+        "allowedProjectionOverlapWith": [
+          "temple-altar-and-plinth"
+        ],
+        "elevationMeaning": "0=supported; 1=proposed above support clearance; dimensionless, no actual height",
+        "note": "支撑直到提起开始，先在原位抬升，再平移；没有验证竖向净空。"
+      },
+      {
+        "id": "withdraw-to-v1-carry",
+        "kind": "lamp-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              625,
+              216
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            627,
+            208
+          ],
+          "lampSupport": null,
+          "lampLift": 1,
+          "handContact": true,
+          "handPoint": [
+            627,
+            207.18359375
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              625,
+              216
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            629,
+            214
+          ],
+          "lampSupport": null,
+          "lampLift": 1,
+          "handContact": true,
+          "handPoint": [
+            629,
+            213.18359375
+          ]
+        },
+        "lampPolyline": [
+          [
+            627,
+            208
+          ],
+          [
+            627,
+            213
+          ],
+          [
+            629,
+            214
+          ]
+        ],
+        "handLockedToHandle": true,
+        "allowedProjectionOverlapWith": [
+          "temple-altar-and-plinth"
+        ],
+        "allowedOverlapMeaning": "only while lamp is over its named source support and lift is 1; no actor access or general obstacle exemption"
+      },
+      {
+        "id": "shen-carry-table-to-stairs",
+        "kind": "actor-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              625,
+              216
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            629,
+            214
+          ],
+          "lampSupport": null,
+          "lampLift": 1,
+          "handContact": true,
+          "handPoint": [
+            629,
+            213.18359375
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            635,
+            296
+          ],
+          "lampSupport": null,
+          "lampLift": 1,
+          "handContact": true,
+          "handPoint": [
+            635,
+            295.18359375
+          ]
+        },
+        "actor": "shen",
+        "feetPolyline": [
+          [
+            625,
+            216
+          ],
+          [
+            625,
+            292
+          ],
+          [
+            631,
+            298
+          ]
+        ],
+        "sourceRouteId": "shen-carry-table-to-stairs",
+        "phaseMeaning": "before-player-entry",
+        "lampFollowsActor": true,
+        "otherActorStationary": [
+          625,
+          358
+        ]
+      },
+      {
+        "id": "place-stairs-move",
+        "kind": "lamp-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            635,
+            296
+          ],
+          "lampSupport": null,
+          "lampLift": 1,
+          "handContact": true,
+          "handPoint": [
+            635,
+            295.18359375
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": null,
+          "lampLift": 1,
+          "handContact": true,
+          "handPoint": [
+            639,
+            297.18359375
+          ]
+        },
+        "lampPolyline": [
+          [
+            635,
+            296
+          ],
+          [
+            639,
+            298
+          ]
+        ],
+        "handLockedToHandle": true
+      },
+      {
+        "id": "place-stairs-lower",
+        "kind": "lift",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": null,
+          "lampLift": 1,
+          "handContact": true,
+          "handPoint": [
+            639,
+            297.18359375
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": "ground-stairs",
+          "lampLift": 0,
+          "handContact": true,
+          "handPoint": [
+            639,
+            297.18359375
+          ]
+        },
+        "planarLampStationary": true,
+        "handLockedToHandle": true
+      },
+      {
+        "id": "place-stairs-release",
+        "kind": "contact",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": "ground-stairs",
+          "lampLift": 0,
+          "handContact": true,
+          "handPoint": [
+            639,
+            297.18359375
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": "ground-stairs",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            639,
+            297.18359375
+          ]
+        },
+        "requiredEqualHandAndHandle": true,
+        "lampRemainsSupported": true
+      },
+      {
+        "id": "place-stairs-hand-return",
+        "kind": "hand-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": "ground-stairs",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            639,
+            297.18359375
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": "ground-stairs",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            634,
+            296
+          ]
+        },
+        "handPolyline": [
+          [
+            639,
+            297.18359375
+          ],
+          [
+            634,
+            296
+          ]
+        ]
+      },
+      {
+        "id": "shen-clear-door-after-lamp",
+        "kind": "actor-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": "ground-stairs",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            634,
+            296
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              631,
+              284
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": "ground-stairs",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            634,
+            282
+          ]
+        },
+        "actor": "shen",
+        "feetPolyline": [
+          [
+            631,
+            298
+          ],
+          [
+            631,
+            284
+          ]
+        ],
+        "sourceRouteId": "shen-clear-door-after-lamp",
+        "phaseMeaning": "before-player-entry",
+        "lampFollowsActor": false,
+        "otherActorStationary": [
+          625,
+          358
+        ]
+      },
+      {
+        "id": "player-enter",
+        "kind": "actor-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              631,
+              284
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": "ground-stairs",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            634,
+            282
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              631,
+              284
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": "ground-stairs",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            634,
+            282
+          ]
+        },
+        "actor": "player",
+        "feetPolyline": [
+          [
+            625,
+            358
+          ],
+          [
+            625,
+            308
+          ],
+          [
+            615,
+            308
+          ],
+          [
+            615,
+            274
+          ],
+          [
+            650,
+            274
+          ],
+          [
+            650,
+            286
+          ]
+        ],
+        "sourceRouteId": "player-enter",
+        "phaseMeaning": "arrival",
+        "lampFollowsActor": false,
+        "otherActorStationary": [
+          631,
+          284
+        ]
+      },
+      {
+        "id": "shen-reach-stairs-lamp",
+        "kind": "actor-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              631,
+              284
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": "ground-stairs",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            634,
+            282
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": "ground-stairs",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            634,
+            296
+          ]
+        },
+        "actor": "shen",
+        "feetPolyline": [
+          [
+            631,
+            284
+          ],
+          [
+            631,
+            298
+          ]
+        ],
+        "sourceRouteId": "shen-reach-stairs-lamp",
+        "phaseMeaning": "dialogue-to-duel",
+        "lampFollowsActor": false,
+        "otherActorStationary": [
+          650,
+          286
+        ]
+      },
+      {
+        "id": "pickup-stairs-reach",
+        "kind": "hand-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": "ground-stairs",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            634,
+            296
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": "ground-stairs",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            639,
+            297.18359375
+          ]
+        },
+        "handPolyline": [
+          [
+            634,
+            296
+          ],
+          [
+            639,
+            297.18359375
+          ]
+        ]
+      },
+      {
+        "id": "pickup-stairs-grasp",
+        "kind": "contact",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": "ground-stairs",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            639,
+            297.18359375
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": "ground-stairs",
+          "lampLift": 0,
+          "handContact": true,
+          "handPoint": [
+            639,
+            297.18359375
+          ]
+        },
+        "requiredEqualHandAndHandle": true,
+        "lampRemainsSupported": true
+      },
+      {
+        "id": "pickup-stairs-lift",
+        "kind": "lift",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": "ground-stairs",
+          "lampLift": 0,
+          "handContact": true,
+          "handPoint": [
+            639,
+            297.18359375
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": null,
+          "lampLift": 1,
+          "handContact": true,
+          "handPoint": [
+            639,
+            297.18359375
+          ]
+        },
+        "planarLampStationary": true,
+        "handLockedToHandle": true
+      },
+      {
+        "id": "pickup-stairs-withdraw",
+        "kind": "lamp-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            639,
+            298
+          ],
+          "lampSupport": null,
+          "lampLift": 1,
+          "handContact": true,
+          "handPoint": [
+            639,
+            297.18359375
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            635,
+            296
+          ],
+          "lampSupport": null,
+          "lampLift": 1,
+          "handContact": true,
+          "handPoint": [
+            635,
+            295.18359375
+          ]
+        },
+        "lampPolyline": [
+          [
+            639,
+            298
+          ],
+          [
+            635,
+            296
+          ]
+        ],
+        "handLockedToHandle": true
+      },
+      {
+        "id": "shen-carry-stairs-to-column",
+        "kind": "actor-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              631,
+              298
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            635,
+            296
+          ],
+          "lampSupport": null,
+          "lampLift": 1,
+          "handContact": true,
+          "handPoint": [
+            635,
+            295.18359375
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              553,
+              284
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            557,
+            282
+          ],
+          "lampSupport": null,
+          "lampLift": 1,
+          "handContact": true,
+          "handPoint": [
+            557,
+            281.18359375
+          ]
+        },
+        "actor": "shen",
+        "feetPolyline": [
+          [
+            631,
+            298
+          ],
+          [
+            631,
+            292
+          ],
+          [
+            553,
+            292
+          ],
+          [
+            553,
+            284
+          ]
+        ],
+        "sourceRouteId": "shen-carry-stairs-to-column",
+        "phaseMeaning": "dialogue-to-duel",
+        "lampFollowsActor": true,
+        "otherActorStationary": [
+          650,
+          286
+        ]
+      },
+      {
+        "id": "place-column-move",
+        "kind": "lamp-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              553,
+              284
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            557,
+            282
+          ],
+          "lampSupport": null,
+          "lampLift": 1,
+          "handContact": true,
+          "handPoint": [
+            557,
+            281.18359375
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              553,
+              284
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": null,
+          "lampLift": 1,
+          "handContact": true,
+          "handPoint": [
+            546,
+            283.18359375
+          ]
+        },
+        "lampPolyline": [
+          [
+            557,
+            282
+          ],
+          [
+            546,
+            284
+          ]
+        ],
+        "handLockedToHandle": true
+      },
+      {
+        "id": "place-column-lower",
+        "kind": "lift",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              553,
+              284
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": null,
+          "lampLift": 1,
+          "handContact": true,
+          "handPoint": [
+            546,
+            283.18359375
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              553,
+              284
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": "ground-column",
+          "lampLift": 0,
+          "handContact": true,
+          "handPoint": [
+            546,
+            283.18359375
+          ]
+        },
+        "planarLampStationary": true,
+        "handLockedToHandle": true
+      },
+      {
+        "id": "place-column-release",
+        "kind": "contact",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              553,
+              284
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": "ground-column",
+          "lampLift": 0,
+          "handContact": true,
+          "handPoint": [
+            546,
+            283.18359375
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              553,
+              284
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": "ground-column",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            546,
+            283.18359375
+          ]
+        },
+        "requiredEqualHandAndHandle": true,
+        "lampRemainsSupported": true
+      },
+      {
+        "id": "place-column-hand-return",
+        "kind": "hand-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              553,
+              284
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": "ground-column",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            546,
+            283.18359375
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              553,
+              284
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": "ground-column",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            556,
+            282
+          ]
+        },
+        "handPolyline": [
+          [
+            546,
+            283.18359375
+          ],
+          [
+            556,
+            282
+          ]
+        ]
+      },
+      {
+        "id": "shen-take-stance",
+        "kind": "actor-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              553,
+              284
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": "ground-column",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            556,
+            282
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              555,
+              274
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": "ground-column",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            558,
+            272
+          ]
+        },
+        "actor": "shen",
+        "feetPolyline": [
+          [
+            553,
+            284
+          ],
+          [
+            555,
+            284
+          ],
+          [
+            555,
+            274
+          ]
+        ],
+        "sourceRouteId": "shen-take-stance",
+        "phaseMeaning": "stance",
+        "lampFollowsActor": false,
+        "otherActorStationary": [
+          650,
+          286
+        ]
+      },
+      {
+        "id": "player-take-stance",
+        "kind": "actor-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              555,
+              274
+            ],
+            "player": [
+              650,
+              286
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": "ground-column",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            558,
+            272
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              555,
+              274
+            ],
+            "player": [
+              555,
+              290
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": "ground-column",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            558,
+            272
+          ]
+        },
+        "actor": "player",
+        "feetPolyline": [
+          [
+            650,
+            286
+          ],
+          [
+            650,
+            294
+          ],
+          [
+            555,
+            294
+          ],
+          [
+            555,
+            290
+          ]
+        ],
+        "sourceRouteId": "player-take-stance",
+        "phaseMeaning": "stance",
+        "lampFollowsActor": false,
+        "otherActorStationary": [
+          555,
+          274
+        ]
+      },
+      {
+        "id": "player-turn-half-step",
+        "kind": "actor-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              555,
+              274
+            ],
+            "player": [
+              555,
+              290
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": "ground-column",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            558,
+            272
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              555,
+              274
+            ],
+            "player": [
+              563,
+              294
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": "ground-column",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            558,
+            272
+          ]
+        },
+        "actor": "player",
+        "feetPolyline": [
+          [
+            555,
+            290
+          ],
+          [
+            563,
+            294
+          ]
+        ],
+        "sourceRouteId": "player-turn-half-step",
+        "phaseMeaning": "after-first-deflected-before-second",
+        "lampFollowsActor": false,
+        "otherActorStationary": [
+          555,
+          274
+        ]
+      },
+      {
+        "id": "player-enter-wrist-side",
+        "kind": "actor-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              555,
+              274
+            ],
+            "player": [
+              563,
+              294
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": "ground-column",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            558,
+            272
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              555,
+              274
+            ],
+            "player": [
+              565,
+              283
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": "ground-column",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            558,
+            272
+          ]
+        },
+        "actor": "player",
+        "feetPolyline": [
+          [
+            563,
+            294
+          ],
+          [
+            567,
+            294
+          ],
+          [
+            567,
+            283
+          ],
+          [
+            565,
+            283
+          ]
+        ],
+        "sourceRouteId": "player-enter-wrist-side",
+        "phaseMeaning": "only-after-second-cleared-and-left-hand-release",
+        "lampFollowsActor": false,
+        "otherActorStationary": [
+          555,
+          274
+        ]
+      },
+      {
+        "id": "shen-settle-at-column",
+        "kind": "actor-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              555,
+              274
+            ],
+            "player": [
+              565,
+              283
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": "ground-column",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            558,
+            272
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              547,
+              275
+            ],
+            "player": [
+              565,
+              283
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": "ground-column",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            550,
+            273
+          ]
+        },
+        "actor": "shen",
+        "feetPolyline": [
+          [
+            555,
+            274
+          ],
+          [
+            547,
+            274
+          ],
+          [
+            547,
+            275
+          ]
+        ],
+        "sourceRouteId": "shen-settle-at-column",
+        "phaseMeaning": "aftermath",
+        "lampFollowsActor": false,
+        "otherActorStationary": [
+          565,
+          283
+        ]
+      },
+      {
+        "id": "player-approach-aftermath",
+        "kind": "actor-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              547,
+              275
+            ],
+            "player": [
+              565,
+              283
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": "ground-column",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            550,
+            273
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              547,
+              275
+            ],
+            "player": [
+              557,
+              283
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": "ground-column",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            550,
+            273
+          ]
+        },
+        "actor": "player",
+        "feetPolyline": [
+          [
+            565,
+            283
+          ],
+          [
+            557,
+            283
+          ]
+        ],
+        "sourceRouteId": "player-approach-aftermath",
+        "phaseMeaning": "aftermath",
+        "lampFollowsActor": false,
+        "otherActorStationary": [
+          547,
+          275
+        ]
+      },
+      {
+        "id": "player-return-to-threshold",
+        "kind": "actor-path",
+        "interpolation": "piecewise-linear, phase-local t in [0,1], no duration claim",
+        "start": {
+          "actors": {
+            "shen": [
+              547,
+              275
+            ],
+            "player": [
+              557,
+              283
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": "ground-column",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            550,
+            273
+          ]
+        },
+        "end": {
+          "actors": {
+            "shen": [
+              547,
+              275
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            546,
+            284
+          ],
+          "lampSupport": "ground-column",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            550,
+            273
+          ]
+        },
+        "actor": "player",
+        "feetPolyline": [
+          [
+            557,
+            283
+          ],
+          [
+            557,
+            294
+          ],
+          [
+            625,
+            294
+          ],
+          [
+            625,
+            358
+          ]
+        ],
+        "sourceRouteId": "player-return-to-threshold",
+        "phaseMeaning": "aftermath-exit",
+        "lampFollowsActor": false,
+        "otherActorStationary": [
+          547,
+          275
+        ]
+      }
+    ],
+    "cancelBranch": {
+      "fromPhase": "withdraw-to-v1-carry",
+      "condition": "only before first carry-route begins; alternate branch, not automatic reset",
+      "phases": [
+        {
+          "id": "abort-return-lamp-to-support",
+          "kind": "lamp-path",
+          "start": {
+            "actors": {
+              "shen": [
+                625,
+                216
+              ],
+              "player": [
+                625,
+                358
+              ]
+            },
+            "lampCenter": [
+              629,
+              214
+            ],
+            "lampSupport": null,
+            "lampLift": 1,
+            "handContact": true,
+            "handPoint": [
+              629,
+              213.18359375
+            ]
+          },
+          "end": {
+            "actors": {
+              "shen": [
+                625,
+                216
+              ],
+              "player": [
+                625,
+                358
+              ]
+            },
+            "lampCenter": [
+              627,
+              208
+            ],
+            "lampSupport": null,
+            "lampLift": 1,
+            "handContact": true,
+            "handPoint": [
+              627,
+              207.18359375
+            ]
+          },
+          "interpolation": "piecewise-linear no duration claim",
+          "lampPolyline": [
+            [
+              629,
+              214
+            ],
+            [
+              627,
+              213
+            ],
+            [
+              627,
+              208
+            ]
+          ],
+          "handLockedToHandle": true,
+          "allowedProjectionOverlapWith": [
+            "temple-altar-and-plinth"
+          ]
+        },
+        {
+          "id": "abort-lower-to-support",
+          "kind": "lift",
+          "start": {
+            "actors": {
+              "shen": [
+                625,
+                216
+              ],
+              "player": [
+                625,
+                358
+              ]
+            },
+            "lampCenter": [
+              627,
+              208
+            ],
+            "lampSupport": null,
+            "lampLift": 1,
+            "handContact": true,
+            "handPoint": [
+              627,
+              207.18359375
+            ]
+          },
+          "end": {
+            "actors": {
+              "shen": [
+                625,
+                216
+              ],
+              "player": [
+                625,
+                358
+              ]
+            },
+            "lampCenter": [
+              627,
+              208
+            ],
+            "lampSupport": "new-integral-altar-front-leaf",
+            "lampLift": 0,
+            "handContact": true,
+            "handPoint": [
+              627,
+              207.18359375
+            ]
+          },
+          "interpolation": "piecewise-linear no duration claim",
+          "planarLampStationary": true,
+          "handLockedToHandle": true,
+          "allowedProjectionOverlapWith": [
+            "temple-altar-and-plinth"
+          ]
+        },
+        {
+          "id": "abort-release-supported-handle",
+          "kind": "contact",
+          "start": {
+            "actors": {
+              "shen": [
+                625,
+                216
+              ],
+              "player": [
+                625,
+                358
+              ]
+            },
+            "lampCenter": [
+              627,
+              208
+            ],
+            "lampSupport": "new-integral-altar-front-leaf",
+            "lampLift": 0,
+            "handContact": true,
+            "handPoint": [
+              627,
+              207.18359375
+            ]
+          },
+          "end": {
+            "actors": {
+              "shen": [
+                625,
+                216
+              ],
+              "player": [
+                625,
+                358
+              ]
+            },
+            "lampCenter": [
+              627,
+              208
+            ],
+            "lampSupport": "new-integral-altar-front-leaf",
+            "lampLift": 0,
+            "handContact": false,
+            "handPoint": [
+              627,
+              207.18359375
+            ]
+          },
+          "interpolation": "piecewise-linear no duration claim",
+          "requiredEqualHandAndHandle": true,
+          "lampRemainsSupported": true
+        },
+        {
+          "id": "abort-return-hand",
+          "kind": "hand-path",
+          "start": {
+            "actors": {
+              "shen": [
+                625,
+                216
+              ],
+              "player": [
+                625,
+                358
+              ]
+            },
+            "lampCenter": [
+              627,
+              208
+            ],
+            "lampSupport": "new-integral-altar-front-leaf",
+            "lampLift": 0,
+            "handContact": false,
+            "handPoint": [
+              627,
+              207.18359375
+            ]
+          },
+          "end": {
+            "actors": {
+              "shen": [
+                625,
+                216
+              ],
+              "player": [
+                625,
+                358
+              ]
+            },
+            "lampCenter": [
+              627,
+              208
+            ],
+            "lampSupport": "new-integral-altar-front-leaf",
+            "lampLift": 0,
+            "handContact": false,
+            "handPoint": [
+              628,
+              214
+            ]
+          },
+          "interpolation": "piecewise-linear no duration claim",
+          "handPolyline": [
+            [
+              627,
+              207.18359375
+            ],
+            [
+              628,
+              214
+            ]
+          ],
+          "allowedProjectionOverlapWith": [
+            "temple-altar-and-plinth"
+          ]
+        },
+        {
+          "id": "abort-retreat",
+          "kind": "actor-path",
+          "start": {
+            "actors": {
+              "shen": [
+                625,
+                216
+              ],
+              "player": [
+                625,
+                358
+              ]
+            },
+            "lampCenter": [
+              627,
+              208
+            ],
+            "lampSupport": "new-integral-altar-front-leaf",
+            "lampLift": 0,
+            "handContact": false,
+            "handPoint": [
+              628,
+              214
+            ]
+          },
+          "end": {
+            "actors": {
+              "shen": [
+                625,
+                228
+              ],
+              "player": [
+                625,
+                358
+              ]
+            },
+            "lampCenter": [
+              627,
+              208
+            ],
+            "lampSupport": "new-integral-altar-front-leaf",
+            "lampLift": 0,
+            "handContact": false,
+            "handPoint": [
+              628,
+              226
+            ]
+          },
+          "interpolation": "piecewise-linear no duration claim",
+          "actor": "shen",
+          "feetPolyline": [
+            [
+              625,
+              216
+            ],
+            [
+              625,
+              228
+            ]
+          ],
+          "otherActorStationary": [
+            625,
+            358
+          ],
+          "sourceRouteId": null
+        }
+      ],
+      "returnsExactlyToInitial": true
+    },
+    "interpolationRules": [
+      "actor-path只移动actor，其余演员保持；lampFollowsActor时以原[4,-2]偏移逐点跟随，手绑定灯把。",
+      "hand-path期间灯不动/仍受支撑，触点按polyline连续到把手；grasp只改变接触状态，不改位置。",
+      "lift的XY固定；升起后才平移越过自身支撑，降低结束后才重新受支撑并松手。",
+      "lamp-path灯与手沿同一连续曲线，手始终等于灯心+把手偏移；下一个phase.start完全等于上一个phase.end。",
+      "既有12条路不变，在原隐式拾/放处补显式手/灯阶段，不在边界瞬移灯。",
+      "cancel分支沿原曲线反向回支撑、下降、松手、手退回，演员再沿原接近路退回。"
+    ]
+  },
+  "geometryContract": {
+    "actorAllowedRegion": "original floors union minus all original obstacles; no support exception",
+    "actorAabbWorld": {
+      "player": 44,
+      "shen": 40
+    },
+    "lampBaseWorld": 18,
+    "lampExternalSweepWorld": 26,
+    "handMarkerWorldRadius": 3,
+    "parentProjectionOverlapPolicy": {
+      "allowedObstacle": "temple-altar-and-plinth",
+      "allowedSpatialIntersectionOnly": [
+        621,
+        188,
+        12,
+        23
+      ],
+      "allowedCases": [
+        "灯静止在新增自身承灯面上",
+        "抓持后原位抬起与在该支撑上方的受控抽离/放回",
+        "手伸到该唯一灯把点及撤回"
+      ],
+      "forbiddenCases": [
+        "演员脚框进入台座/桌体",
+        "与原柱/墙/另一角色重叠",
+        "在新增承灯面以外忽略原整体障碍",
+        "把符号lift=1当真实高度碰撞通过"
+      ],
+      "verticalClearanceRemainsPending": true
+    },
+    "groundLampPolicy": "stairs/column站仍有18底座阻挡，额外检查26外框与人物不交叠；只在真实抓持并开始抬升后去掉该站地面灯占位。"
+  },
+  "verification": {
+    "status": "PLANAR_PASS_WITH_EXPLICIT_SUPPORT_OVERLAP_AND_PENDING_POSE",
+    "method": "连续完整脚框/灯外框/手标记的扫掠包围矩形，floor并集按边界分块精确覆盖，正重叠检查；斜线用更保守矩形；抓持用符号绑定及阶段端点完全相等。",
+    "mainPhases": 29,
+    "cancelPhases": 5,
+    "actorSegments": 29,
+    "lampSweepSegments": 12,
+    "handMarkerSegments": 25,
+    "assertions": 581,
+    "failures": [],
+    "assertionResults": [
+      {
+        "id": "support-inside-original-obstacle",
+        "pass": true
+      },
+      {
+        "id": "brace-inside-original-obstacle",
+        "pass": true
+      },
+      {
+        "id": "lamp-outer-supported",
+        "pass": true
+      },
+      {
+        "id": "lamp-base-supported",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:reach-handle",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:grasp-supported-handle",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:lift-clear-of-front-leaf",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:withdraw-to-v1-carry",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:shen-carry-table-to-stairs",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:place-stairs-move",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:place-stairs-lower",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:place-stairs-release",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:place-stairs-hand-return",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:shen-clear-door-after-lamp",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:player-enter",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:shen-reach-stairs-lamp",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:pickup-stairs-reach",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:pickup-stairs-grasp",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:pickup-stairs-lift",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:pickup-stairs-withdraw",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:shen-carry-stairs-to-column",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:place-column-move",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:place-column-lower",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:place-column-release",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:place-column-hand-return",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:shen-take-stance",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:player-take-stance",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:player-turn-half-step",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:player-enter-wrist-side",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:shen-settle-at-column",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:player-approach-aftermath",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:player-return-to-threshold",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:abort-lower-to-support",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:abort-release-supported-handle",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:abort-return-hand",
+        "pass": true
+      },
+      {
+        "id": "phase-continuity:abort-retreat",
+        "pass": true
+      },
+      {
+        "id": "abort-exact-return",
+        "pass": true
+      },
+      {
+        "id": "approach-front-leaf:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "approach-front-leaf:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "approach-front-leaf:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "approach-front-leaf:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "approach-front-leaf:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "approach-front-leaf:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "approach-front-leaf:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "approach-front-leaf:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "approach-front-leaf:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "approach-front-leaf:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "approach-front-leaf:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "approach-front-leaf:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "approach-front-leaf:actor-segment-1:floor",
+        "pass": true
+      },
+      {
+        "id": "approach-front-leaf:actor-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "approach-front-leaf:hand-marker-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "reach-handle:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "reach-handle:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "reach-handle:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "reach-handle:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "reach-handle:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "reach-handle:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "reach-handle:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "reach-handle:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "reach-handle:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "reach-handle:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "reach-handle:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "reach-handle:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "reach-handle:hand-marker-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "grasp-supported-handle:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "grasp-supported-handle:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "grasp-supported-handle:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "grasp-supported-handle:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "grasp-supported-handle:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "grasp-supported-handle:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "grasp-supported-handle:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "grasp-supported-handle:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "grasp-supported-handle:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "grasp-supported-handle:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "grasp-supported-handle:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "grasp-supported-handle:end:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "grasp-supported-handle:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "lift-clear-of-front-leaf:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "lift-clear-of-front-leaf:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "lift-clear-of-front-leaf:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "lift-clear-of-front-leaf:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "lift-clear-of-front-leaf:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "lift-clear-of-front-leaf:start:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "lift-clear-of-front-leaf:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "lift-clear-of-front-leaf:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "lift-clear-of-front-leaf:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "lift-clear-of-front-leaf:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "lift-clear-of-front-leaf:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "lift-clear-of-front-leaf:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "lift-clear-of-front-leaf:end:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "lift-clear-of-front-leaf:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "withdraw-to-v1-carry:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "withdraw-to-v1-carry:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "withdraw-to-v1-carry:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "withdraw-to-v1-carry:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "withdraw-to-v1-carry:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "withdraw-to-v1-carry:start:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "withdraw-to-v1-carry:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "withdraw-to-v1-carry:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "withdraw-to-v1-carry:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "withdraw-to-v1-carry:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "withdraw-to-v1-carry:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "withdraw-to-v1-carry:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "withdraw-to-v1-carry:end:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "withdraw-to-v1-carry:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "withdraw-to-v1-carry:lamp-segment-1:projection",
+        "pass": true
+      },
+      {
+        "id": "withdraw-to-v1-carry:lamp-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "withdraw-to-v1-carry:lamp-segment-2:projection",
+        "pass": true
+      },
+      {
+        "id": "withdraw-to-v1-carry:lamp-segment-2",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "withdraw-to-v1-carry:hand-marker-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "withdraw-to-v1-carry:hand-marker-segment-2",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-table-to-stairs:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-table-to-stairs:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-table-to-stairs:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-table-to-stairs:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-table-to-stairs:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-table-to-stairs:start:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-table-to-stairs:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-table-to-stairs:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-table-to-stairs:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-table-to-stairs:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-table-to-stairs:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-table-to-stairs:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-table-to-stairs:end:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-table-to-stairs:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-table-to-stairs:actor-segment-1:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-table-to-stairs:actor-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-table-to-stairs:actor-segment-2:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-table-to-stairs:actor-segment-2",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-table-to-stairs:lamp-segment-1:projection",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-table-to-stairs:lamp-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-table-to-stairs:lamp-segment-2:projection",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-table-to-stairs:lamp-segment-2",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-table-to-stairs:hand-marker-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-table-to-stairs:hand-marker-segment-2",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-move:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-move:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-move:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-move:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-move:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-move:start:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-move:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-move:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-move:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-move:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-move:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-move:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-move:end:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-move:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-move:lamp-segment-1:projection",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-move:lamp-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-move:hand-marker-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-lower:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-lower:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-lower:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-lower:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-lower:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-lower:start:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-lower:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-lower:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-lower:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-lower:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-lower:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-lower:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-lower:end:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-lower:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-release:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-release:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-release:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-release:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-release:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-release:start:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-release:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-release:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-release:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-release:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-release:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-release:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-release:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-hand-return:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-hand-return:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-hand-return:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-hand-return:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-hand-return:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-hand-return:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-hand-return:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-hand-return:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-hand-return:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-hand-return:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-hand-return:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "place-stairs-hand-return:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-stairs-hand-return:hand-marker-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-clear-door-after-lamp:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-clear-door-after-lamp:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-clear-door-after-lamp:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-clear-door-after-lamp:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-clear-door-after-lamp:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "shen-clear-door-after-lamp:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-clear-door-after-lamp:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-clear-door-after-lamp:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-clear-door-after-lamp:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-clear-door-after-lamp:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-clear-door-after-lamp:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "shen-clear-door-after-lamp:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-clear-door-after-lamp:actor-segment-1:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-clear-door-after-lamp:actor-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-clear-door-after-lamp:hand-marker-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "player-enter:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "player-enter:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "player-enter:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "player-enter:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "player-enter:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "player-enter:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter:actor-segment-1:floor",
+        "pass": true
+      },
+      {
+        "id": "player-enter:actor-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter:actor-segment-2:floor",
+        "pass": true
+      },
+      {
+        "id": "player-enter:actor-segment-2",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter:actor-segment-3:floor",
+        "pass": true
+      },
+      {
+        "id": "player-enter:actor-segment-3",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter:actor-segment-4:floor",
+        "pass": true
+      },
+      {
+        "id": "player-enter:actor-segment-4",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter:actor-segment-5:floor",
+        "pass": true
+      },
+      {
+        "id": "player-enter:actor-segment-5",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-reach-stairs-lamp:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-reach-stairs-lamp:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-reach-stairs-lamp:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-reach-stairs-lamp:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-reach-stairs-lamp:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "shen-reach-stairs-lamp:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-reach-stairs-lamp:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-reach-stairs-lamp:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-reach-stairs-lamp:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-reach-stairs-lamp:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-reach-stairs-lamp:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "shen-reach-stairs-lamp:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-reach-stairs-lamp:actor-segment-1:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-reach-stairs-lamp:actor-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-reach-stairs-lamp:hand-marker-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-reach:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-reach:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-reach:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-reach:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-reach:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-reach:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-reach:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-reach:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-reach:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-reach:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-reach:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-reach:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-reach:hand-marker-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-grasp:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-grasp:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-grasp:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-grasp:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-grasp:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-grasp:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-grasp:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-grasp:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-grasp:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-grasp:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-grasp:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-grasp:end:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-grasp:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-lift:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-lift:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-lift:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-lift:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-lift:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-lift:start:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-lift:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-lift:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-lift:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-lift:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-lift:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-lift:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-lift:end:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-lift:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-withdraw:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-withdraw:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-withdraw:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-withdraw:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-withdraw:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-withdraw:start:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-withdraw:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-withdraw:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-withdraw:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-withdraw:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-withdraw:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-withdraw:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-withdraw:end:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-withdraw:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-withdraw:lamp-segment-1:projection",
+        "pass": true
+      },
+      {
+        "id": "pickup-stairs-withdraw:lamp-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "pickup-stairs-withdraw:hand-marker-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-stairs-to-column:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-stairs-to-column:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-stairs-to-column:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-stairs-to-column:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-stairs-to-column:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-stairs-to-column:start:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-stairs-to-column:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-stairs-to-column:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-stairs-to-column:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-stairs-to-column:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-stairs-to-column:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-stairs-to-column:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-stairs-to-column:end:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-stairs-to-column:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-stairs-to-column:actor-segment-1:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-stairs-to-column:actor-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-stairs-to-column:actor-segment-2:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-stairs-to-column:actor-segment-2",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-stairs-to-column:actor-segment-3:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-stairs-to-column:actor-segment-3",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-stairs-to-column:lamp-segment-1:projection",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-stairs-to-column:lamp-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-stairs-to-column:lamp-segment-2:projection",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-stairs-to-column:lamp-segment-2",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-stairs-to-column:lamp-segment-3:projection",
+        "pass": true
+      },
+      {
+        "id": "shen-carry-stairs-to-column:lamp-segment-3",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-stairs-to-column:hand-marker-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-stairs-to-column:hand-marker-segment-2",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-carry-stairs-to-column:hand-marker-segment-3",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-move:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "place-column-move:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-move:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "place-column-move:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-move:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "place-column-move:start:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "place-column-move:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-move:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "place-column-move:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-move:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "place-column-move:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-move:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "place-column-move:end:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "place-column-move:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-move:lamp-segment-1:projection",
+        "pass": true
+      },
+      {
+        "id": "place-column-move:lamp-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-move:hand-marker-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-lower:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "place-column-lower:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-lower:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "place-column-lower:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-lower:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "place-column-lower:start:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "place-column-lower:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-lower:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "place-column-lower:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-lower:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "place-column-lower:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-lower:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "place-column-lower:end:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "place-column-lower:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-release:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "place-column-release:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-release:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "place-column-release:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-release:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "place-column-release:start:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "place-column-release:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-release:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "place-column-release:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-release:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "place-column-release:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-release:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "place-column-release:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-hand-return:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "place-column-hand-return:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-hand-return:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "place-column-hand-return:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-hand-return:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "place-column-hand-return:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-hand-return:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "place-column-hand-return:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-hand-return:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "place-column-hand-return:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-hand-return:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "place-column-hand-return:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "place-column-hand-return:hand-marker-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-take-stance:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-take-stance:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-take-stance:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-take-stance:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-take-stance:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "shen-take-stance:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-take-stance:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-take-stance:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-take-stance:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-take-stance:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-take-stance:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "shen-take-stance:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-take-stance:actor-segment-1:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-take-stance:actor-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-take-stance:actor-segment-2:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-take-stance:actor-segment-2",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-take-stance:hand-marker-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-take-stance:hand-marker-segment-2",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-take-stance:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "player-take-stance:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-take-stance:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "player-take-stance:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-take-stance:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "player-take-stance:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-take-stance:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "player-take-stance:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-take-stance:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "player-take-stance:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-take-stance:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "player-take-stance:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-take-stance:actor-segment-1:floor",
+        "pass": true
+      },
+      {
+        "id": "player-take-stance:actor-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-take-stance:actor-segment-2:floor",
+        "pass": true
+      },
+      {
+        "id": "player-take-stance:actor-segment-2",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-take-stance:actor-segment-3:floor",
+        "pass": true
+      },
+      {
+        "id": "player-take-stance:actor-segment-3",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-turn-half-step:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "player-turn-half-step:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-turn-half-step:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "player-turn-half-step:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-turn-half-step:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "player-turn-half-step:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-turn-half-step:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "player-turn-half-step:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-turn-half-step:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "player-turn-half-step:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-turn-half-step:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "player-turn-half-step:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-turn-half-step:actor-segment-1:floor",
+        "pass": true
+      },
+      {
+        "id": "player-turn-half-step:actor-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter-wrist-side:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "player-enter-wrist-side:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter-wrist-side:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "player-enter-wrist-side:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter-wrist-side:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "player-enter-wrist-side:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter-wrist-side:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "player-enter-wrist-side:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter-wrist-side:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "player-enter-wrist-side:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter-wrist-side:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "player-enter-wrist-side:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter-wrist-side:actor-segment-1:floor",
+        "pass": true
+      },
+      {
+        "id": "player-enter-wrist-side:actor-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter-wrist-side:actor-segment-2:floor",
+        "pass": true
+      },
+      {
+        "id": "player-enter-wrist-side:actor-segment-2",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-enter-wrist-side:actor-segment-3:floor",
+        "pass": true
+      },
+      {
+        "id": "player-enter-wrist-side:actor-segment-3",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-settle-at-column:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-settle-at-column:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-settle-at-column:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-settle-at-column:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-settle-at-column:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "shen-settle-at-column:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-settle-at-column:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-settle-at-column:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-settle-at-column:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-settle-at-column:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-settle-at-column:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "shen-settle-at-column:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-settle-at-column:actor-segment-1:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-settle-at-column:actor-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-settle-at-column:actor-segment-2:floor",
+        "pass": true
+      },
+      {
+        "id": "shen-settle-at-column:actor-segment-2",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-settle-at-column:hand-marker-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "shen-settle-at-column:hand-marker-segment-2",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-approach-aftermath:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "player-approach-aftermath:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-approach-aftermath:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "player-approach-aftermath:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-approach-aftermath:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "player-approach-aftermath:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-approach-aftermath:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "player-approach-aftermath:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-approach-aftermath:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "player-approach-aftermath:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-approach-aftermath:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "player-approach-aftermath:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-approach-aftermath:actor-segment-1:floor",
+        "pass": true
+      },
+      {
+        "id": "player-approach-aftermath:actor-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-return-to-threshold:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "player-return-to-threshold:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-return-to-threshold:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "player-return-to-threshold:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-return-to-threshold:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "player-return-to-threshold:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-return-to-threshold:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "player-return-to-threshold:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-return-to-threshold:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "player-return-to-threshold:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-return-to-threshold:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "player-return-to-threshold:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-return-to-threshold:actor-segment-1:floor",
+        "pass": true
+      },
+      {
+        "id": "player-return-to-threshold:actor-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-return-to-threshold:actor-segment-2:floor",
+        "pass": true
+      },
+      {
+        "id": "player-return-to-threshold:actor-segment-2",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "player-return-to-threshold:actor-segment-3:floor",
+        "pass": true
+      },
+      {
+        "id": "player-return-to-threshold:actor-segment-3",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-return-lamp-to-support:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-return-lamp-to-support:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-return-lamp-to-support:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-return-lamp-to-support:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-return-lamp-to-support:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "abort-return-lamp-to-support:start:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "abort-return-lamp-to-support:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-return-lamp-to-support:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-return-lamp-to-support:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-return-lamp-to-support:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-return-lamp-to-support:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-return-lamp-to-support:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "abort-return-lamp-to-support:end:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "abort-return-lamp-to-support:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-return-lamp-to-support:lamp-segment-1:projection",
+        "pass": true
+      },
+      {
+        "id": "abort-return-lamp-to-support:lamp-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-return-lamp-to-support:lamp-segment-2:projection",
+        "pass": true
+      },
+      {
+        "id": "abort-return-lamp-to-support:lamp-segment-2",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-return-lamp-to-support:hand-marker-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-return-lamp-to-support:hand-marker-segment-2",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-lower-to-support:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-lower-to-support:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-lower-to-support:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-lower-to-support:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-lower-to-support:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "abort-lower-to-support:start:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "abort-lower-to-support:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-lower-to-support:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-lower-to-support:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-lower-to-support:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-lower-to-support:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-lower-to-support:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "abort-lower-to-support:end:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "abort-lower-to-support:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-release-supported-handle:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-release-supported-handle:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-release-supported-handle:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-release-supported-handle:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-release-supported-handle:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "abort-release-supported-handle:start:hand-lock",
+        "pass": true
+      },
+      {
+        "id": "abort-release-supported-handle:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-release-supported-handle:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-release-supported-handle:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-release-supported-handle:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-release-supported-handle:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-release-supported-handle:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "abort-release-supported-handle:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-return-hand:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-return-hand:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-return-hand:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-return-hand:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-return-hand:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "abort-return-hand:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-return-hand:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-return-hand:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-return-hand:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-return-hand:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-return-hand:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "abort-return-hand:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-return-hand:hand-marker-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-retreat:start:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-retreat:start:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-retreat:start:player:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-retreat:start:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-retreat:start:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "abort-retreat:start:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-retreat:end:shen:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-retreat:end:shen:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-retreat:end:player:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-retreat:end:player:obstacles",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-retreat:end:lamp-projection",
+        "pass": true
+      },
+      {
+        "id": "abort-retreat:end:lamp-external",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-retreat:actor-segment-1:floor",
+        "pass": true
+      },
+      {
+        "id": "abort-retreat:actor-segment-1",
+        "pass": true,
+        "hits": []
+      },
+      {
+        "id": "abort-retreat:hand-marker-segment-1",
+        "pass": true,
+        "hits": []
+      }
+    ],
+    "expectedSupportProjectionOverlaps": [
+      {
+        "id": "approach-front-leaf:start:lamp-external",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "approach-front-leaf:end:lamp-external",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "reach-handle:start:lamp-external",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "reach-handle:end:lamp-external",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "reach-handle:hand-marker-segment-1",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "grasp-supported-handle:start:lamp-external",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "grasp-supported-handle:end:lamp-external",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "lift-clear-of-front-leaf:start:lamp-external",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "lift-clear-of-front-leaf:end:lamp-external",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "withdraw-to-v1-carry:start:lamp-external",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "withdraw-to-v1-carry:lamp-segment-1",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "withdraw-to-v1-carry:lamp-segment-2",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "withdraw-to-v1-carry:hand-marker-segment-1",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "abort-return-lamp-to-support:end:lamp-external",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "abort-return-lamp-to-support:lamp-segment-1",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "abort-return-lamp-to-support:lamp-segment-2",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "abort-return-lamp-to-support:hand-marker-segment-2",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "abort-lower-to-support:start:lamp-external",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "abort-lower-to-support:end:lamp-external",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "abort-release-supported-handle:start:lamp-external",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "abort-release-supported-handle:end:lamp-external",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "abort-return-hand:start:lamp-external",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "abort-return-hand:end:lamp-external",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "abort-return-hand:hand-marker-segment-1",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "abort-retreat:start:lamp-external",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      },
+      {
+        "id": "abort-retreat:end:lamp-external",
+        "obstacleId": "temple-altar-and-plinth",
+        "meaning": "expected support/over-support projection only; physical z unresolved"
+      }
+    ],
+    "overlapIsNotPhysicalPass": true,
+    "narrowSupportIntersectionChecks": [
+      {
+        "phase": "reach-handle",
+        "segment": 1,
+        "intersection": {
+          "x": 626.3876953125,
+          "y": 206.5712890625,
+          "width": 2.224609375,
+          "height": 4.4287109375
+        },
+        "withinOnlyNamedLeaf": true
+      },
+      {
+        "phase": "withdraw-to-v1-carry",
+        "segment": 1,
+        "intersection": {
+          "x": 624.3466796875,
+          "y": 205.3466796875,
+          "width": 5.306640625,
+          "height": 5.6533203125
+        },
+        "withinOnlyNamedLeaf": true
+      },
+      {
+        "phase": "withdraw-to-v1-carry",
+        "segment": 2,
+        "intersection": {
+          "x": 624.3466796875,
+          "y": 210.3466796875,
+          "width": 7.306640625,
+          "height": 0.6533203125
+        },
+        "withinOnlyNamedLeaf": true
+      },
+      {
+        "phase": "abort-return-lamp-to-support",
+        "segment": 1,
+        "intersection": {
+          "x": 624.3466796875,
+          "y": 210.3466796875,
+          "width": 7.306640625,
+          "height": 0.6533203125
+        },
+        "withinOnlyNamedLeaf": true
+      },
+      {
+        "phase": "abort-return-lamp-to-support",
+        "segment": 2,
+        "intersection": {
+          "x": 624.3466796875,
+          "y": 205.3466796875,
+          "width": 5.306640625,
+          "height": 5.6533203125
+        },
+        "withinOnlyNamedLeaf": true
+      },
+      {
+        "phase": "abort-return-hand",
+        "segment": 1,
+        "intersection": {
+          "x": 626.3876953125,
+          "y": 206.5712890625,
+          "width": 2.224609375,
+          "height": 4.4287109375
+        },
+        "withinOnlyNamedLeaf": true
+      }
+    ],
+    "fullLampOuterAgainstActorsIssues": [],
+    "handContactConstraintChecks": 29,
+    "handContactIssues": [],
+    "originalResolverCrossCheck": {
+      "calls": 1664,
+      "failures": [],
+      "rows": [
+        {
+          "phaseId": "approach-front-leaf",
+          "resolverCalls": 30
+        },
+        {
+          "phaseId": "shen-carry-table-to-stairs",
+          "resolverCalls": 208
+        },
+        {
+          "phaseId": "shen-clear-door-after-lamp",
+          "resolverCalls": 35
+        },
+        {
+          "phaseId": "player-enter",
+          "resolverCalls": 348
+        },
+        {
+          "phaseId": "shen-reach-stairs-lamp",
+          "resolverCalls": 35
+        },
+        {
+          "phaseId": "shen-carry-stairs-to-column",
+          "resolverCalls": 227
+        },
+        {
+          "phaseId": "shen-take-stance",
+          "resolverCalls": 30
+        },
+        {
+          "phaseId": "player-take-stance",
+          "resolverCalls": 263
+        },
+        {
+          "phaseId": "player-turn-half-step",
+          "resolverCalls": 22
+        },
+        {
+          "phaseId": "player-enter-wrist-side",
+          "resolverCalls": 42
+        },
+        {
+          "phaseId": "shen-settle-at-column",
+          "resolverCalls": 23
+        },
+        {
+          "phaseId": "player-approach-aftermath",
+          "resolverCalls": 20
+        },
+        {
+          "phaseId": "player-return-to-threshold",
+          "resolverCalls": 351
+        },
+        {
+          "phaseId": "abort-retreat",
+          "resolverCalls": 30
+        }
+      ],
+      "maxStepWorld": 2
+    },
+    "v1RoutesEquality": [
+      {
+        "id": "shen-carry-table-to-stairs",
+        "unchangedPoints": true,
+        "unchangedOtherActor": true
+      },
+      {
+        "id": "shen-clear-door-after-lamp",
+        "unchangedPoints": true,
+        "unchangedOtherActor": true
+      },
+      {
+        "id": "player-enter",
+        "unchangedPoints": true,
+        "unchangedOtherActor": true
+      },
+      {
+        "id": "shen-reach-stairs-lamp",
+        "unchangedPoints": true,
+        "unchangedOtherActor": true
+      },
+      {
+        "id": "shen-carry-stairs-to-column",
+        "unchangedPoints": true,
+        "unchangedOtherActor": true
+      },
+      {
+        "id": "shen-take-stance",
+        "unchangedPoints": true,
+        "unchangedOtherActor": true
+      },
+      {
+        "id": "player-take-stance",
+        "unchangedPoints": true,
+        "unchangedOtherActor": true
+      },
+      {
+        "id": "player-turn-half-step",
+        "unchangedPoints": true,
+        "unchangedOtherActor": true
+      },
+      {
+        "id": "player-enter-wrist-side",
+        "unchangedPoints": true,
+        "unchangedOtherActor": true
+      },
+      {
+        "id": "shen-settle-at-column",
+        "unchangedPoints": true,
+        "unchangedOtherActor": true
+      },
+      {
+        "id": "player-approach-aftermath",
+        "unchangedPoints": true,
+        "unchangedOtherActor": true
+      },
+      {
+        "id": "player-return-to-threshold",
+        "unchangedPoints": true,
+        "unchangedOtherActor": true
+      }
+    ],
+    "oldGapPreserved": true,
+    "negativeControls": [
+      {
+        "id": "do-not-walk-on-unconfirmed-plinth",
+        "actorFeet": [
+          625,
+          200
+        ],
+        "actorWorldSide": 40,
+        "blockedBy": [
+          "temple-altar-and-plinth"
+        ],
+        "expected": "blocked",
+        "pass": true
+      },
+      {
+        "id": "old-lamp-to-new-carry-teleport-rejected",
+        "oldLamp": [
+          625,
+          184
+        ],
+        "v1Carry": [
+          629,
+          214
+        ],
+        "continuousBoundary": false,
+        "expected": "not equal; cannot silently join",
+        "pass": true
+      },
+      {
+        "id": "unrelated-obstacle-not-exempt",
+        "obstacleId": "synthetic-other-blocker",
+        "bounds": [
+          628,
+          212,
+          2,
+          2
+        ],
+        "path": "withdraw-to-v1-carry",
+        "expected": "must be conflict despite named support allowance",
+        "pass": true
+      }
+    ],
+    "originalV1ActorRoutePointsPreserved": true,
+    "supportExceptionIntersectionAllInsideOnlyNewLeaf": true,
+    "expectedSupportProjectionOverlapCount": 26,
+    "executedAt": "2026-11-29T12:51:41.290Z",
+    "tool": "Node REPL in-memory geometry + TypeScript transpile; no files beyond two evidence outputs"
+  },
+  "remaining": [
+    {
+      "id": "R01",
+      "summary": "供桌新承灯延伸面需要真实结构/美术审阅",
+      "detail": "明确新绘，不是恢复原图；只有接受连体供桌语义才保留正文“从供桌”。不触碰旧图或旧审批。"
+    },
+    {
+      "id": "R02",
+      "summary": "手部触点不是人物物理/动画通过",
+      "detail": "没有肩/肘/腕骨架和臂长，44.29世界单位脚点到灯把仅供审阅；还要核手性、身体转向、握把、袖/刀遮挡。"
+    },
+    {
+      "id": "R03",
+      "summary": "抬灯竖向净空未知",
+      "detail": "lift只给连续的支撑→提起→抽离顺序，无真实z或高度。不能把26次有意支撑投影重叠误称无碰撞。"
+    },
+    {
+      "id": "R04",
+      "summary": "继承二刀与取灯之外的v1限制",
+      "detail": "二刀active/收势、格挡与进身时间、灯影、滑坐、全章路线、出生/动态/高清/生产仍未验。"
+    }
+  ],
+  "limits": [
+    "只有这两份新证据；不改v1、代码、图片、审批或UI。",
+    "本案没有让旧625184的灯自动搬到新627208；两个版本初始设计不同，旧失败保留，不是假动画。",
+    "无Computer Use、桌面、浏览器、提交、派agent；图像局部放大仅在内存，未写图片。"
+  ]
+}

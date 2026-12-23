@@ -1,0 +1,58 @@
+{
+  "kind": "scale-study-ui-only",
+  "status": "PASS",
+  "productionApproved": false,
+  "gameplayTest": false,
+  "inputs": {
+    "htmlSha256": "28a041640118e6ea9be20588b824e6831f0d1740933fea3ec9d2553ada2cb727",
+    "packetSha256": "d165d8389678dcdf3557232bfb55b4e39f1a174c54467c8bb3c8d7e0e7213829",
+    "scriptSha256": "fdf02eea26ca9859b1bc7e2dbff70b03420e06f0595e19ec5211d217087a08a9"
+  },
+  "checks": [
+    {
+      "name": "Real source bindings and existing actor parameters loaded; no physics or approval",
+      "bindings": 20
+    },
+    {
+      "name": "Keyboard world-size and building changes preserve source-pixel math; A moves 10 world units without moving B"
+    },
+    {
+      "name": "Pointer placement maps CSS canvas center to image anchor; roof-view swap preserves both marker locations"
+    },
+    {
+      "name": "390px no horizontal overflow; zero browser errors; source page and packet unchanged"
+    }
+  ],
+  "launch": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-2jw5Rq",
+    "args": [
+      "--headless=new",
+      "--disable-background-networking",
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding",
+      "--disable-component-update",
+      "--disable-extensions",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--hide-scrollbars",
+      "--mute-audio",
+      "--autoplay-policy=no-user-gesture-required",
+      "--enable-unsafe-swiftshader",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=0",
+      "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-2jw5Rq",
+      "--window-size=1280,1000",
+      "about:blank"
+    ],
+    "pid": 2292,
+    "stdout": "",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:50214/devtools/browser/ad5287aa-c99a-482f-8c71-e0d355753dfa\r\n",
+    "exitCode": 0,
+    "signal": null,
+    "profileRemoved": true,
+    "port": 50214
+  },
+  "browserErrors": []
+}

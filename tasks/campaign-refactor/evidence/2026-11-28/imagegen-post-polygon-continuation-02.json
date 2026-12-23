@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "run": "post-polygon-continuation-02",
+  "input": "design/validation/ink-maps-2026-11-20/01-blood-night.png",
+  "prompt": "Use case: precise-object-edit. Input image is the edit target, a Blood Night chapter map for a top-down 2D martial-arts game. Preserve square composition, warm ivory rice paper, charcoal Chinese ink wash, sparse brush strokes, pale navigable ground, and the main locations. Produce a revised candidate correcting these four gameplay-space defects: (1) a broad visible east doorway through the northern temple courtyard wall near normalized (0.64,0.38); (2) a broad opening through the east wall of the southern gate courtyard, connected by a continuous pale walkway and shallow drainage channel to the southeastern herb shelter; (3) move the eastern bell roof north within its courtyard and shrink its footprint, creating a broad open southern combat floor with a wide south entrance; (4) connect the herb shelter to the bottom central stair landing through a clear gap in the rocky edge. Do not draw blocking wall strokes across those walkable openings. Retain three separate small encounter areas and one large northern temple arena. Roofs, rocks and courtyards must be strictly orthographic 90-degree overhead, without visible facades or hanging columns. Preserve all other major composition and ink style. No characters, animals, door leaves, moving mechanisms, hammers, text, pseudo-writing, labels, symbols, arrows, UI, numbers, borders or saturated colour. One coherent unannotated static map revision candidate only; no collages or comparison panel.",
+  "referenced_image_paths": ["C:/Code/no-return/design/validation/ink-maps-2026-11-20/01-blood-night.png"],
+  "transparent_background": false,
+  "status": "FAILED",
+  "httpStatus": 503,
+  "errorBody": {
+    "error": {
+      "code": null,
+      "message": "newapi.apps.viceme.ai: 503 Service Unavailable: No available channel for model mai-image-2.7 under group vip (distributor) (request id: 202611280700048825662578268d9d6ONVQiTpD)",
+      "param": null,
+      "type": "api_error"
+    }
+  },
+  "output": null,
+  "liveJobHandle": null,
+  "fallbackExecuted": false,
+  "productionApproved": false
+}

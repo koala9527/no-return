@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "tool": "built-in image_gen",
+  "purpose": "M01 first chapter spatial corrections, candidate only",
+  "input": "design/validation/ink-maps-2026-11-20/01-blood-night.png",
+  "inputSha256": "b12235d8dea8def2dcdbf00aac96cfd109be7b813211a6b019d21db8d55231f9",
+  "transparent_background": false,
+  "prompt": "Use case: precise-object-edit. Asset type: static square full-chapter top-down map candidate for Chinese wuxia game No Return, Chapter 01 Blood Night. The provided local image is the edit target, not merely a style reference. Keep its overall arrangement: large northern main temple court, western scripture archive, eastern bell tower, southern gate court, southeastern herb shelter and central southern descending stone stairway. Preserve warm ivory rice paper, sparse delicate charcoal ink wash, hand-drawn dry brush, very pale playable ground, near monochrome, and no lettering. Fix these four gameplay-space defects carefully: (1) Add a clear broad visible side doorway in the EAST wall of the large northern temple court, around normalized x=.64 y=.38, connecting to the existing eastern path; show an empty gap, no door leaf. (2) Make a clearly connected, broad, pale evacuation/drainage passage from the EAST side of the SOUTHERN gate courtyard to the herb shelter at x=.67 y=.82. Break the gate's east wall with a visible doorway at the passage, show a shallow open channel with clean banks alongside a wide traversable surface; avoid route-through-wall ambiguity. (3) Expand the eastern bell tower's pale courtyard while making its static roof smaller and offset toward the north, leaving a substantial unobstructed southern encounter court and an unmistakable wide southern doorway. Do not paint bell, hammer, beams or dynamic mechanisms into the playable clearing. (4) Reconnect the herb-shelter path to the SOUTH stair landing with a wide continuous pale walkway and clear opening in the rocky edge. The stone stairs at bottom centre are the chapter's departure, never add an arrow or northern exit marker. Keep the two other small encounter courts and large temple court clearly distinct. All roofs and objects must be shown as straight 90 degree overhead footprints: remove visible hanging pillars, facades, wall side faces and directional perspective. Preserve pale negative space for pure black player sprites. Static environment only, no characters, figures, animals, weapons, dynamic props, text, pseudo-writing, calligraphy, arrows, labels, numbers, logos, grid, UI, map symbols, decorative frame, bright red or saturated color. Output one coherent square environment image only, no before-after comparison or annotations. This is an unapproved revision candidate; preserve the original composition outside the four required local repairs as much as possible.",
+  "status": "FAILED",
+  "httpStatus": 503,
+  "literalResult": "image generation failed: http 503 Service Unavailable: Some(\"{\\\"error\\\":{\\\"code\\\":null,\\\"message\\\":\\\"newapi.apps.viceme.ai: 503 Service Unavailable: No available channel for model mai-image-2.7 under group vip (distributor) (request id: 202611280159422024960508268d9d6k69OlMe4)\\\",\\\"param\\\":null,\\\"type\\\":\\\"api_error\\\"}}\\n\")",
+  "output": null,
+  "sourceUnmodified": true,
+  "productionApproved": false,
+  "fallbackExecuted": false
+}

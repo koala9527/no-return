@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "name": "failure.png",
+      "sha256": "ff5ebd37673ce73f76de7cd7a5cf2b9b7d717da2e441f9e472536afbd529c433"
+    },
+    {
+      "name": "report.md",
+      "sha256": "ec626d096a227c35ae007746745d1c93b8b561659fdf2c69bf5bc225310e9a9b"
+    },
+    {
+      "name": "stderr.txt",
+      "sha256": "7ece7eb00b7c03370e389b5b47b1d6687d35d7c0f14066de17fbad1c11229b53"
+    },
+    {
+      "name": "stdout.txt",
+      "sha256": "3438f4fa091902c99c78f398a204379d8f12e5e8b40bde7eb58b8dc2ec22bc23"
+    },
+    {
+      "name": "verification.json",
+      "sha256": "0366cd0801d56c589580dd678ad52b58e308897e3cff8f30c7c1d6be824a79ed"
+    }
+  ]
+}

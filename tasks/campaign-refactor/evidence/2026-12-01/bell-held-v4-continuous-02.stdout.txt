@@ -1,0 +1,4 @@
+{"clip":"pre","intervals":1425,"groups":1}
+{"clip":"core","intervals":4751,"groups":1}
+{"clip":"post","intervals":7551,"groups":3}
+{"path":"tasks/campaign-refactor/evidence/2026-12-01/bell-held-v4-continuous-02.json","intervals":7551,"groups":3,"exactShapeBoxGroups":0}

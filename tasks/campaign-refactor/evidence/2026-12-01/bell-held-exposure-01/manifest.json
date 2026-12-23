@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-01T08:07:05.490Z",
+  "status": "frozen-bounded-additive-diagnostics",
+  "sourceFiles": [
+    {
+      "path": "tools/lib/bell-held-exposure.mjs",
+      "sha256": "7758ec5ad9a3d20c0ee4cf142e0f67a435c8a99c08b49609c48b0d1eed847ae7",
+      "unchangedSinceTest": true
+    },
+    {
+      "path": "tests/tools/bell-held-exposure.test.mjs",
+      "sha256": "23bbd96efdf6ffe4f0eb7caf247af5daf4f2f9374a5be2eaa1cf69404ac87580",
+      "unchangedSinceTest": true
+    },
+    {
+      "path": "tools/lib/bell-held-geometry.mjs",
+      "sha256": "96b54ae526e18b276c96bc0fa2334aa9192604b47959c4cc59670e4e673c44b9",
+      "unchangedSinceTest": true
+    },
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa",
+      "unchangedSinceTest": true
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110",
+      "unchangedSinceTest": true
+    },
+    {
+      "path": "tools/lib/bell-motion-session.mjs",
+      "sha256": "e581f451812b14ed29e0658bf87a83b4d3e9d30e9ebf71a1626e5fb17fc9569d",
+      "unchangedSinceTest": true
+    },
+    {
+      "path": "tools/lib/bell-impact-law.mjs",
+      "sha256": "544659edebaf379ab82a34250ed5497ede8bcd1b672dfe56189bf398b79beaa9",
+      "unchangedSinceTest": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+      "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c",
+      "unchangedSinceTest": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+      "unchangedSinceTest": true
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-exposure-01/01-run.json",
+      "sha256": "0a49523c7b0ce0f7bc406ee3140189ac601678cac4a60231218782df3697f744",
+      "bytes": 1279
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-exposure-01/01.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-exposure-01/01.stdout.txt",
+      "sha256": "1484913475e9324804a7000c12837ac5d0dcebd17a70361b12ae9d9ae2a7df7f",
+      "bytes": 1543
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-exposure-01/diagnostic-gap.json",
+      "sha256": "96267b02261b4003bf93dbdacf0e5177d6e5ee938b65475314b084e68eb4dff7",
+      "bytes": 8830
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-exposure-independent.md",
+      "sha256": "a1f785f16b4e04a97b3ed7218c2739e86f22d70264dcd2bf8d80416405f40904",
+      "bytes": 7691
+    }
+  ],
+  "api": "inspectBellHeldCoreExposure(heldGeometry,assembly,fromMs,toMs,actorEnvelope)",
+  "coverage": {
+    "originalAssembly": "delegated unchanged",
+    "permanentHandleCount": 2,
+    "newFixedPropCount": 10,
+    "intervalLimitMs": 4,
+    "maxCallIntervalMs": 250,
+    "angularRadiusWorld": 142.97202523570826,
+    "supportComponentsExcluded": true,
+    "coreOnly": true
+  },
+  "verification": {
+    "testsPassed": 14,
+    "testsFailed": 0,
+    "exitCode": 0,
+    "command": "node --test tests/tools/bell-held-exposure.test.mjs",
+    "originalMissingHandleReproduced": true,
+    "wholeSequenceAudit": false,
+    "runtimeOrBrowserQA": false
+  },
+  "limits": [
+    "Conservative closed AABB possibleExposure, never exact damage.",
+    "Actor envelope must cover entire motion and support heights.",
+    "No support plate hazard, no NPC rig/arms or external slot/shaft injection.",
+    "No pre/post impact audit or source/design modifications."
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false
+}

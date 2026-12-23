@@ -1,0 +1,1817 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-01T07:39:06.401Z",
+  "localDate": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "chapterId": "01",
+  "status": "source-audit-not-character-approval",
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "scope": {
+    "readOnly": [
+      "source rig/config",
+      "actual battle call path",
+      "local assets and alpha measurements",
+      "v2/v3/v4 hypotheses"
+    ],
+    "writes": [
+      "tasks/campaign-refactor/evidence/2026-12-01/bell-character-source-audit.json",
+      "tasks/campaign-refactor/evidence/2026-12-01/bell-character-source-audit.md"
+    ],
+    "notDone": [
+      "source or plan changes",
+      "v5 creation or modification",
+      "browser/desktop",
+      "whole continuous audit",
+      "physics/runtime tests",
+      "joint/body measurement from raster",
+      "human review"
+    ]
+  },
+  "sources": [
+    {
+      "path": "src/config/rig-config.ts",
+      "sha256": "af4f3638d04daca1c3fd61d4998c549a68754ece0c5f75467ab8245db2b50241",
+      "bytes": 6218,
+      "lineCount": 158
+    },
+    {
+      "path": "src/gameplay/animation/character-rig.ts",
+      "sha256": "8b82f79669b9ab2c5a647b4f5d7eb1acfee68867f61b02d7b1825e519f237213",
+      "bytes": 4978,
+      "lineCount": 149
+    },
+    {
+      "path": "src/gameplay/animation/pose-solver.ts",
+      "sha256": "23a8ceb3c3345e8003f3adab0f3385b438d97891a9dcbb0708c0a1982cad0e98",
+      "bytes": 8982,
+      "lineCount": 244
+    },
+    {
+      "path": "src/main.ts",
+      "sha256": "43433c1ec353a1ce98e3f60fe42f913435c8814d2701d44dabd5e2f6a2e96e3b",
+      "bytes": 3189,
+      "lineCount": 70
+    },
+    {
+      "path": "src/scenes/preload-scene.ts",
+      "sha256": "0d65e76f06a43008efaa428d06135b7456593016176c614a1f31322df62f1ce5",
+      "bytes": 7743,
+      "lineCount": 214
+    },
+    {
+      "path": "src/scenes/battle-scene.ts",
+      "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd",
+      "bytes": 88882,
+      "lineCount": 1788
+    },
+    {
+      "path": "src/gameplay/animation/fighter-avatar.ts",
+      "sha256": "4d8b4f741f39b3de070b66d23395b177785eb272187ded9a8c3ca995fb30d480",
+      "bytes": 6078,
+      "lineCount": 157
+    },
+    {
+      "path": "src/gameplay/animation/action-choreography.ts",
+      "sha256": "deba79c8cd169b49f913c928b051dbdbef7d8e5cddf5201a4801b7a2e460c21b",
+      "bytes": 5973,
+      "lineCount": 170
+    },
+    {
+      "path": "src/config/animation-config.ts",
+      "sha256": "62e07333ad4b16042363119c1fbb4ad8052b654e697f8e328e9dd1ff76cd580d",
+      "bytes": 1404,
+      "lineCount": 33
+    },
+    {
+      "path": "src/config/enemy-config.ts",
+      "sha256": "e99a94153c937a70138a9f4a9a2b40ce7cfc3141f4a4db69d26cc8da0a4a6a7a",
+      "bytes": 3529,
+      "lineCount": 103
+    },
+    {
+      "path": "src/config/feel-config.ts",
+      "sha256": "6c52e12a1b1f2fd28a142eb8a0df073515f3bc09337f70f50239b025967e09f4",
+      "bytes": 5538,
+      "lineCount": 132
+    },
+    {
+      "path": "src/gameplay/collision/types.ts",
+      "sha256": "ac54b1d122cdf3fbc1fe9a310814f5117ae7717dab94678b49461807c50a0a15",
+      "bytes": 472,
+      "lineCount": 23
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602",
+      "bytes": 1856,
+      "lineCount": 54
+    },
+    {
+      "path": "src/gameplay/collision/attack-sector.ts",
+      "sha256": "65b5bfcb89d004ad491ddf5dd8dc1b46272c38c07d83f148c8d05ccbb3bf6e05",
+      "bytes": 977,
+      "lineCount": 28
+    },
+    {
+      "path": "src/gameplay/combat/types.ts",
+      "sha256": "5de02195aeaafd45ad482eb779b27850355428a599ebf77e15a841840bb016fe",
+      "bytes": 2755,
+      "lineCount": 65
+    },
+    {
+      "path": "src/data/common.ts",
+      "sha256": "c28cf689c3b114049b5887a3a1dc2336ee93b68a9b36e2ee324c87dc756d1b24",
+      "bytes": 1212,
+      "lineCount": 31
+    },
+    {
+      "path": "src/data/common.json",
+      "sha256": "cde2c0e35581e7ad92e8cc1fd7cffa25b12bcfcab328681878d20b2414747ccd",
+      "bytes": 4090,
+      "lineCount": 101
+    },
+    {
+      "path": "src/data/char_wugui_armed.json",
+      "sha256": "b8788394a0f5c7599e065821efa993744916d68c768b11fb8b2d4ebc7abbe030",
+      "bytes": 564,
+      "lineCount": 19
+    },
+    {
+      "path": "src/data/char_grunt_armed.json",
+      "sha256": "5ac8d2bb6fa030daf9acb829cbe0159a9a0064814bafde7cfc1c465fd78262b9",
+      "bytes": 564,
+      "lineCount": 19
+    },
+    {
+      "path": "src/data/assets.md",
+      "sha256": "3c9e7bb37c53f2cbc38db70bd767229730391a90fd0002ecb30148758e79459c",
+      "bytes": 22034,
+      "lineCount": 349
+    },
+    {
+      "path": "src/config/chapter-one-graybox.ts",
+      "sha256": "6ec381f6c69f953e759b362c4d5fa01432c36f0da6f7a753ad61daf9673d5a36",
+      "bytes": 9019,
+      "lineCount": 110
+    },
+    {
+      "path": "src/scenes/campaign-map-lab-scene.ts",
+      "sha256": "2f479ad2fe362a2ce04faf98e4a38ab44854effa27f622023975c3aab552b838",
+      "bytes": 16806,
+      "lineCount": 287
+    },
+    {
+      "path": "public/art/actors/player/sheet-transparent.png",
+      "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e",
+      "bytes": 187908
+    },
+    {
+      "path": "public/art/actors/player/pipeline-meta.json",
+      "sha256": "662b56190ffeb1160a9fcf6b9b9ed5c26903cb1d911a6d03d01e81e2ef8651d4",
+      "bytes": 20780,
+      "lineCount": 1045
+    },
+    {
+      "path": "public/art/actors/npc/clean.png",
+      "sha256": "7982b5a001a62b52a156ebbe5dc071c8e23a07a76e704cc7d106efb6071a7497",
+      "bytes": 19901
+    },
+    {
+      "path": "public/art/actors/npc/pipeline-meta.json",
+      "sha256": "8a347ee20da6908efce6a036813b1488d6d0d11073c225c08f3a2817eec6f4ff",
+      "bytes": 438,
+      "lineCount": 20
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+      "bytes": 10084,
+      "lineCount": 166
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+      "bytes": 180695,
+      "lineCount": 4982
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.md",
+      "sha256": "0217ebf04fd11e4d440f9681321b785a9a3e22d03b08da08ba69ae4d53f63cbf",
+      "bytes": 19651,
+      "lineCount": 173
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3.json",
+      "sha256": "104773dc73489b3aadac18df3bdf75dd7210685f344311db8979f249d879179f",
+      "bytes": 9725,
+      "lineCount": 134
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3.json",
+      "sha256": "38bd5c7f8703a3724260427db036bd1d154a061ff04689dcd683e39a3b163bf7",
+      "bytes": 30260,
+      "lineCount": 1003
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+      "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c",
+      "bytes": 26574,
+      "lineCount": 897
+    },
+    {
+      "path": "tools/lib/bell-held-geometry.mjs",
+      "sha256": "96b54ae526e18b276c96bc0fa2334aa9192604b47959c4cc59670e4e673c44b9",
+      "bytes": 22602,
+      "lineCount": 294
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110",
+      "bytes": 10047,
+      "lineCount": 164
+    },
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa",
+      "bytes": 26239,
+      "lineCount": 354
+    },
+    {
+      "path": "tools/lib/bell-impact-law.mjs",
+      "sha256": "544659edebaf379ab82a34250ed5497ede8bcd1b672dfe56189bf398b79beaa9",
+      "bytes": 4716,
+      "lineCount": 80
+    },
+    {
+      "path": "node_modules/phaser/src/gameobjects/components/Crop.js",
+      "sha256": "083592b4574b50677e06bbbc1edea11cb24c7b874729fec5d6a0198dcb7433f8",
+      "bytes": 4552,
+      "lineCount": 122
+    },
+    {
+      "path": "node_modules/phaser/src/gameobjects/components/Origin.js",
+      "sha256": "c9c1966f72f16215e105d5594298be6dadc46d4a609facb01d2a865bda3cd3f9",
+      "bytes": 5942,
+      "lineCount": 202
+    }
+  ],
+  "summary": {
+    "activeRenderer": "FighterAvatar",
+    "activeBodyTexture": "fighter_directional",
+    "activeAsset": "public/art/actors/player/sheet-transparent.png",
+    "legacyCharacterRigUsedByBattle": false,
+    "sourceHasCalibrated3DBodyOrArmBones": false,
+    "body88Origin": "44*2 explicit initial proxy",
+    "pillar17_15Origin": "new-design proportions against88",
+    "held24_24Origin": "candidate equal-link IK",
+    "candidateSkeletonNumericallyApproved": false
+  },
+  "parameters": [
+    {
+      "id": "runtime.frameSize",
+      "value": 128,
+      "unit": "source-frame-px",
+      "evidenceClass": "source-fact",
+      "sources": [
+        {
+          "path": "src/config/animation-config.ts",
+          "line": 13,
+          "endLine": 16,
+          "sha256": "62e07333ad4b16042363119c1fbb4ad8052b654e697f8e328e9dd1ff76cd580d"
+        },
+        {
+          "path": "src/scenes/preload-scene.ts",
+          "line": 51,
+          "endLine": 57,
+          "sha256": "0d65e76f06a43008efaa428d06135b7456593016176c614a1f31322df62f1ce5"
+        }
+      ],
+      "note": "Texture cell extent, not body width or height."
+    },
+    {
+      "id": "runtime.footAnchor",
+      "value": [
+        64,
+        114
+      ],
+      "unit": "source-frame-px",
+      "evidenceClass": "source-derived",
+      "sources": [
+        {
+          "path": "src/gameplay/animation/fighter-avatar.ts",
+          "line": 55,
+          "endLine": 57,
+          "sha256": "4d8b4f741f39b3de070b66d23395b177785eb272187ded9a8c3ca995fb30d480"
+        },
+        {
+          "path": "src/config/animation-config.ts",
+          "line": 14,
+          "endLine": 16,
+          "sha256": "62e07333ad4b16042363119c1fbb4ad8052b654e697f8e328e9dd1ff76cd580d"
+        }
+      ],
+      "note": "origin=(0.5,114/128); x64 derived from128*0.5. Logical XY is a projected foot anchor, not 3D skeleton root calibration."
+    },
+    {
+      "id": "runtime.displayScale",
+      "value": 1.16,
+      "unit": "2D-world-display-units/source-frame-px",
+      "evidenceClass": "source-fact",
+      "sources": [
+        {
+          "path": "src/config/animation-config.ts",
+          "line": 16,
+          "endLine": 16,
+          "sha256": "62e07333ad4b16042363119c1fbb4ad8052b654e697f8e328e9dd1ff76cd580d"
+        },
+        {
+          "path": "src/gameplay/animation/fighter-avatar.ts",
+          "line": 124,
+          "endLine": 130,
+          "sha256": "4d8b4f741f39b3de070b66d23395b177785eb272187ded9a8c3ca995fb30d480"
+        }
+      ],
+      "note": "Base body multiplier; pose scale and enemy container scale apply additionally. Not map image scale or camera zoom."
+    },
+    {
+      "id": "runtime.frameDisplayExtent",
+      "value": 148.48,
+      "unit": "2D-world-display-units",
+      "evidenceClass": "arithmetic",
+      "sources": [
+        {
+          "path": "src/config/animation-config.ts",
+          "line": 14,
+          "endLine": 16,
+          "sha256": "62e07333ad4b16042363119c1fbb4ad8052b654e697f8e328e9dd1ff76cd580d"
+        }
+      ],
+      "note": "128*1.16. Includes transparent margins; must not use as body/foot AABB."
+    },
+    {
+      "id": "runtime.directionRows",
+      "value": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "unit": "row-order",
+      "evidenceClass": "source-fact",
+      "sources": [
+        {
+          "path": "src/gameplay/animation/action-choreography.ts",
+          "line": 66,
+          "endLine": 70,
+          "sha256": "deba79c8cd169b49f913c928b051dbdbef7d8e5cddf5201a4801b7a2e460c21b"
+        },
+        {
+          "path": "src/gameplay/animation/fighter-avatar.ts",
+          "line": 120,
+          "endLine": 126,
+          "sha256": "4d8b4f741f39b3de070b66d23395b177785eb272187ded9a8c3ca995fb30d480"
+        }
+      ],
+      "note": "4 rendered directions ×4 columns; generic octantCount8 is not this body frame selector."
+    },
+    {
+      "id": "runtime.enemyVisualContainerScale",
+      "value": {
+        "grunt": 1,
+        "elite": 1.08,
+        "boss": 1.18
+      },
+      "unit": "dimensionless",
+      "evidenceClass": "source-fact",
+      "sources": [
+        {
+          "path": "src/config/enemy-config.ts",
+          "line": 88,
+          "endLine": 99,
+          "sha256": "e99a94153c937a70138a9f4a9a2b40ce7cfc3141f4a4db69d26cc8da0a4a6a7a"
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 1160,
+          "endLine": 1173,
+          "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"
+        }
+      ],
+      "note": "Both teams use the same fighter_directional sheet. This scaling does not enlarge movement boxes and does not define a-que stature."
+    },
+    {
+      "id": "runtime.shadowWidth",
+      "value": 76,
+      "unit": "2D-world-display-units-before-container-scale",
+      "evidenceClass": "source-fact",
+      "sources": [
+        {
+          "path": "src/config/animation-config.ts",
+          "line": 17,
+          "endLine": 17,
+          "sha256": "62e07333ad4b16042363119c1fbb4ad8052b654e697f8e328e9dd1ff76cd580d"
+        },
+        {
+          "path": "src/gameplay/animation/fighter-avatar.ts",
+          "line": 102,
+          "endLine": 105,
+          "sha256": "4d8b4f741f39b3de070b66d23395b177785eb272187ded9a8c3ca995fb30d480"
+        }
+      ],
+      "note": "Stable shadow presentation width only, not anatomy."
+    },
+    {
+      "id": "runtime.weaponAnchorFormula",
+      "value": {
+        "x": "facing.x*weaponRadiusPx-facing.y*8",
+        "y": "facing.y*weaponRadiusPx-47"
+      },
+      "unit": "2D-container-units",
+      "evidenceClass": "source-fact",
+      "sources": [
+        {
+          "path": "src/gameplay/animation/fighter-avatar.ts",
+          "line": 128,
+          "endLine": 131,
+          "sha256": "4d8b4f741f39b3de070b66d23395b177785eb272187ded9a8c3ca995fb30d480"
+        }
+      ],
+      "note": "Decorative weapon pivot; no shoulder/elbow/wrist IK, no two hands or 3D grip."
+    },
+    {
+      "id": "runtime.weaponDisplayLength",
+      "value": 72,
+      "unit": "2D-world-display-units-before-container-scale",
+      "evidenceClass": "source-fact",
+      "sources": [
+        {
+          "path": "src/config/animation-config.ts",
+          "line": 20,
+          "endLine": 20,
+          "sha256": "62e07333ad4b16042363119c1fbb4ad8052b654e697f8e328e9dd1ff76cd580d"
+        },
+        {
+          "path": "src/gameplay/animation/fighter-avatar.ts",
+          "line": 151,
+          "endLine": 154,
+          "sha256": "4d8b4f741f39b3de070b66d23395b177785eb272187ded9a8c3ca995fb30d480"
+        }
+      ],
+      "note": "Longest texture dimension fitted to72; not arm reach or attack-sector60."
+    },
+    {
+      "id": "runtime.cameraZoom",
+      "value": {
+        "explore": 1,
+        "combat": 1.055
+      },
+      "unit": "camera-scale",
+      "evidenceClass": "source-fact",
+      "sources": [
+        {
+          "path": "src/config/feel-config.ts",
+          "line": 93,
+          "endLine": 95,
+          "sha256": "6c52e12a1b1f2fd28a142eb8a0df073515f3bc09337f70f50239b025967e09f4"
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 460,
+          "endLine": 465,
+          "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"
+        }
+      ],
+      "note": "Screen also includes viewport FIT. Neither sets physical Z."
+    },
+    {
+      "id": "movement.playerFullAabb",
+      "value": [
+        44,
+        44
+      ],
+      "unit": "2D-world-units",
+      "evidenceClass": "source-derived",
+      "sources": [
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 62,
+          "endLine": 63,
+          "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 302,
+          "endLine": 310,
+          "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"
+        },
+        {
+          "path": "src/gameplay/collision/move-resolver.ts",
+          "line": 40,
+          "endLine": 51,
+          "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+        }
+      ],
+      "note": "Half22 on both planar axes. AABB, not radius22 sphere or true sole."
+    },
+    {
+      "id": "movement.enemyFullAabb",
+      "value": [
+        40,
+        40
+      ],
+      "unit": "2D-world-units",
+      "evidenceClass": "source-derived",
+      "sources": [
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 62,
+          "endLine": 63,
+          "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"
+        },
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 764,
+          "endLine": 770,
+          "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"
+        },
+        {
+          "path": "src/gameplay/collision/move-resolver.ts",
+          "line": 40,
+          "endLine": 51,
+          "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+        }
+      ],
+      "note": "Half20 old enemy reference; applying to a-que remains candidate design."
+    },
+    {
+      "id": "combat.planarTargetRadius",
+      "value": {
+        "player": 22,
+        "enemy": 20
+      },
+      "unit": "2D-world-units",
+      "evidenceClass": "source-fact",
+      "sources": [
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 949,
+          "endLine": 972,
+          "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"
+        },
+        {
+          "path": "src/gameplay/collision/attack-sector.ts",
+          "line": 6,
+          "endLine": 26,
+          "sha256": "65b5bfcb89d004ad491ddf5dd8dc1b46272c38c07d83f148c8d05ccbb3bf6e05"
+        }
+      ],
+      "note": "Radius passed to planar sector-distance/angle predicate, distinct from environmental AABB. No Z or limb hitboxes."
+    },
+    {
+      "id": "bell.bodyHeight",
+      "value": 88,
+      "unit": "candidate-world-Z-units",
+      "evidenceClass": "explicit-design-hypothesis",
+      "sources": [
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.md",
+          "line": 39,
+          "endLine": 39,
+          "sha256": "0217ebf04fd11e4d440f9681321b785a9a3e22d03b08da08ba69ae4d53f63cbf"
+        },
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+          "line": 1283,
+          "endLine": 1300,
+          "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"
+        },
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+          "line": 454,
+          "endLine": 503,
+          "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c"
+        }
+      ],
+      "note": "Explicitly44*2 initial 3D proxy, not measured sprite/anatomy. Conservative intent does not prove it encloses actual human body."
+    },
+    {
+      "id": "bell.supportEnvelope",
+      "value": [
+        240,
+        336
+      ],
+      "unit": "candidate-world-Z-units",
+      "evidenceClass": "design-derived",
+      "sources": [
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+          "line": 110,
+          "endLine": 133,
+          "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c"
+        },
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+          "line": 463,
+          "endLine": 468,
+          "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c"
+        },
+        {
+          "path": "tools/lib/bell-held-geometry.mjs",
+          "line": 204,
+          "endLine": 214,
+          "sha256": "96b54ae526e18b276c96bc0fa2334aa9192604b47959c4cc59670e4e673c44b9"
+        }
+      ],
+      "note": "Floor240..plate248 plus88 makes96-high envelope. 96 is envelope union, not newly measured height."
+    },
+    {
+      "id": "pillar.armLinks",
+      "value": [
+        17,
+        15
+      ],
+      "unit": "candidate-world-units",
+      "evidenceClass": "explicit-design-hypothesis",
+      "sources": [
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3.json",
+          "line": 76,
+          "endLine": 94,
+          "sha256": "104773dc73489b3aadac18df3bdf75dd7210685f344311db8979f249d879179f"
+        }
+      ],
+      "note": "New proportions against88 proxy; explicitly not measured humans/approved sprites/fitted skeleton. Two unequal links; maximum straight reach32."
+    },
+    {
+      "id": "pillar.shoulderOffset",
+      "value": [
+        8,
+        8,
+        64
+      ],
+      "unit": "candidate-world-XYZ-relative-to-root",
+      "evidenceClass": "explicit-design-hypothesis",
+      "sources": [
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3.json",
+          "line": 78,
+          "endLine": 79,
+          "sha256": "104773dc73489b3aadac18df3bdf75dd7210685f344311db8979f249d879179f"
+        }
+      ],
+      "note": "Bent/leaning shoulder displacement, not bone length; requires authored root and continuous body orientation."
+    },
+    {
+      "id": "pillar.armRadii",
+      "value": [
+        2.25,
+        1.75,
+        1.5
+      ],
+      "unit": "candidate-world-units",
+      "evidenceClass": "explicit-design-hypothesis",
+      "sources": [
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3.json",
+          "line": 82,
+          "endLine": 89,
+          "sha256": "104773dc73489b3aadac18df3bdf75dd7210685f344311db8979f249d879179f"
+        }
+      ],
+      "note": "Upper arm, forearm, wrist. Palm is finite5×3×8 box with offset; not interchangeable with held sphere hand radius3."
+    },
+    {
+      "id": "pillar.elbowInternalAngle",
+      "value": [
+        45,
+        150
+      ],
+      "unit": "degrees",
+      "evidenceClass": "explicit-design-hypothesis",
+      "sources": [
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3.json",
+          "line": 91,
+          "endLine": 94,
+          "sha256": "104773dc73489b3aadac18df3bdf75dd7210685f344311db8979f249d879179f"
+        }
+      ],
+      "note": "Limits are candidate constraints, not anatomical validation. They narrow reach beyond unconstrained32."
+    },
+    {
+      "id": "held.armLinks",
+      "value": [
+        24,
+        24
+      ],
+      "unit": "candidate-world-units",
+      "evidenceClass": "explicit-design-hypothesis",
+      "sources": [
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v3.json",
+          "line": 449,
+          "endLine": 479,
+          "sha256": "38bd5c7f8703a3724260427db036bd1d154a061ff04689dcd683e39a3b163bf7"
+        },
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+          "line": 468,
+          "endLine": 498,
+          "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c"
+        }
+      ],
+      "note": "Equal links; straight reach48 is1.5×pillar32; neither pair has authoritative sprite/joint evidence."
+    },
+    {
+      "id": "held.shoulders",
+      "value": {
+        "z": 308,
+        "xyOffsets": [
+          [
+            0,
+            -12
+          ],
+          [
+            0,
+            12
+          ]
+        ]
+      },
+      "unit": "candidate-world-units",
+      "evidenceClass": "explicit-design-hypothesis",
+      "sources": [
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+          "line": 467,
+          "endLine": 478,
+          "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c"
+        }
+      ],
+      "note": "Absolute z308:60 above248 or68 above240; not pillar64. Held shoulders remain fixed z despite beamPress."
+    },
+    {
+      "id": "held.handAndArmRadii",
+      "value": {
+        "arm": 3,
+        "hand": 3
+      },
+      "unit": "candidate-world-units",
+      "evidenceClass": "explicit-design-hypothesis",
+      "sources": [
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+          "line": 481,
+          "endLine": 498,
+          "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c"
+        },
+        {
+          "path": "tools/lib/bell-held-geometry.mjs",
+          "line": 216,
+          "endLine": 238,
+          "sha256": "96b54ae526e18b276c96bc0fa2334aa9192604b47959c4cc59670e4e673c44b9"
+        }
+      ],
+      "note": "Capsule arms/spherical hands, no approved skin or same-rig handoff."
+    },
+    {
+      "id": "legacy.paperRigSets",
+      "value": [
+        "wugui",
+        "grunt"
+      ],
+      "unit": "set-id",
+      "evidenceClass": "source-fact",
+      "sources": [
+        {
+          "path": "src/config/rig-config.ts",
+          "line": 37,
+          "endLine": 78,
+          "sha256": "af4f3638d04daca1c3fd61d4998c549a68754ece0c5f75467ab8245db2b50241"
+        }
+      ],
+      "note": "1024-square crop/pivot rigs, whole front/back arms; no upper/forearm split, elbow landmarks, 3D lengths or NPC a-que rig."
+    },
+    {
+      "id": "legacy.paperRigRoots",
+      "value": {
+        "wugui": [
+          485,
+          900
+        ],
+        "grunt": [
+          470,
+          845
+        ]
+      },
+      "unit": "source-1024-image-px",
+      "evidenceClass": "source-fact",
+      "sources": [
+        {
+          "path": "src/config/rig-config.ts",
+          "line": 49,
+          "endLine": 76,
+          "sha256": "af4f3638d04daca1c3fd61d4998c549a68754ece0c5f75467ab8245db2b50241"
+        }
+      ],
+      "note": "Crop data root declared double-foot center; not current128 frame anchor and no active setBaseScale call found in src."
+    }
+  ],
+  "assetMeasurements": {
+    "method": "CLI sharp RGBA read only; each128-square cell independently measures alpha>0 and alpha>127, bounds half-open [minX,minY,maxX+1,maxY+1]. No brightness threshold, segmentation into body/joints, pose fit or image writes.",
+    "runtime": {
+      "path": "public/art/actors/player/sheet-transparent.png",
+      "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e",
+      "width": 512,
+      "height": 512,
+      "channels": 4,
+      "hasAlpha": true,
+      "frameSize": 128,
+      "frames": [
+        {
+          "index": 0,
+          "row": 0,
+          "column": 0,
+          "cutoffs": [
+            {
+              "alphaGreaterThan": 0,
+              "bboxHalfOpen": [
+                37,
+                15,
+                91,
+                114
+              ],
+              "nonzeroPixels": 3474,
+              "widthPx": 54,
+              "heightPx": 99
+            },
+            {
+              "alphaGreaterThan": 127,
+              "bboxHalfOpen": [
+                37,
+                15,
+                91,
+                114
+              ],
+              "nonzeroPixels": 3215,
+              "widthPx": 54,
+              "heightPx": 99
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "row": 0,
+          "column": 1,
+          "cutoffs": [
+            {
+              "alphaGreaterThan": 0,
+              "bboxHalfOpen": [
+                37,
+                15,
+                91,
+                114
+              ],
+              "nonzeroPixels": 3388,
+              "widthPx": 54,
+              "heightPx": 99
+            },
+            {
+              "alphaGreaterThan": 127,
+              "bboxHalfOpen": [
+                37,
+                15,
+                91,
+                114
+              ],
+              "nonzeroPixels": 3120,
+              "widthPx": 54,
+              "heightPx": 99
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "row": 0,
+          "column": 2,
+          "cutoffs": [
+            {
+              "alphaGreaterThan": 0,
+              "bboxHalfOpen": [
+                37,
+                15,
+                91,
+                114
+              ],
+              "nonzeroPixels": 3524,
+              "widthPx": 54,
+              "heightPx": 99
+            },
+            {
+              "alphaGreaterThan": 127,
+              "bboxHalfOpen": [
+                37,
+                15,
+                91,
+                114
+              ],
+              "nonzeroPixels": 3249,
+              "widthPx": 54,
+              "heightPx": 99
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "row": 0,
+          "column": 3,
+          "cutoffs": [
+            {
+              "alphaGreaterThan": 0,
+              "bboxHalfOpen": [
+                37,
+                15,
+                91,
+                114
+              ],
+              "nonzeroPixels": 3414,
+              "widthPx": 54,
+              "heightPx": 99
+            },
+            {
+              "alphaGreaterThan": 127,
+              "bboxHalfOpen": [
+                37,
+                15,
+                91,
+                114
+              ],
+              "nonzeroPixels": 3149,
+              "widthPx": 54,
+              "heightPx": 99
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "row": 1,
+          "column": 0,
+          "cutoffs": [
+            {
+              "alphaGreaterThan": 0,
+              "bboxHalfOpen": [
+                40,
+                15,
+                87,
+                114
+              ],
+              "nonzeroPixels": 3397,
+              "widthPx": 47,
+              "heightPx": 99
+            },
+            {
+              "alphaGreaterThan": 127,
+              "bboxHalfOpen": [
+                40,
+                15,
+                87,
+                114
+              ],
+              "nonzeroPixels": 3102,
+              "widthPx": 47,
+              "heightPx": 99
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "row": 1,
+          "column": 1,
+          "cutoffs": [
+            {
+              "alphaGreaterThan": 0,
+              "bboxHalfOpen": [
+                34,
+                15,
+                94,
+                114
+              ],
+              "nonzeroPixels": 3992,
+              "widthPx": 60,
+              "heightPx": 99
+            },
+            {
+              "alphaGreaterThan": 127,
+              "bboxHalfOpen": [
+                34,
+                15,
+                94,
+                114
+              ],
+              "nonzeroPixels": 3644,
+              "widthPx": 60,
+              "heightPx": 99
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "row": 1,
+          "column": 2,
+          "cutoffs": [
+            {
+              "alphaGreaterThan": 0,
+              "bboxHalfOpen": [
+                40,
+                15,
+                87,
+                114
+              ],
+              "nonzeroPixels": 3373,
+              "widthPx": 47,
+              "heightPx": 99
+            },
+            {
+              "alphaGreaterThan": 127,
+              "bboxHalfOpen": [
+                40,
+                15,
+                87,
+                114
+              ],
+              "nonzeroPixels": 3087,
+              "widthPx": 47,
+              "heightPx": 99
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "row": 1,
+          "column": 3,
+          "cutoffs": [
+            {
+              "alphaGreaterThan": 0,
+              "bboxHalfOpen": [
+                35,
+                15,
+                92,
+                114
+              ],
+              "nonzeroPixels": 3748,
+              "widthPx": 57,
+              "heightPx": 99
+            },
+            {
+              "alphaGreaterThan": 127,
+              "bboxHalfOpen": [
+                35,
+                15,
+                92,
+                114
+              ],
+              "nonzeroPixels": 3392,
+              "widthPx": 57,
+              "heightPx": 99
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "row": 2,
+          "column": 0,
+          "cutoffs": [
+            {
+              "alphaGreaterThan": 0,
+              "bboxHalfOpen": [
+                40,
+                15,
+                87,
+                114
+              ],
+              "nonzeroPixels": 3296,
+              "widthPx": 47,
+              "heightPx": 99
+            },
+            {
+              "alphaGreaterThan": 127,
+              "bboxHalfOpen": [
+                40,
+                15,
+                87,
+                114
+              ],
+              "nonzeroPixels": 2979,
+              "widthPx": 47,
+              "heightPx": 99
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "row": 2,
+          "column": 1,
+          "cutoffs": [
+            {
+              "alphaGreaterThan": 0,
+              "bboxHalfOpen": [
+                35,
+                15,
+                93,
+                114
+              ],
+              "nonzeroPixels": 3812,
+              "widthPx": 58,
+              "heightPx": 99
+            },
+            {
+              "alphaGreaterThan": 127,
+              "bboxHalfOpen": [
+                35,
+                15,
+                93,
+                114
+              ],
+              "nonzeroPixels": 3462,
+              "widthPx": 58,
+              "heightPx": 99
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "row": 2,
+          "column": 2,
+          "cutoffs": [
+            {
+              "alphaGreaterThan": 0,
+              "bboxHalfOpen": [
+                40,
+                15,
+                87,
+                114
+              ],
+              "nonzeroPixels": 3360,
+              "widthPx": 47,
+              "heightPx": 99
+            },
+            {
+              "alphaGreaterThan": 127,
+              "bboxHalfOpen": [
+                40,
+                15,
+                87,
+                114
+              ],
+              "nonzeroPixels": 3049,
+              "widthPx": 47,
+              "heightPx": 99
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "row": 2,
+          "column": 3,
+          "cutoffs": [
+            {
+              "alphaGreaterThan": 0,
+              "bboxHalfOpen": [
+                37,
+                15,
+                91,
+                114
+              ],
+              "nonzeroPixels": 3604,
+              "widthPx": 54,
+              "heightPx": 99
+            },
+            {
+              "alphaGreaterThan": 127,
+              "bboxHalfOpen": [
+                37,
+                15,
+                91,
+                114
+              ],
+              "nonzeroPixels": 3274,
+              "widthPx": 54,
+              "heightPx": 99
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "row": 3,
+          "column": 0,
+          "cutoffs": [
+            {
+              "alphaGreaterThan": 0,
+              "bboxHalfOpen": [
+                39,
+                15,
+                89,
+                114
+              ],
+              "nonzeroPixels": 3584,
+              "widthPx": 50,
+              "heightPx": 99
+            },
+            {
+              "alphaGreaterThan": 127,
+              "bboxHalfOpen": [
+                39,
+                15,
+                89,
+                114
+              ],
+              "nonzeroPixels": 3302,
+              "widthPx": 50,
+              "heightPx": 99
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "row": 3,
+          "column": 1,
+          "cutoffs": [
+            {
+              "alphaGreaterThan": 0,
+              "bboxHalfOpen": [
+                36,
+                15,
+                91,
+                114
+              ],
+              "nonzeroPixels": 3667,
+              "widthPx": 55,
+              "heightPx": 99
+            },
+            {
+              "alphaGreaterThan": 127,
+              "bboxHalfOpen": [
+                36,
+                15,
+                91,
+                114
+              ],
+              "nonzeroPixels": 3383,
+              "widthPx": 55,
+              "heightPx": 99
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "row": 3,
+          "column": 2,
+          "cutoffs": [
+            {
+              "alphaGreaterThan": 0,
+              "bboxHalfOpen": [
+                38,
+                15,
+                90,
+                114
+              ],
+              "nonzeroPixels": 3780,
+              "widthPx": 52,
+              "heightPx": 99
+            },
+            {
+              "alphaGreaterThan": 127,
+              "bboxHalfOpen": [
+                38,
+                15,
+                90,
+                114
+              ],
+              "nonzeroPixels": 3502,
+              "widthPx": 52,
+              "heightPx": 99
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "row": 3,
+          "column": 3,
+          "cutoffs": [
+            {
+              "alphaGreaterThan": 0,
+              "bboxHalfOpen": [
+                37,
+                15,
+                90,
+                114
+              ],
+              "nonzeroPixels": 3603,
+              "widthPx": 53,
+              "heightPx": 99
+            },
+            {
+              "alphaGreaterThan": 127,
+              "bboxHalfOpen": [
+                37,
+                15,
+                90,
+                114
+              ],
+              "nonzeroPixels": 3325,
+              "widthPx": 53,
+              "heightPx": 99
+            }
+          ]
+        }
+      ]
+    },
+    "otherNpc": {
+      "path": "public/art/actors/npc/clean.png",
+      "sha256": "7982b5a001a62b52a156ebbe5dc071c8e23a07a76e704cc7d106efb6071a7497",
+      "width": 128,
+      "height": 128,
+      "channels": 4,
+      "hasAlpha": true,
+      "frameSize": 128,
+      "frames": [
+        {
+          "index": 0,
+          "row": 0,
+          "column": 0,
+          "cutoffs": [
+            {
+              "alphaGreaterThan": 0,
+              "bboxHalfOpen": [
+                21,
+                6,
+                107,
+                121
+              ],
+              "nonzeroPixels": 5995,
+              "widthPx": 86,
+              "heightPx": 115
+            },
+            {
+              "alphaGreaterThan": 127,
+              "bboxHalfOpen": [
+                21,
+                6,
+                107,
+                121
+              ],
+              "nonzeroPixels": 4989,
+              "widthPx": 86,
+              "heightPx": 115
+            }
+          ]
+        }
+      ]
+    },
+    "literalResult": {
+      "activeSheetDimensions": [
+        512,
+        512
+      ],
+      "frameCount": 16,
+      "alphaCutoffs": [
+        0,
+        127
+      ],
+      "allFrameHeight99": true,
+      "allFrameYHalfOpen15_114": true,
+      "alphaWidthsPx": [
+        47,
+        60
+      ],
+      "nominalDisplayedAlphaHeight": 114.83999999999999,
+      "nominalDisplayedAlphaWidthRange": [
+        54.519999999999996,
+        69.6
+      ],
+      "wholeFrameDisplay": 148.48,
+      "wholeFrameTopAboveFoot": 132.23999999999998,
+      "transparentBottomMarginDisplay": 16.24,
+      "body88ImagePxAt6144": 17.9609375,
+      "nominalAlphaOverlayImagePxAt6144": 23.439023437499998,
+      "reachRatio48Over32": 1.5
+    },
+    "visualInspection": {
+      "tool": "view_image",
+      "paths": [
+        "public/art/actors/player/sheet-transparent.png",
+        "public/art/actors/npc/clean.png"
+      ],
+      "observations": [
+        "Runtime sheet visibly has four direction rows and whole sprites with hair/robe/limbs, no separated elbow or hand markers.",
+        "Other NPC image visibly has hooded staff/flame equipment; pipeline role=sage, not a bound a-que identity."
+      ],
+      "limitations": "Alpha bounds include silhouette accessories/clothes/hair. Screen vertical extent is not physical worldZ height; no 3D anatomy inferred."
+    },
+    "metadataRefs": [
+      {
+        "path": "public/art/actors/player/pipeline-meta.json",
+        "line": 10,
+        "endLine": 20,
+        "sha256": "662b56190ffeb1160a9fcf6b9b9ed5c26903cb1d911a6d03d01e81e2ef8651d4"
+      },
+      {
+        "path": "public/art/actors/player/pipeline-meta.json",
+        "line": 76,
+        "endLine": 99,
+        "sha256": "662b56190ffeb1160a9fcf6b9b9ed5c26903cb1d911a6d03d01e81e2ef8651d4"
+      },
+      {
+        "path": "public/art/actors/npc/pipeline-meta.json",
+        "line": 2,
+        "endLine": 10,
+        "sha256": "8a347ee20da6908efce6a036813b1488d6d0d11073c225c08f3a2817eec6f4ff"
+      }
+    ]
+  },
+  "limitedReachCheck": {
+    "method": "Read frozen v4 geometry sampler at three listed timestamps only; independently recompute Euclidean distance after multiplying XY differences by S. Compare with unconstrained17+15=32, not with entire pillar IK/pose. Neither movement nor continuous sweep revalidated.",
+    "moduleSource": {
+      "path": "tools/lib/bell-held-geometry.mjs",
+      "line": 216,
+      "endLine": 238,
+      "sha256": "96b54ae526e18b276c96bc0fa2334aa9192604b47959c4cc59670e4e673c44b9"
+    },
+    "worldPerImage": 4.899521531100478,
+    "samples": [
+      {
+        "clip": "pre",
+        "timeMs": 0,
+        "npcRoot": [
+          975,
+          588
+        ],
+        "arms": [
+          {
+            "side": 0,
+            "shoulder": {
+              "x": 975,
+              "y": 585.55078125,
+              "z": 308
+            },
+            "hand": {
+              "x": 968.6423154550563,
+              "y": 586.3671875,
+              "z": 315.0511674081637
+            },
+            "distanceWorld": 32.187222763832814,
+            "straightReach17Plus15": 32,
+            "excessOver32World": 0.1872227638328141,
+            "withinUnconstrained24Plus24": true
+          },
+          {
+            "side": 1,
+            "shoulder": {
+              "x": 975,
+              "y": 590.44921875,
+              "z": 308
+            },
+            "hand": {
+              "x": 968.6423154550563,
+              "y": 589.6328125,
+              "z": 315.0511674081637
+            },
+            "distanceWorld": 32.187222763832814,
+            "straightReach17Plus15": 32,
+            "excessOver32World": 0.1872227638328141,
+            "withinUnconstrained24Plus24": true
+          }
+        ]
+      },
+      {
+        "clip": "post",
+        "timeMs": 5800,
+        "npcRoot": [
+          975,
+          588
+        ],
+        "arms": [
+          {
+            "side": 0,
+            "shoulder": {
+              "x": 975,
+              "y": 585.55078125,
+              "z": 308
+            },
+            "hand": {
+              "x": 968.6423154550563,
+              "y": 586.3671875,
+              "z": 315.0511674081637
+            },
+            "distanceWorld": 32.187222763832814,
+            "straightReach17Plus15": 32,
+            "excessOver32World": 0.1872227638328141,
+            "withinUnconstrained24Plus24": true
+          },
+          {
+            "side": 1,
+            "shoulder": {
+              "x": 975,
+              "y": 590.44921875,
+              "z": 308
+            },
+            "hand": {
+              "x": 968.6423154550563,
+              "y": 589.6328125,
+              "z": 315.0511674081637
+            },
+            "distanceWorld": 32.187222763832814,
+            "straightReach17Plus15": 32,
+            "excessOver32World": 0.1872227638328141,
+            "withinUnconstrained24Plus24": true
+          }
+        ]
+      },
+      {
+        "clip": "post",
+        "timeMs": 8400,
+        "npcRoot": [
+          975,
+          584.4
+        ],
+        "arms": [
+          {
+            "side": 0,
+            "shoulder": {
+              "x": 975,
+              "y": 581.95078125,
+              "z": 308
+            },
+            "hand": {
+              "x": 968.6423154550563,
+              "y": 582.7671875,
+              "z": 323.0511674081637
+            },
+            "distanceWorld": 34.8257948621308,
+            "straightReach17Plus15": 32,
+            "excessOver32World": 2.825794862130799,
+            "withinUnconstrained24Plus24": true
+          },
+          {
+            "side": 1,
+            "shoulder": {
+              "x": 975,
+              "y": 586.84921875,
+              "z": 308
+            },
+            "hand": {
+              "x": 968.6423154550563,
+              "y": 586.0328125,
+              "z": 323.0511674081637
+            },
+            "distanceWorld": 34.8257948621308,
+            "straightReach17Plus15": 32,
+            "excessOver32World": 2.825794862130799,
+            "withinUnconstrained24Plus24": true
+          }
+        ]
+      }
+    ],
+    "conclusion": "Keeping held shoulder and grip points unchanged,17/15 cannot reach any of these samples even fully straight. Changing root/shoulder/hand geometry could change result and would need a new reviewed continuous pose. No claim that17/15 is universally impossible."
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "classification": "source-mismatch",
+      "statement": "Active battle uses whole-frame FighterAvatar for both teams; old CharacterRig has no instantiation in src search. Neither defines3D skeletal joints.",
+      "refs": [
+        {
+          "path": "src/scenes/battle-scene.ts",
+          "line": 448,
+          "endLine": 451,
+          "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"
+        },
+        {
+          "path": "src/gameplay/animation/fighter-avatar.ts",
+          "line": 108,
+          "endLine": 131,
+          "sha256": "4d8b4f741f39b3de070b66d23395b177785eb272187ded9a8c3ca995fb30d480"
+        },
+        {
+          "path": "src/config/rig-config.ts",
+          "line": 20,
+          "endLine": 43,
+          "sha256": "af4f3638d04daca1c3fd61d4998c549a68754ece0c5f75467ab8245db2b50241"
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "classification": "unsupported-anatomical-attribution",
+      "statement": "88 is an explicit44*2 hypothesis. The actual image alpha height99*1.16=114.84 is only2D appearance; it neither validates nor numerically replaces88.",
+      "refs": [
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.md",
+          "line": 39,
+          "endLine": 39,
+          "sha256": "0217ebf04fd11e4d440f9681321b785a9a3e22d03b08da08ba69ae4d53f63cbf"
+        },
+        {
+          "path": "src/config/animation-config.ts",
+          "line": 13,
+          "endLine": 16,
+          "sha256": "62e07333ad4b16042363119c1fbb4ad8052b654e697f8e328e9dd1ff76cd580d"
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "classification": "unified-character-pending",
+      "statement": "17/15 and24/24 differ in lengths, radii, hand shape, shoulder origin/height, elbow limits/pole. A shared body ID or interpolation of lengths would not make one consistent character.",
+      "refs": [
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3.json",
+          "line": 76,
+          "endLine": 94,
+          "sha256": "104773dc73489b3aadac18df3bdf75dd7210685f344311db8979f249d879179f"
+        },
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+          "line": 468,
+          "endLine": 498,
+          "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c"
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "classification": "legacy-render-calibration-limitation",
+      "statement": "Paper rig sums parent pose rotation/offset but positions pivots relative to root, without rotating child pivot offsets around parent. Crop origin uses crop-relative fractions, while Phaser crop leaves full image dimensions and origin multiplies full width/height. Reuse would require separate render calibration; no active-battle bug claimed here.",
+      "refs": [
+        {
+          "path": "src/gameplay/animation/character-rig.ts",
+          "line": 34,
+          "endLine": 43,
+          "sha256": "8b82f79669b9ab2c5a647b4f5d7eb1acfee68867f61b02d7b1825e519f237213"
+        },
+        {
+          "path": "src/gameplay/animation/character-rig.ts",
+          "line": 83,
+          "endLine": 98,
+          "sha256": "8b82f79669b9ab2c5a647b4f5d7eb1acfee68867f61b02d7b1825e519f237213"
+        },
+        {
+          "path": "node_modules/phaser/src/gameobjects/components/Crop.js",
+          "line": 46,
+          "endLine": 61,
+          "sha256": "083592b4574b50677e06bbbc1edea11cb24c7b874729fec5d6a0198dcb7433f8"
+        },
+        {
+          "path": "node_modules/phaser/src/gameobjects/components/Origin.js",
+          "line": 189,
+          "endLine": 194,
+          "sha256": "c9c1966f72f16215e105d5594298be6dadc46d4a609facb01d2a865bda3cd3f9"
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "classification": "character-asset-binding-missing-in-reviewed-path",
+      "statement": "a-que graybox record binds encounter/story IDs but no texture/rig. Local npc/clean is sage metadata and no src reference found. Remote old400-frame/1024-crop assets are separate provenance, not current body.",
+      "refs": [
+        {
+          "path": "src/config/chapter-one-graybox.ts",
+          "line": 101,
+          "endLine": 103,
+          "sha256": "6ec381f6c69f953e759b362c4d5fa01432c36f0da6f7a753ad61daf9673d5a36"
+        },
+        {
+          "path": "public/art/actors/npc/pipeline-meta.json",
+          "line": 2,
+          "endLine": 10,
+          "sha256": "8a347ee20da6908efce6a036813b1488d6d0d11073c225c08f3a2817eec6f4ff"
+        },
+        {
+          "path": "src/data/char_wugui_armed.json",
+          "line": 3,
+          "endLine": 17,
+          "sha256": "b8788394a0f5c7599e065821efa993744916d68c768b11fb8b2d4ebc7abbe030"
+        },
+        {
+          "path": "src/data/common.json",
+          "line": 89,
+          "endLine": 95,
+          "sha256": "cde2c0e35581e7ad92e8cc1fd7cffa25b12bcfcab328681878d20b2414747ccd"
+        }
+      ]
+    }
+  ],
+  "recommendation": {
+    "status": "proposal-not-approved",
+    "candidateId": "aque-runtime-sheet-anchored-rig-source-proposal",
+    "decision": "Use active fighter_directional sheet and avatar foot/orientation/display contract as the shared visual reference. Author one explicit rest skeleton/body profile bound to selected asset/hash and use it unchanged through hold/release/pillar/return/strike; do not promote the old paper rig or choose links by collision-pass results.",
+    "visualSource": {
+      "path": "public/art/actors/player/sheet-transparent.png",
+      "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e",
+      "frameSizePx": 128,
+      "rootImagePx": [
+        64,
+        114
+      ],
+      "displayScale": 1.16,
+      "directionRows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "referenceIdleFrameIndexes": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "aQueIdentityApproved": false
+    },
+    "movementSource": {
+      "playerFullBoxWorld": [
+        44,
+        44
+      ],
+      "aQueReferenceFullBoxWorld": [
+        40,
+        40
+      ],
+      "aQueFootprintApproved": false,
+      "meaning": "Preserve existing full proxy while considering anatomy; no shrinking to fit."
+    },
+    "anatomyPending": {
+      "worldHeight": null,
+      "shoulderRestOffsetWorld": null,
+      "upperArmLengthWorld": null,
+      "forearmLengthWorld": null,
+      "elbowPole": null,
+      "elbowLimitsDegrees": null,
+      "handGeometry": null,
+      "pelvisAndSeatedPose": null,
+      "physicalZProjection": null
+    },
+    "legacyComparisons": {
+      "bodyHeightWorld": 88,
+      "bodyHeightStatus": "retained-history-hypothesis-not-selected-new-anatomy",
+      "pillarLinks": [
+        17,
+        15
+      ],
+      "heldLinks": [
+        24,
+        24
+      ],
+      "canonicalLinksSelected": null
+    },
+    "requiredProfileFields": [
+      "source asset/hash/frame IDs",
+      "manual shoulder/elbow/wrist/sole/head landmarks with confidence/ambiguity and pixel units",
+      "explicit2D reference-to-3D projection/world-scale assumption",
+      "one fixed rest skeleton with invariant lengths/radii/hand shape across phases",
+      "continuous root/pelvis/shoulder orientation and support height",
+      "phase poses reference same rig ID/hash",
+      "user/art pending until reviewed"
+    ],
+    "reviewSteps": [
+      "Human/art identifies whether runtime sheet is an acceptable a-que reference or requires dedicated candidate art.",
+      "Manually annotate front/side/back joint landmarks; 2D projected joint distances alone cannot establish3D lengths.",
+      "Choose and record one candidate3D height/segment/hand model; treat deviations from old88/17/15/24 as explicit revisions, preserve historical failures.",
+      "Then resample finite reach, body/hand/shaft/frame clearance and continuous transitions with the same rig; do not carry over old17/17 or23/23 as unified-pose approval."
+    ],
+    "canReuseNow": [
+      "asset path/hash",
+      "128 cell and [64,114] render anchor",
+      "four-row direction mapping",
+      "1.16 base visual scale and independent pose/container/camera transforms",
+      "separate44/40 movement references",
+      "shared candidate profile schema with anatomical fields unresolved"
+    ],
+    "notAuthorized": [
+      "automatic v5 changes",
+      "altering old plans to unify numbers",
+      "choosing48 reach because it passes",
+      "averaging arm lengths or changing them across phases",
+      "inferring skeleton/collision from alpha or brightness"
+    ]
+  },
+  "limits": [
+    "No runtime render, actual character pose, skin volume, contact force or full-sequence collision measured.",
+    "No approved three-dimensional skeleton found in inspected source path; scoped search absence is not a claim about every external asset.",
+    "Only two local images viewed and alpha-measured; old remote URLs were not fetched and rig-config claimed alpha bboxes were not remeasured.",
+    "No new art, game package or production approval."
+  ],
+  "execution": {
+    "node": "v24.21.0",
+    "sharpVersion": "0.35.3",
+    "method": "Read-only CLI source extraction; rg source-use queries; view_image of two existing assets; raw RGBA scan; three frozen geometry samples.",
+    "testsRun": [],
+    "continuousAuditRun": false,
+    "filesWrittenOnly": 2
+  },
+  "sourceStability": {
+    "checkedAt": "2026-12-01T07:39:06.413Z",
+    "allReadSourcesMatchRecordedHashes": true
+  }
+}

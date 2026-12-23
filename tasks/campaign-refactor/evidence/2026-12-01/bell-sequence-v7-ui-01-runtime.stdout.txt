@@ -1,0 +1,2 @@
+PASS Bound frozen nine-second candidate, complete inventory and no initial autoplay/player
+{"status":"FAILED","checks":1,"out":"C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-12-01\\bell-sequence-v7-ui-01"}

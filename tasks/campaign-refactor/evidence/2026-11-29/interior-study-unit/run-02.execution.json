@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "command": "node --test --test-reporter=tap tests/tools/interior-study.test.mjs",
+  "startedAt": "2026-11-29T08:44:59.829Z",
+  "finishedAt": "2026-11-29T08:45:00.286Z",
+  "exitCode": 1,
+  "signal": null,
+  "error": null,
+  "node": "v24.21.0",
+  "sourceBefore": [
+    {
+      "path": "tests/tools/interior-study.test.mjs",
+      "sha256": "fb3cbfa9bd2fd46c004079535c3595debd9835db6b802065e8dfb51723331761"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "13e1eb17a159ad376ec8bcf0368822ec614746aea6e99da9bc894a6c33f9b189"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    }
+  ],
+  "sourceAfter": [
+    {
+      "path": "tests/tools/interior-study.test.mjs",
+      "sha256": "fb3cbfa9bd2fd46c004079535c3595debd9835db6b802065e8dfb51723331761"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "13e1eb17a159ad376ec8bcf0368822ec614746aea6e99da9bc894a6c33f9b189"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    }
+  ],
+  "productionApproved": false,
+  "scope": "single independent Node unit file; added direct tests for newly supplied floorComplement/legalPosition API and source boundaries"
+}

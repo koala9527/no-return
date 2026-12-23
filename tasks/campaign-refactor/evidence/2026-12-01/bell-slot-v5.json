@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "id": "bell-slot-player-clearance-v5",
+  "date": "2026-12-01",
+  "status": "proposal-not-approved",
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending",
+  "physicsVerified": false,
+  "poseApproved": false,
+  "source": {
+    "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+    "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+    "width": 1254,
+    "height": 1254,
+    "actualViewImage": true,
+    "viewedOn": "2026-12-01"
+  },
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v3.json",
+      "sha256": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+      "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"
+    },
+    {
+      "path": "tools/lib/bell-slot-study.mjs",
+      "sha256": "6c3653da98a60961b39c4213be0f47b11441d5006f7ea0ee21cef1c2af993504"
+    },
+    {
+      "path": "tools/lib/bell-held-geometry.mjs",
+      "sha256": "96b54ae526e18b276c96bc0fa2334aa9192604b47959c4cc59670e4e673c44b9"
+    },
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa"
+    },
+    {
+      "path": "tools/lib/bell-impact-law.mjs",
+      "sha256": "544659edebaf379ab82a34250ed5497ede8bcd1b672dfe56189bf398b79beaa9"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/build-bell-slot-v5.mjs",
+      "sha256": "ebc49f1944839094c6a7e69a9f7e88f14730b3abcf100c7c9760becde083a775"
+    }
+  ],
+  "worldPerImage": 4.899521531100478,
+  "selectedBaseline": "mechanism-v2 XY layout; explicit new neutral beam height and horizontal bore; contact-v2 solid timber not imported",
+  "playerAnchor": [
+    959.5,
+    596.5
+  ],
+  "anchorToleranceImage": 0.5,
+  "npcAnchor": [
+    975,
+    588
+  ],
+  "actorFullSizeWorld": 44,
+  "npcFullSizeWorld": 40,
+  "bodyHeightWorld": 88,
+  "readyTimeMs": 9300,
+  "motionDependency": "Entire assembly parked. Numeric 9300 is a v2 clip-local threshold, NOT a global story event.",
+  "beam": {
+    "bounds": [
+      966,
+      583,
+      14,
+      10
+    ],
+    "deckWorld": 240,
+    "neutralTopWorld": 248,
+    "thicknessWorld": 4,
+    "maxStrokeWorld": 4,
+    "pressureStrokeExamples": [
+      0,
+      2,
+      4
+    ],
+    "supportModel": "new vertical revision, same XY; underside remains >=240 at full stroke",
+    "supportAndReturnForce": "unverified spring/support request; no energy, stiffness or animation proof"
+  },
+  "receiver": {
+    "outerBounds": [
+      964.8,
+      589.8,
+      1.2,
+      1.4
+    ],
+    "zWorld": [
+      240,
+      250
+    ],
+    "material": "new floor-fixed cheek with cylindrical through bore; load and attachment unverified"
+  },
+  "bore": {
+    "axis": "+x",
+    "centerYZ": [
+      590.5,
+      246
+    ],
+    "radiusWorld": 1.4,
+    "xRange": [
+      964.8,
+      968.2041015625
+    ],
+    "blindEndMeaning": "Physical rounded tip meets the positive X stop; nominal 0.4world radial clearance is a geometric hypothesis, not manufacturing approval."
+  },
+  "sheath": {
+    "axis": "+x",
+    "lengthWorld": 44,
+    "radiusWorld": 1,
+    "identity": "same-rigid-sheath-through-all-phases",
+    "lengthSemantics": "44world centerline between rounded end centers, total physical length46world; does not inherit attack reach or an approved asset"
+  },
+  "keys": [
+    {
+      "id": "held-clear",
+      "timeMs": 0,
+      "grip": [
+        958,
+        590.5,
+        274
+      ]
+    },
+    {
+      "id": "above-mouth",
+      "timeMs": 200,
+      "grip": [
+        955.41953125,
+        590.5,
+        260
+      ]
+    },
+    {
+      "id": "aligned",
+      "timeMs": 450,
+      "grip": [
+        955.41953125,
+        590.5,
+        246
+      ]
+    },
+    {
+      "id": "positive-stop",
+      "timeMs": 750,
+      "grip": [
+        959.01953125,
+        590.5,
+        246
+      ]
+    },
+    {
+      "id": "retained-release",
+      "timeMs": 900,
+      "grip": [
+        959.01953125,
+        590.5,
+        246
+      ]
+    }
+  ],
+  "retention": {
+    "model": "authored spring-catch constraint after stop and150ms settling; finite catch/shaft groove geometry, loads and release grip not yet modeled",
+    "afterRelease": "Sheath remains at the stop and is a visible solid; no inventory restoration.",
+    "afterPress": "State-machine constraint forbids new depression/retrigger; not a force or reliability measurement.",
+    "cancelledBeforeRelease": "Retrace the same rigid path in reverse, keep hand ownership, return carried.",
+    "physicalReliabilityVerified": false
+  },
+  "pose": {
+    "kind": "new crouched reach request, no skeleton or hand-contact acceptance",
+    "shoulderProxy": [
+      961.5,
+      593,
+      270
+    ],
+    "maximumReachWorld": 48,
+    "note": "Only shoulder-to-grip distance requested here. Full arm/elbow/palm geometry and body articulation remain pending; no reach-only approval."
+  },
+  "retainedFailures": [
+    {
+      "id": "v2-beam-enters-deck",
+      "neutralBoundsZ": [
+        240,
+        244
+      ],
+      "firstDepressedZ": [
+        238,
+        242
+      ],
+      "secondDepressedZ": [
+        236,
+        240
+      ],
+      "deckSlabZ": [
+        228,
+        240
+      ],
+      "penetrationWorld": [
+        2,
+        4
+      ],
+      "status": "RED",
+      "witnessInsideDeck": [
+        975,
+        588,
+        239
+      ],
+      "resolvedOnlyByExplicitV3HeightRevision": true
+    },
+    {
+      "id": "v2-diagonal-reach-is-not-bore-insertion",
+      "hand": [
+        963,
+        595,
+        264
+      ],
+      "target": [
+        967,
+        590.5,
+        242
+      ],
+      "reachWorld": 36.799355051715885,
+      "status": "axis-and-retention-missing",
+      "note": "Do not transfer this point-distance pass to horizontal insertion."
+    }
+  ],
+  "remaining": [
+    "Full player crouch/arm/hand/grip animation; only finite rigid tool is checked here.",
+    "Neutral beam return/loaded equilibrium, foot support across an8world raised plate, full pressure timing and mechanical latch/retainer strength.",
+    "NPC pillar grip and same-mallet held release/strike use separately authored v3 data and must be reconciled before integration.",
+    "Retained sheath must join collision/route data after release; actual game has not been modified.",
+    "User/art approvals and actual5-player gate remain pending/0. No M01-M04 or B acceptance."
+  ],
+  "revision": 5,
+  "revisionScope": {
+    "author": "main-agent-proposal-not-user-approval",
+    "change": "Only player target anchor/tolerance: old963596 ->959.5,596.5; tolerance1 ->0.5 image px. Full44 retained.",
+    "immutable": [
+      "beam",
+      "receiver",
+      "bore",
+      "sheath",
+      "keys",
+      "npcAnchor",
+      "worldPerImage"
+    ],
+    "collisionPolicy": "Player cannot step into low plate, new cradle/bell/yoke posts, fixed cheek, staticNPC, or retained shaft. This models planar exclusion, not NPC plate support.",
+    "inheritedHistoricalValidation": "Original slot-v3 validation/source hashes remain in old file only. This revision has new scoped checks; no old PASS transfers.",
+    "assemblyPropsSource": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+    "npcSupport": "unresolved; NPC remains static reference",
+    "playerPose": "No fitted crouch/arm/foot pose yet. Tool path stays fixed in world; actor anchor change is a geometric candidate only."
+  }
+}

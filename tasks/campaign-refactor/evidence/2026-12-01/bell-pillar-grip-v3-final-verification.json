@@ -1,0 +1,2364 @@
+{
+  "status": "GEOMETRY_PASS_WITH_RETAINED_RED_AND_PENDING_PHYSICS",
+  "recordedAt": "2026-12-01T05:40:42.688Z",
+  "proposalSha256": "104773dc73489b3aadac18df3bdf75dd7210685f344311db8979f249d879179f",
+  "auditSha256": "32ffe40ceea4403694ce2622c9f68bd9c8e67173d385170bf6d50ba45e214df3",
+  "command": "node tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3-audit.mjs --green",
+  "checkCount": 17,
+  "passed": 17,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "bound-source-hashes",
+      "pass": true,
+      "detail": [
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+          "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+          "actual": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+          "matches": true
+        },
+        {
+          "path": "design/narrative/01-blood-night.md",
+          "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+          "actual": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+          "matches": true
+        },
+        {
+          "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+          "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+          "actual": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+          "matches": true
+        },
+        {
+          "path": "src/gameplay/collision/move-resolver.ts",
+          "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602",
+          "actual": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602",
+          "matches": true
+        },
+        {
+          "path": "src/gameplay/collision/overlap.ts",
+          "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce",
+          "actual": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce",
+          "matches": true
+        },
+        {
+          "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v3.json",
+          "sha256": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc",
+          "actual": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "name": "unchanged-original-column-and-rails",
+      "pass": true,
+      "detail": {
+        "column": [
+          984,
+          608,
+          13,
+          13
+        ],
+        "rails": [
+          240,
+          300
+        ],
+        "plateXY": [
+          966,
+          583,
+          14,
+          10
+        ]
+      }
+    },
+    {
+      "name": "v3-vertical-revision",
+      "pass": true,
+      "detail": {
+        "boundsImage": [
+          966,
+          583,
+          14,
+          10
+        ],
+        "neutralZWorld": [
+          244,
+          248
+        ],
+        "press2ZWorld": [
+          242,
+          246
+        ],
+        "press4ZWorld": [
+          240,
+          244
+        ],
+        "duringThisAction": "neutral, mechanically fixed by the upstream jam candidate; initial sole height248",
+        "correctionSource": "main-agent proposed v3 vertical revision; unapproved",
+        "notContactV2SolidBeam": true,
+        "supportContact": "NPC sole bottom may touch the plate TOP only while XY overlaps; no penetration, side passage or named exemption of body interior"
+      }
+    },
+    {
+      "name": "full-actor-sizes-and-latest-player-interface",
+      "pass": true,
+      "detail": {
+        "npc": 40,
+        "player": 44,
+        "playerFeet": [
+          963,
+          596
+        ]
+      }
+    },
+    {
+      "name": "bound-slot-terminal-obstacles",
+      "pass": true,
+      "detail": {
+        "floorCheek": {
+          "boundsImage": [
+            964.8,
+            589.8,
+            1.2,
+            1.4
+          ],
+          "zWorld": [
+            240,
+            250
+          ],
+          "meaning": "Bound bell-slot-v3 fixed receiver, retained throughout. Its entire outer AABB is conservative here; no actor clearance is borrowed from the bore."
+        },
+        "shaft": {
+          "fromImageWorldZ": [
+            959.01953125,
+            590.5,
+            246
+          ],
+          "toImageWorldZ": [
+            968,
+            590.5,
+            246
+          ],
+          "radiusWorld": 1,
+          "status": "Bound bell-slot-v3 retained terminal state; no insertion/slot validation here",
+          "collisionEnvelope": "The complete capsule AABB is used conservatively; no tool exemption for NPC or its arm"
+        },
+        "sourceSha": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc"
+      }
+    },
+    {
+      "name": "retained-red:oldZ280",
+      "pass": true,
+      "detail": {
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "pointImageWorldZ": [
+          984,
+          608,
+          280
+        ],
+        "finiteRadiusWorld": 2,
+        "penetratingRails": [
+          {
+            "id": "bell-half-east-rail",
+            "centerDistance": 0,
+            "signedSphereClearance": -2
+          },
+          {
+            "id": "bell-half-south-edge-east",
+            "centerDistance": 0,
+            "signedSphereClearance": -2
+          }
+        ]
+      }
+    },
+    {
+      "name": "retained-red:pointAboveRailFinitePalm",
+      "pass": true,
+      "detail": {
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "surfaceZ": 303,
+        "palmBottomZ": 299,
+        "penetratingSolids": [
+          "bell-half-east-rail"
+        ]
+      }
+    },
+    {
+      "name": "retained-red:originalRootReach",
+      "pass": true,
+      "detail": {
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "rootImage": [
+          977,
+          599
+        ],
+        "shoulderToWristWorld": 44.047058183613714,
+        "absoluteArmReachWorld": 32,
+        "shortfallWorld": 12.047058183613714
+      }
+    },
+    {
+      "name": "retained-red:namedContactCannotPenetrateColumn",
+      "pass": true,
+      "detail": {
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "overshootWorld": 0.01
+      }
+    },
+    {
+      "name": "revised-root-reachable-with-elbow-reserve",
+      "pass": true,
+      "detail": {
+        "originalD": 44.047058183613714,
+        "revisedD": 29.84269737117757,
+        "maxElbowD": 30.913960534523294,
+        "minimalShiftWorld": 13.13309764909042,
+        "minimalRootUnderFixedShoulderAndSurface": [
+          978.8984444963155,
+          600.8923298744716
+        ],
+        "chosenRoot": [
+          979.05,
+          601.05
+        ],
+        "chosenShiftWorld": 14.204388086763329,
+        "chosenExtraOverMinimumWorld": 1.0712904376729089
+      }
+    },
+    {
+      "name": "finite-palm-patch-on-north-face-only",
+      "pass": true,
+      "detail": {
+        "surface": [
+          985,
+          608,
+          310
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "palmBoundsWorld": [
+          4823.528708133771,
+          2975.909090908891,
+          305.9999999998,
+          4828.528708134171,
+          2978.909090909291,
+          314.0000000002
+        ],
+        "patchAreaWorldSquared": 40,
+        "patchAboveRailWorld": 5.999999999800025,
+        "patchWestColumnMarginWorld": 2.399521530900529
+      }
+    },
+    {
+      "name": "continuous-arm-reach-and-elbow-interval",
+      "pass": true,
+      "detail": {
+        "distanceRangeWorld": [
+          15.264337522473749,
+          29.84269737117757
+        ],
+        "allowedDistanceRangeWorld": [
+          12.38448794237617,
+          30.913960534523294
+        ],
+        "pole": "All delta X/Y remain positive; projected-up pole cannot flip or be vertical-singular"
+      }
+    },
+    {
+      "name": "continuous-full40-floor-and-fixed-layer",
+      "pass": true,
+      "detail": {
+        "sweptFootWorld": [
+          4757.033492822967,
+          2860.9186602870814,
+          0,
+          4816.876555023923,
+          2964.8574162679424,
+          1
+        ],
+        "layer": "half throughout; no sameXY or F transition",
+        "eastFloorMarginWorld": 4.25263157894733,
+        "southFloorMarginWorld": 14.051674641148566
+      }
+    },
+    {
+      "name": "eight-world-step-no-plate-penetration",
+      "pass": true,
+      "detail": {
+        "initialWhole40SupportedAtZ": 248,
+        "fullBoxClearQ": 0.8256392045454546,
+        "fullBoxClearTimeMs": 440.5357708611597,
+        "unsupportedKinematicDescentDurationMs": 159.46422913884032,
+        "finalSoleZ": 240,
+        "proof": "q<=clearQ: sole248 equals plate top, no interior overlap; q>=clearQ: full40 rear edge y>=593, so no XY plate interior overlap. z decreases continuously248->240 only then.",
+        "physicalSupportDuringDescent": "UNVERIFIED, not a walking or balance pass"
+      }
+    },
+    {
+      "name": "player-and-horizontal-shaft-separate",
+      "pass": true,
+      "detail": {
+        "conservativeGapWorld": 3.947368421052488,
+        "playerBody": [
+          4696.23923444976,
+          2898.114832535885,
+          240,
+          4740.23923444976,
+          2942.114832535885,
+          336
+        ],
+        "shaftBox": [
+          4697.736842105263,
+          2892.1674641148325,
+          245,
+          4743.736842105263,
+          2894.1674641148325,
+          247
+        ]
+      }
+    },
+    {
+      "name": "continuous-finite-volume-collision-certificates",
+      "pass": true,
+      "detail": {
+        "acceptedIntervals": 401,
+        "subdivisions": 0,
+        "maxDepth": 0,
+        "unresolved": [],
+        "method": "All-time outward-padded interval IK plus conservative capsule/palm/body AABBs. Overlapping uncertain bounds subdivide; unresolved overlaps fail. Boundary contacts use explicit analytic constraints, not source identity exemptions."
+      }
+    },
+    {
+      "name": "diagnostic-fixed-lengths-and-phase-position-continuity",
+      "pass": true,
+      "detail": {
+        "maxBoneErrorWorld": 8.242295734817162e-13,
+        "maxPhaseJoinErrorWorld": 9.112693272687351e-13,
+        "note": "These diagnostic samples supplement, not replace, interval certificates and analytic fixed-bone IK. Smoothstep endpoint velocities are zero."
+      }
+    }
+  ],
+  "retainedFailures": {
+    "oldZ280": {
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "pointImageWorldZ": [
+        984,
+        608,
+        280
+      ],
+      "finiteRadiusWorld": 2,
+      "penetratingRails": [
+        {
+          "id": "bell-half-east-rail",
+          "centerDistance": 0,
+          "signedSphereClearance": -2
+        },
+        {
+          "id": "bell-half-south-edge-east",
+          "centerDistance": 0,
+          "signedSphereClearance": -2
+        }
+      ]
+    },
+    "pointAboveRailFinitePalm": {
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "surfaceZ": 303,
+      "palmBottomZ": 299,
+      "penetratingSolids": [
+        "bell-half-east-rail"
+      ]
+    },
+    "originalRootReach": {
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "rootImage": [
+        977,
+        599
+      ],
+      "shoulderToWristWorld": 44.047058183613714,
+      "absoluteArmReachWorld": 32,
+      "shortfallWorld": 12.047058183613714
+    },
+    "namedContactCannotPenetrateColumn": {
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "overshootWorld": 0.01
+    }
+  },
+  "continuous": {
+    "acceptedIntervals": 401,
+    "subdivisions": 0,
+    "maxDepth": 0,
+    "phaseStats": [
+      {
+        "id": "leave-plate-lose-balance",
+        "acceptedContinuousIntervals": 121
+      },
+      {
+        "id": "additional-recovery-step-and-raise",
+        "acceptedContinuousIntervals": 50
+      },
+      {
+        "id": "normal-approach",
+        "acceptedContinuousIntervals": 30
+      },
+      {
+        "id": "brace",
+        "acceptedContinuousIntervals": 60
+      },
+      {
+        "id": "normal-release",
+        "acceptedContinuousIntervals": 30
+      },
+      {
+        "id": "retract-hand",
+        "acceptedContinuousIntervals": 60
+      },
+      {
+        "id": "short-recovery-step-reversal",
+        "acceptedContinuousIntervals": 50
+      }
+    ],
+    "unresolved": [],
+    "minimumRailCertificate": [
+      "forearm-capsule-box / bell-half-east-rail",
+      {
+        "lowerBoundWorld": 2.249999998200053,
+        "intervalMs": [
+          845,
+          850
+        ]
+      }
+    ],
+    "minimumPlayerCertificate": [
+      "body-full40 / player-full44-support-union",
+      {
+        "lowerBoundWorld": 16.794258173106755,
+        "intervalMs": [
+          0,
+          5
+        ]
+      }
+    ],
+    "minimumShaftCertificate": [
+      "body-full40 / inserted-horizontal-shaft-conservative-box",
+      {
+        "lowerBoundWorld": 13.334200950296564,
+        "intervalMs": [
+          0,
+          5
+        ]
+      }
+    ],
+    "minimumFloorCheekCertificate": [
+      "body-full40 / fixed-slot-floor-cheek-outer-box",
+      {
+        "lowerBoundWorld": 24.0956935798049,
+        "intervalMs": [
+          0,
+          5
+        ]
+      }
+    ],
+    "allClearanceCertificates": {
+      "finite-palm-box / bell-half-column-se": {
+        "lowerBoundWorld": 0,
+        "intervalMs": [
+          995,
+          1000
+        ]
+      },
+      "body-full40 / bell-half-north-edge-rail": {
+        "lowerBoundWorld": 220.0765548924046,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "body-full40 / bell-half-west-rail": {
+        "lowerBoundWorld": 298.4688993214322,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "body-full40 / bell-half-east-rail": {
+        "lowerBoundWorld": 4.252631377009493,
+        "intervalMs": [
+          845,
+          850
+        ]
+      },
+      "body-full40 / bell-half-south-edge-west": {
+        "lowerBoundWorld": 201.45172688529902,
+        "intervalMs": [
+          410,
+          415
+        ]
+      },
+      "body-full40 / bell-half-south-edge-east": {
+        "lowerBoundWorld": 14.051674514810202,
+        "intervalMs": [
+          845,
+          850
+        ]
+      },
+      "body-full40 / bell-half-column-nw": {
+        "lowerBoundWorld": 361.10886385923004,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "body-full40 / bell-half-column-ne": {
+        "lowerBoundWorld": 211.65334063070065,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "body-full40 / bell-half-column-sw": {
+        "lowerBoundWorld": 302.6658830526607,
+        "intervalMs": [
+          275,
+          280
+        ]
+      },
+      "body-full40 / bell-half-column-se": {
+        "lowerBoundWorld": 14.68109090970055,
+        "intervalMs": [
+          845,
+          850
+        ]
+      },
+      "body-full40 / player-full44-support-union": {
+        "lowerBoundWorld": 16.794258173106755,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "body-full40 / inserted-horizontal-shaft-conservative-box": {
+        "lowerBoundWorld": 13.334200950296564,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "body-full40 / fixed-slot-floor-cheek-outer-box": {
+        "lowerBoundWorld": 24.0956935798049,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "upper-arm-capsule-box / bell-half-north-edge-rail": {
+        "lowerBoundWorld": 246.01983170065978,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "upper-arm-capsule-box / bell-half-west-rail": {
+        "lowerBoundWorld": 324.365468533398,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "upper-arm-capsule-box / bell-half-east-rail": {
+        "lowerBoundWorld": 2.968286711914318,
+        "intervalMs": [
+          835,
+          840
+        ]
+      },
+      "upper-arm-capsule-box / bell-half-south-edge-west": {
+        "lowerBoundWorld": 227.98278826507826,
+        "intervalMs": [
+          475,
+          480
+        ]
+      },
+      "upper-arm-capsule-box / bell-half-south-edge-east": {
+        "lowerBoundWorld": 12.630953797516437,
+        "intervalMs": [
+          990,
+          995
+        ]
+      },
+      "upper-arm-capsule-box / bell-half-column-nw": {
+        "lowerBoundWorld": 397.08166839167615,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "upper-arm-capsule-box / bell-half-column-ne": {
+        "lowerBoundWorld": 237.92264855163208,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "upper-arm-capsule-box / bell-half-column-sw": {
+        "lowerBoundWorld": 328.9991363939313,
+        "intervalMs": [
+          280,
+          285
+        ]
+      },
+      "upper-arm-capsule-box / bell-half-column-se": {
+        "lowerBoundWorld": 12.786941848642691,
+        "intervalMs": [
+          990,
+          995
+        ]
+      },
+      "upper-arm-capsule-box / v3-neutral-low-plate": {
+        "lowerBoundWorld": 61.74999999740004,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "upper-arm-capsule-box / deck-slab": {
+        "lowerBoundWorld": 61.74999999720001,
+        "intervalMs": [
+          595,
+          600
+        ]
+      },
+      "upper-arm-capsule-box / player-full44-support-union": {
+        "lowerBoundWorld": 42.75229415498508,
+        "intervalMs": [
+          15,
+          20
+        ]
+      },
+      "upper-arm-capsule-box / inserted-horizontal-shaft-conservative-box": {
+        "lowerBoundWorld": 73.90672104948462,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "upper-arm-capsule-box / fixed-slot-floor-cheek-outer-box": {
+        "lowerBoundWorld": 77.81166794318969,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "forearm-capsule-box / bell-half-north-edge-rail": {
+        "lowerBoundWorld": 249.27485052275745,
+        "intervalMs": [
+          10,
+          15
+        ]
+      },
+      "forearm-capsule-box / bell-half-west-rail": {
+        "lowerBoundWorld": 328.6278484956287,
+        "intervalMs": [
+          55,
+          60
+        ]
+      },
+      "forearm-capsule-box / bell-half-east-rail": {
+        "lowerBoundWorld": 2.249999998200053,
+        "intervalMs": [
+          845,
+          850
+        ]
+      },
+      "forearm-capsule-box / bell-half-south-edge-west": {
+        "lowerBoundWorld": 230.1193372384964,
+        "intervalMs": [
+          475,
+          480
+        ]
+      },
+      "forearm-capsule-box / bell-half-south-edge-east": {
+        "lowerBoundWorld": 3.952847073603924,
+        "intervalMs": [
+          995,
+          1000
+        ]
+      },
+      "forearm-capsule-box / bell-half-column-nw": {
+        "lowerBoundWorld": 402.2193017276519,
+        "intervalMs": [
+          20,
+          25
+        ]
+      },
+      "forearm-capsule-box / bell-half-column-ne": {
+        "lowerBoundWorld": 240.04952283972233,
+        "intervalMs": [
+          10,
+          15
+        ]
+      },
+      "forearm-capsule-box / bell-half-column-sw": {
+        "lowerBoundWorld": 331.2203490013593,
+        "intervalMs": [
+          270,
+          275
+        ]
+      },
+      "forearm-capsule-box / bell-half-column-se": {
+        "lowerBoundWorld": 3.249999998599833,
+        "intervalMs": [
+          995,
+          1000
+        ]
+      },
+      "forearm-capsule-box / v3-neutral-low-plate": {
+        "lowerBoundWorld": 67.24999999700009,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "forearm-capsule-box / deck-slab": {
+        "lowerBoundWorld": 62.24999999820005,
+        "intervalMs": [
+          845,
+          850
+        ]
+      },
+      "forearm-capsule-box / player-full44-support-union": {
+        "lowerBoundWorld": 46.599177952371974,
+        "intervalMs": [
+          55,
+          60
+        ]
+      },
+      "forearm-capsule-box / inserted-horizontal-shaft-conservative-box": {
+        "lowerBoundWorld": 80.72055414605653,
+        "intervalMs": [
+          55,
+          60
+        ]
+      },
+      "forearm-capsule-box / fixed-slot-floor-cheek-outer-box": {
+        "lowerBoundWorld": 84.63355493001863,
+        "intervalMs": [
+          55,
+          60
+        ]
+      },
+      "wrist-sphere-box / bell-half-north-edge-rail": {
+        "lowerBoundWorld": 255.04798038875938,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "wrist-sphere-box / bell-half-west-rail": {
+        "lowerBoundWorld": 337.32519785700146,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "wrist-sphere-box / bell-half-east-rail": {
+        "lowerBoundWorld": 2.499999998200053,
+        "intervalMs": [
+          845,
+          850
+        ]
+      },
+      "wrist-sphere-box / bell-half-south-edge-west": {
+        "lowerBoundWorld": 240.26935636260134,
+        "intervalMs": [
+          375,
+          380
+        ]
+      },
+      "wrist-sphere-box / bell-half-south-edge-east": {
+        "lowerBoundWorld": 4.301162631916985,
+        "intervalMs": [
+          995,
+          1000
+        ]
+      },
+      "wrist-sphere-box / bell-half-column-nw": {
+        "lowerBoundWorld": 412.53618261059256,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "wrist-sphere-box / bell-half-column-ne": {
+        "lowerBoundWorld": 245.81803010688517,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "wrist-sphere-box / bell-half-column-sw": {
+        "lowerBoundWorld": 340.9955774903087,
+        "intervalMs": [
+          240,
+          245
+        ]
+      },
+      "wrist-sphere-box / bell-half-column-se": {
+        "lowerBoundWorld": 3.499999998599833,
+        "intervalMs": [
+          995,
+          1000
+        ]
+      },
+      "wrist-sphere-box / v3-neutral-low-plate": {
+        "lowerBoundWorld": 67.49999999700009,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "wrist-sphere-box / deck-slab": {
+        "lowerBoundWorld": 62.5911553854519,
+        "intervalMs": [
+          845,
+          850
+        ]
+      },
+      "wrist-sphere-box / player-full44-support-union": {
+        "lowerBoundWorld": 55.2942581723064,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "wrist-sphere-box / inserted-horizontal-shaft-conservative-box": {
+        "lowerBoundWorld": 85.88776685814581,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "wrist-sphere-box / fixed-slot-floor-cheek-outer-box": {
+        "lowerBoundWorld": 90.60061177632105,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "wrist-to-palm-base-capsule-box / bell-half-north-edge-rail": {
+        "lowerBoundWorld": 255.04798038875938,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "wrist-to-palm-base-capsule-box / bell-half-west-rail": {
+        "lowerBoundWorld": 337.3251978566017,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "wrist-to-palm-base-capsule-box / bell-half-east-rail": {
+        "lowerBoundWorld": 2.499999998200053,
+        "intervalMs": [
+          845,
+          850
+        ]
+      },
+      "wrist-to-palm-base-capsule-box / bell-half-south-edge-west": {
+        "lowerBoundWorld": 239.72982442438663,
+        "intervalMs": [
+          350,
+          355
+        ]
+      },
+      "wrist-to-palm-base-capsule-box / bell-half-south-edge-east": {
+        "lowerBoundWorld": 2.549509755658893,
+        "intervalMs": [
+          995,
+          1000
+        ]
+      },
+      "wrist-to-palm-base-capsule-box / bell-half-column-nw": {
+        "lowerBoundWorld": 412.5361826102705,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "wrist-to-palm-base-capsule-box / bell-half-column-ne": {
+        "lowerBoundWorld": 245.81803010684843,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "wrist-to-palm-base-capsule-box / bell-half-column-sw": {
+        "lowerBoundWorld": 340.4628409392487,
+        "intervalMs": [
+          220,
+          225
+        ]
+      },
+      "wrist-to-palm-base-capsule-box / bell-half-column-se": {
+        "lowerBoundWorld": 0.49999999819965524,
+        "intervalMs": [
+          995,
+          1000
+        ]
+      },
+      "wrist-to-palm-base-capsule-box / v3-neutral-low-plate": {
+        "lowerBoundWorld": 67.49999999700009,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "wrist-to-palm-base-capsule-box / deck-slab": {
+        "lowerBoundWorld": 62.591155385430305,
+        "intervalMs": [
+          845,
+          850
+        ]
+      },
+      "wrist-to-palm-base-capsule-box / player-full44-support-union": {
+        "lowerBoundWorld": 55.29425817190622,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "wrist-to-palm-base-capsule-box / inserted-horizontal-shaft-conservative-box": {
+        "lowerBoundWorld": 85.88776685790447,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "wrist-to-palm-base-capsule-box / fixed-slot-floor-cheek-outer-box": {
+        "lowerBoundWorld": 90.60061177604456,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "finite-palm-box / bell-half-north-edge-rail": {
+        "lowerBoundWorld": 258.77501460652115,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "finite-palm-box / bell-half-west-rail": {
+        "lowerBoundWorld": 336.5057225525338,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "finite-palm-box / bell-half-east-rail": {
+        "lowerBoundWorld": 5.999999998200053,
+        "intervalMs": [
+          845,
+          850
+        ]
+      },
+      "finite-palm-box / bell-half-south-edge-west": {
+        "lowerBoundWorld": 238.91125587868058,
+        "intervalMs": [
+          350,
+          355
+        ]
+      },
+      "finite-palm-box / bell-half-south-edge-east": {
+        "lowerBoundWorld": 5.999999999200043,
+        "intervalMs": [
+          995,
+          1000
+        ]
+      },
+      "finite-palm-box / bell-half-column-nw": {
+        "lowerBoundWorld": 413.82200979424346,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "finite-palm-box / bell-half-column-ne": {
+        "lowerBoundWorld": 249.21478523861492,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "finite-palm-box / bell-half-column-sw": {
+        "lowerBoundWorld": 339.39011059689125,
+        "intervalMs": [
+          220,
+          225
+        ]
+      },
+      "finite-palm-box / v3-neutral-low-plate": {
+        "lowerBoundWorld": 70.99999999700009,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "finite-palm-box / deck-slab": {
+        "lowerBoundWorld": 66.04278269391855,
+        "intervalMs": [
+          845,
+          850
+        ]
+      },
+      "finite-palm-box / player-full44-support-union": {
+        "lowerBoundWorld": 54.2942581723064,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "finite-palm-box / inserted-horizontal-shaft-conservative-box": {
+        "lowerBoundWorld": 88.24326357917703,
+        "intervalMs": [
+          0,
+          5
+        ]
+      },
+      "finite-palm-box / fixed-slot-floor-cheek-outer-box": {
+        "lowerBoundWorld": 92.52253224539825,
+        "intervalMs": [
+          0,
+          5
+        ]
+      }
+    }
+  },
+  "snapshots": [
+    {
+      "id": "leave-plate-lose-balance",
+      "start": {
+        "rootImage": [
+          975,
+          588
+        ],
+        "soleZWorld": 248,
+        "shoulderWorld": [
+          4785.033492822966,
+          2888.9186602870814,
+          312
+        ],
+        "elbowWorld": [
+          4788.881946005777,
+          2891.484295742288,
+          328.3586956329259
+        ],
+        "wristWorld": [
+          4797.033492822966,
+          2896.9186602870814,
+          317
+        ],
+        "elbowInternalDegrees": 56.56570200519834,
+        "components": [
+          {
+            "id": "body-full40",
+            "b": [
+              4757.033492622867,
+              2860.9186601555625,
+              247.9999999978,
+              4797.033493023066,
+              2900.9186604185998,
+              336.0000000022
+            ]
+          },
+          {
+            "id": "upper-arm-capsule-box",
+            "b": [
+              4782.783492622467,
+              2886.6686601551623,
+              309.74999999740004,
+              4791.13194815655,
+              2893.73429717538,
+              330.6086974289624
+            ]
+          },
+          {
+            "id": "forearm-capsule-box",
+            "b": [
+              4787.131943855003,
+              2889.7342943091953,
+              315.2499999970001,
+              4798.783493023866,
+              2898.6686604194,
+              330.1086974289624
+            ]
+          },
+          {
+            "id": "wrist-sphere-box",
+            "b": [
+              4795.533492622067,
+              2895.418660154762,
+              315.4999999970001,
+              4798.533493023866,
+              2898.4186604194,
+              318.50000000299997
+            ]
+          },
+          {
+            "id": "wrist-to-palm-base-capsule-box",
+            "b": [
+              4795.5334926216665,
+              2895.418660154762,
+              315.4999999970001,
+              4798.533493024266,
+              2901.4186604198003,
+              320.5000000033999
+            ]
+          },
+          {
+            "id": "finite-palm-box",
+            "b": [
+              4794.533492622067,
+              2898.918660154762,
+              318.9999999970001,
+              4799.533493023866,
+              2901.9186604194,
+              327.00000000299997
+            ]
+          }
+        ]
+      },
+      "end": {
+        "rootImage": [
+          977,
+          599
+        ],
+        "soleZWorld": 240,
+        "shoulderWorld": [
+          4794.832535885167,
+          2942.8133971291863,
+          304
+        ],
+        "elbowWorld": [
+          4798.680989067977,
+          2945.379032584393,
+          320.3586956329259
+        ],
+        "wristWorld": [
+          4806.832535885167,
+          2950.8133971291863,
+          309
+        ],
+        "elbowInternalDegrees": 56.56570200519834,
+        "components": [
+          {
+            "id": "body-full40",
+            "b": [
+              4766.832535683688,
+              2914.813396994488,
+              239.99999999759999,
+              4806.8325360866465,
+              2954.813397263885,
+              328.00000000240004
+            ]
+          },
+          {
+            "id": "upper-arm-capsule-box",
+            "b": [
+              4792.5825356832875,
+              2940.5633969940877,
+              301.7499999972,
+              4800.93099124064,
+              2947.6290340386495,
+              322.608697449879
+            ]
+          },
+          {
+            "id": "forearm-capsule-box",
+            "b": [
+              4796.930986895314,
+              2943.6290311301364,
+              307.24999999680006,
+              4808.582536087447,
+              2952.563397264685,
+              322.108697449879
+            ]
+          },
+          {
+            "id": "wrist-sphere-box",
+            "b": [
+              4805.332535682887,
+              2949.3133969936875,
+              307.49999999680006,
+              4808.332536087447,
+              2952.313397264685,
+              310.50000000319994
+            ]
+          },
+          {
+            "id": "wrist-to-palm-base-capsule-box",
+            "b": [
+              4805.332535682487,
+              2949.3133969936875,
+              307.49999999680006,
+              4808.332536087847,
+              2955.3133972650853,
+              312.5000000035999
+            ]
+          },
+          {
+            "id": "finite-palm-box",
+            "b": [
+              4804.332535682887,
+              2952.8133969936875,
+              310.99999999680006,
+              4809.332536087447,
+              2955.813397264685,
+              319.00000000319994
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "additional-recovery-step-and-raise",
+      "start": {
+        "rootImage": [
+          977,
+          599
+        ],
+        "soleZWorld": 240,
+        "shoulderWorld": [
+          4794.832535885167,
+          2942.8133971291863,
+          304
+        ],
+        "elbowWorld": [
+          4798.680989067978,
+          2945.379032584393,
+          320.35869563292596
+        ],
+        "wristWorld": [
+          4806.832535885167,
+          2950.8133971291863,
+          309
+        ],
+        "elbowInternalDegrees": 56.56570200519834,
+        "components": [
+          {
+            "id": "body-full40",
+            "b": [
+              4766.832535684619,
+              2914.8133970042377,
+              239.9999999998,
+              4806.832536085716,
+              2954.813397254135,
+              328.0000000002
+            ]
+          },
+          {
+            "id": "upper-arm-capsule-box",
+            "b": [
+              4792.582535684219,
+              2940.5633970038375,
+              301.7499999994,
+              4800.930990324954,
+              2947.629033411321,
+              322.60869660156345
+            ]
+          },
+          {
+            "id": "forearm-capsule-box",
+            "b": [
+              4796.930987811001,
+              2943.6290317574644,
+              307.2499999984,
+              4808.582535889606,
+              2952.5633971338057,
+              322.10869660156345
+            ]
+          },
+          {
+            "id": "wrist-sphere-box",
+            "b": [
+              4805.332535880728,
+              2949.313397124567,
+              307.4999999984,
+              4808.332535889606,
+              2952.3133971338057,
+              310.5000000016
+            ]
+          },
+          {
+            "id": "wrist-to-palm-base-capsule-box",
+            "b": [
+              4805.332535880328,
+              2949.313397124567,
+              307.4999999984,
+              4808.3325358900065,
+              2955.313397134206,
+              312.5000000019999
+            ]
+          },
+          {
+            "id": "finite-palm-box",
+            "b": [
+              4804.332535880728,
+              2952.813397124567,
+              310.9999999984,
+              4809.332535889606,
+              2955.8133971338057,
+              319.0000000016
+            ]
+          }
+        ]
+      },
+      "end": {
+        "rootImage": [
+          979.05,
+          601.05
+        ],
+        "soleZWorld": 240,
+        "shoulderWorld": [
+          4804.876555023922,
+          2952.8574162679424,
+          304
+        ],
+        "elbowWorld": [
+          4816.327957372225,
+          2962.6302742980897,
+          311.89662144083695
+        ],
+        "wristWorld": [
+          4826.028708133971,
+          2970.909090909091,
+          304
+        ],
+        "elbowInternalDegrees": 120.55633975667455,
+        "components": [
+          {
+            "id": "body-full40",
+            "b": [
+              4776.876554821984,
+              2924.857416141604,
+              239.9999999998,
+              4816.876555225861,
+              2964.857416394281,
+              328.0000000002
+            ]
+          },
+          {
+            "id": "upper-arm-capsule-box",
+            "b": [
+              4802.626554821584,
+              2950.607416141204,
+              301.7499999994,
+              4818.577958274975,
+              2964.8802749994356,
+              314.146622672854
+            ]
+          },
+          {
+            "id": "forearm-capsule-box",
+            "b": [
+              4814.577956469476,
+              2960.8802735967433,
+              302.24999999820005,
+              4827.77870813861,
+              2972.6590909139104,
+              313.646622672854
+            ]
+          },
+          {
+            "id": "wrist-sphere-box",
+            "b": [
+              4824.528708129332,
+              2969.4090909042716,
+              302.49999999820005,
+              4827.52870813861,
+              2972.4090909139104,
+              305.50000000179995
+            ]
+          },
+          {
+            "id": "wrist-to-palm-base-capsule-box",
+            "b": [
+              4824.528708128932,
+              2969.4090909042716,
+              302.49999999820005,
+              4827.528708139011,
+              2975.4090909143106,
+              307.5000000021999
+            ]
+          },
+          {
+            "id": "finite-palm-box",
+            "b": [
+              4823.528708129332,
+              2972.9090909042716,
+              305.99999999820005,
+              4828.52870813861,
+              2975.9090909139104,
+              314.00000000179995
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "normal-approach",
+      "start": {
+        "rootImage": [
+          979.05,
+          601.05
+        ],
+        "soleZWorld": 240,
+        "shoulderWorld": [
+          4804.876555023923,
+          2952.8574162679424,
+          304
+        ],
+        "elbowWorld": [
+          4816.327957372225,
+          2962.6302742980893,
+          311.8966214408372
+        ],
+        "wristWorld": [
+          4826.028708133971,
+          2970.909090909091,
+          304
+        ],
+        "elbowInternalDegrees": 120.55633975666954,
+        "components": [
+          {
+            "id": "body-full40",
+            "b": [
+              4776.876554826933,
+              2924.857416146552,
+              239.9999999998,
+              4816.876555220913,
+              2964.8574163893322,
+              328.0000000002
+            ]
+          },
+          {
+            "id": "upper-arm-capsule-box",
+            "b": [
+              4802.626554826533,
+              2950.607416146152,
+              301.7499999994,
+              4818.577958245261,
+              2964.880274972865,
+              314.14662262873077
+            ]
+          },
+          {
+            "id": "forearm-capsule-box",
+            "b": [
+              4814.57795649919,
+              2960.8802736233133,
+              302.2499999994001,
+              4827.778708134571,
+              2972.659090910291,
+              313.64662262873077
+            ]
+          },
+          {
+            "id": "wrist-sphere-box",
+            "b": [
+              4824.528708133371,
+              2969.409090907891,
+              302.4999999994001,
+              4827.528708134571,
+              2972.409090910291,
+              305.5000000005999
+            ]
+          },
+          {
+            "id": "wrist-to-palm-base-capsule-box",
+            "b": [
+              4824.528708132971,
+              2969.409090907891,
+              302.4999999994001,
+              4827.528708134972,
+              2975.4090909106912,
+              307.5000000009999
+            ]
+          },
+          {
+            "id": "finite-palm-box",
+            "b": [
+              4823.528708133371,
+              2972.909090907891,
+              305.9999999994001,
+              4828.528708134571,
+              2975.909090910291,
+              314.0000000005999
+            ]
+          }
+        ]
+      },
+      "end": {
+        "rootImage": [
+          979.05,
+          601.05
+        ],
+        "soleZWorld": 240,
+        "shoulderWorld": [
+          4804.876555023923,
+          2952.8574162679424,
+          304
+        ],
+        "elbowWorld": [
+          4816.212657510021,
+          2964.1396691901136,
+          309.7622521139593
+        ],
+        "wristWorld": [
+          4826.028708133971,
+          2973.909090909091,
+          304
+        ],
+        "elbowInternalDegrees": 137.5957287710538,
+        "components": [
+          {
+            "id": "body-full40",
+            "b": [
+              4776.876554826933,
+              2924.857416146552,
+              239.9999999998,
+              4816.876555220913,
+              2964.8574163893322,
+              328.0000000002
+            ]
+          },
+          {
+            "id": "upper-arm-capsule-box",
+            "b": [
+              4802.626554826533,
+              2950.607416146152,
+              301.7499999994,
+              4818.462658361176,
+              2966.3896699229085,
+              312.0122537530983
+            ]
+          },
+          {
+            "id": "forearm-capsule-box",
+            "b": [
+              4814.462656658867,
+              2962.3896684573187,
+              302.24999999920004,
+              4827.7787081347715,
+              2975.659090910491,
+              311.5122537530983
+            ]
+          },
+          {
+            "id": "wrist-sphere-box",
+            "b": [
+              4824.528708133171,
+              2972.409090907691,
+              302.49999999920004,
+              4827.5287081347715,
+              2975.409090910491,
+              305.50000000079996
+            ]
+          },
+          {
+            "id": "wrist-to-palm-base-capsule-box",
+            "b": [
+              4824.528708132771,
+              2972.409090907691,
+              302.49999999920004,
+              4827.528708135172,
+              2978.4090909108913,
+              307.5000000011999
+            ]
+          },
+          {
+            "id": "finite-palm-box",
+            "b": [
+              4823.528708133171,
+              2975.909090907691,
+              305.99999999920004,
+              4828.5287081347715,
+              2978.909090910491,
+              314.00000000079996
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "brace",
+      "start": {
+        "rootImage": [
+          979.05,
+          601.05
+        ],
+        "soleZWorld": 240,
+        "shoulderWorld": [
+          4804.876555023923,
+          2952.8574162679424,
+          304
+        ],
+        "elbowWorld": [
+          4816.212657510021,
+          2964.1396691901136,
+          309.76225211395933
+        ],
+        "wristWorld": [
+          4826.028708133971,
+          2973.909090909091,
+          304
+        ],
+        "elbowInternalDegrees": 137.5957287710538,
+        "components": [
+          {
+            "id": "body-full40",
+            "b": [
+              4776.876554826933,
+              2924.857416146552,
+              239.9999999998,
+              4816.876555220913,
+              2964.8574163893322,
+              328.0000000002
+            ]
+          },
+          {
+            "id": "upper-arm-capsule-box",
+            "b": [
+              4802.626554826533,
+              2950.607416146152,
+              301.7499999994,
+              4818.462658358905,
+              2966.3896699203246,
+              312.01225374686277
+            ]
+          },
+          {
+            "id": "forearm-capsule-box",
+            "b": [
+              4814.462656661138,
+              2962.3896684599026,
+              302.2499999998,
+              4827.778708134171,
+              2975.659090909291,
+              311.51225374686277
+            ]
+          },
+          {
+            "id": "wrist-sphere-box",
+            "b": [
+              4824.528708133771,
+              2972.409090908891,
+              302.4999999998,
+              4827.528708134171,
+              2975.409090909291,
+              305.5000000002
+            ]
+          },
+          {
+            "id": "wrist-to-palm-base-capsule-box",
+            "b": [
+              4824.528708133371,
+              2972.409090908891,
+              302.4999999998,
+              4827.528708134571,
+              2978.4090909096913,
+              307.5000000005999
+            ]
+          },
+          {
+            "id": "finite-palm-box",
+            "b": [
+              4823.528708133771,
+              2975.909090908891,
+              305.9999999998,
+              4828.528708134171,
+              2978.909090909291,
+              314.0000000002
+            ]
+          }
+        ]
+      },
+      "end": {
+        "rootImage": [
+          979.05,
+          601.05
+        ],
+        "soleZWorld": 240,
+        "shoulderWorld": [
+          4804.876555023923,
+          2952.8574162679424,
+          304
+        ],
+        "elbowWorld": [
+          4816.212657510021,
+          2964.1396691901136,
+          309.76225211395933
+        ],
+        "wristWorld": [
+          4826.028708133971,
+          2973.909090909091,
+          304
+        ],
+        "elbowInternalDegrees": 137.5957287710538,
+        "components": [
+          {
+            "id": "body-full40",
+            "b": [
+              4776.876554826933,
+              2924.857416146552,
+              239.9999999998,
+              4816.876555220913,
+              2964.8574163893322,
+              328.0000000002
+            ]
+          },
+          {
+            "id": "upper-arm-capsule-box",
+            "b": [
+              4802.626554826533,
+              2950.607416146152,
+              301.7499999994,
+              4818.462658358905,
+              2966.3896699203246,
+              312.01225374686277
+            ]
+          },
+          {
+            "id": "forearm-capsule-box",
+            "b": [
+              4814.462656661138,
+              2962.3896684599026,
+              302.2499999998,
+              4827.778708134171,
+              2975.659090909291,
+              311.51225374686277
+            ]
+          },
+          {
+            "id": "wrist-sphere-box",
+            "b": [
+              4824.528708133771,
+              2972.409090908891,
+              302.4999999998,
+              4827.528708134171,
+              2975.409090909291,
+              305.5000000002
+            ]
+          },
+          {
+            "id": "wrist-to-palm-base-capsule-box",
+            "b": [
+              4824.528708133371,
+              2972.409090908891,
+              302.4999999998,
+              4827.528708134571,
+              2978.4090909096913,
+              307.5000000005999
+            ]
+          },
+          {
+            "id": "finite-palm-box",
+            "b": [
+              4823.528708133771,
+              2975.909090908891,
+              305.9999999998,
+              4828.528708134171,
+              2978.909090909291,
+              314.0000000002
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "normal-release",
+      "start": {
+        "rootImage": [
+          979.05,
+          601.05
+        ],
+        "soleZWorld": 240,
+        "shoulderWorld": [
+          4804.876555023923,
+          2952.8574162679424,
+          304
+        ],
+        "elbowWorld": [
+          4816.212657510021,
+          2964.1396691901136,
+          309.76225211395933
+        ],
+        "wristWorld": [
+          4826.028708133971,
+          2973.909090909091,
+          304
+        ],
+        "elbowInternalDegrees": 137.5957287710538,
+        "components": [
+          {
+            "id": "body-full40",
+            "b": [
+              4776.876554826933,
+              2924.857416146552,
+              239.9999999998,
+              4816.876555220913,
+              2964.8574163893322,
+              328.0000000002
+            ]
+          },
+          {
+            "id": "upper-arm-capsule-box",
+            "b": [
+              4802.626554826533,
+              2950.607416146152,
+              301.7499999994,
+              4818.462658360626,
+              2966.3896699223606,
+              312.01225375167553
+            ]
+          },
+          {
+            "id": "forearm-capsule-box",
+            "b": [
+              4814.462656659417,
+              2962.3896684578667,
+              302.2499999994001,
+              4827.778708134571,
+              2975.659090910291,
+              311.51225375167553
+            ]
+          },
+          {
+            "id": "wrist-sphere-box",
+            "b": [
+              4824.528708133371,
+              2972.409090907891,
+              302.4999999994001,
+              4827.528708134571,
+              2975.409090910291,
+              305.5000000005999
+            ]
+          },
+          {
+            "id": "wrist-to-palm-base-capsule-box",
+            "b": [
+              4824.528708132971,
+              2972.409090907891,
+              302.4999999994001,
+              4827.528708134972,
+              2978.4090909106912,
+              307.5000000009999
+            ]
+          },
+          {
+            "id": "finite-palm-box",
+            "b": [
+              4823.528708133371,
+              2975.909090907891,
+              305.9999999994001,
+              4828.528708134571,
+              2978.909090910291,
+              314.0000000005999
+            ]
+          }
+        ]
+      },
+      "end": {
+        "rootImage": [
+          979.05,
+          601.05
+        ],
+        "soleZWorld": 240,
+        "shoulderWorld": [
+          4804.876555023923,
+          2952.8574162679424,
+          304
+        ],
+        "elbowWorld": [
+          4816.327957372225,
+          2962.6302742980893,
+          311.8966214408372
+        ],
+        "wristWorld": [
+          4826.028708133971,
+          2970.909090909091,
+          304
+        ],
+        "elbowInternalDegrees": 120.55633975666954,
+        "components": [
+          {
+            "id": "body-full40",
+            "b": [
+              4776.876554826933,
+              2924.857416146552,
+              239.9999999998,
+              4816.876555220913,
+              2964.8574163893322,
+              328.0000000002
+            ]
+          },
+          {
+            "id": "upper-arm-capsule-box",
+            "b": [
+              4802.626554826533,
+              2950.607416146152,
+              301.7499999994,
+              4818.577958245858,
+              2964.880274973392,
+              314.14662262982824
+            ]
+          },
+          {
+            "id": "forearm-capsule-box",
+            "b": [
+              4814.577956498592,
+              2960.8802736227867,
+              302.24999999920004,
+              4827.7787081347715,
+              2972.659090910491,
+              313.64662262982824
+            ]
+          },
+          {
+            "id": "wrist-sphere-box",
+            "b": [
+              4824.528708133171,
+              2969.409090907691,
+              302.49999999920004,
+              4827.5287081347715,
+              2972.409090910491,
+              305.50000000079996
+            ]
+          },
+          {
+            "id": "wrist-to-palm-base-capsule-box",
+            "b": [
+              4824.528708132771,
+              2969.409090907691,
+              302.49999999920004,
+              4827.528708135172,
+              2975.4090909108913,
+              307.5000000011999
+            ]
+          },
+          {
+            "id": "finite-palm-box",
+            "b": [
+              4823.528708133171,
+              2972.909090907691,
+              305.99999999920004,
+              4828.5287081347715,
+              2975.909090910491,
+              314.00000000079996
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "retract-hand",
+      "start": {
+        "rootImage": [
+          979.05,
+          601.05
+        ],
+        "soleZWorld": 240,
+        "shoulderWorld": [
+          4804.876555023923,
+          2952.8574162679424,
+          304
+        ],
+        "elbowWorld": [
+          4816.327957372225,
+          2962.6302742980897,
+          311.8966214408372
+        ],
+        "wristWorld": [
+          4826.028708133971,
+          2970.909090909091,
+          304
+        ],
+        "elbowInternalDegrees": 120.55633975666954,
+        "components": [
+          {
+            "id": "body-full40",
+            "b": [
+              4776.876554826933,
+              2924.857416146552,
+              239.9999999998,
+              4816.876555220913,
+              2964.8574163893322,
+              328.0000000002
+            ]
+          },
+          {
+            "id": "upper-arm-capsule-box",
+            "b": [
+              4802.626554826533,
+              2950.607416146152,
+              301.7499999994,
+              4818.577958250123,
+              2964.8802749769334,
+              314.14662263736403
+            ]
+          },
+          {
+            "id": "forearm-capsule-box",
+            "b": [
+              4814.577956494328,
+              2960.8802736192456,
+              302.2499999984,
+              4827.778708136401,
+              2972.6590909117017,
+              313.64662263736403
+            ]
+          },
+          {
+            "id": "wrist-sphere-box",
+            "b": [
+              4824.528708131541,
+              2969.4090909064803,
+              302.4999999984,
+              4827.528708136401,
+              2972.4090909117017,
+              305.5000000016
+            ]
+          },
+          {
+            "id": "wrist-to-palm-base-capsule-box",
+            "b": [
+              4824.528708131141,
+              2969.4090909064803,
+              302.4999999984,
+              4827.5287081368015,
+              2975.409090912102,
+              307.5000000019999
+            ]
+          },
+          {
+            "id": "finite-palm-box",
+            "b": [
+              4823.528708131541,
+              2972.9090909064803,
+              305.9999999984,
+              4828.528708136401,
+              2975.9090909117017,
+              314.0000000016
+            ]
+          }
+        ]
+      },
+      "end": {
+        "rootImage": [
+          979.05,
+          601.05
+        ],
+        "soleZWorld": 240,
+        "shoulderWorld": [
+          4804.876555023923,
+          2952.8574162679424,
+          304
+        ],
+        "elbowWorld": [
+          4808.725008206733,
+          2955.423051723149,
+          320.35869563292584
+        ],
+        "wristWorld": [
+          4816.876555023923,
+          2960.8574162679424,
+          309
+        ],
+        "elbowInternalDegrees": 56.56570200519834,
+        "components": [
+          {
+            "id": "body-full40",
+            "b": [
+              4776.876554826933,
+              2924.857416146552,
+              239.9999999998,
+              4816.876555220913,
+              2964.8574163893322,
+              328.0000000002
+            ]
+          },
+          {
+            "id": "upper-arm-capsule-box",
+            "b": [
+              4802.626554826533,
+              2950.607416146152,
+              301.7499999994,
+              4810.97500943339,
+              2957.673052526971,
+              322.60869657616786
+            ]
+          },
+          {
+            "id": "forearm-capsule-box",
+            "b": [
+              4806.975006980076,
+              2953.6730509193267,
+              307.24999999820005,
+              4818.626555026553,
+              2962.6074162707528,
+              322.10869657616786
+            ]
+          },
+          {
+            "id": "wrist-sphere-box",
+            "b": [
+              4815.376555021293,
+              2959.357416265132,
+              307.49999999820005,
+              4818.376555026553,
+              2962.3574162707528,
+              310.50000000179995
+            ]
+          },
+          {
+            "id": "wrist-to-palm-base-capsule-box",
+            "b": [
+              4815.376555020893,
+              2959.357416265132,
+              307.49999999820005,
+              4818.376555026954,
+              2965.357416271153,
+              312.5000000021999
+            ]
+          },
+          {
+            "id": "finite-palm-box",
+            "b": [
+              4814.376555021293,
+              2962.857416265132,
+              310.99999999820005,
+              4819.376555026553,
+              2965.8574162707528,
+              319.00000000179995
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "short-recovery-step-reversal",
+      "start": {
+        "rootImage": [
+          979.05,
+          601.05
+        ],
+        "soleZWorld": 240,
+        "shoulderWorld": [
+          4804.876555023923,
+          2952.8574162679424,
+          304
+        ],
+        "elbowWorld": [
+          4808.725008206733,
+          2955.423051723149,
+          320.3586956329259
+        ],
+        "wristWorld": [
+          4816.876555023923,
+          2960.8574162679424,
+          309
+        ],
+        "elbowInternalDegrees": 56.56570200519834,
+        "components": [
+          {
+            "id": "body-full40",
+            "b": [
+              4776.876554822965,
+              2924.8574161425836,
+              239.9999999998,
+              4816.8765552248815,
+              2964.857416393301,
+              328.0000000002
+            ]
+          },
+          {
+            "id": "upper-arm-capsule-box",
+            "b": [
+              4802.626554822565,
+              2950.6074161421834,
+              301.7499999994,
+              4810.975010337277,
+              2957.6730531231765,
+              322.6086974022323
+            ]
+          },
+          {
+            "id": "forearm-capsule-box",
+            "b": [
+              4806.975006076189,
+              2953.673050323121,
+              307.24999999900007,
+              4818.626555225682,
+              2962.607416394101,
+              322.1086974022323
+            ]
+          },
+          {
+            "id": "wrist-sphere-box",
+            "b": [
+              4815.3765548221645,
+              2959.3574161417832,
+              307.49999999900007,
+              4818.376555225682,
+              2962.357416394101,
+              310.50000000099993
+            ]
+          },
+          {
+            "id": "wrist-to-palm-base-capsule-box",
+            "b": [
+              4815.376554821764,
+              2959.3574161417832,
+              307.49999999900007,
+              4818.376555226082,
+              2965.3574163945013,
+              312.5000000013999
+            ]
+          },
+          {
+            "id": "finite-palm-box",
+            "b": [
+              4814.3765548221645,
+              2962.8574161417832,
+              310.99999999900007,
+              4819.376555225682,
+              2965.857416394101,
+              319.00000000099993
+            ]
+          }
+        ]
+      },
+      "end": {
+        "rootImage": [
+          977,
+          599
+        ],
+        "soleZWorld": 240,
+        "shoulderWorld": [
+          4794.832535885167,
+          2942.8133971291863,
+          304
+        ],
+        "elbowWorld": [
+          4798.680989067976,
+          2945.379032584393,
+          320.3586956329259
+        ],
+        "wristWorld": [
+          4806.832535885167,
+          2950.8133971291863,
+          309
+        ],
+        "elbowInternalDegrees": 56.56570200519834,
+        "components": [
+          {
+            "id": "body-full40",
+            "b": [
+              4766.8325356836385,
+              2914.813397003258,
+              239.9999999998,
+              4806.832536086696,
+              2954.813397255115,
+              328.0000000002
+            ]
+          },
+          {
+            "id": "upper-arm-capsule-box",
+            "b": [
+              4792.582535683238,
+              2940.563397002858,
+              301.7499999994,
+              4800.9309912048475,
+              2947.6290339891907,
+              322.6086974076912
+            ]
+          },
+          {
+            "id": "forearm-capsule-box",
+            "b": [
+              4796.9309869311055,
+              2943.6290311795956,
+              307.24999999900007,
+              4808.582536087496,
+              2952.5633972559153,
+              322.1086974076912
+            ]
+          },
+          {
+            "id": "wrist-sphere-box",
+            "b": [
+              4805.332535682838,
+              2949.313397002458,
+              307.49999999900007,
+              4808.332536087496,
+              2952.3133972559153,
+              310.50000000099993
+            ]
+          },
+          {
+            "id": "wrist-to-palm-base-capsule-box",
+            "b": [
+              4805.332535682438,
+              2949.313397002458,
+              307.49999999900007,
+              4808.332536087896,
+              2955.3133972563155,
+              312.5000000013999
+            ]
+          },
+          {
+            "id": "finite-palm-box",
+            "b": [
+              4804.332535682838,
+              2952.813397002458,
+              310.99999999900007,
+              4809.332536087496,
+              2955.8133972559153,
+              319.00000000099993
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "retainedInterfaceLimits": {
+    "fixedPlayerPlatePlanOverlapWorld": [
+      7.301435406698147,
+      7.301435406698602
+    ],
+    "playerSupport": "The full44 projection overlaps the low plate corner. Treating the entire44x44x88 prism as starting at240 would intersect the plate. This audit avoids that uncertainty conservatively for NPC-vs-player, but does not approve player support, foot stance or insertion. Main must define it separately.",
+    "departure": "Full40 envelope has partial plate support then an unsupported kinematic eight-world descent. No load, COM, footfall, friction or successful human recovery has been proved.",
+    "motionInterface": "All mallet, rope and mechanism components must be parked and cleared independently; not certified here.",
+    "rig": "Fixed new-design arm proportions, palm box, wrist connection and elbow limits only; no validated shoulder/wrist ROM, mesh self-collision, musculature or actual human measurements.",
+    "runtime": "No browser, keyboard, runtime animation, combat, production or full-chapter test was performed."
+  },
+  "approvals": {
+    "human": "pending",
+    "art": "pending",
+    "productionApproved": false,
+    "M01Approved": false
+  }
+}

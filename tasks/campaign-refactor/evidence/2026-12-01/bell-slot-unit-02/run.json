@@ -1,0 +1,73 @@
+{
+  "command": "node --test --test-reporter=tap tests/tools/bell-slot-study.test.mjs",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T05:47:13.656Z",
+  "finishedAt": "2026-12-01T05:47:13.830Z",
+  "exitCode": 0,
+  "signal": null,
+  "hashesBefore": [
+    {
+      "path": "tools/lib/bell-slot-study.mjs",
+      "sha256": "6c3653da98a60961b39c4213be0f47b11441d5006f7ea0ee21cef1c2af993504"
+    },
+    {
+      "path": "tests/tools/bell-slot-study.test.mjs",
+      "sha256": "a4a336917cb2c754dad2e05652ac2a05df721eac1a8cd0ecff1ceb3a4887307b"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v3.json",
+      "sha256": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc"
+    }
+  ],
+  "hashesAfter": [
+    {
+      "path": "tools/lib/bell-slot-study.mjs",
+      "sha256": "6c3653da98a60961b39c4213be0f47b11441d5006f7ea0ee21cef1c2af993504"
+    },
+    {
+      "path": "tests/tools/bell-slot-study.test.mjs",
+      "sha256": "a4a336917cb2c754dad2e05652ac2a05df721eac1a8cd0ecff1ceb3a4887307b"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v3.json",
+      "sha256": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc"
+    }
+  ],
+  "preservedEvidence": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-unit-01/exit.txt",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-unit-01/probes.json",
+      "sha256": "4553dd320a8639cf6e997f9462340a59a92ecf745cfb7cf5bf09668390b7a76f",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-unit-01/run.json",
+      "sha256": "7bdaeb8c37454bf53d93030b74762f727ca6df8e2544741e8b84ba07407b8a08",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-unit-01/source-check.json",
+      "sha256": "60e2f16a5afccbbe2f81eafcbccf6019311397c001b93cd1046637e6f08e4fb7",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-unit-01/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-unit-01/stdout.txt",
+      "sha256": "61c317d2cbb02e28428e474b9e5d38a4e08f383a57035a68f13f0bc3b53ee6de",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v3-build-01.json",
+      "sha256": "2f44201d0915eb76acb34b2e9be0884f7460f63162bbb43c95694765feed36e1",
+      "unchanged": true
+    }
+  ]
+}

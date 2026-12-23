@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "chapterId": "01",
+  "title": "血夜",
+  "version": "v15",
+  "outputStem": "01-blood-night-v15",
+  "artifactRole": "roof-open-interior-ground-study-not-approved-master",
+  "prompt": "Use case: precise-object-edit. Edit this roof-open monastery floor-study map with ONLY a texture cleanup. In the long archive room on the left, remove every tiny pseudo-character, glyph and book-spine marking from both shelf strips against the west wall. Keep the two shelf footprints, replace their busy contents with a few plain closed books viewed from above: simple blank solid rectangles with no inscriptions, no ruled rows, no hatching that resembles text. On the floor of the large northern main hall, the archive room, the two southern gate passages and the center of the southern courtyard, erase the dense small square paving grids. Replace them with mostly blank warm rice paper and just a few pale irregular stone seams. On the small bell platform at middle-right, reduce the dense board lines to a few widely spaced pale wood seams, while keeping every actual stair tread, side rail, column-top and platform edge unchanged. Preserve all structural lines: walls, columns, shelves' outer bounds, the archive desk, main altar, threshold edges and existing stairs. Do not add or remove any roof or building, do not resize or relocate any room, do not move objects or alter roads, cliffs, bamboo, rocks or garden beds. Keep both restored object clusters inside the southern courtyard, the east main-court opening, herb-garden loop and bottom T landing. Keep all existing floors and thresholds exactly in the same places; this request does not redesign or approve them. Maintain strict vertical overhead, black-gray expressive ink and warm paper. No text, symbols, labels, arrows, characters, people, dynamic door leaves, bell/hammer/crossbeam, lamps, ash, UI, border, inset or side-by-side comparison. Output one full square map with identical framing.",
+  "referenced_image_paths": [
+    "C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png"
+  ],
+  "transparent_background": false,
+  "generatedSource": "C:/Users/lzorz/.codex/generated_images/01a21fd1-1e8a-74a0-9fa3-f344213eb2b8/call_17febc5fb148487faa8fb9a445740d53.png",
+  "serviceResult": "SUCCEEDED",
+  "agentVisualResult": "interior-textures-simplified-pending-independent-review",
+  "observations": [
+    "Archive shelf pseudo-character marks are replaced with plain block forms. Dense floor grids in the main hall, archive and gate area are substantially reduced; bell-platform board seams are fewer.",
+    "Five open-roof spaces, columns, altar, desk, stair treads, courtyard objects and key exterior openings appear retained. No whole-image pixel identity is asserted.",
+    "The broader archive floor and gate-courtyard paving changes inherited from v14 remain unapproved; threshold cross-lines, indoor topology, layers, dynamic props, world size and collision are still unverified.",
+    "This is a texture-cleaned interior study, not a selected exterior replacement, registered ground layer, HD master or production mask."
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "recordedAt": "2026-11-29T06:42:13.224Z",
+  "inputs": [
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    }
+  ],
+  "original": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v15.png",
+  "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v15.png",
+  "sha256": "c983dc2023ac50f85334ded3ddbe8e6c9623591ae3a9960be4ddd4acf328e63f",
+  "originalSha256": "c983dc2023ac50f85334ded3ddbe8e6c9623591ae3a9960be4ddd4acf328e63f",
+  "originalFormat": "png",
+  "width": 1254,
+  "height": 1254,
+  "decodedRgbSha256": "5c3f37d284ed8fadd8ca8e2806c3d97a56fa439e1903669c15481d8b6c1ec863",
+  "pngConversionPixelIdentical": true,
+  "highResolutionApproved": false,
+  "collisionVerified": false,
+  "maskVerified": false
+}

@@ -1,0 +1,744 @@
+{
+  "schemaVersion": 1,
+  "id": "bell-rescue-v8",
+  "date": "2026-12-01",
+  "status": "proposal-not-approved",
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "profileId": "aque-unified-candidate-v6",
+  "worldPerImage": 4.899521531100478,
+  "startMs": 9000,
+  "durationMs": 47000,
+  "units": {
+    "xy": "1254-source-image-px",
+    "z": "world-up",
+    "lengths": "world",
+    "time": "global-ms-including-v7"
+  },
+  "sourceBindings": [
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+    },
+    {
+      "path": "tools/lib/bell-sequence-v7.mjs",
+      "sha256": "4b30e29ca8f061f62721ddc0bb401b62a32255ab267dd581ec393fee0d13898e"
+    },
+    {
+      "path": "tools/lib/bell-character-profile.mjs",
+      "sha256": "d906b219f7e9c4d9ae29f0520e4f9884baad1828e1dd35bb82478422a3edd0bc"
+    },
+    {
+      "path": "tools/lib/bell-direct-release.mjs",
+      "sha256": "7d76fe92fd093313549a32d1374e288f4b2d7c4d04e36ad21cd38226b9589984"
+    },
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa"
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-sequence-v7.json",
+      "sha256": "c3f45d508e326f49c9fbe0014671eed17e9fb1da19c1a81af3c12bd20274e59d"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-profile-v6.json",
+      "sha256": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-v6.json",
+      "sha256": "beb7988ab715ebeabddf03b76edb1508dda78b67c9624da3bc31ae894d8c038a"
+    }
+  ],
+  "installation": {
+    "basis": "new-v8-installation-hypothesis-present-from-time-zero; NOT a 9000ms teleport; old sources unchanged",
+    "bellCenterImage": [
+      949,
+      573.78671875
+    ],
+    "bellTranslationImage": [
+      -15.14202897603866,
+      0
+    ],
+    "yokeCrossbarCenterZWorld": 554,
+    "yokePostTopZWorld": 554,
+    "hangerEndZWorld": 550,
+    "reason": "Old bell X964.142 cannot receive the X949 YZ-plane head. Raise existing yoke beam (same4 radius) from354 to554 because the moving north brace crosses its Y during the northward carriage stroke. Preserve both posts and lengthen same hanger. Old v7 result is not a certificate for this changed installation.",
+    "unchanged": [
+      "all original four columns/rails/deck/stair",
+      "seat",
+      "cradle retained at original position, unused",
+      "plate/current slot/receiver/rest/full retained sheath",
+      "same head/rope/guide/link/ties/braces/crossbar/rack IDs"
+    ]
+  },
+  "motion": {
+    "worldPerImage": 4.899521531100478,
+    "pivotImage": [
+      949,
+      607
+    ],
+    "horizontalAxis": [
+      0,
+      1
+    ],
+    "slideAxis": [
+      0,
+      -1
+    ],
+    "ropeLengthWorld": 140,
+    "headRadiusWorld": 20,
+    "headShape": "sphere",
+    "ropeLengthSemantics": "pivot-to-head-center; exposed taut rope length=140-20=120world to nearest sphere surface",
+    "exposedRopeLengthWorld": 120,
+    "ropeRadiusWorld": 1.5,
+    "keyframes": [
+      {
+        "id": "v7-key-0",
+        "timeMs": 0,
+        "angleDegrees": -32,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      },
+      {
+        "id": "v7-key-1",
+        "timeMs": 600,
+        "angleDegrees": -32,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      },
+      {
+        "id": "v7-key-2",
+        "timeMs": 800,
+        "angleDegrees": -32,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      },
+      {
+        "id": "v7-key-3",
+        "timeMs": 2400,
+        "angleDegrees": 32,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      },
+      {
+        "id": "v7-key-4",
+        "timeMs": 3200,
+        "angleDegrees": -20,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      },
+      {
+        "id": "v7-key-5",
+        "timeMs": 3500,
+        "angleDegrees": -20,
+        "pivotHeightWorld": 408,
+        "slideWorld": 0
+      },
+      {
+        "id": "v7-key-6",
+        "timeMs": 4700,
+        "angleDegrees": 32,
+        "pivotHeightWorld": 408,
+        "slideWorld": 0
+      },
+      {
+        "id": "v7-key-7",
+        "timeMs": 5200,
+        "angleDegrees": 45,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      },
+      {
+        "id": "v7-key-8",
+        "timeMs": 5500,
+        "angleDegrees": 45,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      },
+      {
+        "id": "v7-key-9",
+        "timeMs": 9000,
+        "angleDegrees": 45,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      },
+      {
+        "id": "v8-18000",
+        "timeMs": 18000,
+        "angleDegrees": 45,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      },
+      {
+        "id": "v8-21100",
+        "timeMs": 21100,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      },
+      {
+        "id": "v8-21900",
+        "timeMs": 21900,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 0
+      },
+      {
+        "id": "v8-23900",
+        "timeMs": 23900,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 0
+      },
+      {
+        "id": "v8-24400",
+        "timeMs": 24400,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 10.698564593301436
+      },
+      {
+        "id": "v8-24900",
+        "timeMs": 24900,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 20.03157894736831
+      },
+      {
+        "id": "v8-25400",
+        "timeMs": 25400,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 29.340669856459105
+      },
+      {
+        "id": "v8-25900",
+        "timeMs": 25900,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 43.54928229665094
+      },
+      {
+        "id": "v8-26400",
+        "timeMs": 26400,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 56.77799043062245
+      },
+      {
+        "id": "v8-26900",
+        "timeMs": 26900,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 70.0066985645934
+      },
+      {
+        "id": "v8-27400",
+        "timeMs": 27400,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 92.13492822966485
+      },
+      {
+        "id": "v8-27900",
+        "timeMs": 27900,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 110.72918660287093
+      },
+      {
+        "id": "v8-28300",
+        "timeMs": 28300,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 110.72918660287093
+      },
+      {
+        "id": "v8-28800",
+        "timeMs": 28800,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 92.13492822966485
+      },
+      {
+        "id": "v8-29300",
+        "timeMs": 29300,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 70.0066985645934
+      },
+      {
+        "id": "v8-29800",
+        "timeMs": 29800,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 56.77799043062245
+      },
+      {
+        "id": "v8-30300",
+        "timeMs": 30300,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 43.54928229665094
+      },
+      {
+        "id": "v8-30800",
+        "timeMs": 30800,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 29.340669856459105
+      },
+      {
+        "id": "v8-31300",
+        "timeMs": 31300,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 20.03157894736831
+      },
+      {
+        "id": "v8-31800",
+        "timeMs": 31800,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 10.698564593301436
+      },
+      {
+        "id": "v8-32300",
+        "timeMs": 32300,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 0
+      },
+      {
+        "id": "v8-33300",
+        "timeMs": 33300,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 0
+      },
+      {
+        "id": "v8-34100",
+        "timeMs": 34100,
+        "angleDegrees": 0,
+        "pivotHeightWorld": 440,
+        "slideWorld": 0
+      },
+      {
+        "id": "v8-36100",
+        "timeMs": 36100,
+        "angleDegrees": 45,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      },
+      {
+        "id": "v8-47000",
+        "timeMs": 47000,
+        "angleDegrees": 45,
+        "pivotHeightWorld": 420,
+        "slideWorld": 0
+      }
+    ],
+    "floor": {
+      "groundHeightWorld": 0,
+      "halfHeightWorld": 240,
+      "stairBottomY": 652,
+      "stairTopY": 602,
+      "rampTopY": 608,
+      "deckThicknessWorld": 12,
+      "stairFormula": "240*clamp((652-y)/(652-608),0,1); y608..602 is flat upper landing; seam remains602",
+      "basis": "new-design-height-hypothesis; all XY floors/rails/columns retained",
+      "stairHeadGeometryMeaning": "旧half-stair-head XY矩形只标可支撑覆盖；其y>608部分与ramp共用同一表面，不另造240高平板；y<=608为240平顶，原half deck y<=608 unchanged."
+    },
+    "actorBodyHeightWorld": 102,
+    "npcBodyHeightWorld": 102,
+    "easing": "s(u)=3*u*u-2*u*u*u",
+    "interpolation": "smoothstep each key; carry root equals midpoint of finite stance/swing sole XY and shares slide keys",
+    "pivotFormula": "[949,607-slideWorld/S,pivotHeightWorld]",
+    "headFormula": "pivot+[0,140*sin(theta)/S,-140*cos(theta)]",
+    "ropeEndFormula": "pivot+[0,120*sin(theta)/S,-120*cos(theta)]",
+    "basis": "new-v8-full-story-kinematic-candidate",
+    "revisionNote": "Frozen v7 0..9000 motion prefix, then return/height440/same assembly north slide to one tangent bell contact/reverse/stow. No phantom independent head."
+  },
+  "character": {
+    "initialRoot": [
+      949,
+      585.5061963380336,
+      248
+    ],
+    "riseRoot": [
+      949,
+      588.7718213380336,
+      248
+    ],
+    "riseEndMs": 10800,
+    "gaitPelvisHeightWorld": 52,
+    "footLiftWorld": 24,
+    "pillarRoot": [
+      978.8,
+      602,
+      240
+    ],
+    "pillarHand": [
+      983.3876953125,
+      608.7,
+      319
+    ],
+    "pillarHandIndex": 0,
+    "pillarId": "bell-half-column-se",
+    "carryRootStart": [
+      959,
+      603.9384765625,
+      240
+    ],
+    "carryFacingDegrees": 180,
+    "carryTorsoPitchDegrees": 19.47122063449069,
+    "carryRootHeadOffsetWorld": [
+      49,
+      -15,
+      -60
+    ],
+    "carryGrip": {
+      "handIndex": 1,
+      "componentId": "permanent-handle-0",
+      "tangentWorld": 26
+    },
+    "cradlePalm": {
+      "handIndex": 0,
+      "headOffsetWorld": [
+        22,
+        0,
+        -6.708203932499369
+      ],
+      "contact": "radius3 palm externally tangent to same radius20 head; no penetration exemption"
+    },
+    "fullMovementSizeWorld": 40,
+    "fixedBonesWorld": {
+      "arms": [
+        20,
+        18
+      ],
+      "legs": [
+        24,
+        32
+      ]
+    },
+    "gaitMeaning": "Authored alternating feet,24world swing lift; at least one finite sole remains on a source support. Not locomotion input or load approval. On ramp finite soles tilt to its plane; IK targets use ankle4world along normal, bones unchanged."
+  },
+  "walks": [
+    {
+      "id": "to-pillar",
+      "fromMs": 10800,
+      "toMs": 15200,
+      "facingDegrees": 90,
+      "waypoints": [
+        [
+          949,
+          588.7718213380336
+        ],
+        [
+          949,
+          601
+        ],
+        [
+          978.8,
+          602
+        ]
+      ]
+    },
+    {
+      "id": "to-hammer",
+      "fromMs": 18700,
+      "toMs": 21100,
+      "facingDegrees": 90,
+      "waypoints": [
+        [
+          978.8,
+          602
+        ],
+        [
+          970,
+          603.9384765625
+        ],
+        [
+          959,
+          603.9384765625
+        ]
+      ]
+    },
+    {
+      "id": "down-stair",
+      "fromMs": 36700,
+      "toMs": 40000,
+      "facingDegrees": 90,
+      "waypoints": [
+        [
+          959,
+          603.9384765625
+        ],
+        [
+          959,
+          607
+        ],
+        [
+          959,
+          646
+        ]
+      ]
+    },
+    {
+      "id": "return-stair",
+      "fromMs": 40700,
+      "toMs": 44000,
+      "facingDegrees": 270,
+      "waypoints": [
+        [
+          959,
+          646
+        ],
+        [
+          959,
+          607
+        ],
+        [
+          959,
+          603.9384765625
+        ]
+      ]
+    }
+  ],
+  "carry": {
+    "fromMs": 23900,
+    "strikeMs": 27900,
+    "returnStartMs": 28300,
+    "returnEndMs": 32300,
+    "footLandingsY": [
+      601,
+      598.7,
+      597.2,
+      592.9,
+      591.8,
+      587.5,
+      582.7671875,
+      579.909765625
+    ],
+    "note": "Alternating side0/1 northward footfalls avoid receiver/rest Y594.8..596.2. Root is exact midpoint of soles; pivot slide follows same root center. Return exactly reverses footfall schedule. No separate head proxy."
+  },
+  "contact": {
+    "headId": "head",
+    "bellId": "bell-lower-band",
+    "atMs": 27900,
+    "holdEndMs": 28300,
+    "headCenterAtContact": [
+      949,
+      584.4,
+      300
+    ],
+    "meaning": "One prescribed tangent arrival/short hold/retreat. No sound, damage, restitution or third-bell gameplay event emitted; no independent force prerequisite imposed."
+  },
+  "playerOccupancy": {
+    "status": "coordination-proposal-pending-Parfit",
+    "initialAnchor": [
+      965,
+      601.5,
+      240
+    ],
+    "requestedYieldRoute": [
+      {
+        "timeMs": 9000,
+        "position": [
+          965,
+          601.5,
+          240
+        ]
+      },
+      {
+        "timeMs": 10500,
+        "position": [
+          974,
+          601.5,
+          240
+        ]
+      },
+      {
+        "timeMs": 12500,
+        "position": [
+          974,
+          583,
+          240
+        ]
+      },
+      {
+        "timeMs": 36100,
+        "position": [
+          974,
+          583,
+          240
+        ]
+      },
+      {
+        "timeMs": 39000,
+        "position": [
+          973,
+          600,
+          240
+        ]
+      },
+      {
+        "timeMs": 47000,
+        "position": [
+          973,
+          600,
+          240
+        ]
+      }
+    ],
+    "rule": "Rescue emits reservation/request only. Main must consume Parfit finite player, not substitute these points for an approved pose. Full44 vs full40 and finite bodies need joint review. v7 pre9000 dodges not inherited."
+  },
+  "key": {
+    "id": "v8-side-door-key",
+    "radiusWorld": 1,
+    "lengthWorld": 7,
+    "reachStartMs": 44000,
+    "inHandMs": 44800,
+    "releaseMs": 45300,
+    "arrivalMs": 46100,
+    "target": [
+      970,
+      601,
+      314
+    ],
+    "arcHeightWorld": 12,
+    "handIndex": 0,
+    "note": "Visible small finite key from belt to hand then deterministic arch; arrival is target, not player catch/inventory reward. Key target pending player contract."
+  },
+  "phases": [
+    {
+      "id": "rise-from-actual-v7-feet",
+      "fromMs": 9000,
+      "toMs": 10800
+    },
+    {
+      "id": "approach-real-pillar",
+      "fromMs": 10800,
+      "toMs": 15200
+    },
+    {
+      "id": "reach-pillar",
+      "fromMs": 15200,
+      "toMs": 16000
+    },
+    {
+      "id": "shared-downhill-look",
+      "fromMs": 16000,
+      "toMs": 18000
+    },
+    {
+      "id": "release-pillar",
+      "fromMs": 18000,
+      "toMs": 18700
+    },
+    {
+      "id": "approach-returning-hammer",
+      "fromMs": 18700,
+      "toMs": 21100
+    },
+    {
+      "id": "raise-to-carry-height",
+      "fromMs": 21100,
+      "toMs": 21900
+    },
+    {
+      "id": "take-same-handle-and-cradle",
+      "fromMs": 21900,
+      "toMs": 22900
+    },
+    {
+      "id": "wait-steady",
+      "fromMs": 22900,
+      "toMs": 23900
+    },
+    {
+      "id": "send-once",
+      "fromMs": 23900,
+      "toMs": 27900
+    },
+    {
+      "id": "one-bell-contact",
+      "fromMs": 27900,
+      "toMs": 28300
+    },
+    {
+      "id": "return-same-assembly",
+      "fromMs": 28300,
+      "toMs": 32300
+    },
+    {
+      "id": "steady-return",
+      "fromMs": 32300,
+      "toMs": 33300
+    },
+    {
+      "id": "release-carry-contact",
+      "fromMs": 33300,
+      "toMs": 34100
+    },
+    {
+      "id": "suspended-stow",
+      "fromMs": 34100,
+      "toMs": 36100
+    },
+    {
+      "id": "turn-to-stair",
+      "fromMs": 36100,
+      "toMs": 36700
+    },
+    {
+      "id": "run-down-existing-stair",
+      "fromMs": 36700,
+      "toMs": 40000
+    },
+    {
+      "id": "turn-back",
+      "fromMs": 40000,
+      "toMs": 40700
+    },
+    {
+      "id": "run-back",
+      "fromMs": 40700,
+      "toMs": 44000
+    },
+    {
+      "id": "reach-key",
+      "fromMs": 44000,
+      "toMs": 44800
+    },
+    {
+      "id": "offer-key",
+      "fromMs": 44800,
+      "toMs": 45300
+    },
+    {
+      "id": "throw-key-candidate",
+      "fromMs": 45300,
+      "toMs": 46100
+    },
+    {
+      "id": "end-hold",
+      "fromMs": 46100,
+      "toMs": 47000
+    }
+  ],
+  "remaining": [
+    "New installation and finite bodies require v8 review; v7/v6 passes do not transfer.",
+    "Shared look is head/body orientation target, no live mountain/other NPC scene.",
+    "Player yield/catch/post-v7 hand-release contract pending; suggested positions are not fabricated approval.",
+    "Suspended stow uses same rope/guide at45degrees, not the unused old cradle. Seat is not reset or hidden.",
+    "Key is visual candidate; no production inventory/sound/combat outcome.",
+    "Surface foothold/capsule checks are geometry, not load/skin/joint-limit approval. No dynamics requirement added."
+  ]
+}

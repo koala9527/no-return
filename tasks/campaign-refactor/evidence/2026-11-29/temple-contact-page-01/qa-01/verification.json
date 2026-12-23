@@ -1,0 +1,1525 @@
+{
+  "kind": "isolated-headless-manual-contact-page-qa",
+  "startedAt": "2026-11-29T14:05:38.333Z",
+  "command": [
+    "node",
+    "tools/verify-temple-contact-review.mjs",
+    "--out",
+    "tasks/campaign-refactor/evidence/2026-11-29/temple-contact-page-01/qa-01"
+  ],
+  "node": "v24.21.0",
+  "checks": [
+    {
+      "name": "Bound page/source hashes; all 34 phase boundaries, 12 old routes and support exception negative controls",
+      "status": "PASS",
+      "poseSamples": 170,
+      "negativeControls": 3
+    },
+    {
+      "name": "New lamp 627,208, retained solid altar, visible support overlap and separate original v14 loaded",
+      "status": "PASS"
+    },
+    {
+      "name": "Native selection/slider: reach, grasp edge and in-place symbolic lift preserve XY and support projection",
+      "status": "PASS"
+    },
+    {
+      "name": "Withdrawal follows authored bend; exact unchanged-XY join into first old carry route",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual cancel button and all five stages reverse withdrawal, support before release, then retreat exactly",
+      "status": "PASS"
+    },
+    {
+      "name": "Old/new native selection: original gap restored, no new support/hand exception leaks into v1",
+      "status": "PASS"
+    },
+    {
+      "name": "Later stair placement, release, column endpoint and final old route remain available",
+      "status": "PASS"
+    },
+    {
+      "name": "No autonomous motion or animation claim; 390px controls/panels fit and scroll retains pose",
+      "status": "PASS",
+      "narrow": [
+        {
+          "id": "stage",
+          "x": 25,
+          "width": 340,
+          "right": 365
+        },
+        {
+          "id": "reference",
+          "x": 25,
+          "width": 340,
+          "right": 365
+        },
+        {
+          "id": "fraction",
+          "x": 16,
+          "width": 362,
+          "right": 378
+        },
+        {
+          "id": "mode",
+          "x": 14,
+          "width": 175,
+          "right": 189
+        },
+        {
+          "id": "phase",
+          "x": 14,
+          "width": 175,
+          "right": 189
+        }
+      ]
+    },
+    {
+      "name": "Zero browser diagnostics and no page network dependency",
+      "status": "PASS"
+    }
+  ],
+  "controls": [
+    {
+      "type": "CDP mouse click",
+      "id": "end"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "next"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "fraction"
+    },
+    {
+      "type": "CDP range keys",
+      "percent": 50
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "end"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "next"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "fraction"
+    },
+    {
+      "type": "CDP range keys",
+      "percent": 50
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "end"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "next"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "fraction"
+    },
+    {
+      "type": "CDP range keys",
+      "percent": 50
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "end"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "next"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "fraction"
+    },
+    {
+      "type": "CDP range keys",
+      "percent": 50
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "end"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "next"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "fraction"
+    },
+    {
+      "type": "CDP range keys",
+      "percent": 50
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "phase"
+    },
+    {
+      "type": "CDP native select keys",
+      "id": "phase",
+      "value": "withdraw-to-v1-carry"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "end"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "cancel"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "end"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "next"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "fraction"
+    },
+    {
+      "type": "CDP range keys",
+      "percent": 50
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "end"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "next"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "end"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "next"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "end"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "next"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "end"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "mode"
+    },
+    {
+      "type": "CDP native select keys",
+      "id": "mode",
+      "value": "old"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "mode"
+    },
+    {
+      "type": "CDP native select keys",
+      "id": "mode",
+      "value": "new"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "phase"
+    },
+    {
+      "type": "CDP native select keys",
+      "id": "phase",
+      "value": "place-stairs-lower"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "fraction"
+    },
+    {
+      "type": "CDP range keys",
+      "percent": 50
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "end"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "next"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "end"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "phase"
+    },
+    {
+      "type": "CDP native select keys",
+      "id": "phase",
+      "value": "place-column-move"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "end"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "phase"
+    },
+    {
+      "type": "CDP native select keys",
+      "id": "phase",
+      "value": "player-return-to-threshold"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "end"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "phase"
+    },
+    {
+      "type": "CDP native select keys",
+      "id": "phase",
+      "value": "lift-clear-of-front-leaf"
+    },
+    {
+      "type": "CDP mouse click",
+      "id": "fraction"
+    },
+    {
+      "type": "CDP range keys",
+      "percent": 50
+    }
+  ],
+  "keyStates": [
+    {
+      "name": "supported-initial",
+      "snapshot": {
+        "ready": true,
+        "mode": "new",
+        "branch": "main",
+        "phase": "approach-front-leaf",
+        "fraction": 0,
+        "state": {
+          "actors": {
+            "shen": [
+              625,
+              228
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            627,
+            208
+          ],
+          "lampSupport": "new-integral-altar-front-leaf",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            628,
+            226
+          ]
+        },
+        "records": [
+          {
+            "object": "lamp-outer",
+            "obstacle": "temple-altar-and-plinth",
+            "bounds": [
+              624.3466796875,
+              205.3466796875,
+              5.306640625,
+              5.306640625
+            ],
+            "classification": "support-projection-exception-pending-height"
+          }
+        ],
+        "viewBounds": [
+          558,
+          160,
+          134,
+          78
+        ],
+        "supportVisible": true,
+        "obstacleBounds": [
+          [
+            509,
+            158,
+            11,
+            158
+          ],
+          [
+            731,
+            158,
+            12,
+            158
+          ],
+          [
+            509,
+            157,
+            234,
+            12
+          ],
+          [
+            510,
+            303,
+            84,
+            13
+          ],
+          [
+            657,
+            303,
+            86,
+            13
+          ],
+          [
+            570,
+            168,
+            111,
+            43
+          ],
+          [
+            520,
+            169,
+            45,
+            16
+          ],
+          [
+            686,
+            169,
+            45,
+            16
+          ],
+          [
+            528,
+            208,
+            14,
+            14
+          ],
+          [
+            528,
+            272,
+            14,
+            14
+          ],
+          [
+            710,
+            208,
+            14,
+            14
+          ],
+          [
+            710,
+            272,
+            14,
+            14
+          ]
+        ],
+        "sourceSha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "imageNaturalSize": [
+          1254,
+          1254
+        ],
+        "referenceUnannotated": true,
+        "scriptedOnly": true,
+        "automaticPlayback": false,
+        "animationVerified": false,
+        "physicsVerified": false,
+        "actualLampHeight": null,
+        "skeleton": null,
+        "userReview": "pending",
+        "artReview": "pending",
+        "productionApproved": false
+      }
+    },
+    {
+      "name": "lift-half",
+      "snapshot": {
+        "ready": true,
+        "mode": "new",
+        "branch": "main",
+        "phase": "lift-clear-of-front-leaf",
+        "fraction": 0.5,
+        "state": {
+          "actors": {
+            "shen": [
+              625,
+              216
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            627,
+            208
+          ],
+          "lampSupport": null,
+          "lampLift": 0.5,
+          "handContact": true,
+          "handPoint": [
+            627,
+            207.18359375
+          ]
+        },
+        "records": [
+          {
+            "object": "lamp-outer",
+            "obstacle": "temple-altar-and-plinth",
+            "bounds": [
+              624.3466796875,
+              205.3466796875,
+              5.306640625,
+              5.306640625
+            ],
+            "classification": "support-projection-exception-pending-height"
+          },
+          {
+            "object": "hand-marker",
+            "obstacle": "temple-altar-and-plinth",
+            "bounds": [
+              626.3876953125,
+              206.5712890625,
+              1.224609375,
+              1.224609375
+            ],
+            "classification": "support-projection-exception-pending-height"
+          }
+        ],
+        "viewBounds": [
+          558,
+          160,
+          134,
+          78
+        ],
+        "supportVisible": true,
+        "obstacleBounds": [
+          [
+            509,
+            158,
+            11,
+            158
+          ],
+          [
+            731,
+            158,
+            12,
+            158
+          ],
+          [
+            509,
+            157,
+            234,
+            12
+          ],
+          [
+            510,
+            303,
+            84,
+            13
+          ],
+          [
+            657,
+            303,
+            86,
+            13
+          ],
+          [
+            570,
+            168,
+            111,
+            43
+          ],
+          [
+            520,
+            169,
+            45,
+            16
+          ],
+          [
+            686,
+            169,
+            45,
+            16
+          ],
+          [
+            528,
+            208,
+            14,
+            14
+          ],
+          [
+            528,
+            272,
+            14,
+            14
+          ],
+          [
+            710,
+            208,
+            14,
+            14
+          ],
+          [
+            710,
+            272,
+            14,
+            14
+          ]
+        ],
+        "sourceSha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "imageNaturalSize": [
+          1254,
+          1254
+        ],
+        "referenceUnannotated": true,
+        "scriptedOnly": true,
+        "automaticPlayback": false,
+        "animationVerified": false,
+        "physicsVerified": false,
+        "actualLampHeight": null,
+        "skeleton": null,
+        "userReview": "pending",
+        "artReview": "pending",
+        "productionApproved": false
+      }
+    },
+    {
+      "name": "withdraw-half",
+      "snapshot": {
+        "ready": true,
+        "mode": "new",
+        "branch": "main",
+        "phase": "withdraw-to-v1-carry",
+        "fraction": 0.5,
+        "state": {
+          "actors": {
+            "shen": [
+              625,
+              216
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            627,
+            211.6180339887499
+          ],
+          "lampSupport": null,
+          "lampLift": 1,
+          "handContact": true,
+          "handPoint": [
+            627,
+            210.8016277387499
+          ]
+        },
+        "records": [
+          {
+            "object": "lamp-outer",
+            "obstacle": "temple-altar-and-plinth",
+            "bounds": [
+              624.3466796875,
+              208.9647136762499,
+              5.306640625,
+              2.035286323750114
+            ],
+            "classification": "support-projection-exception-pending-height"
+          },
+          {
+            "object": "hand-marker",
+            "obstacle": "temple-altar-and-plinth",
+            "bounds": [
+              626.3876953125,
+              210.1893230512499,
+              1.224609375,
+              0.810676948750114
+            ],
+            "classification": "support-projection-exception-pending-height"
+          },
+          {
+            "object": "lamp-outer",
+            "obstacle": "shen-feet",
+            "bounds": [
+              624.3466796875,
+              211.91796875,
+              4.7353515625,
+              2.353385551249886
+            ],
+            "classification": "held-lamp-carrier-projection-contact-pending-pose"
+          }
+        ],
+        "viewBounds": [
+          558,
+          160,
+          134,
+          78
+        ],
+        "supportVisible": true,
+        "obstacleBounds": [
+          [
+            509,
+            158,
+            11,
+            158
+          ],
+          [
+            731,
+            158,
+            12,
+            158
+          ],
+          [
+            509,
+            157,
+            234,
+            12
+          ],
+          [
+            510,
+            303,
+            84,
+            13
+          ],
+          [
+            657,
+            303,
+            86,
+            13
+          ],
+          [
+            570,
+            168,
+            111,
+            43
+          ],
+          [
+            520,
+            169,
+            45,
+            16
+          ],
+          [
+            686,
+            169,
+            45,
+            16
+          ],
+          [
+            528,
+            208,
+            14,
+            14
+          ],
+          [
+            528,
+            272,
+            14,
+            14
+          ],
+          [
+            710,
+            208,
+            14,
+            14
+          ],
+          [
+            710,
+            272,
+            14,
+            14
+          ]
+        ],
+        "sourceSha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "imageNaturalSize": [
+          1254,
+          1254
+        ],
+        "referenceUnannotated": true,
+        "scriptedOnly": true,
+        "automaticPlayback": false,
+        "animationVerified": false,
+        "physicsVerified": false,
+        "actualLampHeight": null,
+        "skeleton": null,
+        "userReview": "pending",
+        "artReview": "pending",
+        "productionApproved": false
+      }
+    },
+    {
+      "name": "carry-join",
+      "snapshot": {
+        "ready": true,
+        "mode": "new",
+        "branch": "main",
+        "phase": "withdraw-to-v1-carry",
+        "fraction": 1,
+        "state": {
+          "actors": {
+            "shen": [
+              625,
+              216
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            629,
+            214
+          ],
+          "lampSupport": null,
+          "lampLift": 1,
+          "handContact": true,
+          "handPoint": [
+            629,
+            213.18359375
+          ]
+        },
+        "records": [
+          {
+            "object": "lamp-outer",
+            "obstacle": "shen-feet",
+            "bounds": [
+              626.3466796875,
+              211.91796875,
+              2.7353515625,
+              4.7353515625
+            ],
+            "classification": "held-lamp-carrier-projection-contact-pending-pose"
+          }
+        ],
+        "viewBounds": [
+          558,
+          160,
+          134,
+          78
+        ],
+        "supportVisible": true,
+        "obstacleBounds": [
+          [
+            509,
+            158,
+            11,
+            158
+          ],
+          [
+            731,
+            158,
+            12,
+            158
+          ],
+          [
+            509,
+            157,
+            234,
+            12
+          ],
+          [
+            510,
+            303,
+            84,
+            13
+          ],
+          [
+            657,
+            303,
+            86,
+            13
+          ],
+          [
+            570,
+            168,
+            111,
+            43
+          ],
+          [
+            520,
+            169,
+            45,
+            16
+          ],
+          [
+            686,
+            169,
+            45,
+            16
+          ],
+          [
+            528,
+            208,
+            14,
+            14
+          ],
+          [
+            528,
+            272,
+            14,
+            14
+          ],
+          [
+            710,
+            208,
+            14,
+            14
+          ],
+          [
+            710,
+            272,
+            14,
+            14
+          ]
+        ],
+        "sourceSha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "imageNaturalSize": [
+          1254,
+          1254
+        ],
+        "referenceUnannotated": true,
+        "scriptedOnly": true,
+        "automaticPlayback": false,
+        "animationVerified": false,
+        "physicsVerified": false,
+        "actualLampHeight": null,
+        "skeleton": null,
+        "userReview": "pending",
+        "artReview": "pending",
+        "productionApproved": false
+      }
+    },
+    {
+      "name": "old-carry-half",
+      "snapshot": {
+        "ready": true,
+        "mode": "new",
+        "branch": "main",
+        "phase": "shen-carry-table-to-stairs",
+        "fraction": 0.5,
+        "state": {
+          "actors": {
+            "shen": [
+              625,
+              258.24264068711926
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            629,
+            256.24264068711926
+          ],
+          "lampSupport": null,
+          "lampLift": 1,
+          "handContact": true,
+          "handPoint": [
+            629,
+            255.42623443711926
+          ]
+        },
+        "records": [
+          {
+            "object": "lamp-outer",
+            "obstacle": "shen-feet",
+            "bounds": [
+              626.3466796875,
+              254.16060943711926,
+              2.7353515625,
+              4.7353515625
+            ],
+            "classification": "held-lamp-carrier-projection-contact-pending-pose"
+          }
+        ],
+        "viewBounds": [
+          496,
+          147,
+          260,
+          228
+        ],
+        "supportVisible": true,
+        "obstacleBounds": [
+          [
+            509,
+            158,
+            11,
+            158
+          ],
+          [
+            731,
+            158,
+            12,
+            158
+          ],
+          [
+            509,
+            157,
+            234,
+            12
+          ],
+          [
+            510,
+            303,
+            84,
+            13
+          ],
+          [
+            657,
+            303,
+            86,
+            13
+          ],
+          [
+            570,
+            168,
+            111,
+            43
+          ],
+          [
+            520,
+            169,
+            45,
+            16
+          ],
+          [
+            686,
+            169,
+            45,
+            16
+          ],
+          [
+            528,
+            208,
+            14,
+            14
+          ],
+          [
+            528,
+            272,
+            14,
+            14
+          ],
+          [
+            710,
+            208,
+            14,
+            14
+          ],
+          [
+            710,
+            272,
+            14,
+            14
+          ]
+        ],
+        "sourceSha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "imageNaturalSize": [
+          1254,
+          1254
+        ],
+        "referenceUnannotated": true,
+        "scriptedOnly": true,
+        "automaticPlayback": false,
+        "animationVerified": false,
+        "physicsVerified": false,
+        "actualLampHeight": null,
+        "skeleton": null,
+        "userReview": "pending",
+        "artReview": "pending",
+        "productionApproved": false
+      }
+    },
+    {
+      "name": "cancel-exact-initial",
+      "snapshot": {
+        "ready": true,
+        "mode": "new",
+        "branch": "cancel",
+        "phase": "abort-retreat",
+        "fraction": 1,
+        "state": {
+          "actors": {
+            "shen": [
+              625,
+              228
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            627,
+            208
+          ],
+          "lampSupport": "new-integral-altar-front-leaf",
+          "lampLift": 0,
+          "handContact": false,
+          "handPoint": [
+            628,
+            226
+          ]
+        },
+        "records": [
+          {
+            "object": "lamp-outer",
+            "obstacle": "temple-altar-and-plinth",
+            "bounds": [
+              624.3466796875,
+              205.3466796875,
+              5.306640625,
+              5.306640625
+            ],
+            "classification": "support-projection-exception-pending-height"
+          }
+        ],
+        "viewBounds": [
+          558,
+          160,
+          134,
+          78
+        ],
+        "supportVisible": true,
+        "obstacleBounds": [
+          [
+            509,
+            158,
+            11,
+            158
+          ],
+          [
+            731,
+            158,
+            12,
+            158
+          ],
+          [
+            509,
+            157,
+            234,
+            12
+          ],
+          [
+            510,
+            303,
+            84,
+            13
+          ],
+          [
+            657,
+            303,
+            86,
+            13
+          ],
+          [
+            570,
+            168,
+            111,
+            43
+          ],
+          [
+            520,
+            169,
+            45,
+            16
+          ],
+          [
+            686,
+            169,
+            45,
+            16
+          ],
+          [
+            528,
+            208,
+            14,
+            14
+          ],
+          [
+            528,
+            272,
+            14,
+            14
+          ],
+          [
+            710,
+            208,
+            14,
+            14
+          ],
+          [
+            710,
+            272,
+            14,
+            14
+          ]
+        ],
+        "sourceSha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "imageNaturalSize": [
+          1254,
+          1254
+        ],
+        "referenceUnannotated": true,
+        "scriptedOnly": true,
+        "automaticPlayback": false,
+        "animationVerified": false,
+        "physicsVerified": false,
+        "actualLampHeight": null,
+        "skeleton": null,
+        "userReview": "pending",
+        "artReview": "pending",
+        "productionApproved": false
+      }
+    },
+    {
+      "name": "retained-old-gap",
+      "snapshot": {
+        "ready": true,
+        "mode": "old",
+        "branch": "main",
+        "phase": "retained-v1-gap",
+        "fraction": 0,
+        "state": {
+          "actors": {
+            "shen": [
+              625,
+              216
+            ],
+            "player": [
+              625,
+              358
+            ]
+          },
+          "lampCenter": [
+            625,
+            184
+          ],
+          "lampSupport": "original-table-unverified",
+          "lampLift": 0,
+          "handPoint": null,
+          "handContact": false
+        },
+        "records": [
+          {
+            "object": "lamp-outer",
+            "obstacle": "temple-altar-and-plinth",
+            "bounds": [
+              622.3466796875,
+              181.3466796875,
+              5.306640625,
+              5.306640625
+            ],
+            "classification": "unresolved-projection-conflict"
+          }
+        ],
+        "viewBounds": [
+          558,
+          160,
+          134,
+          78
+        ],
+        "supportVisible": false,
+        "obstacleBounds": [
+          [
+            509,
+            158,
+            11,
+            158
+          ],
+          [
+            731,
+            158,
+            12,
+            158
+          ],
+          [
+            509,
+            157,
+            234,
+            12
+          ],
+          [
+            510,
+            303,
+            84,
+            13
+          ],
+          [
+            657,
+            303,
+            86,
+            13
+          ],
+          [
+            570,
+            168,
+            111,
+            43
+          ],
+          [
+            520,
+            169,
+            45,
+            16
+          ],
+          [
+            686,
+            169,
+            45,
+            16
+          ],
+          [
+            528,
+            208,
+            14,
+            14
+          ],
+          [
+            528,
+            272,
+            14,
+            14
+          ],
+          [
+            710,
+            208,
+            14,
+            14
+          ],
+          [
+            710,
+            272,
+            14,
+            14
+          ]
+        ],
+        "sourceSha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "imageNaturalSize": [
+          1254,
+          1254
+        ],
+        "referenceUnannotated": true,
+        "scriptedOnly": true,
+        "automaticPlayback": false,
+        "animationVerified": false,
+        "physicsVerified": false,
+        "actualLampHeight": null,
+        "skeleton": null,
+        "userReview": "pending",
+        "artReview": "pending",
+        "productionApproved": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "tools/build-temple-contact-review.mjs",
+      "sha256": "b9d6881552caad7159c5c7373e9676703a54bed09261ede5aa5dfac9208b138f"
+    },
+    {
+      "path": "tools/verify-temple-contact-review.mjs",
+      "sha256": "800242aacf306b4312170ccde6396056a975c4b00295d642c6510a0c4151c1ef"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/temple-contact-review.html",
+      "sha256": "f3ff91c2683faf2463bafa2c966d3a4a31644dd320cd7c4f94896947bba1fadf"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/temple-contact-review.json",
+      "sha256": "4344f5cd5bf7f6b976867b10b24809e56924489db8c1897cb6023907998d9f85"
+    },
+    {
+      "path": "tools/lib/browser-cdp.mjs",
+      "sha256": "0b989b828061a1409940f3d6151ac5488334087ee24d770086cebd1968c29eb1"
+    },
+    {
+      "path": "tools/lib/headless-runtime.mjs",
+      "sha256": "bbf66a4c96c024aac71b17b9ae5b6c43dc869f3130e79e6e30172e6222523765"
+    }
+  ],
+  "status": "PASS",
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "humanParticipants": 0,
+  "animationVerified": false,
+  "physicsVerified": false,
+  "limits": [
+    "Manual path/pose UI checks, not gameplay, human playtesting, skeleton, physics, art approval or production.",
+    "CDP reads inspect state; all tested control changes use native Input.dispatchMouseEvent/Input.dispatchKeyEvent.",
+    "v14 remains the unannotated reference; no image is modified. Browser uses a new temporary profile."
+  ],
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/temple-lamp-contact-v2.json",
+      "sha256": "608501db435b85ddf4e22d0ffb394870e1bb76fb47c4051860dcfd9e9580df2e"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-temple-bell-review-v1.json",
+      "sha256": "57d7e5705c5ab23f43f5ef1404c9d5bc1cf8143da58cb6df2d3a9b3279428740"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+    },
+    {
+      "path": "src/scenes/battle-scene.ts",
+      "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "tools/build-temple-contact-review.mjs",
+      "sha256": "b9d6881552caad7159c5c7373e9676703a54bed09261ede5aa5dfac9208b138f"
+    }
+  ],
+  "browserErrors": [],
+  "launchInfo": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-sqLajb",
+    "args": [
+      "--headless=new",
+      "--disable-background-networking",
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding",
+      "--disable-component-update",
+      "--disable-extensions",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--hide-scrollbars",
+      "--mute-audio",
+      "--autoplay-policy=no-user-gesture-required",
+      "--enable-unsafe-swiftshader",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=0",
+      "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-sqLajb",
+      "--window-size=1440,1120",
+      "about:blank"
+    ],
+    "pid": 27864,
+    "stdout": "",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:57672/devtools/browser/6b2fb63a-e680-477c-b55b-e427b64071d7\r\n",
+    "exitCode": 0,
+    "signal": null,
+    "profileRemoved": true,
+    "port": 57672
+  },
+  "protectedFiles": [
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/index.html",
+      "before": "c1bc91a1a697162f3b23e67a3ec3b972b4b21410c8a0e69c2eef3dc8aba24447",
+      "after": "c1bc91a1a697162f3b23e67a3ec3b972b4b21410c8a0e69c2eef3dc8aba24447",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/encounter-space-review.html",
+      "before": "615f69df841c260aa9f3a34342b19ac2da41cf72c8cc295b11bf053db898a696",
+      "after": "615f69df841c260aa9f3a34342b19ac2da41cf72c8cc295b11bf053db898a696",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/encounter-space-review.json",
+      "before": "576b395fadfa12b39aa810e7fcceced10bb9b434bca335acc36acd2afe556108",
+      "after": "576b395fadfa12b39aa810e7fcceced10bb9b434bca335acc36acd2afe556108",
+      "unchanged": true
+    },
+    {
+      "path": "tools/build-campaign-review.mjs",
+      "before": "85770d04718e206361a67b0c675e78ddeb7b3f20df45471ca7389ca95161a02d",
+      "after": "85770d04718e206361a67b0c675e78ddeb7b3f20df45471ca7389ca95161a02d",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/temple-lamp-contact-v2.json",
+      "before": "608501db435b85ddf4e22d0ffb394870e1bb76fb47c4051860dcfd9e9580df2e",
+      "after": "608501db435b85ddf4e22d0ffb394870e1bb76fb47c4051860dcfd9e9580df2e",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-temple-bell-review-v1.json",
+      "before": "57d7e5705c5ab23f43f5ef1404c9d5bc1cf8143da58cb6df2d3a9b3279428740",
+      "after": "57d7e5705c5ab23f43f5ef1404c9d5bc1cf8143da58cb6df2d3a9b3279428740",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "before": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+      "after": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+      "unchanged": true
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "before": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "after": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "unchanged": true
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "before": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+      "after": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+      "unchanged": true
+    },
+    {
+      "path": "src/scenes/battle-scene.ts",
+      "before": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd",
+      "after": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd",
+      "unchanged": true
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "before": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602",
+      "after": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602",
+      "unchanged": true
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "before": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce",
+      "after": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce",
+      "unchanged": true
+    }
+  ],
+  "endedAt": "2026-11-29T14:05:41.328Z"
+}

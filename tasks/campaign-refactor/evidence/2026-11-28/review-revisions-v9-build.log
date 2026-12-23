@@ -1,0 +1,16 @@
+{
+  "output": "tasks\\campaign-refactor\\review-2026-11-28",
+  "candidates": 10,
+  "revisions": [
+    "v2",
+    "v3",
+    "v4",
+    "v5",
+    "v6",
+    "v7",
+    "v8",
+    "v9"
+  ],
+  "sourceHashesVerified": true,
+  "productionApproved": false
+}

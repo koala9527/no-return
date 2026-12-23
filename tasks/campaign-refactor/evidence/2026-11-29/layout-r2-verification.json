@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-29",
+  "kind": "layout-draft-local-correction-only",
+  "status": "PASS",
+  "inputHashes": {
+    "original": "416ffd1414fb072469aa0496132bd7cb94a12005d3ebd7245a303d90965885d0",
+    "r2": "a42a2bfcfc609476e8c67b7b8c7a44d0bc51ebaa21d1214ee2c5647f124b35b5",
+    "sourceImage": "37d5f4a852f201668bee0fb62f30d87bc68b9e4761b0b42c82384c3929c1df00"
+  },
+  "defectWitness": {
+    "point": [
+      500,
+      447
+    ],
+    "originalInside": true,
+    "r2Inside": false
+  },
+  "pixelCenterSetDifference": {
+    "added": 0,
+    "removed": 1312,
+    "removedWithin": [
+      494,
+      435,
+      82,
+      16
+    ]
+  },
+  "otherArenasAndRoutesUnchanged": true,
+  "unresolvedGapsRetained": [
+    {
+      "id": "gap-gate-south",
+      "polyline": null,
+      "status": "ambiguous"
+    },
+    {
+      "id": "gap-gate-north",
+      "polyline": null,
+      "status": "ambiguous"
+    }
+  ],
+  "productionApproved": false,
+  "limitation": "Checks draft geometry only. No physical clearance, full image segmentation, collision, spawn or runtime claim."
+}

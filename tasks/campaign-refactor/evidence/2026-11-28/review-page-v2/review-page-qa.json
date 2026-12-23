@@ -1,0 +1,345 @@
+{
+  "kind": "review-page-qa",
+  "status": "PASS",
+  "productionApproval": false,
+  "checks": [
+    {
+      "name": "v2 loads with separate hash and pending review choices",
+      "actual": {
+        "width": 1024,
+        "style": "pending",
+        "layout": "pending",
+        "packet": [
+          {
+            "chapterId": "01",
+            "version": "v2",
+            "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v2.png",
+            "sha256": "d228b1f85983f133bd98e8955c702d098332320fe6960d4cb14bf82c42924fae",
+            "width": 1024,
+            "height": 1024,
+            "sourceRecord": "tasks/campaign-refactor/evidence/2026-11-28/imagegen-user-retry-success-01.json",
+            "userReview": "pending",
+            "artReview": "pending",
+            "productionApproved": false,
+            "status": "new-unapproved-revision; old 4K and runtime evidence do not apply"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ten original images and pending-only review choices load",
+      "actual": {
+        "title": "无归 · 十章地图审阅",
+        "articles": 10,
+        "images": [
+          {
+            "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/01-blood-night.png",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v2.png",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/01-blood-night.png",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-21/02-lone-city-v7.png",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-21/03-black-market-v3.png",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-21/04-northern-wastes-v2.png",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/05-imperial-city.png",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/06-sunken-ferry.png",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-21/07-paper-city-v3.png",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/08-red-salt.png",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-21/09-split-pass-v6.png",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-21/10-no-return-v2.png",
+            "loaded": true
+          }
+        ],
+        "selects": [
+          {
+            "options": 3,
+            "value": "pending"
+          },
+          {
+            "options": 3,
+            "value": "pending"
+          },
+          {
+            "options": 3,
+            "value": "pending"
+          },
+          {
+            "options": 3,
+            "value": "pending"
+          },
+          {
+            "options": 3,
+            "value": "pending"
+          },
+          {
+            "options": 3,
+            "value": "pending"
+          },
+          {
+            "options": 3,
+            "value": "pending"
+          },
+          {
+            "options": 3,
+            "value": "pending"
+          },
+          {
+            "options": 3,
+            "value": "pending"
+          },
+          {
+            "options": 3,
+            "value": "pending"
+          },
+          {
+            "options": 3,
+            "value": "pending"
+          },
+          {
+            "options": 3,
+            "value": "pending"
+          },
+          {
+            "options": 3,
+            "value": "pending"
+          },
+          {
+            "options": 3,
+            "value": "pending"
+          },
+          {
+            "options": 3,
+            "value": "pending"
+          },
+          {
+            "options": 3,
+            "value": "pending"
+          },
+          {
+            "options": 3,
+            "value": "pending"
+          },
+          {
+            "options": 3,
+            "value": "pending"
+          },
+          {
+            "options": 3,
+            "value": "pending"
+          },
+          {
+            "options": 3,
+            "value": "pending"
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "mobile page has no horizontal overflow",
+      "actual": {
+        "overflow": false,
+        "width": 390
+      }
+    }
+  ],
+  "initialState": {
+    "title": "无归 · 十章地图审阅",
+    "articles": 10,
+    "images": [
+      {
+        "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/01-blood-night.png",
+        "loaded": true
+      },
+      {
+        "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v2.png",
+        "loaded": true
+      },
+      {
+        "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/01-blood-night.png",
+        "loaded": true
+      },
+      {
+        "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-21/02-lone-city-v7.png",
+        "loaded": true
+      },
+      {
+        "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-21/03-black-market-v3.png",
+        "loaded": true
+      },
+      {
+        "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-21/04-northern-wastes-v2.png",
+        "loaded": true
+      },
+      {
+        "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/05-imperial-city.png",
+        "loaded": true
+      },
+      {
+        "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/06-sunken-ferry.png",
+        "loaded": true
+      },
+      {
+        "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-21/07-paper-city-v3.png",
+        "loaded": true
+      },
+      {
+        "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/08-red-salt.png",
+        "loaded": true
+      },
+      {
+        "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-21/09-split-pass-v6.png",
+        "loaded": true
+      },
+      {
+        "src": "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-21/10-no-return-v2.png",
+        "loaded": true
+      }
+    ],
+    "selects": [
+      {
+        "options": 3,
+        "value": "pending"
+      },
+      {
+        "options": 3,
+        "value": "pending"
+      },
+      {
+        "options": 3,
+        "value": "pending"
+      },
+      {
+        "options": 3,
+        "value": "pending"
+      },
+      {
+        "options": 3,
+        "value": "pending"
+      },
+      {
+        "options": 3,
+        "value": "pending"
+      },
+      {
+        "options": 3,
+        "value": "pending"
+      },
+      {
+        "options": 3,
+        "value": "pending"
+      },
+      {
+        "options": 3,
+        "value": "pending"
+      },
+      {
+        "options": 3,
+        "value": "pending"
+      },
+      {
+        "options": 3,
+        "value": "pending"
+      },
+      {
+        "options": 3,
+        "value": "pending"
+      },
+      {
+        "options": 3,
+        "value": "pending"
+      },
+      {
+        "options": 3,
+        "value": "pending"
+      },
+      {
+        "options": 3,
+        "value": "pending"
+      },
+      {
+        "options": 3,
+        "value": "pending"
+      },
+      {
+        "options": 3,
+        "value": "pending"
+      },
+      {
+        "options": 3,
+        "value": "pending"
+      },
+      {
+        "options": 3,
+        "value": "pending"
+      },
+      {
+        "options": 3,
+        "value": "pending"
+      }
+    ],
+    "overflow": false
+  },
+  "launch": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-l14Xjh",
+    "args": [
+      "--headless=new",
+      "--disable-background-networking",
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding",
+      "--disable-component-update",
+      "--disable-extensions",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--hide-scrollbars",
+      "--mute-audio",
+      "--autoplay-policy=no-user-gesture-required",
+      "--enable-unsafe-swiftshader",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=0",
+      "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-l14Xjh",
+      "--window-size=1280,720",
+      "about:blank"
+    ],
+    "pid": 27324,
+    "stdout": "",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:49343/devtools/browser/c6d61299-ab02-4d9c-a767-bbfbb79118ae\r\n",
+    "exitCode": 0,
+    "signal": null,
+    "profileRemoved": true,
+    "port": 49343
+  }
+}

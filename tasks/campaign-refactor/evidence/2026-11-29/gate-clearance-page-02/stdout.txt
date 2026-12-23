@@ -1,0 +1,9 @@
+PASS Source bindings, full proposal data, pending flags, 19 phases and separate original image
+PASS Real CDP slider at 50%, door rotation, NPC arc, full AABBs and 360 independent sweep subpaths
+PASS Arc-length path across unequal segments and real endpoint button
+PASS 170 versus source 60, angle-event contours, slab first-hit oracle and whole guard in pillar shadow
+PASS Both attack phases bind independently; recovery/window/return clear every attack visual
+PASS All three branches rebuild exact floors/walls; no new door, actor, attack or phase leakage into old failures
+PASS No automatic playback; 390px controls, real narrow selection/slider and reset remain usable
+PASS No browser errors, no remote requests and all bound inputs unchanged during QA
+PASS 8 checks; productionApproved=false; user/art=pending; out=tasks\campaign-refactor\evidence\2026-11-29\gate-clearance-page-02

@@ -1,0 +1,18 @@
+{
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "argv": [
+    "tasks/campaign-refactor/evidence/2026-12-01/temple-gate-v3-build.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return\\",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T14:29:32.646Z",
+  "endedAt": "2026-12-01T14:29:32.770Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "scriptSha256Before": "d7a47c485ea5992deff0e2e853f0ded3157c037099cc9f23f66740eda5e579d6",
+  "scriptSha256After": "d7a47c485ea5992deff0e2e853f0ded3157c037099cc9f23f66740eda5e579d6",
+  "sourceUnchanged": true,
+  "stdoutSha256": "c190e8989f2c6725610167cb11c8a6ab4f674dfaa0d4bd2f6c5494c08fd0046b",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

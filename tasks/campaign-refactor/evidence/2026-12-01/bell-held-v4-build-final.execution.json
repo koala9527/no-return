@@ -1,0 +1,11 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "tools/build-bell-held-review.mjs"
+  ],
+  "start": "2026-12-01T06:50:57.186Z",
+  "end": "2026-12-01T06:50:57.604Z",
+  "exitCode": 0,
+  "signal": null,
+  "scriptSha256": "bb8a8f4df5472342ad8187e6375a2c8d4414934e94b1d2cb95a1510def9cc017"
+}

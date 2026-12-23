@@ -1,0 +1,31 @@
+{
+  "artifacts": [
+    {
+      "path": "tools/build-gate-clearance-review.mjs",
+      "sha256": "3f3c6551c545905a93a5b6fb8c622191657078531c0712c278233027a96af22f",
+      "bytes": 24695
+    },
+    {
+      "path": "tools/verify-gate-clearance-review.mjs",
+      "sha256": "f2a6c90b05efcb84be4f89e93f40896588f22b44eee0bb573c3f3ae7a6b1f365",
+      "bytes": 19845
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/gate-clearance-review.html",
+      "sha256": "028696318e0639cea2f8e2f42f6cae2a617688ae80955ddc20ad404d7f6d6a45",
+      "bytes": 370538
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/gate-clearance-review.json",
+      "sha256": "70c54b2eab5848005aa104cd72c7c09f68916598a0826b62d9f8daf2b5c130ea",
+      "bytes": 759806
+    }
+  ],
+  "report": {
+    "path": "tasks/campaign-refactor/evidence/2026-11-29/gate-clearance-page-03/delivery-review.md",
+    "sha256": "5ac693e2d69528ab1d8165785ad61bdb30c196070bb8216d52d0aee65969118c"
+  },
+  "checks": 8,
+  "status": "PASS",
+  "sourceBindingsVerified": true
+}

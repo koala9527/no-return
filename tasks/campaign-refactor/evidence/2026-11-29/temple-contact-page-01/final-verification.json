@@ -1,0 +1,126 @@
+{
+  "kind": "temple-contact-review-final-verification",
+  "status": "PASS",
+  "generatedAt": "2026-11-29T14:24:31.919Z",
+  "outputs": [
+    {
+      "path": "tools/build-temple-contact-review.mjs",
+      "sha256": "b63c6b0ee476f45e7adeb1758b907afe60e2f75339a6c89188e06d74b55c040b"
+    },
+    {
+      "path": "tools/verify-temple-contact-review.mjs",
+      "sha256": "fe599f3c146167ef1b778a550832033643306fec2fe164faf6f9df78ab8ce8f7"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/temple-contact-review.html",
+      "sha256": "4c99754aef2c9efe5b089f563846fbb904d2e905996ca38ae5a169d8b862f036"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/temple-contact-review.json",
+      "sha256": "840b0f66bf57d3d4c6ff4b6e027ccd265971278ec0336338d9484a1943a31016"
+    }
+  ],
+  "proposal": {
+    "path": "tasks/campaign-refactor/evidence/2026-11-29/temple-lamp-contact-v2.json",
+    "sha256": "608501db435b85ddf4e22d0ffb394870e1bb76fb47c4051860dcfd9e9580df2e"
+  },
+  "sourceImage": {
+    "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+    "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+  },
+  "buildExecutions": [
+    {
+      "name": "builder-syntax",
+      "command": [
+        "node",
+        "--check",
+        "tools/build-temple-contact-review.mjs"
+      ],
+      "startedAt": "2026-11-29T14:12:28.730Z",
+      "endedAt": "2026-11-29T14:12:28.785Z",
+      "exitCode": 0
+    },
+    {
+      "name": "verifier-syntax",
+      "command": [
+        "node",
+        "--check",
+        "tools/verify-temple-contact-review.mjs"
+      ],
+      "startedAt": "2026-11-29T14:12:28.786Z",
+      "endedAt": "2026-11-29T14:12:28.846Z",
+      "exitCode": 0
+    },
+    {
+      "name": "build-final",
+      "command": [
+        "node",
+        "tools/build-temple-contact-review.mjs"
+      ],
+      "startedAt": "2026-11-29T14:12:28.846Z",
+      "endedAt": "2026-11-29T14:12:29.015Z",
+      "exitCode": 0
+    }
+  ],
+  "runs": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/temple-contact-page-01/qa-01/verification.json",
+      "status": "PASS",
+      "checks": 9,
+      "note": "Initial pass retained; screenshot review prompted improved old-gap label contrast and endpoint-only Next."
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/temple-contact-page-01/qa-02/verification.json",
+      "status": "PASS",
+      "checks": 9,
+      "note": "Final builder/verifier/page hashes match these artifacts."
+    }
+  ],
+  "finalQa": {
+    "path": "tasks/campaign-refactor/evidence/2026-11-29/temple-contact-page-01/qa-02/verification.json",
+    "sha256": "c1dde1d0e06b994f9879aec799c96911c9fbc9e5ff6dce43803724128576a08c"
+  },
+  "verification": {
+    "phaseBoundaries": 34,
+    "poseSamples": 170,
+    "originalRoutesCompared": 12,
+    "negativeControls": 3,
+    "headlessChecks": 9,
+    "cdpControlRecords": 56,
+    "browserDiagnostics": [],
+    "profileRemoved": true,
+    "protectedFileCount": 12,
+    "protectedFilesUnchanged": true,
+    "viewportWidths": [
+      1440,
+      390
+    ]
+  },
+  "visualInspection": {
+    "reviewer": "Agent",
+    "method": "view_image on actual CDP PNG captures",
+    "inspected": [
+      "qa-02/02b-lift-support-details.png",
+      "qa-02/06-old-gap.png",
+      "qa-02/08-narrow-reference.png"
+    ],
+    "finding": "Final screenshots show separate unchanged v14 crop, distinct static altar/new support/actor/lamp frames, visible projected intersections and unknown actual lamp height. Narrow layout stacks without horizontal overflow."
+  },
+  "claims": {
+    "userReview": "pending",
+    "artReview": "pending",
+    "productionApproved": false,
+    "animationVerified": false,
+    "physicsVerified": false,
+    "humanParticipants": 0,
+    "oldV1GapClosed": false
+  },
+  "limits": [
+    "Only a manually selected path/pose review page; no gameplay movement, physical height, IK/skeleton or timing.",
+    "Expected support XY overlaps remain orange hatching and explicit records; actors have no exemption.",
+    "Canvas shows current planar intersections, not a new continuous-sweep certification. Existing v2 geometry evidence remains separate.",
+    "World6144, lamp outer26, support dimensions and hand marker remain candidate hypotheses.",
+    "Old1254 image v14 is only a separate visual reference; the new integral furniture is not painted into it.",
+    "Full chapter navigation, attacks, spawn, HD and real user/art approval remain unverified."
+  ]
+}

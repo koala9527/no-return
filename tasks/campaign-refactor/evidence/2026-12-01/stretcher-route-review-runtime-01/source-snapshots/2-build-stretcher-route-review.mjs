@@ -1,0 +1,46 @@
+import fs from 'node:fs';
+import { resolve, dirname, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
+import ts from 'typescript';
+import { validateStretcherRoute } from './lib/stretcher-route-study.mjs';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),base='tasks/campaign-refactor/evidence/2026-12-01/',out=resolve(root,'tasks/campaign-refactor/review-2026-11-28');
+const sourceBindings=[],hash=b=>createHash('sha256').update(b).digest('hex');
+const read=path=>{const b=fs.readFileSync(resolve(root,path));sourceBindings.push({path,sha256:hash(b)});return b;};
+const plan=JSON.parse(read(base+'exterior-rescue-v3.json'));
+for(const b of plan.sourceBindings)assert.equal(hash(read(b.path)),b.sha256,b.path);
+const certificate=validateStretcherRoute(plan);assert.equal(certificate.clear,true,'Do not enable unsafe transport preview');
+const modules=[];for(const[name,path,deps]of [['interior','tools/lib/interior-study.mjs',{}],['transport','tools/lib/stretcher-route-study.mjs',{'./interior-study.mjs':'interior'}]]){
+const code=ts.transpileModule(read(path).toString(),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+modules.push(`const ${name}=(()=>{const exports={};const deps={${Object.entries(deps).map(([k,v])=>`${JSON.stringify(k)}:${v}`).join(',')}};const require=id=>{if(!(id in deps))throw Error(id);return deps[id]};${code};return exports})();`);}
+const packet={plan,certificate,sourceBindings,kind:'authored-stretcher-rescue-candidate-preview',userReview:'pending',artReview:'pending',productionApproved:false,firstTimePlayers:0};
+const image=relative(out,resolve(root,plan.source.path)).replaceAll('\\','/');
+const html=`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>血夜 · 救伤转运候选</title>
+<style>*{box-sizing:border-box}body{max-width:1480px;margin:auto;padding:20px;background:#e8e1cf;color:#2b332b;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}a{color:#39645b}h1{font-size:28px}.notice{padding:12px 16px;border-left:4px solid #af6d32;background:#fbf1dc}.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}button{font:inherit;background:#385147;color:#fbf6e8;border:0;padding:9px 14px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}canvas{width:100%;height:auto;display:block;border:1px solid #97866b}input{width:100%}pre{font:13px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#faf2de;padding:12px}#stage:focus{outline:2px solid #417b68}.legend{display:flex;flex-wrap:wrap;gap:16px}@media(max-width:850px){body{padding:12px}.layout{grid-template-columns:minmax(0,1fr)}}</style>
+<a href="index.html">十章审阅包</a><h1>血夜 · 救伤转运与转弯台</h1><p class="notice">A案探索候选：新增分圃／救护点、转弯台和盖沟面均未获得用户／美术批准。此页按编排路线播放担架和两名抬持者的平面占位，检查完整包络，不是人物搬运成品、手部接触、真实负重或生产地形。</p>
+<p>空格播放／暂停，R从分圃重新开始。运输按原速连续经过转角，不跳点；时间轴仅供单独审阅。图像仍是v14，绿色新增地面与盖板需要实际补画。</p>
+<div class="controls"><button id="play">空格 播放／暂停</button><button id="retry">R 重试</button><button id="overview">全图／跟随</button><button id="layers">结构边界</button><span id="phase"></span></div>
+<label>单独审阅定位（拖动后暂停，不算走完路径）<input id="scrub" type="range" min="0" max="${plan.durationMs}" step="1" value="0"></label>
+<div class="layout"><canvas id="stage" width="1100" height="820" tabindex="0" aria-label="担架转运候选播放"></canvas><aside><canvas id="minimap" width="280" height="280"></canvas><pre id="state"></pre><pre id="limits"></pre></aside></div>
+<p class="legend"><span>黄：180×44运输预留</span><span>白：100×36担架本体</span><span>紫：两个完整40脚框</span><span>绿：新增地面/转弯台/盖板</span><span>红：独立障碍/未盖沟</span></p>
+<p><a href="../evidence/2026-12-01/exterior-rescue-v3.json">转运候选数据</a> · <a href="stretcher-route-review.json">来源与几何检查</a> · <a href="chapter-route-study.html">保留原单人路线</a></p>
+<script>${modules.join('\n')}
+const data=${JSON.stringify(packet).replaceAll('<','\\u003c')},session=transport.createStretcherRouteSession(data.plan),canvas=document.getElementById('stage'),ctx=canvas.getContext('2d'),mini=document.getElementById('minimap'),mx=mini.getContext('2d'),scrub=document.getElementById('scrub'),image=new Image();image.src=${JSON.stringify(image)};
+let last=null,frames=0,overview=false,layers=true,ready=false,seeks=0,retries=0,playedMs=0;const visited=[],events=[],inputs=[];
+const record=(e,action)=>inputs.push({type:e.type,code:e.code??null,action,isTrusted:e.isTrusted,timeMs:session.snapshot().timeMs});
+function toggle(){const s=session.snapshot();s.playing?session.pause():session.play();last=null;draw()}
+function retry(){session.retry();last=null;visited.length=0;events.length=0;playedMs=0;seeks=0;retries++;draw()}
+function seek(value){session.seek(value);seeks++;last=null;draw()}
+for(const[id,fn]of [['play',toggle],['retry',retry],['overview',()=>{overview=!overview;draw()}],['layers',()=>{layers=!layers;draw()}]]){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('click',e=>{record(e,id);canvas.focus();fn()})}
+canvas.addEventListener('pointerdown',()=>canvas.focus());canvas.addEventListener('keydown',e=>{if(!['Space','KeyR'].includes(e.code))return;e.preventDefault();record(e,'keyboard');if(e.repeat)return;e.code==='Space'?toggle():retry()});scrub.addEventListener('input',e=>{record(e,'seek');seek(Number(scrub.value))});
+const blur=e=>{record(e,'blur-pause');session.pause();last=null;draw()};canvas.addEventListener('blur',blur);window.addEventListener('blur',blur);document.addEventListener('visibilitychange',e=>{if(document.hidden)blur(e)});
+function paint(c,W,H,s,full){const z=full?Math.min(W/data.plan.source.width,H/data.plan.source.height):3.4,ox=full?(W-data.plan.source.width*z)/2:W/2-s.center[0]*z,oy=full?(H-data.plan.source.height*z)/2:H/2-s.center[1]*z;c.fillStyle='#ded5bd';c.fillRect(0,0,W,H);c.save();c.translate(ox,oy);c.scale(z,z);if(image.complete&&image.naturalWidth)c.drawImage(image,0,0,data.plan.source.width,data.plan.source.height);
+ const added=new Set((data.plan.additions?.floors??[]).map(f=>f.id));if(layers){for(const f of data.plan.ground.floors){const isNew=added.has(f.id)||/rescue|turn|cover/.test(f.id);c.fillStyle=isNew?'#47986f26':'#71a58b0c';c.strokeStyle=isNew?'#347959':'#5a807133';c.lineWidth=1/z;c.fillRect(...f.bounds);c.strokeRect(...f.bounds)}for(const o of data.plan.ground.obstacles){c.fillStyle='#98473438';c.strokeStyle='#873929aa';c.fillRect(...o.bounds);c.strokeRect(...o.bounds)}}
+ c.strokeStyle='#ac712c';c.lineWidth=1.5/z;c.setLineDash([5/z,5/z]);c.beginPath();data.plan.routeWaypoints.forEach((p,i)=>c[i?'lineTo':'moveTo'](...p));c.stroke();c.setLineDash([]);
+ const polygon=(points,fill,stroke)=>{c.fillStyle=fill;c.strokeStyle=stroke;c.lineWidth=2/z;c.beginPath();points.forEach((p,i)=>c[i?'lineTo':'moveTo'](...p));c.closePath();c.fill();c.stroke()};polygon(s.transportEnvelope.polygon,'#e7b54b30','#b98928');polygon(s.vehicle.polygon,'#fcf0cbdc','#534b3b');for(const a of s.carriers)polygon(a.polygon,'#b386d4b0','#644b83');c.fillStyle=s.legal?'#246c4a':'#d72928';c.beginPath();c.arc(...s.center,2,0,Math.PI*2);c.fill();c.restore();}
+function draw(){const s=session.snapshot();paint(ctx,1100,820,s,overview);paint(mx,280,280,s,true);scrub.value=s.timeMs;document.getElementById('phase').textContent=s.phaseId+' · '+(s.timeMs/1000).toFixed(1)+' / '+(s.durationMs/1000).toFixed(1)+'s';document.getElementById('state').textContent='状态 '+(s.playing?'原速播放':s.finished?'已到终点':'暂停')+'\\n中心 '+s.center.map(n=>n.toFixed(2)).join(', ')+'\\n朝向 '+s.angleDegrees.toFixed(1)+'°\\n完整占位合法 '+s.legal+'\\n双脚平面支持 '+s.support.carrierFeetFullySupported+'\\n已连续经过阶段 '+visited.length+'/'+data.plan.timeline.length+'\\n审阅跳时次数 '+seeks+'\\n剧情事实写入 '+s.storyFactsWritten;document.getElementById('limits').textContent=data.plan.limits.join('\\n');}
+function frame(now){ready=image.complete&&image.naturalWidth===1254;if(last!==null&&ready){const before=session.snapshot();const dt=Math.min(100,Math.max(0,now-last));session.advance(dt);const after=session.snapshot();if(before.playing){playedMs+=after.timeMs-before.timeMs;for(const p of data.plan.timeline){if(p.startMs>=before.timeMs&&p.startMs<=after.timeMs&&!visited.includes(p.id)){visited.push(p.id);events.push({id:p.id,timeMs:p.startMs})}}}}last=now;frames++;draw();requestAnimationFrame(frame)}
+Object.defineProperty(window,'__STRETCHER_ROUTE_REVIEW__',{get:()=>({...session.snapshot(),ready,frames,overview,layers,seeks,retries,playedMs,visited:[...visited],events:structuredClone(events),inputEvents:structuredClone(inputs),imageLoaded:image.naturalWidth,productionApproved:false,userReview:'pending',artReview:'pending',firstTimePlayers:0})});draw();requestAnimationFrame(frame);
+</script></html>`;
+fs.mkdirSync(out,{recursive:true});fs.writeFileSync(resolve(out,'stretcher-route-review.html'),html);fs.writeFileSync(resolve(out,'stretcher-route-review.json'),JSON.stringify(packet,null,2)+'\n');console.log(JSON.stringify({output:out,sourceBindings:sourceBindings.length,certificate:certificate.status,durationMs:plan.durationMs,productionApproved:false}));

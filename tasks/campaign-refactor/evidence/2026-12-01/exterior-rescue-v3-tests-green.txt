@@ -1,0 +1,20 @@
+✔ rotation endpoints clear cannot hide interior load/carrier collision (2.7895ms)
+✔ whole polygon support rejects interior hole, not just corners/center (0.3496ms)
+✔ floor union supports seamless crossing between two distinct rectangles (0.3289ms)
+✔ axis-aligned40 feet are independently rejected outside rotating nominal180x44 envelope (0.7763ms)
+✔ plan edits after a sample cannot reuse stale obstacle certificate (0.3364ms)
+✔ actual polygon collision differs from AABB approximation and preserves exact touching (0.1393ms)
+✔ thin obstacle anywhere in translation sweep rejects clear endpoints (0.2599ms)
+✔ unresolved conservative interval cannot become PASS (0.3398ms)
+✔ pause retains exact pose, retry restores initial pose, invalid delta cannot advance (1.3743ms)
+✔ invalid route refuses play; external mutation cannot alter owned session (0.5259ms)
+✔ nonfinite time, shrunk actor, pose jumps and discontinuous time rejected (0.2916ms)
+✔ v3 entire route certificate, full-size feet, all phase boundaries, pause/retry and final arrival (879.8097ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 966.4816

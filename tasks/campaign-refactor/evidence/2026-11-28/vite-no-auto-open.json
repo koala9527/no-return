@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-28",
+  "node": "v24.21.0",
+  "command": "Vite resolveConfig({}, serve), assert server.open === false and port === 5173",
+  "serverOpen": false,
+  "port": 5173,
+  "serverStarted": false,
+  "browserStarted": false,
+  "result": "PASS",
+  "resumedGoalTurn": 1,
+  "goalStatus": "active",
+  "humanReviewReceived": false,
+  "masterApproved": false
+}

@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "supersedes": {
+    "json": "tasks/campaign-refactor/evidence/2026-11-28/blood-night-v11-layout-review.json",
+    "markdown": "tasks/campaign-refactor/evidence/2026-11-28/blood-night-v11-layout-review.md",
+    "jsonSha256": "416ffd1414fb072469aa0496132bd7cb94a12005d3ebd7245a303d90965885d0",
+    "markdownSha256": "1b8bb0ac1dd58d1af3fafef4e0a5b5751558230e91f39714d271c4bba52e6646"
+  },
+  "revisionNotes": {
+    "date": "2026-11-29",
+    "timezone": "Asia/Shanghai",
+    "independentReview": "tasks/campaign-refactor/evidence/2026-11-28/blood-night-v11-layout-independent-review.md",
+    "independentReviewSha256": "b3afe227adf43a14fbb41b5cbb2cf22c979f1f06f556eee837da2befaaf08efa",
+    "finding": "独立复核指出 arena-temple 西南凹角 y451 横边仍圈入倒木北端；目测点 (500,447) 在可见木料上且在旧多边形内。r2 再以 view_image 查看 v11，并在内存放大该处确认。",
+    "scope": "只修正 arena-temple 西南凹角及其地面证据表述；其余旧字段按原稿继承，其他 arenas、全部路线、开口、gap、顺序与 checkpoint 不变。",
+    "arenaId": "arena-temple",
+    "oldPolygon": [
+      [
+        494,
+        365
+      ],
+      [
+        756,
+        365
+      ],
+      [
+        756,
+        455
+      ],
+      [
+        738,
+        455
+      ],
+      [
+        738,
+        507
+      ],
+      [
+        576,
+        507
+      ],
+      [
+        576,
+        451
+      ],
+      [
+        494,
+        451
+      ]
+    ],
+    "newPolygon": [
+      [
+        494,
+        365
+      ],
+      [
+        756,
+        365
+      ],
+      [
+        756,
+        455
+      ],
+      [
+        738,
+        455
+      ],
+      [
+        738,
+        507
+      ],
+      [
+        576,
+        507
+      ],
+      [
+        576,
+        435
+      ],
+      [
+        494,
+        435
+      ]
+    ],
+    "change": "将最后两个顶点 (576,451)、(494,451) 改为 (576,435)、(494,435)，凹角横边仅向北退让 16 原图像素，其余六点不变。",
+    "removedRegion": {
+      "type": "bbox",
+      "bbox": [
+        494,
+        435,
+        82,
+        16
+      ],
+      "description": "两版结构多边形的几何差位于 x494–576、y435–451 条带；y435 为新边界，x576 为保留区边界。此 bbox 是削减范围的定位，不是倒木分割、碰撞盒或安全边距。",
+      "geometricAreaImagePixelsSquared": 1312
+    },
+    "oldGeometricAreaImagePixelsSquared": 31676,
+    "newGeometricAreaImagePixelsSquared": 30364,
+    "witness": {
+      "point": [
+        500,
+        447
+      ],
+      "insideOldPolygon": true,
+      "insideNewPolygon": false
+    },
+    "verification": "纯结构检查：JSON 可解析，顶点在图内；像素中心集合比较无新增中心，仅减少所述条带中的 1312 个中心；鞋带公式面积减少 1312 原图像素平方。没有读取亮度或以图像阈值生成边界，也未调用碰撞/运行逻辑。",
+    "limits": "r2 仅修正已报告的静态结构边界交叠，未证明全场逐像素无障碍、木料碰撞高度、角色净空或玩法可行；user/art 仍 pending，productionApproved false，碰撞与世界尺寸未验证。原审阅的其他 ambiguous 项不因本修订关闭。",
+    "sourceVerification": "本轮重新核对 v11 实际文件 SHA-256、PNG 尺寸，与原稿绑定一致；本修订不绑定 v12。"
+  },
+  "chapterId": "01",
+  "chapterKey": "blood-night",
+  "title": "血夜 v11 · 人工布局审阅草案",
+  "date": "2026-11-29",
+  "reviewerType": "agent",
+  "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v11.png",
+  "sha256": "37d5f4a852f201668bee0fb62f30d87bc68b9e4761b0b42c82384c3929c1df00",
+  "width": 1254,
+  "height": 1254,
+  "status": "proposal-not-approved",
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "sourceVerification": {
+    "method": "读取 PNG 实际字节计算 SHA-256；sharp 解码元数据读取格式与尺寸；与 v11 结果记录比对。",
+    "format": "png",
+    "record": "tasks/campaign-refactor/evidence/2026-11-28/blood-night-v11-result.json",
+    "recordHashMatches": true,
+    "recordDimensionsMatch": true,
+    "fullImageViewedWith": "view_image",
+    "detailInspection": "原图区域在内存放大查看山门/药圃/南阶、正殿东门/钟楼、藏经楼东门、钟楼西侧石旁通道；未保存衍生图片。"
+  },
+  "references": [
+    {
+      "path": "design/gdd/campaign-ten-chapters.md",
+      "scope": "详细规则中的出场、探索与交手，以及 01 血夜的四 Boss 与战果"
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "scope": "南阶入山、山门、藏经楼、钟楼、正殿及下山收束"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/visual-review-01.json",
+      "scope": "仅沿用侧门、疏散沟、钟楼场地、南向出口的审阅问题；未复制或缩放旧坐标，也未沿用旧图结论作为 v11 验证。"
+    }
+  ],
+  "coordinateSystem": {
+    "units": "source-image-pixels",
+    "description": "1254×1254 原图按 1:1 显示时的图像像素；不是浏览器或桌面视口坐标。",
+    "origin": "top-left",
+    "xAxis": "right",
+    "yAxis": "down",
+    "pointEncoding": "[x,y]",
+    "bboxEncoding": "[x,y,width,height]",
+    "polygonEncoding": "顶点顺序构成闭环，末点不重复首点；仅为目测审阅范围。",
+    "polylineEncoding": "按序连接相邻点；不同路线和 gap 的端点不得自动连线。",
+    "normalized": false,
+    "precision": "整数为人工标注便利，不代表逐像素边界精度。窄口和紧邻物体的点全部需重新人工核定。",
+    "worldTransform": null,
+    "oldGrayboxCoordinatesUsed": false
+  },
+  "interpretation": {
+    "purpose": "供人类 user/art 审阅的结构化草案，不是已完成的人工审批。",
+    "groundSelection": "依据建筑边界、门洞、台阶、院内物件、山路边缘与遮挡逐处目测；没有从亮度或白区生成路径。",
+    "arenaMeaning": "建议检查的可见地面核心，不是整个战斗范围、碰撞多边形或出生合法区。",
+    "routeMeaning": "人工目测中心线，不含角色半径、转身余量、坡高、门扇扫掠或担架宽度。",
+    "checkpointMeaning": "目测落点建议，不是出生/触发/重试安全性实测数据。",
+    "ambiguityRule": "ambiguous 表示图像或本次范围不足以判定；不得解释为通过。所有路线的角色净空和所有检查点的安全性均为 ambiguous。",
+    "routeCompleteness": "ambiguous",
+    "sequenceEnforcedByImage": false,
+    "collisionVerified": false,
+    "spawnVerified": false,
+    "runtimeVerified": false,
+    "worldScaleVerified": false,
+    "dynamicMechanismsVerified": false,
+    "humanApprovalInferred": false
+  },
+  "v11Evidence": [
+    {
+      "id": "temple-east-visible-opening",
+      "bbox": [790, 435, 43, 69],
+      "visualStatus": "observed",
+      "observation": "正殿东侧小门楼下方至南墙转角上方，能看到一段连续露明地面。约 y468 可由东侧进入前院，不需要穿过上方门楼屋顶或南墙。",
+      "qualification": "来源记录称保留扩大东门；本次独立确认的是 v11 当前开口，未执行 v10/v11 差分，也未量得角色可用门宽。",
+      "traversalStatus": "ambiguous"
+    },
+    {
+      "id": "southern-landing-east-connection",
+      "bbox": [603, 1123, 109, 59],
+      "visualStatus": "observed",
+      "observation": "上下两段南阶仍可辨。中间平台右侧未见贯通的竖向边线；沿约 y1153，平台与药圃外围弯路之间有连续地面，不需越过下方岩壁。",
+      "qualification": "应走平台中段，避开上侧草木和下侧路缘/岩石；平台坡高、台阶物理与角色宽度仍未验证。",
+      "traversalStatus": "ambiguous"
+    },
+    {
+      "id": "gate-east-visible-opening",
+      "bbox": [736, 913, 31, 39],
+      "visualStatus": "observed",
+      "observation": "山门院东墙上下两段之间有露明缺口，接药圃北侧路。门内东北有杂物，向外弯折处宽度有限。",
+      "qualification": "可提出中心线，不能据此认定担架通过；图上也没有足以确认排水沟剖面或墙砖机关的证据。",
+      "stretcherAndDrainStatus": "ambiguous"
+    }
+  ],
+  "arenas": [
+    {
+      "id": "arena-gate",
+      "order": 1,
+      "bossId": "luo-hui",
+      "bossName": "罗回",
+      "tier": "small",
+      "landmark": "南部山门围院",
+      "geometry": {
+        "type": "polygon",
+        "points": [[574, 910], [694, 910], [694, 943], [726, 943], [726, 980], [548, 980], [548, 948], [574, 948]]
+      },
+      "geometryStatus": "proposal-not-approved",
+      "groundEvidence": "南北门楼之间有围墙明确包围的院地；核心范围避开西北箱物、东北杂物及南门屋顶。不是把两座门楼屋面算入地面。",
+      "mechanicNeed": "门扇截位需要门轴侧切入、石柱背后避刀、门扇转动范围以及向阶上退让。",
+      "limits": [
+        "核心地面可用于讨论战斗布置，但离南门轴/石柱的实际关系被屋顶遮住。",
+        "南北门洞的地面连续性均被门楼遮挡；本草案不画穿屋顶的折线。",
+        "不能把院心战斗自动视为正文门洞交手的等价呈现；需决定门檐显隐及门扇所在层。"
+      ],
+      "encounterFeasibility": "ambiguous",
+      "recommendation": "保留围院为小场候选；先确认南门下真实地面/柱脚和动态门扇，再核定是否需把交手移至门内侧。"
+    },
+    {
+      "id": "arena-archive",
+      "order": 2,
+      "bossId": "duan-su",
+      "bossName": "段素",
+      "tier": "small",
+      "landmark": "西侧藏经楼东部露明区域",
+      "geometry": {
+        "type": "bbox",
+        "bbox": [237, 531, 83, 116]
+      },
+      "geometryStatus": "proposal-not-approved",
+      "groundEvidence": "东墙实际门洞接入西侧长屋顶旁的围合露明地面。核心在西屋檐以东、南北破损构筑物之间，避开屋顶上的破洞与投影边缘。",
+      "mechanicNeed": "灰带之外要有净地，段素滑回书案侧时玩家能侧向接近，案脚不能堵住门洞。",
+      "limits": [
+        "这是一条狭长空间，放入书案、两口炭盆和灰带后净宽尚未证明。",
+        "图像无法确认露明部分应解释为室内、院廊还是天井；正文的穿堂风、书架与窗沟关系不能由当前图直接验证。",
+        "西侧大屋顶和屋顶破损白块不计入可走范围；若战斗必须在屋内，当前可见地面证据不足。"
+      ],
+      "encounterFeasibility": "ambiguous",
+      "recommendation": "先由人类裁定室内呈现或院廊改编；保留东门为唯一已画出的本场进出线，按实际角色与灰带重新核定净宽。"
+    },
+    {
+      "id": "arena-bell",
+      "order": 3,
+      "bossId": "a-que",
+      "bossName": "阿阙",
+      "tier": "small",
+      "landmark": "东侧钟楼围院的南部地面",
+      "geometry": {
+        "type": "bbox",
+        "bbox": [884, 631, 129, 43]
+      },
+      "geometryStatus": "proposal-not-approved",
+      "groundEvidence": "中央亭顶下沿之外、南墙以内有连续露明地带，南墙中央有实际开口。核心未包含钟楼中央屋顶，也没有借用东北另一处院落凑场。",
+      "mechanicNeed": "三摆钟槌需要高低扫掠提示、撤出区域、末摆后的近身空地，以及横木卡槽的可接近位置。",
+      "limits": [
+        "所选可见核心只有约 129×43 图像像素，纵深明显小于宽度；该数值不是角色可用宽度。",
+        "屋顶两侧只是窄通廊，不能直接当成钟槌安全区；西侧出门后又遇石旁狭缝。",
+        "正文半层楼、楼梯、横木和滑槽的高度关系不可从这块院地确认；东侧长阶也未在本次确认为与钟槌所在层连通。"
+      ],
+      "encounterFeasibility": "ambiguous",
+      "recommendation": "四场中优先核定这一场。先选择地面机关改编或可见楼层方案，再按钟槌扫掠与角色体宽检查南侧纵深；不能以南边有白地认定三摆可玩。"
+    },
+    {
+      "id": "arena-temple",
+      "order": 4,
+      "bossId": "shen-ji-ming",
+      "bossName": "沈既明",
+      "tier": "large",
+      "landmark": "北部正殿南侧前院",
+      "geometry": {
+        "type": "polygon",
+        "points": [[494, 365], [756, 365], [756, 455], [738, 455], [738, 507], [576, 507], [576, 435], [494, 435]]
+      },
+      "geometryStatus": "proposal-not-approved",
+      "groundEvidence": "正殿阶下至南围墙之间的围院最大；r2 将西南凹角横边从 y451 北退至 y435，减去 x494–576、y435–451 条带，以排除独立复核发现的倒木北端见证点 (500,447)。其余边界沿用原稿；这不是全场逐像素避障或碰撞验证。可沿 v11 东侧露明开口进入，路线未改。",
+      "mechanicNeed": "二锋回身需要第一刀后的站位调整、第二刀回转读招及留出门槛/灯柱旁撤退空间。",
+      "limits": [
+        "这是殿前院候选，不是正文殿内供桌、柱脚、灯影之间的已验证场地。",
+        "屋顶下的殿内空间不画入多边形；如坚持殿内决战，需另行解决室内/遮挡呈现。",
+        "东门后应留通行走廊，不能把门洞当出生点；南阶入口可见，侧门钥匙本身不能封住其他现成入口。"
+      ],
+      "encounterFeasibility": "ambiguous",
+      "recommendation": "可作为四场中优先保留的大场地面候选。人工先决定殿前演绎是否符合正文，再确认灯柱、两刀读招和钥匙门控；不要扩入屋顶补面积。"
+    }
+  ],
+  "portals": [
+    { "id": "portal-archive-east", "bbox": [328, 563, 23, 52], "visualStatus": "observed", "note": "东墙有门洞/阶口；路线在 y587 穿过，禁止从其下方连续墙段进入。", "clearanceStatus": "ambiguous" },
+    { "id": "portal-bell-south", "bbox": [920, 680, 59, 17], "visualStatus": "observed", "note": "南墙中央缺口，拟作为初次进钟楼南场的入口。", "clearanceStatus": "ambiguous" },
+    { "id": "portal-bell-west", "bbox": [856, 585, 17, 33], "visualStatus": "observed", "note": "西墙两段之间有缺口；出门向北还须经过石旁窄路。", "clearanceStatus": "ambiguous" },
+    { "id": "portal-temple-east", "bbox": [790, 435, 43, 69], "visualStatus": "observed", "note": "在门楼下方露明缺口进入；不穿上方门楼。侧钥开门逻辑未验证。", "clearanceStatus": "ambiguous" },
+    { "id": "portal-temple-south", "bbox": [591, 519, 72, 37], "visualStatus": "observed", "note": "南墙中央阶口，可用于战后回程；首访是否封闭需另议。", "clearanceStatus": "ambiguous" },
+    { "id": "portal-gate-east", "bbox": [736, 913, 31, 39], "visualStatus": "observed", "note": "避开门内东北物件，经东墙缺口接药圃外围路。", "clearanceStatus": "ambiguous" },
+    { "id": "portal-landing-east", "bbox": [640, 1123, 72, 59], "visualStatus": "observed", "note": "平台右侧开放；只经平台中段接入，不跨越南侧岩缘。", "clearanceStatus": "ambiguous" }
+  ],
+  "routeGaps": [
+    {
+      "id": "gap-gate-south",
+      "status": "ambiguous",
+      "bbox": [568, 990, 110, 82],
+      "endpointBefore": [622, 1077],
+      "endpointAfter": [624, 977],
+      "polyline": null,
+      "reason": "南阶上端与山门院地之间被南门屋顶遮住。门楼和阶口暗示入口，但不可见的门下地面、门槛、柱脚不能由此认定。",
+      "resolution": "在批准的门楼显隐/地面图中核实连接，再补线；不把当前两个端点自动直连。"
+    },
+    {
+      "id": "gap-gate-north",
+      "status": "ambiguous",
+      "bbox": [576, 822, 100, 81],
+      "endpointBefore": [624, 911],
+      "endpointAfter": [624, 808],
+      "polyline": null,
+      "reason": "院地北端与北侧台阶之间被北门屋顶遮住。台阶可辨，门下实际地面不可见。",
+      "resolution": "补足人工认可的门下通道证据后连接；本稿保留断点。"
+    }
+  ],
+  "mainRoutes": [
+    {
+      "id": "main-arrival-stairs",
+      "from": "南侧图内阶梯",
+      "to": "山门南门外可见阶口",
+      "polyline": [[621, 1230], [621, 1196], [621, 1153], [621, 1123], [621, 1090], [622, 1077]],
+      "visualStatus": "observed-centerline",
+      "clearanceStatus": "ambiguous",
+      "note": "沿两段南阶及中间平台；终点止于屋顶外。最南点仍在图内，未证明图外下山关卡转换。"
+    },
+    {
+      "id": "main-gate-court",
+      "from": "山门院内南部",
+      "to": "山门院内北部",
+      "polyline": [[624, 977], [624, 944], [624, 911]],
+      "visualStatus": "observed-centerline",
+      "clearanceStatus": "ambiguous",
+      "note": "仅在南北门楼之间的露明院地；前后均有独立 gap。"
+    },
+    {
+      "id": "main-gate-to-archive",
+      "from": "山门北阶外",
+      "to": "藏经楼东侧核心",
+      "polyline": [[624, 808], [624, 786], [579, 777], [531, 763], [477, 758], [438, 758], [413, 734], [421, 683], [420, 643], [402, 611], [382, 587], [342, 587], [281, 587]],
+      "portalIds": ["portal-archive-east"],
+      "visualStatus": "observed-centerline",
+      "clearanceStatus": "ambiguous",
+      "note": "从北阶绕向西部山路，再对准东墙阶口进入。避开山门西墙、藏经楼东门下方实墙，以及南侧岩块。"
+    },
+    {
+      "id": "main-archive-to-bell",
+      "from": "藏经楼东侧核心",
+      "to": "钟楼南侧核心",
+      "polyline": [[281, 587], [342, 587], [382, 587], [402, 611], [420, 643], [421, 683], [413, 734], [438, 758], [477, 758], [531, 763], [579, 777], [624, 786], [650, 768], [685, 750], [731, 763], [776, 801], [817, 849], [864, 870], [910, 850], [938, 809], [949, 754], [948, 708], [948, 653]],
+      "portalIds": ["portal-archive-east", "portal-bell-south"],
+      "visualStatus": "observed-centerline",
+      "clearanceStatus": "ambiguous",
+      "note": "先经藏经楼同一东门退回，再沿中部岩竹群南侧绕行，从钟楼南墙缺口入场；不从中央岩竹群直线切向钟楼。"
+    },
+    {
+      "id": "main-bell-to-temple",
+      "from": "钟楼南侧核心",
+      "to": "正殿前院核心",
+      "polyline": [[948, 653], [886, 653], [886, 601], [842, 601], [851, 580], [851, 551], [851, 529], [846, 494], [842, 469], [824, 468], [779, 468], [732, 468], [691, 438], [650, 419]],
+      "portalIds": ["portal-bell-west", "portal-temple-east"],
+      "visualStatus": "ambiguous",
+      "clearanceStatus": "ambiguous",
+      "ambiguousSubpaths": [
+        {
+          "polyline": [[886, 653], [886, 601]],
+          "reason": "钟楼屋檐西侧通廊可见但窄；屋檐/柱脚遮挡与角色净空未核定。"
+        },
+        {
+          "polyline": [[842, 601], [851, 580], [851, 551], [851, 529], [846, 494]],
+          "reason": "约 x851、y529–565 是石块与西墙之间很窄的可见缝隙。折线避开可见实物，但没有角色半径膨胀检验，不能承诺玩家通过。"
+        }
+      ],
+      "note": "取得侧钥后的拟议走向；进入正殿使用 v11 东墙露明开口 y468，未穿小门楼屋顶。若石旁净空不够，应由人类重选外绕路线或修订障碍后再画，不能删碰撞硬通。"
+    },
+    {
+      "id": "main-temple-return-to-gate",
+      "from": "正殿前院核心",
+      "to": "山门北阶外",
+      "polyline": [[650, 419], [623, 465], [624, 495], [625, 541], [625, 582], [614, 624], [612, 682], [637, 728], [651, 756], [625, 785], [624, 808]],
+      "portalIds": ["portal-temple-south"],
+      "visualStatus": "observed-centerline",
+      "clearanceStatus": "ambiguous",
+      "note": "战后经正殿南墙中央阶口回山门；随后需逆行两个仍 ambiguous 的门下 gap，最后沿南阶下山。北侧远山路不是本稿章末出口。"
+    }
+  ],
+  "mainSequence": [
+    { "routeId": "main-arrival-stairs", "direction": "forward" },
+    { "gapId": "gap-gate-south", "direction": "forward", "status": "ambiguous" },
+    { "routeId": "main-gate-court", "direction": "forward", "encounterId": "arena-gate" },
+    { "gapId": "gap-gate-north", "direction": "forward", "status": "ambiguous" },
+    { "routeId": "main-gate-to-archive", "direction": "forward", "encounterId": "arena-archive" },
+    { "routeId": "main-archive-to-bell", "direction": "forward", "encounterId": "arena-bell" },
+    { "routeId": "main-bell-to-temple", "direction": "forward", "encounterId": "arena-temple", "status": "ambiguous" },
+    { "routeId": "main-temple-return-to-gate", "direction": "forward" },
+    { "gapId": "gap-gate-north", "direction": "reverse", "status": "ambiguous" },
+    { "routeId": "main-gate-court", "direction": "reverse" },
+    { "gapId": "gap-gate-south", "direction": "reverse", "status": "ambiguous" },
+    { "routeId": "main-arrival-stairs", "direction": "reverse" }
+  ],
+  "branchRoutes": [
+    {
+      "id": "branch-herb-evacuation",
+      "from": "山门院内南部",
+      "to": "南阶中间平台",
+      "polyline": [[624, 977], [650, 961], [690, 955], [720, 940], [750, 933], [790, 933], [840, 935], [891, 938], [934, 959], [950, 992], [949, 1032], [930, 1072], [889, 1106], [833, 1133], [768, 1150], [706, 1154], [665, 1153], [621, 1153]],
+      "portalIds": ["portal-gate-east", "portal-landing-east"],
+      "rejoinsRouteId": "main-arrival-stairs",
+      "rejoinPoint": [621, 1153],
+      "visualStatus": "observed-centerline",
+      "clearanceStatus": "ambiguous",
+      "drainIdentityStatus": "ambiguous",
+      "stretcherStatus": "ambiguous",
+      "intendedAvailability": "剧情建议在罗回结算、开闩后启用，图像本身未实施门控。",
+      "note": "从山门东缺口走药圃外围弯路，绕屋与菜畦/石圈外侧，在 v11 开放平台右侧接回南阶。不是横穿药圃屋顶、畦地或山岩的捷径；可见山路不等同正文排水沟。",
+      "constraints": [
+        "东北门内杂物与狭口需先按担架尺寸复核，不能仅因中心线通过就认定可抬伤员。",
+        "药圃避难者在屋内或院内的具体位置不可见，未补画穿屋路线。",
+        "南阶接点的地面高度、路缘与台阶碰撞均未实测。",
+        "此支路在图像上也可逆向绕过南门；如需首战拦截，开放时序和视觉机关需另议，不能假定已有门锁。"
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "checkpoint-arrival",
+      "point": [621, 1135],
+      "purpose": "山门战前对话/入场整理的目测候选",
+      "routeId": "main-arrival-stairs",
+      "status": "ambiguous",
+      "constraints": "位于中间平台上部，避开两段阶梯踏步；不得占据向东疏散转弯区。未定义安全半径，门扇影响范围未知。"
+    },
+    {
+      "id": "checkpoint-after-gate",
+      "point": [624, 786],
+      "purpose": "罗回结算后安全落点/构筑整理候选",
+      "routeId": "main-gate-to-archive",
+      "status": "ambiguous",
+      "constraints": "位于北门阶外而非门楼下；到达依赖 gap-gate-north 的确认。需避开台阶出入口与向西/向东路口，不与再进场触发区重叠。"
+    },
+    {
+      "id": "checkpoint-after-archive",
+      "point": [382, 587],
+      "purpose": "段素结算后安全落点/构筑整理候选",
+      "routeId": "main-archive-to-bell",
+      "status": "ambiguous",
+      "constraints": "在藏经楼东门外，未占门洞；需用灰带和角色尺寸核定离门与战斗边界的实际距离。"
+    },
+    {
+      "id": "checkpoint-after-bell",
+      "point": [846, 494],
+      "purpose": "阿阙结算、侧钥提交后的安全落点候选",
+      "routeId": "main-bell-to-temple",
+      "status": "ambiguous",
+      "constraints": "位于石旁通道北端外，抵达依赖钟楼侧廊/石旁窄路通过复核；不得向东扩大到钟楼西北墙角，钟槌危险区未定义。"
+    },
+    {
+      "id": "checkpoint-before-temple",
+      "point": [842, 469],
+      "purpose": "正殿战前可重试检查点候选",
+      "routeId": "main-bell-to-temple",
+      "status": "ambiguous",
+      "constraints": "在正殿东侧开口外停留，避免落在门洞中心或出生阻路；与上一点距离短，宜人工决定合并或仅保留此点。不得把重试点放进决战触发区。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "status": "ambiguous",
+      "subject": "四场存在可辨地面，但四场读招均未被证明",
+      "action": "优先核定钟楼的短纵深与楼层语义，其次核定藏经楼室内/院廊和灰带净宽；山门门扇与正殿灯柱须叠入实际尺度后再审。"
+    },
+    {
+      "id": "F02",
+      "status": "ambiguous",
+      "subject": "两座山门门楼遮挡主路连接",
+      "action": "核实门下地面与门洞后再闭合主线。保留 routeGaps，禁止在消费本 JSON 时用端点直连自动填空。"
+    },
+    {
+      "id": "F03",
+      "status": "ambiguous",
+      "subject": "钟楼西侧石墙窄路是侧钥路线的净空风险",
+      "action": "以选定世界比例、角色体宽和碰撞轮廓验证；若不足，另提可见外绕路线或调整石块/墙体，当前不宣称可通行。"
+    },
+    {
+      "id": "F04",
+      "status": "ambiguous",
+      "subject": "药圃路连续不等于排水沟或担架通道达标",
+      "action": "先核山门东缺口及药圃弯路转角的担架余量；明确墙砖机关、沟口与伤员集合位置。平台新连接可保留作视觉证据。"
+    },
+    {
+      "id": "F05",
+      "status": "ambiguous",
+      "subject": "图像不能强制四战顺序或侧钥门控",
+      "action": "人工决定正殿南口、山门东绕路及其他可见入口的开放时序和可见机关。本稿未添加门锁、触发器、出生或运行数据。"
+    },
+    {
+      "id": "F06",
+      "status": "ambiguous",
+      "subject": "南阶为正确叙事出口，图外续路未知",
+      "action": "战后回山门取鞋并走南阶；图内路线止于 y1230，图外转场/下山路径需后续独立确认。"
+    }
+  ],
+  "recommendation": "保留 v11 作为待人工裁定的布局候选：东门及南阶平台的新可见连接成立；不批准四场实战空间或全线连通。先处理钟楼净空/楼层、藏经楼与正殿室内呈现、山门门下断点及担架窄口，再在获批图上另建并验证生产数据。",
+  "coverageLimits": [
+    "只审阅指定 v11 原图及三份文字参考；未读取旧灰盒坐标作任何投影，未用旧图 4K 或运行证据证明本版。",
+    "没有浏览器、Computer Use、游戏运行、寻路/碰撞/角色出生测试，也没有生产接线。",
+    "没有世界尺寸或角色尺寸，因此多边形、中心线和 checkpoint 均不可直接作为生产参数。",
+    "未对未选用的东北独立院落、钟楼东阶、北部山路作完整支路验证；未证明没有其他绕行方案。",
+    "没有人类 user/art 审批；全部结论仅是 Agent 提供的待审草案。"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "label": "baseline-verify-campaign-graybox.mjs",
+  "command": [
+    "git",
+    "show",
+    "HEAD:tools/verify-campaign-graybox.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return",
+  "env": {},
+  "expectedExitCode": 0,
+  "exitCode": 0,
+  "signal": null,
+  "browserLaunched": false
+}

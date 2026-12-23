@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "resumedGoalTurn": 2,
+  "previousTurnClassification": "progress: Vite automatic desktop opening disabled and resolved configuration verified",
+  "currentTurnClassification": "no-progress: external prerequisites unchanged",
+  "goalStatus": "active",
+  "consecutiveResumedTurnsWithSameBlocker": 2,
+  "candidateCount": 10,
+  "changedSourceHashes": [],
+  "humanReviewSubmissionFound": false,
+  "allCandidateUserAndArtReviews": "pending",
+  "approvedProductionCandidates": 0,
+  "lastImageRequest": {
+    "evidence": "tasks/campaign-refactor/evidence/2026-11-28/imagegen-resume-01.json",
+    "status": "FAILED",
+    "httpStatus": 503,
+    "output": null,
+    "liveJobHandle": null,
+    "retriedThisTurn": false
+  },
+  "apiKeyConfiguredInCurrentProcess": false,
+  "viteAutoOpenDisabled": true,
+  "testsRepeated": false,
+  "existingChangesPreserved": true,
+  "productionMilestonesPassed": [],
+  "nextActionRequires": "Real map review feedback and a corrected image source or restored editing channel",
+  "fiveFirstTimePlayers": { "gate": "C03", "notCurrentMBlocker": true },
+  "blockedThresholdReached": false,
+  "completionProven": false
+}

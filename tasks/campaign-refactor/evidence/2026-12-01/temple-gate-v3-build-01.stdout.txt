@@ -1,0 +1,1 @@
+{"status":"PASS-CANDIDATE-TOPOLOGY","oldClosedTemple":true,"newClosedTemple":false,"newOpenTemple":true,"closedNodes":986}

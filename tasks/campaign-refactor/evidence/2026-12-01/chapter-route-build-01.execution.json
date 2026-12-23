@@ -1,0 +1,18 @@
+{
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "argv": [
+    "tools/build-chapter-route-study.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return\\",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T09:51:14.449Z",
+  "endedAt": "2026-12-01T09:51:14.892Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "scriptSha256Before": "b798de417fde598bfe6c014202155806a4ef95b05cec1916e1ec5225efbbd6d4",
+  "scriptSha256After": "b798de417fde598bfe6c014202155806a4ef95b05cec1916e1ec5225efbbd6d4",
+  "sourceUnchanged": true,
+  "stdoutSha256": "e8d0090c8f6b682db712654e400991d1f7c6cd2f8cd01182e33a892c5148658e",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

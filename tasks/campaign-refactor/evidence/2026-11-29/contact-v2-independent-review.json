@@ -1,0 +1,4788 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "executedAt": "2026-12-01T02:06:35.073Z",
+  "scope": "Independent in-memory geometry and actual TypeScript source replay only; no UI/browser; original inputs read-only",
+  "status": "NO_NEW_GEOMETRIC_FALSE_PASS_FOUND_WITHIN_DECLARED_SCOPE",
+  "productionApproved": false,
+  "humanApprovalGranted": false,
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-gate-archive-v1.json",
+      "expected": "785e343e1e212a7989441dc450188f8abff5487db06965b337da5a52fdc1a062",
+      "actual": "785e343e1e212a7989441dc450188f8abff5487db06965b337da5a52fdc1a062",
+      "matches": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-gate-archive-v1.md",
+      "expected": "5bb286d5a59777b2b32642e196314f6df4179e31e23fea0dd41853e2e4f7f972",
+      "actual": "5bb286d5a59777b2b32642e196314f6df4179e31e23fea0dd41853e2e4f7f972",
+      "matches": true
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "expected": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+      "actual": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9",
+      "matches": true
+    },
+    {
+      "path": "design/gdd/campaign-ten-chapters.md",
+      "expected": "adf8e3badc5ffa0972064cc617de6f831566e51deadd4ac0d6c318ff36b35db7",
+      "actual": "adf8e3badc5ffa0972064cc617de6f831566e51deadd4ac0d6c318ff36b35db7",
+      "matches": true
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "expected": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488",
+      "actual": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488",
+      "matches": true
+    },
+    {
+      "path": "src/gameplay/player/player-controller.ts",
+      "expected": "f9ab2bf85564c928c5fe7a56d3a84b9d9bd68d2ff71babb4b106249b3a2327fd",
+      "actual": "f9ab2bf85564c928c5fe7a56d3a84b9d9bd68d2ff71babb4b106249b3a2327fd",
+      "matches": true
+    },
+    {
+      "path": "src/gameplay/player/movement.ts",
+      "expected": "20e1120f303d4b6007fca6e0bc9863f3f8207112691bf8a0f213f724bb7972fd",
+      "actual": "20e1120f303d4b6007fca6e0bc9863f3f8207112691bf8a0f213f724bb7972fd",
+      "matches": true
+    },
+    {
+      "path": "src/gameplay/collision/attack-sector.ts",
+      "expected": "65b5bfcb89d004ad491ddf5dd8dc1b46272c38c07d83f148c8d05ccbb3bf6e05",
+      "actual": "65b5bfcb89d004ad491ddf5dd8dc1b46272c38c07d83f148c8d05ccbb3bf6e05",
+      "matches": true
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "expected": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602",
+      "actual": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602",
+      "matches": true
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "expected": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce",
+      "actual": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce",
+      "matches": true
+    },
+    {
+      "path": "src/scenes/battle-scene.ts",
+      "expected": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd",
+      "actual": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd",
+      "matches": true
+    },
+    {
+      "path": "src/config/weapon-config.ts",
+      "expected": "d257b6dfa7c704b61ae416414bf3bf83ec0a8ccc2d7a4f0a96821e39dd152b2b",
+      "actual": "d257b6dfa7c704b61ae416414bf3bf83ec0a8ccc2d7a4f0a96821e39dd152b2b",
+      "matches": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "expected": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+      "actual": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+      "matches": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-temple-bell-review-v1.json",
+      "expected": "57d7e5705c5ab23f43f5ef1404c9d5bc1cf8143da58cb6df2d3a9b3279428740",
+      "actual": "57d7e5705c5ab23f43f5ef1404c9d5bc1cf8143da58cb6df2d3a9b3279428740",
+      "matches": true
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "expected": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "actual": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+      "matches": true
+    }
+  ],
+  "sourceBindingsUnchangedDuringReview": true,
+  "inputs": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/gate-pillar-clearance-v2.json",
+      "before": "276e0ae62677e0de4a3b37e14062cea5d2bf5531672b70c77ea6c1ecb38319cb",
+      "after": "276e0ae62677e0de4a3b37e14062cea5d2bf5531672b70c77ea6c1ecb38319cb"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/temple-lamp-contact-v2.json",
+      "before": "608501db435b85ddf4e22d0ffb394870e1bb76fb47c4051860dcfd9e9580df2e",
+      "after": "608501db435b85ddf4e22d0ffb394870e1bb76fb47c4051860dcfd9e9580df2e"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "before": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17",
+      "after": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    }
+  ],
+  "inputsUnchanged": true,
+  "bodyRulers": {
+    "playerWorldSide": 44,
+    "npcReferenceWorldSide": 40,
+    "gatePlayerMatches": true,
+    "gateNpcMatches": true,
+    "templePlayerMatches": true,
+    "templeNpcMatches": true
+  },
+  "findings": [
+    {
+      "id": "replay-derived-field-omission",
+      "priority": "P3",
+      "status": "reproducibility-gap-not-false-pass",
+      "file": "tasks/campaign-refactor/evidence/2026-11-29/gate-pillar-clearance-v2.json",
+      "field": "validation.reproduceJavascript / validation.result.firstRetreatDistance",
+      "detail": "Saved geometry replay returns all ten other recorded fields exactly but does not calculate firstRetreatDistance. Independent full-AABB nearest-distance calculation reproduces 226.31613542767695 > 170.",
+      "suggestion": "When next updating evidence, include this derived check in the replay function or document its separate formula; retain original evidence."
+    }
+  ],
+  "gate": {
+    "codeReadBeforeExecution": true,
+    "replayCodeSha256": {
+      "geometry": "6824bddf12fbe79c01848b3745440eb5da8b84fdc2753f1e7e8b54e4dfe42ebc",
+      "movement": "398b440f182fde22c4bede90a0bb8aa2d2fac703de717d75130e2afacb04fe5c"
+    },
+    "reproduceFromFields": [
+      "validation.reproduceJavascript",
+      "movementEvidence.replayProbeJavascript"
+    ],
+    "geometry": {
+      "doorFailures": [],
+      "phaseChecks": [
+        {
+          "phase": "g2-entry",
+          "intervals": 720,
+          "playerIntervalInflation": 0.01597222222222222,
+          "npcIntervalInflation": 0,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 0,
+          "failures": []
+        },
+        {
+          "phase": "g2-first-approach",
+          "intervals": 720,
+          "playerIntervalInflation": 0.021527777777777778,
+          "npcIntervalInflation": 0,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 0,
+          "failures": []
+        },
+        {
+          "phase": "g2-dialogue",
+          "intervals": 720,
+          "playerIntervalInflation": 0,
+          "npcIntervalInflation": 0,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 0,
+          "failures": []
+        },
+        {
+          "phase": "g2-first-open-retreat",
+          "intervals": 720,
+          "playerIntervalInflation": 0.021527777777777778,
+          "npcIntervalInflation": 0.02181661564992912,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 0,
+          "failures": []
+        },
+        {
+          "phase": "g2-first-settle",
+          "intervals": 720,
+          "playerIntervalInflation": 0,
+          "npcIntervalInflation": 0.011244045572482743,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 0,
+          "failures": []
+        },
+        {
+          "phase": "g2-first-horizontal-cut",
+          "intervals": 720,
+          "playerIntervalInflation": 0,
+          "npcIntervalInflation": 0,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 0,
+          "failures": []
+        },
+        {
+          "phase": "g2-first-return-arc",
+          "intervals": 720,
+          "playerIntervalInflation": 0,
+          "npcIntervalInflation": 0.011244045572482743,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 0,
+          "failures": []
+        },
+        {
+          "phase": "g2-reclose",
+          "intervals": 720,
+          "playerIntervalInflation": 0,
+          "npcIntervalInflation": 0.02181661564992912,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 0,
+          "failures": []
+        },
+        {
+          "phase": "g2-enter-turn-bay",
+          "intervals": 720,
+          "playerIntervalInflation": 0.027083333333333334,
+          "npcIntervalInflation": 0,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 0,
+          "failures": []
+        },
+        {
+          "phase": "g2-stop-and-turn",
+          "intervals": 720,
+          "playerIntervalInflation": 0,
+          "npcIntervalInflation": 0,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 0,
+          "failures": []
+        },
+        {
+          "phase": "g2-enter-column-shadow",
+          "intervals": 720,
+          "playerIntervalInflation": 0.011458333333333333,
+          "npcIntervalInflation": 0,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 0,
+          "failures": []
+        },
+        {
+          "phase": "g2-tell",
+          "intervals": 720,
+          "playerIntervalInflation": 0,
+          "npcIntervalInflation": 0,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 0,
+          "failures": []
+        },
+        {
+          "phase": "g2-second-open",
+          "intervals": 720,
+          "playerIntervalInflation": 0,
+          "npcIntervalInflation": 0.02181661564992912,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 0,
+          "failures": []
+        },
+        {
+          "phase": "g2-second-settle",
+          "intervals": 720,
+          "playerIntervalInflation": 0,
+          "npcIntervalInflation": 0.011244045572482743,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 0,
+          "failures": []
+        },
+        {
+          "phase": "g2-column-blocked-cut",
+          "intervals": 720,
+          "playerIntervalInflation": 0,
+          "npcIntervalInflation": 0,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 0,
+          "failures": []
+        },
+        {
+          "phase": "g2-recovery-hold",
+          "intervals": 720,
+          "playerIntervalInflation": 0,
+          "npcIntervalInflation": 0,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 0,
+          "failures": []
+        },
+        {
+          "phase": "g2-hinge-window",
+          "intervals": 720,
+          "playerIntervalInflation": 0.023958333333333335,
+          "npcIntervalInflation": 0,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 0,
+          "failures": []
+        },
+        {
+          "phase": "g2-rib-stop",
+          "intervals": 720,
+          "playerIntervalInflation": 0,
+          "npcIntervalInflation": 0,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 0,
+          "failures": []
+        },
+        {
+          "phase": "g2-return-stairs",
+          "intervals": 720,
+          "playerIntervalInflation": 0.05138888888888889,
+          "npcIntervalInflation": 0,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 0,
+          "failures": []
+        }
+      ],
+      "continuityFailures": [],
+      "comparison": [
+        {
+          "id": "original-7px",
+          "gapImage": 7,
+          "gapWorld": 34.29665071770335,
+          "mid": [
+            591,
+            1053.5
+          ],
+          "stationaryFailures": [
+            {
+              "segment": 0,
+              "obstacle": "south-south-wall-west",
+              "from": [
+                591,
+                1053.5
+              ],
+              "to": [
+                591,
+                1053.5
+              ]
+            },
+            {
+              "segment": 0,
+              "obstacle": "south-column-sw",
+              "from": [
+                591,
+                1053.5
+              ],
+              "to": [
+                591,
+                1053.5
+              ]
+            }
+          ],
+          "northOneStepFailures": [
+            {
+              "segment": 0,
+              "obstacle": "south-south-wall-west",
+              "from": [
+                591,
+                1053.5
+              ],
+              "to": [
+                591,
+                1052.8196614583333
+              ]
+            },
+            {
+              "segment": 0,
+              "obstacle": "south-column-sw",
+              "from": [
+                591,
+                1053.5
+              ],
+              "to": [
+                591,
+                1052.8196614583333
+              ]
+            }
+          ],
+          "southOneStepFailures": [
+            {
+              "segment": 0,
+              "obstacle": "south-south-wall-west",
+              "from": [
+                591,
+                1053.5
+              ],
+              "to": [
+                591,
+                1054.1803385416667
+              ]
+            },
+            {
+              "segment": 0,
+              "obstacle": "south-column-sw",
+              "from": [
+                591,
+                1053.5
+              ],
+              "to": [
+                591,
+                1054.1803385416667
+              ]
+            }
+          ],
+          "staticHalfMargin": -0.990234375,
+          "bodyPlusTwoSidedDodgeGuardDeficit": 25.11197916666667
+        },
+        {
+          "id": "v1-9_5px",
+          "gapImage": 9.5,
+          "gapWorld": 46.54545454545455,
+          "mid": [
+            591,
+            1054.75
+          ],
+          "stationaryFailures": [],
+          "northOneStepFailures": [
+            {
+              "segment": 0,
+              "obstacle": "south-column-sw",
+              "from": [
+                591,
+                1054.75
+              ],
+              "to": [
+                591,
+                1054.0696614583333
+              ]
+            }
+          ],
+          "southOneStepFailures": [
+            {
+              "segment": 0,
+              "obstacle": "v1-recess-wall-1",
+              "from": [
+                591,
+                1054.75
+              ],
+              "to": [
+                591,
+                1055.4303385416667
+              ]
+            }
+          ],
+          "staticHalfMargin": 0.259765625,
+          "bodyPlusTwoSidedDodgeGuardDeficit": 22.61197916666667
+        },
+        {
+          "id": "v2-33px-landing",
+          "gapImage": 33,
+          "gapWorld": 161.68421052631578,
+          "mid": [
+            599.5,
+            1066.5
+          ],
+          "stationaryFailures": [],
+          "northOneStepFailures": [],
+          "southOneStepFailures": [],
+          "staticHalfMargin": 12.009765625,
+          "bodyPlusTwoSidedDodgeGuardDeficit": -0.8880208333333286
+        }
+      ],
+      "capacityChecks": [
+        {
+          "id": "all-heading-single-dodge-plus-two-step-guard",
+          "enclosureBounds": [
+            583.4440104166666,
+            1050.4440104166667,
+            32.111979166666664,
+            32.111979166666664
+          ],
+          "failures": [],
+          "note": "entire disk swept by any radial 50world translation plus full AABB is inside this conservative square; not only8 sampled headings."
+        },
+        {
+          "id": "dash80-north",
+          "path": [
+            [
+              599.5,
+              1066.5
+            ],
+            [
+              599.5,
+              1050.171875
+            ]
+          ],
+          "failures": [
+            {
+              "segment": 0,
+              "obstacle": "south-column-sw",
+              "from": [
+                599.5,
+                1066.5
+              ],
+              "to": [
+                599.5,
+                1050.171875
+              ]
+            }
+          ],
+          "expectedMayFail": true
+        },
+        {
+          "id": "dash80-south",
+          "path": [
+            [
+              599.5,
+              1066.5
+            ],
+            [
+              599.5,
+              1082.828125
+            ]
+          ],
+          "failures": [
+            {
+              "segment": 0,
+              "obstacle": "v2-south-west-shoulder",
+              "from": [
+                599.5,
+                1066.5
+              ],
+              "to": [
+                599.5,
+                1082.828125
+              ]
+            }
+          ],
+          "expectedMayFail": true
+        },
+        {
+          "id": "dash80-west",
+          "path": [
+            [
+              599.5,
+              1066.5
+            ],
+            [
+              583.171875,
+              1066.5
+            ]
+          ],
+          "failures": [
+            {
+              "segment": 0,
+              "obstacle": "south-west-wall-foot",
+              "from": [
+                599.5,
+                1066.5
+              ],
+              "to": [
+                583.171875,
+                1066.5
+              ]
+            },
+            {
+              "segment": 0,
+              "obstacle": "v2-west-wall-extension",
+              "from": [
+                599.5,
+                1066.5
+              ],
+              "to": [
+                583.171875,
+                1066.5
+              ]
+            }
+          ],
+          "expectedMayFail": true
+        },
+        {
+          "id": "dash80-east",
+          "path": [
+            [
+              599.5,
+              1066.5
+            ],
+            [
+              615.828125,
+              1066.5
+            ]
+          ],
+          "failures": [],
+          "expectedMayFail": true
+        },
+        {
+          "id": "reference-two-body-counterpass",
+          "playerPath": [
+            [
+              589,
+              1060
+            ],
+            [
+              610,
+              1060
+            ]
+          ],
+          "npcPath": [
+            [
+              610,
+              1074
+            ],
+            [
+              589,
+              1074
+            ]
+          ],
+          "playerHits": [],
+          "npcHits": [],
+          "failures": [],
+          "note": "isolated capacity witness at different y lanes, not actual encounter spawns."
+        }
+      ],
+      "shadowChecks": [
+        {
+          "target": [
+            583.6490885416666,
+            1054.1490885416667
+          ],
+          "rawInside": true,
+          "pillarEntryFraction": 0.12231734023491908,
+          "pillarExitFraction": 0.7580577806461376,
+          "entryPoint": [
+            598,
+            1039.0976308978697
+          ],
+          "blockedBeforeTarget": true
+        },
+        {
+          "target": [
+            595.3509114583333,
+            1054.1490885416667
+          ],
+          "rawInside": true,
+          "pillarEntryFraction": 0.43019184988096204,
+          "pillarExitFraction": 0.7580577806461376,
+          "entryPoint": [
+            598,
+            1044.377398123512
+          ],
+          "blockedBeforeTarget": true
+        },
+        {
+          "target": [
+            595.3509114583333,
+            1065.8509114583335
+          ],
+          "rawInside": true,
+          "pillarEntryFraction": 0.43019184988096204,
+          "pillarExitFraction": 0.4505923502200134,
+          "entryPoint": [
+            598,
+            1049.4114269710124
+          ],
+          "blockedBeforeTarget": true
+        },
+        {
+          "target": [
+            583.6490885416666,
+            1065.8509114583335
+          ],
+          "rawInside": true,
+          "pillarEntryFraction": 0.12231734023491908,
+          "pillarExitFraction": 0.4505923502200134,
+          "entryPoint": [
+            598,
+            1040.5289667529364
+          ],
+          "blockedBeforeTarget": true
+        }
+      ],
+      "attackWarnings": [],
+      "priorCoverCounterexamples": [
+        {
+          "id": "v1-east-side-origin-to-new-cover",
+          "origin": [
+            624,
+            1034
+          ],
+          "target": [
+            589.5,
+            1060
+          ],
+          "rayPillarHit": null
+        },
+        {
+          "id": "v1-east-side-origin-to-old-cover",
+          "origin": [
+            624,
+            1034
+          ],
+          "target": [
+            591,
+            1054.75
+          ],
+          "rayPillarHit": null
+        }
+      ],
+      "contactChecks": {
+        "handFromNpc": {
+          "line": [
+            [
+              609,
+              1032
+            ],
+            [
+              600,
+              1037
+            ]
+          ],
+          "staticHits": []
+        },
+        "ribApproach": {
+          "line": [
+            [
+              609,
+              1045
+            ],
+            [
+              609,
+              1036
+            ]
+          ],
+          "distanceWorld": 44.0956937799043,
+          "staticHits": []
+        },
+        "sourceLongSaber60CannotReachGuardBox": true,
+        "guardCornerMinDistanceWorld": 87.05517258789979,
+        "sourceLongSaber60CenterDistanceFromNpc": 167.1771025106465
+      },
+      "unexpectedFailures": 0
+    },
+    "recordedFieldComparisons": [
+      {
+        "field": "doorFailures",
+        "matches": true
+      },
+      {
+        "field": "phaseChecks",
+        "matches": true
+      },
+      {
+        "field": "continuityFailures",
+        "matches": true
+      },
+      {
+        "field": "comparison",
+        "matches": true
+      },
+      {
+        "field": "capacityChecks",
+        "matches": true
+      },
+      {
+        "field": "shadowChecks",
+        "matches": true
+      },
+      {
+        "field": "attackWarnings",
+        "matches": true
+      },
+      {
+        "field": "priorCoverCounterexamples",
+        "matches": true
+      },
+      {
+        "field": "contactChecks",
+        "matches": true
+      },
+      {
+        "field": "unexpectedFailures",
+        "matches": true
+      }
+    ],
+    "actualMovement": {
+      "free": [
+        {
+          "id": "actual-walk-release-reverse",
+          "mode": "walk-stop-turn",
+          "start": [
+            0,
+            0
+          ],
+          "frames": 9,
+          "displacementWorld": [
+            -10,
+            0
+          ],
+          "blockedSteps": [],
+          "moves": [
+            {
+              "frame": 1,
+              "dxWorld": 1.1111111111111112,
+              "dyWorld": 0,
+              "state": "Moving",
+              "phase": null,
+              "positionImage": [
+                0.2267795138888889,
+                0
+              ]
+            },
+            {
+              "frame": 2,
+              "dxWorld": 2.2222222222222223,
+              "dyWorld": 0,
+              "state": "Moving",
+              "phase": null,
+              "positionImage": [
+                0.6803385416666667,
+                0
+              ]
+            },
+            {
+              "frame": 3,
+              "dxWorld": 3.3333333333333335,
+              "dyWorld": 0,
+              "state": "Moving",
+              "phase": null,
+              "positionImage": [
+                1.3606770833333335,
+                0
+              ]
+            },
+            {
+              "frame": 4,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Idle",
+              "phase": null,
+              "positionImage": [
+                1.3606770833333335,
+                0
+              ]
+            },
+            {
+              "frame": 5,
+              "dxWorld": -3.3333333333333335,
+              "dyWorld": 0,
+              "state": "Moving",
+              "phase": null,
+              "positionImage": [
+                0.6803385416666667,
+                0
+              ]
+            },
+            {
+              "frame": 6,
+              "dxWorld": -3.3333333333333335,
+              "dyWorld": 0,
+              "state": "Moving",
+              "phase": null,
+              "positionImage": [
+                0,
+                0
+              ]
+            },
+            {
+              "frame": 7,
+              "dxWorld": -3.3333333333333335,
+              "dyWorld": 0,
+              "state": "Moving",
+              "phase": null,
+              "positionImage": [
+                -0.6803385416666667,
+                0
+              ]
+            },
+            {
+              "frame": 8,
+              "dxWorld": -3.3333333333333335,
+              "dyWorld": 0,
+              "state": "Moving",
+              "phase": null,
+              "positionImage": [
+                -1.3606770833333335,
+                0
+              ]
+            },
+            {
+              "frame": 9,
+              "dxWorld": -3.333333333333333,
+              "dyWorld": 0,
+              "state": "Moving",
+              "phase": null,
+              "positionImage": [
+                -2.041015625,
+                0
+              ]
+            }
+          ],
+          "note": "Real transpiled PlayerController + static resolveMove/floor complement; current dynamic door/attack timing not injected."
+        },
+        {
+          "id": "actual-free-dodge",
+          "mode": "Dodge",
+          "start": [
+            0,
+            0
+          ],
+          "frames": 17,
+          "displacementWorld": [
+            50.00000000000001,
+            0
+          ],
+          "blockedSteps": [],
+          "moves": [
+            {
+              "frame": 1,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                0,
+                0
+              ]
+            },
+            {
+              "frame": 2,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                0,
+                0
+              ]
+            },
+            {
+              "frame": 3,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                0,
+                0
+              ]
+            },
+            {
+              "frame": 4,
+              "dxWorld": 8.333333333333334,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                1.700846354166667,
+                0
+              ]
+            },
+            {
+              "frame": 5,
+              "dxWorld": 8.333333333333334,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                3.401692708333334,
+                0
+              ]
+            },
+            {
+              "frame": 6,
+              "dxWorld": 8.333333333333332,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                5.1025390625,
+                0
+              ]
+            },
+            {
+              "frame": 7,
+              "dxWorld": 8.333333333333336,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                6.803385416666668,
+                0
+              ]
+            },
+            {
+              "frame": 8,
+              "dxWorld": 8.333333333333336,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                8.504231770833334,
+                0
+              ]
+            },
+            {
+              "frame": 9,
+              "dxWorld": 8.333333333333336,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                10.205078125000002,
+                0
+              ]
+            },
+            {
+              "frame": 10,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                10.205078125000002,
+                0
+              ]
+            },
+            {
+              "frame": 11,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                10.205078125000002,
+                0
+              ]
+            },
+            {
+              "frame": 12,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                10.205078125000002,
+                0
+              ]
+            },
+            {
+              "frame": 13,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                10.205078125000002,
+                0
+              ]
+            },
+            {
+              "frame": 14,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                10.205078125000002,
+                0
+              ]
+            },
+            {
+              "frame": 15,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                10.205078125000002,
+                0
+              ]
+            },
+            {
+              "frame": 16,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                10.205078125000002,
+                0
+              ]
+            },
+            {
+              "frame": 17,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                10.205078125000002,
+                0
+              ]
+            }
+          ],
+          "note": "Real transpiled PlayerController + static resolveMove/floor complement; current dynamic door/attack timing not injected."
+        },
+        {
+          "id": "actual-free-dash",
+          "mode": "DashSlash",
+          "start": [
+            0,
+            0
+          ],
+          "frames": 21,
+          "displacementWorld": [
+            80,
+            0
+          ],
+          "blockedSteps": [],
+          "moves": [
+            {
+              "frame": 1,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "startup",
+              "positionImage": [
+                0,
+                0
+              ]
+            },
+            {
+              "frame": 2,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "startup",
+              "positionImage": [
+                0,
+                0
+              ]
+            },
+            {
+              "frame": 3,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "startup",
+              "positionImage": [
+                0,
+                0
+              ]
+            },
+            {
+              "frame": 4,
+              "dxWorld": 10,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                2.041015625,
+                0
+              ]
+            },
+            {
+              "frame": 5,
+              "dxWorld": 10,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                4.08203125,
+                0
+              ]
+            },
+            {
+              "frame": 6,
+              "dxWorld": 10,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                6.123046875,
+                0
+              ]
+            },
+            {
+              "frame": 7,
+              "dxWorld": 10,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                8.1640625,
+                0
+              ]
+            },
+            {
+              "frame": 8,
+              "dxWorld": 10,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                10.205078125,
+                0
+              ]
+            },
+            {
+              "frame": 9,
+              "dxWorld": 10,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                12.24609375,
+                0
+              ]
+            },
+            {
+              "frame": 10,
+              "dxWorld": 10,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                14.287109375,
+                0
+              ]
+            },
+            {
+              "frame": 11,
+              "dxWorld": 10,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                16.328125,
+                0
+              ]
+            },
+            {
+              "frame": 12,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                16.328125,
+                0
+              ]
+            },
+            {
+              "frame": 13,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                16.328125,
+                0
+              ]
+            },
+            {
+              "frame": 14,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                16.328125,
+                0
+              ]
+            },
+            {
+              "frame": 15,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                16.328125,
+                0
+              ]
+            },
+            {
+              "frame": 16,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                16.328125,
+                0
+              ]
+            },
+            {
+              "frame": 17,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                16.328125,
+                0
+              ]
+            },
+            {
+              "frame": 18,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                16.328125,
+                0
+              ]
+            },
+            {
+              "frame": 19,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                16.328125,
+                0
+              ]
+            },
+            {
+              "frame": 20,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                16.328125,
+                0
+              ]
+            },
+            {
+              "frame": 21,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                16.328125,
+                0
+              ]
+            }
+          ],
+          "note": "Real transpiled PlayerController + static resolveMove/floor complement; current dynamic door/attack timing not injected."
+        }
+      ],
+      "spatial": [
+        {
+          "id": "v2-dodge-N",
+          "mode": "Dodge",
+          "start": [
+            599.5,
+            1066.5
+          ],
+          "frames": 17,
+          "displacementWorld": [
+            0,
+            -49.99999999999818
+          ],
+          "blockedSteps": [],
+          "moves": [
+            {
+              "frame": 1,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 2,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 3,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 4,
+              "dxWorld": 0,
+              "dyWorld": -8.33333333333303,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1064.7991536458333
+              ]
+            },
+            {
+              "frame": 5,
+              "dxWorld": 0,
+              "dyWorld": -8.33333333333303,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1063.0983072916667
+              ]
+            },
+            {
+              "frame": 6,
+              "dxWorld": 0,
+              "dyWorld": -8.33333333333303,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1061.3974609375
+              ]
+            },
+            {
+              "frame": 7,
+              "dxWorld": 0,
+              "dyWorld": -8.33333333333303,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1059.6966145833335
+              ]
+            },
+            {
+              "frame": 8,
+              "dxWorld": 0,
+              "dyWorld": -8.33333333333303,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1057.995768229167
+              ]
+            },
+            {
+              "frame": 9,
+              "dxWorld": 0,
+              "dyWorld": -8.33333333333303,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1056.2949218750002
+              ]
+            },
+            {
+              "frame": 10,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1056.2949218750002
+              ]
+            },
+            {
+              "frame": 11,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1056.2949218750002
+              ]
+            },
+            {
+              "frame": 12,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1056.2949218750002
+              ]
+            },
+            {
+              "frame": 13,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1056.2949218750002
+              ]
+            },
+            {
+              "frame": 14,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1056.2949218750002
+              ]
+            },
+            {
+              "frame": 15,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1056.2949218750002
+              ]
+            },
+            {
+              "frame": 16,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1056.2949218750002
+              ]
+            },
+            {
+              "frame": 17,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1056.2949218750002
+              ]
+            }
+          ],
+          "note": "Real transpiled PlayerController + static resolveMove/floor complement; current dynamic door/attack timing not injected."
+        },
+        {
+          "id": "v2-dodge-NE",
+          "mode": "Dodge",
+          "start": [
+            599.5,
+            1066.5
+          ],
+          "frames": 17,
+          "displacementWorld": [
+            35.35533905932789,
+            -35.35533905932789
+          ],
+          "blockedSteps": [],
+          "moves": [
+            {
+              "frame": 1,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 2,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 3,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 4,
+              "dxWorld": 5.8925565098879815,
+              "dyWorld": -5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                600.7026799907877,
+                1065.2973200092122
+              ]
+            },
+            {
+              "frame": 5,
+              "dxWorld": 5.8925565098879815,
+              "dyWorld": -5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                601.9053599815753,
+                1064.0946400184246
+              ]
+            },
+            {
+              "frame": 6,
+              "dxWorld": 5.8925565098879815,
+              "dyWorld": -5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                603.108039972363,
+                1062.891960027637
+              ]
+            },
+            {
+              "frame": 7,
+              "dxWorld": 5.8925565098879815,
+              "dyWorld": -5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                604.3107199631507,
+                1061.6892800368491
+              ]
+            },
+            {
+              "frame": 8,
+              "dxWorld": 5.8925565098879815,
+              "dyWorld": -5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                605.5133999539383,
+                1060.4866000460615
+              ]
+            },
+            {
+              "frame": 9,
+              "dxWorld": 5.8925565098879815,
+              "dyWorld": -5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                606.7160799447261,
+                1059.2839200552737
+              ]
+            },
+            {
+              "frame": 10,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                606.7160799447261,
+                1059.2839200552737
+              ]
+            },
+            {
+              "frame": 11,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                606.7160799447261,
+                1059.2839200552737
+              ]
+            },
+            {
+              "frame": 12,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                606.7160799447261,
+                1059.2839200552737
+              ]
+            },
+            {
+              "frame": 13,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                606.7160799447261,
+                1059.2839200552737
+              ]
+            },
+            {
+              "frame": 14,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                606.7160799447261,
+                1059.2839200552737
+              ]
+            },
+            {
+              "frame": 15,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                606.7160799447261,
+                1059.2839200552737
+              ]
+            },
+            {
+              "frame": 16,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                606.7160799447261,
+                1059.2839200552737
+              ]
+            },
+            {
+              "frame": 17,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                606.7160799447261,
+                1059.2839200552737
+              ]
+            }
+          ],
+          "note": "Real transpiled PlayerController + static resolveMove/floor complement; current dynamic door/attack timing not injected."
+        },
+        {
+          "id": "v2-dodge-E",
+          "mode": "Dodge",
+          "start": [
+            599.5,
+            1066.5
+          ],
+          "frames": 17,
+          "displacementWorld": [
+            50.00000000000091,
+            0
+          ],
+          "blockedSteps": [],
+          "moves": [
+            {
+              "frame": 1,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 2,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 3,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 4,
+              "dxWorld": 8.333333333333485,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                601.2008463541666,
+                1066.5
+              ]
+            },
+            {
+              "frame": 5,
+              "dxWorld": 8.333333333333485,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                602.9016927083334,
+                1066.5
+              ]
+            },
+            {
+              "frame": 6,
+              "dxWorld": 8.333333333333485,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                604.6025390625001,
+                1066.5
+              ]
+            },
+            {
+              "frame": 7,
+              "dxWorld": 8.333333333333485,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                606.3033854166667,
+                1066.5
+              ]
+            },
+            {
+              "frame": 8,
+              "dxWorld": 8.333333333333485,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                608.0042317708335,
+                1066.5
+              ]
+            },
+            {
+              "frame": 9,
+              "dxWorld": 8.333333333333485,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                609.7050781250001,
+                1066.5
+              ]
+            },
+            {
+              "frame": 10,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                609.7050781250001,
+                1066.5
+              ]
+            },
+            {
+              "frame": 11,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                609.7050781250001,
+                1066.5
+              ]
+            },
+            {
+              "frame": 12,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                609.7050781250001,
+                1066.5
+              ]
+            },
+            {
+              "frame": 13,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                609.7050781250001,
+                1066.5
+              ]
+            },
+            {
+              "frame": 14,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                609.7050781250001,
+                1066.5
+              ]
+            },
+            {
+              "frame": 15,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                609.7050781250001,
+                1066.5
+              ]
+            },
+            {
+              "frame": 16,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                609.7050781250001,
+                1066.5
+              ]
+            },
+            {
+              "frame": 17,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                609.7050781250001,
+                1066.5
+              ]
+            }
+          ],
+          "note": "Real transpiled PlayerController + static resolveMove/floor complement; current dynamic door/attack timing not injected."
+        },
+        {
+          "id": "v2-dodge-SE",
+          "mode": "Dodge",
+          "start": [
+            599.5,
+            1066.5
+          ],
+          "frames": 17,
+          "displacementWorld": [
+            35.35533905932789,
+            35.35533905932789
+          ],
+          "blockedSteps": [],
+          "moves": [
+            {
+              "frame": 1,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 2,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 3,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 4,
+              "dxWorld": 5.8925565098879815,
+              "dyWorld": 5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                600.7026799907877,
+                1067.7026799907876
+              ]
+            },
+            {
+              "frame": 5,
+              "dxWorld": 5.8925565098879815,
+              "dyWorld": 5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                601.9053599815753,
+                1068.9053599815752
+              ]
+            },
+            {
+              "frame": 6,
+              "dxWorld": 5.8925565098879815,
+              "dyWorld": 5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                603.108039972363,
+                1070.108039972363
+              ]
+            },
+            {
+              "frame": 7,
+              "dxWorld": 5.8925565098879815,
+              "dyWorld": 5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                604.3107199631507,
+                1071.3107199631506
+              ]
+            },
+            {
+              "frame": 8,
+              "dxWorld": 5.8925565098879815,
+              "dyWorld": 5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                605.5133999539383,
+                1072.5133999539382
+              ]
+            },
+            {
+              "frame": 9,
+              "dxWorld": 5.8925565098879815,
+              "dyWorld": 5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                606.7160799447261,
+                1073.716079944726
+              ]
+            },
+            {
+              "frame": 10,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                606.7160799447261,
+                1073.716079944726
+              ]
+            },
+            {
+              "frame": 11,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                606.7160799447261,
+                1073.716079944726
+              ]
+            },
+            {
+              "frame": 12,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                606.7160799447261,
+                1073.716079944726
+              ]
+            },
+            {
+              "frame": 13,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                606.7160799447261,
+                1073.716079944726
+              ]
+            },
+            {
+              "frame": 14,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                606.7160799447261,
+                1073.716079944726
+              ]
+            },
+            {
+              "frame": 15,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                606.7160799447261,
+                1073.716079944726
+              ]
+            },
+            {
+              "frame": 16,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                606.7160799447261,
+                1073.716079944726
+              ]
+            },
+            {
+              "frame": 17,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                606.7160799447261,
+                1073.716079944726
+              ]
+            }
+          ],
+          "note": "Real transpiled PlayerController + static resolveMove/floor complement; current dynamic door/attack timing not injected."
+        },
+        {
+          "id": "v2-dodge-S",
+          "mode": "Dodge",
+          "start": [
+            599.5,
+            1066.5
+          ],
+          "frames": 17,
+          "displacementWorld": [
+            0,
+            49.99999999999818
+          ],
+          "blockedSteps": [],
+          "moves": [
+            {
+              "frame": 1,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 2,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 3,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 4,
+              "dxWorld": 0,
+              "dyWorld": 8.33333333333303,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1068.2008463541665
+              ]
+            },
+            {
+              "frame": 5,
+              "dxWorld": 0,
+              "dyWorld": 8.33333333333303,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1069.901692708333
+              ]
+            },
+            {
+              "frame": 6,
+              "dxWorld": 0,
+              "dyWorld": 8.33333333333303,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1071.6025390624998
+              ]
+            },
+            {
+              "frame": 7,
+              "dxWorld": 0,
+              "dyWorld": 8.33333333333303,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1073.3033854166663
+              ]
+            },
+            {
+              "frame": 8,
+              "dxWorld": 0,
+              "dyWorld": 8.33333333333303,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1075.004231770833
+              ]
+            },
+            {
+              "frame": 9,
+              "dxWorld": 0,
+              "dyWorld": 8.33333333333303,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1076.7050781249995
+              ]
+            },
+            {
+              "frame": 10,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1076.7050781249995
+              ]
+            },
+            {
+              "frame": 11,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1076.7050781249995
+              ]
+            },
+            {
+              "frame": 12,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1076.7050781249995
+              ]
+            },
+            {
+              "frame": 13,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1076.7050781249995
+              ]
+            },
+            {
+              "frame": 14,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1076.7050781249995
+              ]
+            },
+            {
+              "frame": 15,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1076.7050781249995
+              ]
+            },
+            {
+              "frame": 16,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1076.7050781249995
+              ]
+            },
+            {
+              "frame": 17,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1076.7050781249995
+              ]
+            }
+          ],
+          "note": "Real transpiled PlayerController + static resolveMove/floor complement; current dynamic door/attack timing not injected."
+        },
+        {
+          "id": "v2-dodge-SW",
+          "mode": "Dodge",
+          "start": [
+            599.5,
+            1066.5
+          ],
+          "frames": 17,
+          "displacementWorld": [
+            -35.35533905932789,
+            35.35533905932789
+          ],
+          "blockedSteps": [],
+          "moves": [
+            {
+              "frame": 1,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 2,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 3,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 4,
+              "dxWorld": -5.8925565098879815,
+              "dyWorld": 5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                598.2973200092123,
+                1067.7026799907876
+              ]
+            },
+            {
+              "frame": 5,
+              "dxWorld": -5.8925565098879815,
+              "dyWorld": 5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                597.0946400184246,
+                1068.9053599815752
+              ]
+            },
+            {
+              "frame": 6,
+              "dxWorld": -5.8925565098879815,
+              "dyWorld": 5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                595.891960027637,
+                1070.108039972363
+              ]
+            },
+            {
+              "frame": 7,
+              "dxWorld": -5.8925565098879815,
+              "dyWorld": 5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                594.6892800368493,
+                1071.3107199631506
+              ]
+            },
+            {
+              "frame": 8,
+              "dxWorld": -5.8925565098879815,
+              "dyWorld": 5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                593.4866000460615,
+                1072.5133999539382
+              ]
+            },
+            {
+              "frame": 9,
+              "dxWorld": -5.8925565098879815,
+              "dyWorld": 5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                592.2839200552739,
+                1073.716079944726
+              ]
+            },
+            {
+              "frame": 10,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                592.2839200552739,
+                1073.716079944726
+              ]
+            },
+            {
+              "frame": 11,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                592.2839200552739,
+                1073.716079944726
+              ]
+            },
+            {
+              "frame": 12,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                592.2839200552739,
+                1073.716079944726
+              ]
+            },
+            {
+              "frame": 13,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                592.2839200552739,
+                1073.716079944726
+              ]
+            },
+            {
+              "frame": 14,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                592.2839200552739,
+                1073.716079944726
+              ]
+            },
+            {
+              "frame": 15,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                592.2839200552739,
+                1073.716079944726
+              ]
+            },
+            {
+              "frame": 16,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                592.2839200552739,
+                1073.716079944726
+              ]
+            },
+            {
+              "frame": 17,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                592.2839200552739,
+                1073.716079944726
+              ]
+            }
+          ],
+          "note": "Real transpiled PlayerController + static resolveMove/floor complement; current dynamic door/attack timing not injected."
+        },
+        {
+          "id": "v2-dodge-W",
+          "mode": "Dodge",
+          "start": [
+            599.5,
+            1066.5
+          ],
+          "frames": 17,
+          "displacementWorld": [
+            -50.00000000000091,
+            0
+          ],
+          "blockedSteps": [],
+          "moves": [
+            {
+              "frame": 1,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 2,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 3,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 4,
+              "dxWorld": -8.333333333333485,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                597.7991536458333,
+                1066.5
+              ]
+            },
+            {
+              "frame": 5,
+              "dxWorld": -8.333333333333485,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                596.0983072916666,
+                1066.5
+              ]
+            },
+            {
+              "frame": 6,
+              "dxWorld": -8.333333333333485,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                594.3974609374999,
+                1066.5
+              ]
+            },
+            {
+              "frame": 7,
+              "dxWorld": -8.333333333333485,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                592.6966145833331,
+                1066.5
+              ]
+            },
+            {
+              "frame": 8,
+              "dxWorld": -8.333333333333485,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                590.9957682291665,
+                1066.5
+              ]
+            },
+            {
+              "frame": 9,
+              "dxWorld": -8.333333333333485,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                589.2949218749998,
+                1066.5
+              ]
+            },
+            {
+              "frame": 10,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                589.2949218749998,
+                1066.5
+              ]
+            },
+            {
+              "frame": 11,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                589.2949218749998,
+                1066.5
+              ]
+            },
+            {
+              "frame": 12,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                589.2949218749998,
+                1066.5
+              ]
+            },
+            {
+              "frame": 13,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                589.2949218749998,
+                1066.5
+              ]
+            },
+            {
+              "frame": 14,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                589.2949218749998,
+                1066.5
+              ]
+            },
+            {
+              "frame": 15,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                589.2949218749998,
+                1066.5
+              ]
+            },
+            {
+              "frame": 16,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                589.2949218749998,
+                1066.5
+              ]
+            },
+            {
+              "frame": 17,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                589.2949218749998,
+                1066.5
+              ]
+            }
+          ],
+          "note": "Real transpiled PlayerController + static resolveMove/floor complement; current dynamic door/attack timing not injected."
+        },
+        {
+          "id": "v2-dodge-NW",
+          "mode": "Dodge",
+          "start": [
+            599.5,
+            1066.5
+          ],
+          "frames": 17,
+          "displacementWorld": [
+            -35.35533905932789,
+            -35.35533905932789
+          ],
+          "blockedSteps": [],
+          "moves": [
+            {
+              "frame": 1,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 2,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 3,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 4,
+              "dxWorld": -5.8925565098879815,
+              "dyWorld": -5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                598.2973200092123,
+                1065.2973200092122
+              ]
+            },
+            {
+              "frame": 5,
+              "dxWorld": -5.8925565098879815,
+              "dyWorld": -5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                597.0946400184246,
+                1064.0946400184246
+              ]
+            },
+            {
+              "frame": 6,
+              "dxWorld": -5.8925565098879815,
+              "dyWorld": -5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                595.891960027637,
+                1062.891960027637
+              ]
+            },
+            {
+              "frame": 7,
+              "dxWorld": -5.8925565098879815,
+              "dyWorld": -5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                594.6892800368493,
+                1061.6892800368491
+              ]
+            },
+            {
+              "frame": 8,
+              "dxWorld": -5.8925565098879815,
+              "dyWorld": -5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                593.4866000460615,
+                1060.4866000460615
+              ]
+            },
+            {
+              "frame": 9,
+              "dxWorld": -5.8925565098879815,
+              "dyWorld": -5.8925565098879815,
+              "state": "Dodging",
+              "phase": "active",
+              "positionImage": [
+                592.2839200552739,
+                1059.2839200552737
+              ]
+            },
+            {
+              "frame": 10,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                592.2839200552739,
+                1059.2839200552737
+              ]
+            },
+            {
+              "frame": 11,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                592.2839200552739,
+                1059.2839200552737
+              ]
+            },
+            {
+              "frame": 12,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                592.2839200552739,
+                1059.2839200552737
+              ]
+            },
+            {
+              "frame": 13,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                592.2839200552739,
+                1059.2839200552737
+              ]
+            },
+            {
+              "frame": 14,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                592.2839200552739,
+                1059.2839200552737
+              ]
+            },
+            {
+              "frame": 15,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                592.2839200552739,
+                1059.2839200552737
+              ]
+            },
+            {
+              "frame": 16,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                592.2839200552739,
+                1059.2839200552737
+              ]
+            },
+            {
+              "frame": 17,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Dodging",
+              "phase": "recovery",
+              "positionImage": [
+                592.2839200552739,
+                1059.2839200552737
+              ]
+            }
+          ],
+          "note": "Real transpiled PlayerController + static resolveMove/floor complement; current dynamic door/attack timing not injected."
+        },
+        {
+          "id": "v2-dash-N",
+          "mode": "DashSlash",
+          "start": [
+            599.5,
+            1066.5
+          ],
+          "frames": 21,
+          "displacementWorld": [
+            0,
+            -50
+          ],
+          "blockedSteps": [
+            {
+              "frame": 9,
+              "desired": {
+                "x": 0,
+                "y": -10
+              },
+              "allowed": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            {
+              "frame": 10,
+              "desired": {
+                "x": 0,
+                "y": -10
+              },
+              "allowed": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            {
+              "frame": 11,
+              "desired": {
+                "x": 0,
+                "y": -10
+              },
+              "allowed": {
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "moves": [
+            {
+              "frame": 1,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 2,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 3,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 4,
+              "dxWorld": 0,
+              "dyWorld": -10,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1064.458984375
+              ]
+            },
+            {
+              "frame": 5,
+              "dxWorld": 0,
+              "dyWorld": -10,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1062.41796875
+              ]
+            },
+            {
+              "frame": 6,
+              "dxWorld": 0,
+              "dyWorld": -10,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1060.376953125
+              ]
+            },
+            {
+              "frame": 7,
+              "dxWorld": 0,
+              "dyWorld": -10,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1058.3359375
+              ]
+            },
+            {
+              "frame": 8,
+              "dxWorld": 0,
+              "dyWorld": -10,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1056.294921875
+              ]
+            },
+            {
+              "frame": 9,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1056.294921875
+              ]
+            },
+            {
+              "frame": 10,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1056.294921875
+              ]
+            },
+            {
+              "frame": 11,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1056.294921875
+              ]
+            },
+            {
+              "frame": 12,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1056.294921875
+              ]
+            },
+            {
+              "frame": 13,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1056.294921875
+              ]
+            },
+            {
+              "frame": 14,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1056.294921875
+              ]
+            },
+            {
+              "frame": 15,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1056.294921875
+              ]
+            },
+            {
+              "frame": 16,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1056.294921875
+              ]
+            },
+            {
+              "frame": 17,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1056.294921875
+              ]
+            },
+            {
+              "frame": 18,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1056.294921875
+              ]
+            },
+            {
+              "frame": 19,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1056.294921875
+              ]
+            },
+            {
+              "frame": 20,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1056.294921875
+              ]
+            },
+            {
+              "frame": 21,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1056.294921875
+              ]
+            }
+          ],
+          "note": "Real transpiled PlayerController + static resolveMove/floor complement; current dynamic door/attack timing not injected."
+        },
+        {
+          "id": "v2-dash-S",
+          "mode": "DashSlash",
+          "start": [
+            599.5,
+            1066.5
+          ],
+          "frames": 21,
+          "displacementWorld": [
+            0,
+            50
+          ],
+          "blockedSteps": [
+            {
+              "frame": 9,
+              "desired": {
+                "x": 0,
+                "y": 10
+              },
+              "allowed": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            {
+              "frame": 10,
+              "desired": {
+                "x": 0,
+                "y": 10
+              },
+              "allowed": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            {
+              "frame": 11,
+              "desired": {
+                "x": 0,
+                "y": 10
+              },
+              "allowed": {
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "moves": [
+            {
+              "frame": 1,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 2,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 3,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 4,
+              "dxWorld": 0,
+              "dyWorld": 10,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1068.541015625
+              ]
+            },
+            {
+              "frame": 5,
+              "dxWorld": 0,
+              "dyWorld": 10,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1070.58203125
+              ]
+            },
+            {
+              "frame": 6,
+              "dxWorld": 0,
+              "dyWorld": 10,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1072.623046875
+              ]
+            },
+            {
+              "frame": 7,
+              "dxWorld": 0,
+              "dyWorld": 10,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1074.6640625
+              ]
+            },
+            {
+              "frame": 8,
+              "dxWorld": 0,
+              "dyWorld": 10,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1076.705078125
+              ]
+            },
+            {
+              "frame": 9,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1076.705078125
+              ]
+            },
+            {
+              "frame": 10,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1076.705078125
+              ]
+            },
+            {
+              "frame": 11,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                599.5,
+                1076.705078125
+              ]
+            },
+            {
+              "frame": 12,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1076.705078125
+              ]
+            },
+            {
+              "frame": 13,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1076.705078125
+              ]
+            },
+            {
+              "frame": 14,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1076.705078125
+              ]
+            },
+            {
+              "frame": 15,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1076.705078125
+              ]
+            },
+            {
+              "frame": 16,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1076.705078125
+              ]
+            },
+            {
+              "frame": 17,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1076.705078125
+              ]
+            },
+            {
+              "frame": 18,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1076.705078125
+              ]
+            },
+            {
+              "frame": 19,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1076.705078125
+              ]
+            },
+            {
+              "frame": 20,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1076.705078125
+              ]
+            },
+            {
+              "frame": 21,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                599.5,
+                1076.705078125
+              ]
+            }
+          ],
+          "note": "Real transpiled PlayerController + static resolveMove/floor complement; current dynamic door/attack timing not injected."
+        },
+        {
+          "id": "v2-dash-W",
+          "mode": "DashSlash",
+          "start": [
+            599.5,
+            1066.5
+          ],
+          "frames": 21,
+          "displacementWorld": [
+            -50,
+            0
+          ],
+          "blockedSteps": [
+            {
+              "frame": 9,
+              "desired": {
+                "x": -10,
+                "y": 0
+              },
+              "allowed": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            {
+              "frame": 10,
+              "desired": {
+                "x": -10,
+                "y": 0
+              },
+              "allowed": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            {
+              "frame": 11,
+              "desired": {
+                "x": -10,
+                "y": 0
+              },
+              "allowed": {
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "moves": [
+            {
+              "frame": 1,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 2,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 3,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "startup",
+              "positionImage": [
+                599.5,
+                1066.5
+              ]
+            },
+            {
+              "frame": 4,
+              "dxWorld": -10,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                597.458984375,
+                1066.5
+              ]
+            },
+            {
+              "frame": 5,
+              "dxWorld": -10,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                595.41796875,
+                1066.5
+              ]
+            },
+            {
+              "frame": 6,
+              "dxWorld": -10,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                593.376953125,
+                1066.5
+              ]
+            },
+            {
+              "frame": 7,
+              "dxWorld": -10,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                591.3359375,
+                1066.5
+              ]
+            },
+            {
+              "frame": 8,
+              "dxWorld": -10,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                589.294921875,
+                1066.5
+              ]
+            },
+            {
+              "frame": 9,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                589.294921875,
+                1066.5
+              ]
+            },
+            {
+              "frame": 10,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                589.294921875,
+                1066.5
+              ]
+            },
+            {
+              "frame": 11,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "active",
+              "positionImage": [
+                589.294921875,
+                1066.5
+              ]
+            },
+            {
+              "frame": 12,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                589.294921875,
+                1066.5
+              ]
+            },
+            {
+              "frame": 13,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                589.294921875,
+                1066.5
+              ]
+            },
+            {
+              "frame": 14,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                589.294921875,
+                1066.5
+              ]
+            },
+            {
+              "frame": 15,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                589.294921875,
+                1066.5
+              ]
+            },
+            {
+              "frame": 16,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                589.294921875,
+                1066.5
+              ]
+            },
+            {
+              "frame": 17,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                589.294921875,
+                1066.5
+              ]
+            },
+            {
+              "frame": 18,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                589.294921875,
+                1066.5
+              ]
+            },
+            {
+              "frame": 19,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                589.294921875,
+                1066.5
+              ]
+            },
+            {
+              "frame": 20,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                589.294921875,
+                1066.5
+              ]
+            },
+            {
+              "frame": 21,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Attacking",
+              "phase": "recovery",
+              "positionImage": [
+                589.294921875,
+                1066.5
+              ]
+            }
+          ],
+          "note": "Real transpiled PlayerController + static resolveMove/floor complement; current dynamic door/attack timing not injected."
+        },
+        {
+          "id": "v1-old-gap-walk-N",
+          "mode": "walk",
+          "start": [
+            591,
+            1054.75
+          ],
+          "frames": 3,
+          "displacementWorld": [
+            0,
+            -1.1111111111113132
+          ],
+          "blockedSteps": [
+            {
+              "frame": 2,
+              "desired": {
+                "x": 0,
+                "y": -2.2222222222222223
+              },
+              "allowed": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            {
+              "frame": 3,
+              "desired": {
+                "x": 0,
+                "y": -3.3333333333333335
+              },
+              "allowed": {
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "moves": [
+            {
+              "frame": 1,
+              "dxWorld": 0,
+              "dyWorld": -1.1111111111113132,
+              "state": "Moving",
+              "phase": null,
+              "positionImage": [
+                591,
+                1054.523220486111
+              ]
+            },
+            {
+              "frame": 2,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Moving",
+              "phase": null,
+              "positionImage": [
+                591,
+                1054.523220486111
+              ]
+            },
+            {
+              "frame": 3,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Moving",
+              "phase": null,
+              "positionImage": [
+                591,
+                1054.523220486111
+              ]
+            }
+          ],
+          "note": "Real transpiled PlayerController + static resolveMove/floor complement; current dynamic door/attack timing not injected."
+        },
+        {
+          "id": "v1-old-gap-walk-S",
+          "mode": "walk",
+          "start": [
+            591,
+            1054.75
+          ],
+          "frames": 3,
+          "displacementWorld": [
+            0,
+            1.1111111111113132
+          ],
+          "blockedSteps": [
+            {
+              "frame": 2,
+              "desired": {
+                "x": 0,
+                "y": 2.2222222222222223
+              },
+              "allowed": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            {
+              "frame": 3,
+              "desired": {
+                "x": 0,
+                "y": 3.3333333333333335
+              },
+              "allowed": {
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "moves": [
+            {
+              "frame": 1,
+              "dxWorld": 0,
+              "dyWorld": 1.1111111111113132,
+              "state": "Moving",
+              "phase": null,
+              "positionImage": [
+                591,
+                1054.976779513889
+              ]
+            },
+            {
+              "frame": 2,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Moving",
+              "phase": null,
+              "positionImage": [
+                591,
+                1054.976779513889
+              ]
+            },
+            {
+              "frame": 3,
+              "dxWorld": 0,
+              "dyWorld": 0,
+              "state": "Moving",
+              "phase": null,
+              "positionImage": [
+                591,
+                1054.976779513889
+              ]
+            }
+          ],
+          "note": "Real transpiled PlayerController + static resolveMove/floor complement; current dynamic door/attack timing not injected."
+        }
+      ],
+      "currentAttackSector": {
+        "usingHandPivotAsAttackOriginForIsolatedProbe": true,
+        "returns": true,
+        "expectedGeometricPillarShadow": true,
+        "note": "函数无墙参数，返回true虽柱在其间；不是引擎已经采用手骨枢轴。"
+      }
+    },
+    "movementMatchesRecorded": true,
+    "doorAngleEndpointsContinuous": true,
+    "originalLayerMatchesProposal": true,
+    "firstRetreatIndependent": {
+      "method": "S=6144/1254; h=22/S; distance=S*hypot(max(abs(px-ox)-h,0),max(abs(py-oy)-h,0))",
+      "distanceWorld": 226.31613542767695,
+      "reachWorld": 170,
+      "matchesRecord": true
+    },
+    "retainedRedReproduction": {
+      "mutation": "memory only: replace three playerPath points [620,1054] with [620,1050]",
+      "unexpectedFailures": 754,
+      "matchesHistoricalResult": true,
+      "failedPhases": [
+        {
+          "phase": "g2-first-approach",
+          "intervals": 720,
+          "playerIntervalInflation": 0.024305555555555556,
+          "npcIntervalInflation": 0,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 22,
+          "failures": [
+            {
+              "interval": 698,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 699,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 700,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 701,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 702,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 703,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 704,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 705,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 706,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 707,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 708,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 709,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 710,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 711,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 712,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 713,
+              "obstacle": "simultaneous-bodies"
+            }
+          ]
+        },
+        {
+          "phase": "g2-dialogue",
+          "intervals": 720,
+          "playerIntervalInflation": 0,
+          "npcIntervalInflation": 0,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 720,
+          "failures": [
+            {
+              "interval": 0,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 1,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 2,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 3,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 4,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 5,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 6,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 7,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 8,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 9,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 10,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 11,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 12,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 13,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 14,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 15,
+              "obstacle": "simultaneous-bodies"
+            }
+          ]
+        },
+        {
+          "phase": "g2-first-open-retreat",
+          "intervals": 720,
+          "playerIntervalInflation": 0.024305555555555556,
+          "npcIntervalInflation": 0.02181661564992912,
+          "exactP": [],
+          "exactN": [],
+          "failureCount": 12,
+          "failures": [
+            {
+              "interval": 0,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 1,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 2,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 3,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 4,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 5,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 6,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 7,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 8,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 9,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 10,
+              "obstacle": "simultaneous-bodies"
+            },
+            {
+              "interval": 11,
+              "obstacle": "simultaneous-bodies"
+            }
+          ]
+        }
+      ]
+    },
+    "retainedIssues": [
+      {
+        "id": "v2-initial-approach-npc-overlap",
+        "status": "FAIL-preserved"
+      },
+      {
+        "id": "dash80-north",
+        "status": "FAIL-preserved"
+      },
+      {
+        "id": "dash80-south",
+        "status": "FAIL-preserved"
+      },
+      {
+        "id": "dash80-west",
+        "status": "FAIL-preserved"
+      },
+      {
+        "id": "v1-old-recess-one-real-step",
+        "status": "FAIL-operational-clearance"
+      },
+      {
+        "id": "v1-npc-side-does-not-prove-pillar-cover",
+        "status": "FAIL-center-ray-counterexample"
+      },
+      {
+        "id": "current-attack-sector-no-occlusion",
+        "status": "FAIL-not-implemented"
+      },
+      {
+        "id": "existing-60-reach-not-this-attack",
+        "status": "FAIL-existing-range-cannot-demonstrate-this-cover-mechanic"
+      }
+    ],
+    "limitations": [
+      "19-phase paths are authored trajectories, not PlayerController reproduction of the whole encounter or animation.",
+      "Controller probes use static candidate obstacles and floor complement, without dynamic door injection.",
+      "170-world-unit/80-degree sectors are pressure-test geometry, not the existing reach60/arc60 weapon or approved NPC attack.",
+      "Actual isTargetInAttackSector still reports true through the proposed pillar shadow; game occlusion is not implemented."
+    ]
+  },
+  "temple": {
+    "method": "Independent segment-wise swept bounding rectangles, floor-union subtraction, complete 44/40 AABBs, 26 lamp outer box and 3-world half-size hand marker; original TypeScript resolveMove with at-most-2-world-unit steps",
+    "replayFunctionJavascript": "function independentTempleAudit(T,Q,V,resolve){const S=6144/1254,L=Q.units.find(u=>u.id==='temple').layers.find(l=>l.id==='ground'),support=T.selectedDesign.support,off=T.selectedDesign.initialLamp.handleOffsetImage;const result={checks:0,failures:[],allowedSupportOverlaps:[],actorSegments:0,lampMovingSegments:0,handMovingSegments:0,resolverCalls:0,resolverFailures:[],routeEquality:[],phaseRows:[]};const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),check=(ok,id,detail)=>{result.checks++;if(!ok)result.failures.push({id,detail})},box=(p,h)=>[p[0]-h,p[1]-h,2*h,2*h],sweep=(a,b,h)=>[Math.min(a[0],b[0])-h,Math.min(a[1],b[1])-h,Math.abs(a[0]-b[0])+2*h,Math.abs(a[1]-b[1])+2*h],intersection=(a,b)=>{let x=Math.max(a[0],b[0]),y=Math.max(a[1],b[1]),w=Math.min(a[0]+a[2],b[0]+b[2])-x,h=Math.min(a[1]+a[3],b[1]+b[3])-y;return w>1e-9&&h>1e-9?[x,y,w,h]:null},inside=(a,b)=>a[0]>=b[0]-1e-8&&a[1]>=b[1]-1e-8&&a[0]+a[2]<=b[0]+b[2]+1e-8&&a[1]+a[3]<=b[1]+b[3]+1e-8;\nfunction subtract(a,b){let i=intersection(a,b);if(!i)return[a];let[x,y,w,h]=i;return[[a[0],a[1],x-a[0],a[3]],[x+w,a[1],a[0]+a[2]-x-w,a[3]],[x,a[1],w,y-a[1]],[x,y+h,w,a[1]+a[3]-y-h]].filter(q=>q[2]>1e-9&&q[3]>1e-9)}const uncovered=b=>L.floors.reduce((xs,f)=>xs.flatMap(x=>subtract(x,f.bounds)),[b]),outside=uncovered([0,0,1254,1254]),world=b=>({x:b[0]*S,y:b[1]*S,width:b[2]*S,height:b[3]*S});const parent=L.obstacles.find(o=>o.id===support.parentObstacleId);check(inside(support.bounds,parent.bounds),'support-contained');check(inside(support.supportBraceBounds,parent.bounds),'brace-contained');check(inside(box(T.selectedDesign.initialLamp.centerImage,13/S),support.bounds),'full-lamp-supported');\nconst branches=[{id:'main',phases:T.phaseModel.main,previous:T.phaseModel.initialState},{id:'cancel',phases:T.phaseModel.cancelBranch.phases,previous:T.phaseModel.main.find(p=>p.id===T.phaseModel.cancelBranch.fromPhase).end}];for(let br of branches){let previous=br.previous;for(let p of br.phases){check(eq(previous,p.start),'continuity:'+p.id);previous=p.end;let paths={};for(let who of ['player','shen']){paths[who]=p.actor===who?p.feetPolyline:[p.start.actors[who]];check(eq(paths[who][0],p.start.actors[who])&&eq(paths[who].at(-1),p.end.actors[who]),'actor-endpoints:'+p.id+':'+who)}let lampPath=p.lampPolyline??(p.lampFollowsActor?paths[p.actor].map(q=>[q[0]+4,q[1]-2]):[p.start.lampCenter]);let handPath=p.handPolyline??(p.start.handContact&&p.end.handContact?lampPath.map(q=>[q[0]+off[0],q[1]+off[1]]):p.actor==='shen'?paths.shen.map(q=>[q[0]+p.start.handPoint[0]-p.start.actors.shen[0],q[1]+p.start.handPoint[1]-p.start.actors.shen[1]]):[p.start.handPoint]);check(eq(lampPath[0],p.start.lampCenter)&&eq(lampPath.at(-1),p.end.lampCenter),'lamp-endpoints:'+p.id);check(eq(handPath[0],p.start.handPoint)&&eq(handPath.at(-1),p.end.handPoint),'hand-endpoints:'+p.id);for(let st of[p.start,p.end])if(st.handContact)check(eq(st.handPoint,[st.lampCenter[0]+off[0],st.lampCenter[1]+off[1]]),'grasp:'+p.id);if(p.kind==='lift')check(eq(p.start.lampCenter,p.end.lampCenter)&&p.start.handContact&&p.end.handContact,'lift-before-translate:'+p.id);if(p.kind==='contact'&&!p.end.handContact)check(!!p.end.lampSupport,'supported-before-release:'+p.id);\nfor(let who of ['player','shen']){let ph=(who==='player'?22:20)/S,op=(who==='player'?20:22)/S,other=who==='player'?'shen':'player',points=paths[who];for(let i=0;i<Math.max(1,points.length-1);i++){let a=points[i],b=points[i+1]??a,bb=sweep(a,b,ph);if(!eq(a,b))result.actorSegments++;check(uncovered(bb).length===0,'actor-floor:'+p.id+':'+who);for(let o of L.obstacles)check(!intersection(bb,o.bounds),'actor-obstacle:'+p.id+':'+who+':'+o.id);if(p.actor===who||!p.actor)check(!intersection(bb,box(p.start.actors[other],op)),'actor-other:'+p.id);if(p.start.lampSupport)check(!intersection(bb,box(p.start.lampCenter,13/S)),'actor-supported-lamp:'+p.id+':'+who);\nif(!eq(a,b)){let obs=L.obstacles.map(o=>o.bounds).concat(outside,[box(p.start.actors[other],op)]);if(p.start.lampSupport?.startsWith('ground'))obs.push(box(p.start.lampCenter,9/S));let wobs=obs.map(world),n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])*S/2),pos=[a[0]*S,a[1]*S];for(let j=1;j<=n;j++){let target=[(a[0]+(b[0]-a[0])*j/n)*S,(a[1]+(b[1]-a[1])*j/n)*S],d={x:target[0]-pos[0],y:target[1]-pos[1]},allowed=resolve(world(box([pos[0]/S,pos[1]/S],ph)),d,wobs);result.resolverCalls++;if(Math.abs(d.x-allowed.x)>1e-7||Math.abs(d.y-allowed.y)>1e-7)result.resolverFailures.push({phase:p.id,segment:i,step:j,desired:d,allowed});pos=[pos[0]+allowed.x,pos[1]+allowed.y]}}}}\nfor(let [kind,points,h]of[['lamp',lampPath,13/S],['hand',handPath,3/S]]){for(let i=0;i<Math.max(1,points.length-1);i++){let a=points[i],b=points[i+1]??a,bb=sweep(a,b,h);if(!eq(a,b))kind==='lamp'?result.lampMovingSegments++:result.handMovingSegments++;check(uncovered(bb).length===0,kind+'-floor:'+p.id);for(let o of L.obstacles){let hit=intersection(bb,o.bounds);if(!hit)continue;let eligible=o.id===parent.id&&(p.allowedProjectionOverlapWith?.includes(parent.id)||p.start.lampSupport===support.id||p.end.lampSupport===support.id);if(eligible&&inside(hit,support.bounds))result.allowedSupportOverlaps.push({phase:p.id,kind,segment:i,intersection:hit});else check(false,kind+'-obstacle:'+p.id,{obstacle:o.id,intersection:hit})}let playerBodies=p.actor==='player'?paths.player.slice(1).map((end,j)=>sweep(paths.player[j],end,22/S)):[box(p.start.actors.player,22/S)];check(playerBodies.every(pb=>!intersection(bb,pb)),kind+'-other-player:'+p.id);if(kind==='lamp'&&!(p.start.handContact||p.end.handContact)){check(!intersection(bb,box(p.start.actors.shen,20/S)),'unheld-lamp-shen:'+p.id)}}}result.phaseRows.push({id:p.id,branch:br.id,actor:p.actor??null});}if(br.id==='cancel')check(eq(previous,T.phaseModel.initialState),'cancel-return-initial')}\nfor(let r of V.temple.orderedRoutes){let p=T.phaseModel.main.find(x=>x.sourceRouteId===r.id),ok=!!p&&eq(p.feetPolyline,r.points)&&eq(p.otherActorStationary,r.stationaryOther);result.routeEquality.push({id:r.id,matches:ok});check(ok,'v1-route:'+r.id)}result.negativeControls={originalPlinthBlocks:!!intersection(box([625,200],20/S),parent.bounds),oldLampNotNewCarry:!eq([625,184],[629,214]),unrelatedBlockerHitsWithdraw:T.phaseModel.main.find(p=>p.id==='withdraw-to-v1-carry').lampPolyline.slice(1).some((b,i)=>!!intersection(sweep(T.phaseModel.main.find(p=>p.id==='withdraw-to-v1-carry').lampPolyline[i],b,13/S),[628,212,2,2]))};return result;}",
+    "replaySignature": "(templeV2, interiorProposal, templeV1, transpiledActualResolveMove)",
+    "results": {
+      "checks": 1608,
+      "failures": [],
+      "allowedSupportOverlaps": [
+        {
+          "phase": "approach-front-leaf",
+          "kind": "lamp",
+          "segment": 0,
+          "intersection": [
+            624.3466796875,
+            205.3466796875,
+            5.306640625,
+            5.306640625
+          ]
+        },
+        {
+          "phase": "reach-handle",
+          "kind": "lamp",
+          "segment": 0,
+          "intersection": [
+            624.3466796875,
+            205.3466796875,
+            5.306640625,
+            5.306640625
+          ]
+        },
+        {
+          "phase": "reach-handle",
+          "kind": "hand",
+          "segment": 0,
+          "intersection": [
+            626.3876953125,
+            206.5712890625,
+            2.224609375,
+            4.4287109375
+          ]
+        },
+        {
+          "phase": "grasp-supported-handle",
+          "kind": "lamp",
+          "segment": 0,
+          "intersection": [
+            624.3466796875,
+            205.3466796875,
+            5.306640625,
+            5.306640625
+          ]
+        },
+        {
+          "phase": "grasp-supported-handle",
+          "kind": "hand",
+          "segment": 0,
+          "intersection": [
+            626.3876953125,
+            206.5712890625,
+            1.224609375,
+            1.224609375
+          ]
+        },
+        {
+          "phase": "lift-clear-of-front-leaf",
+          "kind": "lamp",
+          "segment": 0,
+          "intersection": [
+            624.3466796875,
+            205.3466796875,
+            5.306640625,
+            5.306640625
+          ]
+        },
+        {
+          "phase": "lift-clear-of-front-leaf",
+          "kind": "hand",
+          "segment": 0,
+          "intersection": [
+            626.3876953125,
+            206.5712890625,
+            1.224609375,
+            1.224609375
+          ]
+        },
+        {
+          "phase": "withdraw-to-v1-carry",
+          "kind": "lamp",
+          "segment": 0,
+          "intersection": [
+            624.3466796875,
+            205.3466796875,
+            5.306640625,
+            5.6533203125
+          ]
+        },
+        {
+          "phase": "withdraw-to-v1-carry",
+          "kind": "lamp",
+          "segment": 1,
+          "intersection": [
+            624.3466796875,
+            210.3466796875,
+            7.306640625,
+            0.6533203125
+          ]
+        },
+        {
+          "phase": "withdraw-to-v1-carry",
+          "kind": "hand",
+          "segment": 0,
+          "intersection": [
+            626.3876953125,
+            206.5712890625,
+            1.224609375,
+            4.4287109375
+          ]
+        },
+        {
+          "phase": "abort-return-lamp-to-support",
+          "kind": "lamp",
+          "segment": 0,
+          "intersection": [
+            624.3466796875,
+            210.3466796875,
+            7.306640625,
+            0.6533203125
+          ]
+        },
+        {
+          "phase": "abort-return-lamp-to-support",
+          "kind": "lamp",
+          "segment": 1,
+          "intersection": [
+            624.3466796875,
+            205.3466796875,
+            5.306640625,
+            5.6533203125
+          ]
+        },
+        {
+          "phase": "abort-return-lamp-to-support",
+          "kind": "hand",
+          "segment": 1,
+          "intersection": [
+            626.3876953125,
+            206.5712890625,
+            1.224609375,
+            4.4287109375
+          ]
+        },
+        {
+          "phase": "abort-lower-to-support",
+          "kind": "lamp",
+          "segment": 0,
+          "intersection": [
+            624.3466796875,
+            205.3466796875,
+            5.306640625,
+            5.306640625
+          ]
+        },
+        {
+          "phase": "abort-lower-to-support",
+          "kind": "hand",
+          "segment": 0,
+          "intersection": [
+            626.3876953125,
+            206.5712890625,
+            1.224609375,
+            1.224609375
+          ]
+        },
+        {
+          "phase": "abort-release-supported-handle",
+          "kind": "lamp",
+          "segment": 0,
+          "intersection": [
+            624.3466796875,
+            205.3466796875,
+            5.306640625,
+            5.306640625
+          ]
+        },
+        {
+          "phase": "abort-release-supported-handle",
+          "kind": "hand",
+          "segment": 0,
+          "intersection": [
+            626.3876953125,
+            206.5712890625,
+            1.224609375,
+            1.224609375
+          ]
+        },
+        {
+          "phase": "abort-return-hand",
+          "kind": "lamp",
+          "segment": 0,
+          "intersection": [
+            624.3466796875,
+            205.3466796875,
+            5.306640625,
+            5.306640625
+          ]
+        },
+        {
+          "phase": "abort-return-hand",
+          "kind": "hand",
+          "segment": 0,
+          "intersection": [
+            626.3876953125,
+            206.5712890625,
+            2.224609375,
+            4.4287109375
+          ]
+        },
+        {
+          "phase": "abort-retreat",
+          "kind": "lamp",
+          "segment": 0,
+          "intersection": [
+            624.3466796875,
+            205.3466796875,
+            5.306640625,
+            5.306640625
+          ]
+        }
+      ],
+      "actorSegments": 29,
+      "lampMovingSegments": 12,
+      "handMovingSegments": 25,
+      "resolverCalls": 1664,
+      "resolverFailures": [],
+      "routeEquality": [
+        {
+          "id": "shen-carry-table-to-stairs",
+          "matches": true
+        },
+        {
+          "id": "shen-clear-door-after-lamp",
+          "matches": true
+        },
+        {
+          "id": "player-enter",
+          "matches": true
+        },
+        {
+          "id": "shen-reach-stairs-lamp",
+          "matches": true
+        },
+        {
+          "id": "shen-carry-stairs-to-column",
+          "matches": true
+        },
+        {
+          "id": "shen-take-stance",
+          "matches": true
+        },
+        {
+          "id": "player-take-stance",
+          "matches": true
+        },
+        {
+          "id": "player-turn-half-step",
+          "matches": true
+        },
+        {
+          "id": "player-enter-wrist-side",
+          "matches": true
+        },
+        {
+          "id": "shen-settle-at-column",
+          "matches": true
+        },
+        {
+          "id": "player-approach-aftermath",
+          "matches": true
+        },
+        {
+          "id": "player-return-to-threshold",
+          "matches": true
+        }
+      ],
+      "phaseRows": [
+        {
+          "id": "approach-front-leaf",
+          "branch": "main",
+          "actor": "shen"
+        },
+        {
+          "id": "reach-handle",
+          "branch": "main",
+          "actor": null
+        },
+        {
+          "id": "grasp-supported-handle",
+          "branch": "main",
+          "actor": null
+        },
+        {
+          "id": "lift-clear-of-front-leaf",
+          "branch": "main",
+          "actor": null
+        },
+        {
+          "id": "withdraw-to-v1-carry",
+          "branch": "main",
+          "actor": null
+        },
+        {
+          "id": "shen-carry-table-to-stairs",
+          "branch": "main",
+          "actor": "shen"
+        },
+        {
+          "id": "place-stairs-move",
+          "branch": "main",
+          "actor": null
+        },
+        {
+          "id": "place-stairs-lower",
+          "branch": "main",
+          "actor": null
+        },
+        {
+          "id": "place-stairs-release",
+          "branch": "main",
+          "actor": null
+        },
+        {
+          "id": "place-stairs-hand-return",
+          "branch": "main",
+          "actor": null
+        },
+        {
+          "id": "shen-clear-door-after-lamp",
+          "branch": "main",
+          "actor": "shen"
+        },
+        {
+          "id": "player-enter",
+          "branch": "main",
+          "actor": "player"
+        },
+        {
+          "id": "shen-reach-stairs-lamp",
+          "branch": "main",
+          "actor": "shen"
+        },
+        {
+          "id": "pickup-stairs-reach",
+          "branch": "main",
+          "actor": null
+        },
+        {
+          "id": "pickup-stairs-grasp",
+          "branch": "main",
+          "actor": null
+        },
+        {
+          "id": "pickup-stairs-lift",
+          "branch": "main",
+          "actor": null
+        },
+        {
+          "id": "pickup-stairs-withdraw",
+          "branch": "main",
+          "actor": null
+        },
+        {
+          "id": "shen-carry-stairs-to-column",
+          "branch": "main",
+          "actor": "shen"
+        },
+        {
+          "id": "place-column-move",
+          "branch": "main",
+          "actor": null
+        },
+        {
+          "id": "place-column-lower",
+          "branch": "main",
+          "actor": null
+        },
+        {
+          "id": "place-column-release",
+          "branch": "main",
+          "actor": null
+        },
+        {
+          "id": "place-column-hand-return",
+          "branch": "main",
+          "actor": null
+        },
+        {
+          "id": "shen-take-stance",
+          "branch": "main",
+          "actor": "shen"
+        },
+        {
+          "id": "player-take-stance",
+          "branch": "main",
+          "actor": "player"
+        },
+        {
+          "id": "player-turn-half-step",
+          "branch": "main",
+          "actor": "player"
+        },
+        {
+          "id": "player-enter-wrist-side",
+          "branch": "main",
+          "actor": "player"
+        },
+        {
+          "id": "shen-settle-at-column",
+          "branch": "main",
+          "actor": "shen"
+        },
+        {
+          "id": "player-approach-aftermath",
+          "branch": "main",
+          "actor": "player"
+        },
+        {
+          "id": "player-return-to-threshold",
+          "branch": "main",
+          "actor": "player"
+        },
+        {
+          "id": "abort-return-lamp-to-support",
+          "branch": "cancel",
+          "actor": null
+        },
+        {
+          "id": "abort-lower-to-support",
+          "branch": "cancel",
+          "actor": null
+        },
+        {
+          "id": "abort-release-supported-handle",
+          "branch": "cancel",
+          "actor": null
+        },
+        {
+          "id": "abort-return-hand",
+          "branch": "cancel",
+          "actor": null
+        },
+        {
+          "id": "abort-retreat",
+          "branch": "cancel",
+          "actor": "shen"
+        }
+      ],
+      "negativeControls": {
+        "originalPlinthBlocks": true,
+        "oldLampNotNewCarry": true,
+        "unrelatedBlockerHitsWithdraw": true
+      }
+    },
+    "recordedAssertionCountNotReplayed": 581,
+    "independentCheckCount": 1608,
+    "supportOverlapCountingNote": "20 canonical segment/static overlap records here; original 26 contains its own per-check/supplementary records. Counts are not compared as identical. Every independent intersection stays inside only [621,188,12,23].",
+    "oldGap": {
+      "distanceWorld": 156.7846889952153,
+      "status": "unresolved",
+      "closedForOriginalV1": false
+    },
+    "limitations": [
+      "No skeleton, arm length, animation, z-height or actual lamp asset proof.",
+      "Support-overlap exception belongs only to lamp/hand on the named proposed support, never actor feet.",
+      "Routes are local authored planar witnesses, not the whole chapter or production spawns."
+    ]
+  },
+  "retainedIndependentHarnessFailures": [
+    {
+      "step": "initial actual-source load",
+      "error": "Code generation from strings disallowed for this context",
+      "resolution": "Used node:vm isolated context to transpile and run the same real source; no source edits."
+    },
+    {
+      "step": "independent temple audit first pass",
+      "failures": [
+        {
+          "id": "lamp-other-player:player-enter"
+        },
+        {
+          "id": "hand-other-player:player-enter"
+        }
+      ],
+      "rootCause": "Audit combined first and last point of a bent player-enter path into an oversized AABB for stationary lamp/hand comparison.",
+      "resolution": "Use each consecutive segment of the complete original polyline; all 1608 checks then pass. This was an auditor over-approximation, not a candidate defect."
+    }
+  ],
+  "preservedUnapprovedState": {
+    "gate": {
+      "status": "proposal-not-approved",
+      "userReview": "pending",
+      "artReview": "pending",
+      "productionApproved": false,
+      "BGatePassed": false,
+      "M01Approved": false,
+      "M04Approved": false
+    },
+    "temple": {
+      "status": "reviewable-contact-design-with-conditional-planar-verification",
+      "userReview": "pending",
+      "artReview": "pending",
+      "productionApproved": false,
+      "animationVerified": false,
+      "physicalReachVerified": false,
+      "verticalClearanceVerified": false
+    }
+  }
+}

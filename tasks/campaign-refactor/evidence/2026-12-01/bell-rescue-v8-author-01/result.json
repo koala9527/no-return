@@ -1,0 +1,1235 @@
+{
+  "status": "FAILED",
+  "binding": [
+    {
+      "path": "tools/lib/bell-rescue-v8.mjs",
+      "sha256": "bfb65f91a4c6611f43dabf97dad1ecc519cf152340a565ef956f18a92f87a661",
+      "snapshot": "0-bell-rescue-v8.mjs"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-rescue-v8.json",
+      "sha256": "0d27d6fb6885b88d4ae29b35a8420a59be316aed6e452bcfd904e936b0e0b00e",
+      "snapshot": "1-bell-rescue-v8.json"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-rescue-v8-plan.mjs",
+      "sha256": "3c30e5b6c3da0340f2c62994bb0e4132c5adb334be7ba40483d7a34267acce66",
+      "snapshot": "2-bell-rescue-v8-plan.mjs"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-rescue-v8-check.mjs",
+      "sha256": "f8b6b01c4b4f27e16a6ad34ed22feaac6fc3e04d5aace897472fd592b8213a41",
+      "snapshot": "3-bell-rescue-v8-check.mjs"
+    },
+    {
+      "path": "tools/lib/bell-sequence-v7.mjs",
+      "sha256": "4b30e29ca8f061f62721ddc0bb401b62a32255ab267dd581ec393fee0d13898e",
+      "snapshot": "4-bell-sequence-v7.mjs"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-sequence-v7.json",
+      "sha256": "c3f45d508e326f49c9fbe0014671eed17e9fb1da19c1a81af3c12bd20274e59d",
+      "snapshot": "5-bell-sequence-v7.json"
+    },
+    {
+      "path": "tools/lib/bell-character-profile.mjs",
+      "sha256": "d906b219f7e9c4d9ae29f0520e4f9884baad1828e1dd35bb82478422a3edd0bc",
+      "snapshot": "6-bell-character-profile.mjs"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-profile-v6.json",
+      "sha256": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2",
+      "snapshot": "7-bell-character-profile-v6.json"
+    }
+  ],
+  "sampledEveryMs": 20,
+  "samples": 1901,
+  "ikCount": 26,
+  "ik": [
+    {
+      "timeMs": 37480,
+      "issues": [
+        {
+          "id": "leg-0",
+          "status": "RED-unreachable-target",
+          "targetErrorWorld": 0.11661090805826249
+        }
+      ]
+    },
+    {
+      "timeMs": 37660,
+      "issues": [
+        {
+          "id": "leg-0",
+          "status": "RED-unreachable-target",
+          "targetErrorWorld": 0.18388339262574827
+        }
+      ]
+    },
+    {
+      "timeMs": 38180,
+      "issues": [
+        {
+          "id": "leg-0",
+          "status": "RED-unreachable-target",
+          "targetErrorWorld": 0.20749604450192244
+        }
+      ]
+    },
+    {
+      "timeMs": 38700,
+      "issues": [
+        {
+          "id": "leg-0",
+          "status": "RED-unreachable-target",
+          "targetErrorWorld": 0.2254324562639864
+        }
+      ]
+    },
+    {
+      "timeMs": 38880,
+      "issues": [
+        {
+          "id": "leg-0",
+          "status": "RED-unreachable-target",
+          "targetErrorWorld": 0.035747980517986284
+        }
+      ]
+    },
+    {
+      "timeMs": 39220,
+      "issues": [
+        {
+          "id": "leg-0",
+          "status": "RED-unreachable-target",
+          "targetErrorWorld": 0.23753981744329558
+        }
+      ]
+    },
+    {
+      "timeMs": 39400,
+      "issues": [
+        {
+          "id": "leg-0",
+          "status": "RED-unreachable-target",
+          "targetErrorWorld": 0.08052544235316259
+        }
+      ]
+    },
+    {
+      "timeMs": 39740,
+      "issues": [
+        {
+          "id": "leg-0",
+          "status": "RED-unreachable-target",
+          "targetErrorWorld": 0.24366602652995492
+        }
+      ]
+    },
+    {
+      "timeMs": 39920,
+      "issues": [
+        {
+          "id": "leg-0",
+          "status": "RED-unreachable-target",
+          "targetErrorWorld": 0.12024378338982382
+        }
+      ]
+    },
+    {
+      "timeMs": 40280,
+      "issues": [
+        {
+          "id": "leg-0",
+          "status": "RED-unreachable-target",
+          "targetErrorWorld": 0.3713033808591213
+        }
+      ]
+    },
+    {
+      "timeMs": 40300,
+      "issues": [
+        {
+          "id": "leg-0",
+          "status": "RED-unreachable-target",
+          "targetErrorWorld": 0.7666046047516096
+        }
+      ]
+    },
+    {
+      "timeMs": 40320,
+      "issues": [
+        {
+          "id": "leg-0",
+          "status": "RED-unreachable-target",
+          "targetErrorWorld": 1.0400542999853257
+        }
+      ]
+    }
+  ],
+  "unsupportedCount": 44,
+  "unsupported": [
+    {
+      "timeMs": 11620,
+      "feet": [
+        {
+          "id": "foot-0",
+          "side": 0,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 0,
+          "maxGapWorld": 8,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": false,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "side": 1,
+          "surfaceIds": [
+            "foot-beam-neutral-reference"
+          ],
+          "minGapWorld": 2.1671463971042044,
+          "maxGapWorld": 2.1671463971042044,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": true,
+          "loadApproved": false
+        }
+      ]
+    },
+    {
+      "timeMs": 11640,
+      "feet": [
+        {
+          "id": "foot-0",
+          "side": 0,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 0,
+          "maxGapWorld": 8,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": false,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "side": 1,
+          "surfaceIds": [
+            "foot-beam-neutral-reference"
+          ],
+          "minGapWorld": 13.826245092548675,
+          "maxGapWorld": 13.826245092548675,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": true,
+          "loadApproved": false
+        }
+      ]
+    },
+    {
+      "timeMs": 11660,
+      "feet": [
+        {
+          "id": "foot-0",
+          "side": 0,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 0,
+          "maxGapWorld": 8,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": false,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "side": 1,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 22.995205682672122,
+          "maxGapWorld": 30.995205682672122,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": true,
+          "loadApproved": false
+        }
+      ]
+    },
+    {
+      "timeMs": 11680,
+      "feet": [
+        {
+          "id": "foot-0",
+          "side": 0,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 0,
+          "maxGapWorld": 8,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": false,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "side": 1,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 22.11839999999978,
+          "maxGapWorld": 30.11839999999978,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": true,
+          "loadApproved": false
+        }
+      ]
+    },
+    {
+      "timeMs": 11700,
+      "feet": [
+        {
+          "id": "foot-0",
+          "side": 0,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 0,
+          "maxGapWorld": 8,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": false,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "side": 1,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 11.843453316029809,
+          "maxGapWorld": 19.84345331602981,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": true,
+          "loadApproved": false
+        }
+      ]
+    },
+    {
+      "timeMs": 11720,
+      "feet": [
+        {
+          "id": "foot-0",
+          "side": 0,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 0,
+          "maxGapWorld": 8,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": false,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "side": 1,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 1.0212443412332277,
+          "maxGapWorld": 9.021244341233228,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": true,
+          "loadApproved": false
+        }
+      ]
+    },
+    {
+      "timeMs": 11740,
+      "feet": [
+        {
+          "id": "foot-0",
+          "side": 0,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 3.8617279147603085,
+          "maxGapWorld": 11.861727914760309,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "side": 1,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 0,
+          "maxGapWorld": 8,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": false,
+          "loadApproved": false
+        }
+      ]
+    },
+    {
+      "timeMs": 11760,
+      "feet": [
+        {
+          "id": "foot-0",
+          "side": 0,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 14.70274041390644,
+          "maxGapWorld": 22.70274041390644,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "side": 1,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 0,
+          "maxGapWorld": 8,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": false,
+          "loadApproved": false
+        }
+      ]
+    },
+    {
+      "timeMs": 11780,
+      "feet": [
+        {
+          "id": "foot-0",
+          "side": 0,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 20.18238142203404,
+          "maxGapWorld": 28.18238142203404,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "side": 1,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 0,
+          "maxGapWorld": 8,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": false,
+          "loadApproved": false
+        }
+      ]
+    },
+    {
+      "timeMs": 11800,
+      "feet": [
+        {
+          "id": "foot-0",
+          "side": 0,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 14.966737244723674,
+          "maxGapWorld": 22.966737244723674,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "side": 1,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 0,
+          "maxGapWorld": 8,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": false,
+          "loadApproved": false
+        }
+      ]
+    },
+    {
+      "timeMs": 11820,
+      "feet": [
+        {
+          "id": "foot-0",
+          "side": 0,
+          "surfaceIds": [
+            "deck-slab"
+          ],
+          "minGapWorld": 9.925147626528286,
+          "maxGapWorld": 9.925147626528286,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "side": 1,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 0,
+          "maxGapWorld": 8,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": false,
+          "loadApproved": false
+        }
+      ]
+    },
+    {
+      "timeMs": 11840,
+      "feet": [
+        {
+          "id": "foot-0",
+          "side": 0,
+          "surfaceIds": [
+            "deck-slab"
+          ],
+          "minGapWorld": 0.13020575097331744,
+          "maxGapWorld": 0.13020575097331744,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": true,
+          "loadApproved": false
+        },
+        {
+          "id": "foot-1",
+          "side": 1,
+          "surfaceIds": [
+            "foot-beam-neutral-reference",
+            "deck-slab"
+          ],
+          "minGapWorld": 0,
+          "maxGapWorld": 8,
+          "fullProjectionInFloor": true,
+          "allSoleVerticesTangent": false,
+          "belowSurface": false,
+          "swing": false,
+          "loadApproved": false
+        }
+      ]
+    }
+  ],
+  "belowCount": 0,
+  "below": [],
+  "exactCollisionPairs": [
+    {
+      "timeMs": 19420,
+      "limbId": "upper-leg-1",
+      "componentId": "bell-half-south-edge-east",
+      "clearanceWorld": -4,
+      "kind": "capsule-exact-box",
+      "samples": 19
+    },
+    {
+      "timeMs": 19540,
+      "limbId": "upper-leg-0",
+      "componentId": "bell-half-south-edge-east",
+      "clearanceWorld": -4,
+      "kind": "capsule-exact-box",
+      "samples": 27
+    },
+    {
+      "timeMs": 22900,
+      "limbId": "forearm-1",
+      "componentId": "permanent-handle-0",
+      "clearanceWorld": -4,
+      "kind": "capsule-capsule",
+      "samples": 539
+    },
+    {
+      "timeMs": 19540,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-half-south-edge-east",
+      "clearanceWorld": -3,
+      "kind": "capsule-exact-box",
+      "samples": 22
+    },
+    {
+      "timeMs": 19420,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-half-south-edge-east",
+      "clearanceWorld": -3,
+      "kind": "capsule-exact-box",
+      "samples": 16
+    },
+    {
+      "timeMs": 40140,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@50",
+      "clearanceWorld": -2.6342480753236748,
+      "kind": "capsule-exact-box",
+      "samples": 29
+    },
+    {
+      "timeMs": 42720,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@22",
+      "clearanceWorld": -2.6157669313766627,
+      "kind": "capsule-exact-box",
+      "samples": 10
+    },
+    {
+      "timeMs": 42800,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@22",
+      "clearanceWorld": -2.6113724429618492,
+      "kind": "capsule-exact-box",
+      "samples": 10
+    },
+    {
+      "timeMs": 40160,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@49",
+      "clearanceWorld": -2.5981233509944373,
+      "kind": "capsule-exact-box",
+      "samples": 28
+    },
+    {
+      "timeMs": 39580,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@45",
+      "clearanceWorld": -2.562855890194396,
+      "kind": "capsule-exact-box",
+      "samples": 11
+    },
+    {
+      "timeMs": 39680,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@45",
+      "clearanceWorld": -2.562855890194396,
+      "kind": "capsule-exact-box",
+      "samples": 11
+    },
+    {
+      "timeMs": 41500,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@38",
+      "clearanceWorld": -2.5248203371773448,
+      "kind": "capsule-exact-box",
+      "samples": 11
+    },
+    {
+      "timeMs": 41580,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@38",
+      "clearanceWorld": -2.5015037037763657,
+      "kind": "capsule-exact-box",
+      "samples": 11
+    },
+    {
+      "timeMs": 43240,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@15",
+      "clearanceWorld": -2.4338090001327917,
+      "kind": "capsule-exact-box",
+      "samples": 11
+    },
+    {
+      "timeMs": 43320,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@15",
+      "clearanceWorld": -2.3884583181313537,
+      "kind": "capsule-exact-box",
+      "samples": 11
+    },
+    {
+      "timeMs": 42020,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@31",
+      "clearanceWorld": -2.342890696546919,
+      "kind": "capsule-exact-box",
+      "samples": 11
+    },
+    {
+      "timeMs": 42100,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@31",
+      "clearanceWorld": -2.2822469246817856,
+      "kind": "capsule-exact-box",
+      "samples": 11
+    },
+    {
+      "timeMs": 38360,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@29",
+      "clearanceWorld": -2.252160360107297,
+      "kind": "capsule-exact-box",
+      "samples": 10
+    },
+    {
+      "timeMs": 38440,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@29",
+      "clearanceWorld": -2.252160360107297,
+      "kind": "capsule-exact-box",
+      "samples": 10
+    },
+    {
+      "timeMs": 40800,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@47",
+      "clearanceWorld": -2.2516710159380966,
+      "kind": "capsule-exact-box",
+      "samples": 11
+    },
+    {
+      "timeMs": 40880,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@47",
+      "clearanceWorld": -2.1770822029213743,
+      "kind": "capsule-exact-box",
+      "samples": 12
+    },
+    {
+      "timeMs": 40360,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@48",
+      "clearanceWorld": -2.1695663646776016,
+      "kind": "capsule-exact-box",
+      "samples": 21
+    },
+    {
+      "timeMs": 42540,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@24",
+      "clearanceWorld": -2.160916601885422,
+      "kind": "capsule-exact-box",
+      "samples": 11
+    },
+    {
+      "timeMs": 41320,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@40",
+      "clearanceWorld": -2.0694870593220953,
+      "kind": "capsule-exact-box",
+      "samples": 11
+    },
+    {
+      "timeMs": 42620,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@24",
+      "clearanceWorld": -2.064269028407594,
+      "kind": "capsule-exact-box",
+      "samples": 11
+    },
+    {
+      "timeMs": 43060,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@17",
+      "clearanceWorld": -1.9788733323531191,
+      "kind": "capsule-exact-box",
+      "samples": 11
+    },
+    {
+      "timeMs": 41400,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@40",
+      "clearanceWorld": -1.9608282187354336,
+      "kind": "capsule-exact-box",
+      "samples": 11
+    },
+    {
+      "timeMs": 37140,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@13",
+      "clearanceWorld": -1.9313047451337013,
+      "kind": "capsule-exact-box",
+      "samples": 10
+    },
+    {
+      "timeMs": 37240,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@13",
+      "clearanceWorld": -1.9313047451337013,
+      "kind": "capsule-exact-box",
+      "samples": 10
+    },
+    {
+      "timeMs": 41840,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@33",
+      "clearanceWorld": -1.8872036579608154,
+      "kind": "capsule-exact-box",
+      "samples": 11
+    },
+    {
+      "timeMs": 43140,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@17",
+      "clearanceWorld": -1.8473673274279963,
+      "kind": "capsule-exact-box",
+      "samples": 11
+    },
+    {
+      "timeMs": 41920,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@33",
+      "clearanceWorld": -1.7450707502927392,
+      "kind": "capsule-exact-box",
+      "samples": 10
+    },
+    {
+      "timeMs": 42360,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@26",
+      "clearanceWorld": -1.7048201235106506,
+      "kind": "capsule-exact-box",
+      "samples": 6
+    },
+    {
+      "timeMs": 40700,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@49",
+      "clearanceWorld": -1.639353537847784,
+      "kind": "capsule-exact-box",
+      "samples": 13
+    },
+    {
+      "timeMs": 41160,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@42",
+      "clearanceWorld": -1.61331980366429,
+      "kind": "capsule-exact-box",
+      "samples": 6
+    },
+    {
+      "timeMs": 38900,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@36",
+      "clearanceWorld": -1.610449130160731,
+      "kind": "capsule-exact-box",
+      "samples": 10
+    },
+    {
+      "timeMs": 38960,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@36",
+      "clearanceWorld": -1.610449130160731,
+      "kind": "capsule-exact-box",
+      "samples": 10
+    },
+    {
+      "timeMs": 42440,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@26",
+      "clearanceWorld": -1.529600664880117,
+      "kind": "capsule-exact-box",
+      "samples": 5
+    },
+    {
+      "timeMs": 42880,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@19",
+      "clearanceWorld": -1.5223410643754676,
+      "kind": "capsule-exact-box",
+      "samples": 5
+    },
+    {
+      "timeMs": 40320,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@51",
+      "clearanceWorld": -1.469195209835675,
+      "kind": "capsule-exact-box",
+      "samples": 14
+    },
+    {
+      "timeMs": 41680,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@35",
+      "clearanceWorld": -1.431740046516246,
+      "kind": "capsule-exact-box",
+      "samples": 5
+    },
+    {
+      "timeMs": 41220,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@42",
+      "clearanceWorld": -1.4040770173612838,
+      "kind": "capsule-exact-box",
+      "samples": 5
+    },
+    {
+      "timeMs": 43400,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@12",
+      "clearanceWorld": -1.3397760538994206,
+      "kind": "capsule-exact-box",
+      "samples": 5
+    },
+    {
+      "timeMs": 42960,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@19",
+      "clearanceWorld": -1.314204774555266,
+      "kind": "capsule-exact-box",
+      "samples": 4
+    },
+    {
+      "timeMs": 37680,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@20",
+      "clearanceWorld": -1.2895935151871356,
+      "kind": "capsule-exact-box",
+      "samples": 10
+    },
+    {
+      "timeMs": 37760,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@20",
+      "clearanceWorld": -1.2895935151871356,
+      "kind": "capsule-exact-box",
+      "samples": 10
+    },
+    {
+      "timeMs": 42200,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@28",
+      "clearanceWorld": -1.250212045928518,
+      "kind": "capsule-exact-box",
+      "samples": 5
+    },
+    {
+      "timeMs": 40980,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@44",
+      "clearanceWorld": -1.1604374083360793,
+      "kind": "capsule-exact-box",
+      "samples": 5
+    },
+    {
+      "timeMs": 41760,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@35",
+      "clearanceWorld": -1.1407082539217746,
+      "kind": "capsule-exact-box",
+      "samples": 4
+    },
+    {
+      "timeMs": 43480,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@12",
+      "clearanceWorld": -1.0988948805254233,
+      "kind": "capsule-exact-box",
+      "samples": 5
+    },
+    {
+      "timeMs": 42720,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@21",
+      "clearanceWorld": -1.068686847669153,
+      "kind": "capsule-exact-box",
+      "samples": 5
+    },
+    {
+      "timeMs": 41500,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@37",
+      "clearanceWorld": -0.9785428300959551,
+      "kind": "capsule-exact-box",
+      "samples": 5
+    },
+    {
+      "timeMs": 39420,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@43",
+      "clearanceWorld": -0.9687379002141654,
+      "kind": "capsule-exact-box",
+      "samples": 10
+    },
+    {
+      "timeMs": 39480,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@43",
+      "clearanceWorld": -0.9687379002141654,
+      "kind": "capsule-exact-box",
+      "samples": 10
+    },
+    {
+      "timeMs": 42280,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@28",
+      "clearanceWorld": -0.9231593539930016,
+      "kind": "capsule-exact-box",
+      "samples": 4
+    },
+    {
+      "timeMs": 43240,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@14",
+      "clearanceWorld": -0.8871212699915838,
+      "kind": "capsule-exact-box",
+      "samples": 5
+    },
+    {
+      "timeMs": 41060,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@44",
+      "clearanceWorld": -0.8419376930175901,
+      "kind": "capsule-exact-box",
+      "samples": 4
+    },
+    {
+      "timeMs": 42020,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@30",
+      "clearanceWorld": -0.7965361631010133,
+      "kind": "capsule-exact-box",
+      "samples": 5
+    },
+    {
+      "timeMs": 42800,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@21",
+      "clearanceWorld": -0.7072879748006788,
+      "kind": "capsule-exact-box",
+      "samples": 3
+    },
+    {
+      "timeMs": 40800,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@46",
+      "clearanceWorld": -0.7042812550172499,
+      "kind": "capsule-exact-box",
+      "samples": 4
+    },
+    {
+      "timeMs": 18620,
+      "limbId": "upper-arm-0",
+      "componentId": "bell-half-east-rail",
+      "clearanceWorld": -0.669070307731995,
+      "kind": "capsule-exact-box",
+      "samples": 36
+    },
+    {
+      "timeMs": 38200,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@27",
+      "clearanceWorld": -0.6478822852405699,
+      "kind": "capsule-exact-box",
+      "samples": 10
+    },
+    {
+      "timeMs": 38280,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@27",
+      "clearanceWorld": -0.6478822852405699,
+      "kind": "capsule-exact-box",
+      "samples": 10
+    },
+    {
+      "timeMs": 41580,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@37",
+      "clearanceWorld": -0.6279576107788425,
+      "kind": "capsule-exact-box",
+      "samples": 2
+    },
+    {
+      "timeMs": 42540,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@23",
+      "clearanceWorld": -0.6143994732392244,
+      "kind": "capsule-exact-box",
+      "samples": 5
+    },
+    {
+      "timeMs": 41320,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@39",
+      "clearanceWorld": -0.5217205087301817,
+      "kind": "capsule-exact-box",
+      "samples": 4
+    },
+    {
+      "timeMs": 43320,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@14",
+      "clearanceWorld": -0.49288864062131266,
+      "kind": "capsule-exact-box",
+      "samples": 3
+    },
+    {
+      "timeMs": 43060,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@16",
+      "clearanceWorld": -0.4321209222198523,
+      "kind": "capsule-exact-box",
+      "samples": 5
+    },
+    {
+      "timeMs": 18600,
+      "limbId": "forearm-0",
+      "componentId": "bell-half-east-rail",
+      "clearanceWorld": -0.43076852008692357,
+      "kind": "capsule-exact-box",
+      "samples": 41
+    },
+    {
+      "timeMs": 42100,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@30",
+      "clearanceWorld": -0.4148819731624318,
+      "kind": "capsule-exact-box",
+      "samples": 2
+    },
+    {
+      "timeMs": 41840,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@32",
+      "clearanceWorld": -0.33903803331914517,
+      "kind": "capsule-exact-box",
+      "samples": 3
+    },
+    {
+      "timeMs": 40880,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@46",
+      "clearanceWorld": -0.3286926990323993,
+      "kind": "capsule-exact-box",
+      "samples": 2
+    },
+    {
+      "timeMs": 40720,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@50",
+      "clearanceWorld": -0.3270266702675997,
+      "kind": "capsule-exact-box",
+      "samples": 10
+    },
+    {
+      "timeMs": 42620,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@23",
+      "clearanceWorld": -0.2025097246253269,
+      "kind": "capsule-exact-box",
+      "samples": 1
+    },
+    {
+      "timeMs": 42360,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@25",
+      "clearanceWorld": -0.15624506535498695,
+      "kind": "capsule-exact-box",
+      "samples": 3
+    },
+    {
+      "timeMs": 41400,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@39",
+      "clearanceWorld": -0.11574189675601199,
+      "kind": "capsule-exact-box",
+      "samples": 1
+    },
+    {
+      "timeMs": 41160,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@41",
+      "clearanceWorld": -0.06412765578148871,
+      "kind": "capsule-exact-box",
+      "samples": 2
+    },
+    {
+      "timeMs": 38720,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-continuous-stair-slab@34",
+      "clearanceWorld": -0.006171055294629468,
+      "kind": "capsule-exact-box",
+      "samples": 8
+    },
+    {
+      "timeMs": 38800,
+      "limbId": "lower-leg-1",
+      "componentId": "bell-continuous-stair-slab@34",
+      "clearanceWorld": -0.006171055294629468,
+      "kind": "capsule-exact-box",
+      "samples": 8
+    }
+  ],
+  "conservativePairs": [],
+  "boundary": [],
+  "inventoryMismatches": 0,
+  "limits": [
+    "20ms samples, not continuous proof",
+    "Capsule-capsule exact; finite cylinder treated as capsule is conservative at caps",
+    "Hollow bell/frustum, guide cells, finite foot boxes and full player joint oracle require independent additional review",
+    "Explicit hand1/handle0 intended grasp is listed; all other limbs checked",
+    "No damage/art/user approval"
+  ]
+}

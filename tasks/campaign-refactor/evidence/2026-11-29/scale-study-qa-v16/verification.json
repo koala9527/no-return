@@ -1,0 +1,61 @@
+{
+  "kind": "scale-study-ui-only",
+  "status": "PASS",
+  "productionApproved": false,
+  "gameplayTest": false,
+  "inputs": {
+    "htmlSha256": "ad3a5a2539f4649d3c3729ca01f8b4415b163460e5bde5ab90f3e1587c71c3b5",
+    "packetSha256": "c09e403ced27d4ee95bb2844ea961b8d61aadbbe55b03b7c304095135b4c944c",
+    "scriptSha256": "ca1bd07e7a977cc2663939e675d13b67460021de6d19c8aac17c64eb51788f4f"
+  },
+  "checks": [
+    {
+      "name": "Real source bindings and existing actor parameters loaded; no physics or approval",
+      "bindings": 22
+    },
+    {
+      "name": "Keyboard world-size and building changes preserve source-pixel math; A moves 10 world units without moving B"
+    },
+    {
+      "name": "Pointer placement maps CSS canvas center to image anchor; roof-view swap preserves both marker locations"
+    },
+    {
+      "name": "v16 failure candidate selectable; combat zoom and facing change; Shift pointer moves B only with correct CSS/world inversion"
+    },
+    {
+      "name": "390px no horizontal overflow; zero browser errors; source page and packet unchanged"
+    }
+  ],
+  "launch": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-nOyVQK",
+    "args": [
+      "--headless=new",
+      "--disable-background-networking",
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding",
+      "--disable-component-update",
+      "--disable-extensions",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--hide-scrollbars",
+      "--mute-audio",
+      "--autoplay-policy=no-user-gesture-required",
+      "--enable-unsafe-swiftshader",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=0",
+      "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-nOyVQK",
+      "--window-size=1280,1000",
+      "about:blank"
+    ],
+    "pid": 31136,
+    "stdout": "",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:55109/devtools/browser/b98720ce-d522-403d-83ff-eb0bd0d82a8e\r\n",
+    "exitCode": 0,
+    "signal": null,
+    "profileRemoved": true,
+    "port": 55109
+  },
+  "browserErrors": []
+}

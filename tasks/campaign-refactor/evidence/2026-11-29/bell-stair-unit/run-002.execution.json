@@ -1,0 +1,101 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "--test",
+    "--test-reporter=tap",
+    "tests/tools/bell-stair-study.test.mjs",
+    "tests/tools/interior-study.test.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return",
+  "startedAt": "2026-11-29T10:31:28.629Z",
+  "endedAt": "2026-11-29T10:31:29.241Z",
+  "exitCode": 1,
+  "signal": null,
+  "node": "v24.21.0",
+  "sourceHashesBefore": [
+    {
+      "path": "tests/tools/bell-stair-study.test.mjs",
+      "sha256": "880be261c41098bf47d0583cbd6797b68aba28815d981dad2196b8158074b7a4"
+    },
+    {
+      "path": "tests/tools/interior-study.test.mjs",
+      "sha256": "bf010825ccd34fb55199e591702c342129c3dead59a8522d73dc6b8fc6b6e49d"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "e52af35d9f5906e07294071760ff5f249823ad1157342a31c93f454373bd2efa"
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb"
+    },
+    {
+      "path": "tools/build-campaign-interior-study.mjs",
+      "sha256": "e636ba6d1ae8d7db4c2a7d7e03caf27f5f31555b93bbbe2e4e0fa1b4c7f5eb17"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/gameplay/collision/types.ts",
+      "sha256": "ac54b1d122cdf3fbc1fe9a310814f5117ae7717dab94678b49461807c50a0a15"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21"
+    }
+  ],
+  "sourceHashesAfter": [
+    {
+      "path": "tests/tools/bell-stair-study.test.mjs",
+      "sha256": "880be261c41098bf47d0583cbd6797b68aba28815d981dad2196b8158074b7a4"
+    },
+    {
+      "path": "tests/tools/interior-study.test.mjs",
+      "sha256": "bf010825ccd34fb55199e591702c342129c3dead59a8522d73dc6b8fc6b6e49d"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "e52af35d9f5906e07294071760ff5f249823ad1157342a31c93f454373bd2efa"
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb"
+    },
+    {
+      "path": "tools/build-campaign-interior-study.mjs",
+      "sha256": "e636ba6d1ae8d7db4c2a7d7e03caf27f5f31555b93bbbe2e4e0fa1b4c7f5eb17"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/gameplay/collision/types.ts",
+      "sha256": "ac54b1d122cdf3fbc1fe9a310814f5117ae7717dab94678b49461807c50a0a15"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21"
+    }
+  ],
+  "sourcesUnchanged": true,
+  "scope": "Independent candidate unit/geometry checks only; no production acceptance; user/art remain pending"
+}

@@ -1,0 +1,8 @@
+PASS dev route loads all 16 candidate colour/mask pairs in 8192² world space without production collision/spawn claims
+PASS real keyboard input moves the actor left/right/up/down with the configured feet anchor
+PASS actual Phaser display depths put the actor after the selected foreground group on its front side
+PASS actual Phaser display depths reverse across the group anchor during real forward traversal
+PASS reverse keyboard traversal restores the opposite side of the same candidate depth layer
+PASS headless isolated-browser diagnostics are clean
+PASS: 6 candidate map tile lab checks
+REPORT C:\Code\no-return\tasks\campaign-refactor\evidence\2026-11-28\dual-actors\single-actor-regression\browser-verification.json

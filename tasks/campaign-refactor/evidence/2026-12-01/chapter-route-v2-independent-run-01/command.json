@@ -1,0 +1,83 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "--test",
+    "tests/tools/chapter-route-v2.test.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T11:12:19.582Z",
+  "sources": [
+    {
+      "path": "tests/tools/chapter-route-v2.test.mjs",
+      "snapshot": "00-chapter-route-v2.test.mjs",
+      "sha256": "01721385aaa15b845db84db9729dd09b7052d19b88850ba3cec55d7892db7dcc"
+    },
+    {
+      "path": "tools/lib/chapter-route-v2-study.mjs",
+      "snapshot": "01-chapter-route-v2-study.mjs",
+      "sha256": "49fe301c365b98c89e55407cc4e47f420391f247c81124d53bdf40baf602106f"
+    },
+    {
+      "path": "tools/lib/bell-surface-walk.mjs",
+      "snapshot": "02-bell-surface-walk.mjs",
+      "sha256": "98452817d338345bd37b06c57525081e01a60252139d23c3eb90bc7d7cc9f046"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "snapshot": "03-interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "snapshot": "04-move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "snapshot": "05-overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "snapshot": "06-player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/exterior-route-v1.json",
+      "snapshot": "07-exterior-route-v1.json",
+      "sha256": "c5e29208abbeb192489445ba24a973e9681b8bb9b67dc9d9539a22def0f4b4dc"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "snapshot": "08-bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"
+    }
+  ],
+  "preserved": [
+    {
+      "path": "tools/lib/chapter-route-study.mjs",
+      "sha256": "ea108fcc86859695743a6074eeef151f6bda3e62fadc4331801ee53ba5ed89c5"
+    },
+    {
+      "path": "tools/build-chapter-route-study.mjs",
+      "sha256": "eeaf53dc4941ff9bdabaa7bfdc09bec947f96624464a2e4f6016e0e91f89fcb2"
+    },
+    {
+      "path": "tools/verify-chapter-route-study.mjs",
+      "sha256": "e839de9c89f9b2ffd5ab10b8eb75e88a47be8fca20d36d56ea2712924f9296f2"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/chapter-route-study.html",
+      "sha256": "7620e21bd90a585e27a9bb0d18163e250c0257e5a6853cf104c74099d14ca7e6"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/chapter-route-study.json",
+      "sha256": "fdde79d4ed45b6050ccd0e71d6404f881e2ea71457d8a3e408a5d19af43c5336"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/chapter-route-runtime-02/verification.json",
+      "sha256": "7fff815f2a57cdeba38b80ee5f0360c6ebdcbd483465453bd3229939c659b52f"
+    }
+  ]
+}

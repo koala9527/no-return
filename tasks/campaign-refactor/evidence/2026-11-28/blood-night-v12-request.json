@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "version": "v12",
+  "prompt": "只修正这张地图的建筑视角，锁定现有所有地形和布局。它是相机垂直向下90度的2D游戏地图，所有屋顶正下方都不应露出朝南的柱子、门板或正立面。请擦除北面最大殿屋南檐下面那排向下伸出的短柱脚；擦除南边山门两个门楼屋檐下的竖长门柱和正面长方形门板；擦除药圃小棚南檐下的长方形正面。替换成从正上方能看到的浅色台基顶面或地面，让屋顶仅显示对称屋面，不能画建筑正脸。所有台阶仍以横向踏步顶面显示。保留最下方已经开放的T形空白接阶平台、上段和下段台阶；保留大院东南角短墙及扩大门洞、亭屋和亭北墙；保留钟楼小屋顶与空院、药圃宽弯路及山门东口。不可重新封住任一开口，不增减建筑，不改变院落和道路位置。保留黑灰写意水墨与暖宣纸，不加人物、文字、UI、箭头或密集细节。输出完整方图，只改三处建筑正面表达。",
+  "referenced_image_paths": ["C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v11.png"],
+  "transparent_background": false,
+  "generatedSource": "C:/Users/lzorz/.codex/generated_images/01a21fd1-1e8a-74a0-9fa3-f344213eb2b8/call_3d2df6b34f764767ade7a148734fd88c.png",
+  "serviceResult": "SUCCEEDED",
+  "agentVisualResult": "building-elevations-reduced-pending-independent-review",
+  "observations": [
+    "Main hall front column ends, gate front panels/columns and herb-shelter front rectangles were removed or shortened.",
+    "Widened east passage and open stair landing appear retained; some courtyard loose objects also disappeared despite the narrow edit request.",
+    "Whole-map strict overhead, brush consistency and usable routes still require independent and human review. No approved world dimensions or runtime binding exists."
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false
+}

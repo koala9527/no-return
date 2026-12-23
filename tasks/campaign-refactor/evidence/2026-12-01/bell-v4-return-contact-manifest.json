@@ -1,0 +1,128 @@
+{
+  "recordedAt": "2026-12-01T06:52:01.586Z",
+  "status": "FROZEN_BOUNDED_AUDIT_NOT_INTEGRATED",
+  "sourceChecks": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3.json",
+      "expectedSha256": "104773dc73489b3aadac18df3bdf75dd7210685f344311db8979f249d879179f",
+      "currentSha256": "104773dc73489b3aadac18df3bdf75dd7210685f344311db8979f249d879179f",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-pillar-grip-v3-final-verification.json",
+      "expectedSha256": "418ed41a5eb46136bbb0a7860fdf52021d6fe88728c2b05cedae58209fa8e1f0",
+      "currentSha256": "418ed41a5eb46136bbb0a7860fdf52021d6fe88728c2b05cedae58209fa8e1f0",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v3.json",
+      "expectedSha256": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc",
+      "currentSha256": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "expectedSha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+      "currentSha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425",
+      "unchanged": true
+    },
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "expectedSha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa",
+      "currentSha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa",
+      "unchanged": true
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "expectedSha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110",
+      "currentSha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110",
+      "unchanged": true
+    },
+    {
+      "path": "tools/lib/bell-impact-law.mjs",
+      "expectedSha256": "544659edebaf379ab82a34250ed5497ede8bcd1b672dfe56189bf398b79beaa9",
+      "currentSha256": "544659edebaf379ab82a34250ed5497ede8bcd1b672dfe56189bf398b79beaa9",
+      "unchanged": true
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+      "expectedSha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c",
+      "currentSha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c",
+      "unchanged": true
+    }
+  ],
+  "allSourcesUnchanged": true,
+  "files": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact-audit.mjs",
+      "sha256": "7e3d91b201d8087a17bf42a727b950948d03a7b987a8016a2506cc997a6cc04c",
+      "bytes": 27093
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact-roots.json",
+      "sha256": "ea0df0d9ed9c108217a044460d7e9f0fc55bff4031d167f8065b04d72479cd52",
+      "bytes": 9912
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact-run-01.exit.txt",
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "bytes": 2
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact-run-01.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact-run-01.stdout.json",
+      "sha256": "40fbb77f84c537095bce4fb384ba070ab5b36a88883ca45bf02b5d334cdb53ab",
+      "bytes": 476214
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact-run-02.exit.txt",
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "bytes": 2
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact-run-02.json",
+      "sha256": "dacbf660be62ba796f5bd242852bd7dc09735f7dde30b600ebd24b2b08111032",
+      "bytes": 486581
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact-run-02.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact.json",
+      "sha256": "be9b198629bf36f4a664075798ae807f4492b741fa2bb9be39dba87c04cabc14",
+      "bytes": 6604
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-v4-return-contact.md",
+      "sha256": "916be3e8fa0f6c85cc075043ba7955b9bb352a7dca0145266daccdaf955d5cb3",
+      "bytes": 10643
+    }
+  ],
+  "result": {
+    "run": "run-02",
+    "exitCode": 2,
+    "checks": 10,
+    "pass": 9,
+    "fail": 1,
+    "continuousIntervals": 2801,
+    "retainedRedCount": 4,
+    "unresolvedFiniteContactPairs": 6,
+    "rootExternalUnresolved": 0,
+    "v4NpcPreparationActive": false
+  },
+  "finalOutputBindings": {
+    "proposal": true,
+    "script": true
+  },
+  "approvals": {
+    "human": "pending",
+    "art": "pending",
+    "production": false
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "version": "v3",
+  "prompt": "Use case: precise-object-edit. Image 1 is the edit target: Blood Night map v2. Image 2 is a reference ONLY for the missing small pavilion on the northern temple courtyard's EAST wall. Make one tightly localized repair to Image 1's northern courtyard east wall. Restore the small narrow vertical-roof east pavilion at exactly its original Image 2 location: footprint approximately x635..695, y287..370 in a 1024-square coordinate system. The left/west matching pavilion already exists and must remain. Close the wrong gap at y305..350 behind the restored east pavilion. Instead make an unmistakable EMPTY doorway through the EAST courtyard wall BELOW that pavilion, within x640..674, y375..419: completely remove wall strokes across y380..412, leaving pale unblocked ground connecting the main courtyard to its eastern path. No door leaf, sign, arrow or annotation. Keep the restored roof strictly overhead with ink texture matching the original. Preserve every other part of Image 1: reduced bell roof and its expanded southern arena, southern gate east opening and drainage lines, herb shelter, southern steps, ink strokes, warm rice-paper texture, camera, composition and existing paths. Do not revert to Image 2 elsewhere. One unannotated 1024-square revised full-map candidate. No text, labels, UI, people, extra structures or multi-panel comparisons.",
+  "referenced_image_paths": [
+    "C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v2.png",
+    "C:/Code/no-return/design/validation/ink-maps-2026-11-20/01-blood-night.png"
+  ],
+  "transparent_background": false,
+  "generatedSource": "C:/Users/lzorz/.codex/generated_images/01a21fd1-1e8a-74a0-9fa3-f344213eb2b8/call_0b9178c7ab1949bf9c721483a8436c41.png",
+  "serviceResult": "SUCCEEDED",
+  "agentVisualResult": "revision-regression-not-selected",
+  "observations": [
+    "East pavilion returned; opening appears below it near requested east wall segment.",
+    "Bell courtyard/roof reverted to older large-roof configuration, losing v2 open southern floor.",
+    "Southern gate east opening and drainage changes reverted toward original image."
+  ],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false
+}

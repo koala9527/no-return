@@ -1,0 +1,69 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "--test",
+    "tests/tools/bell-sequence-v7.test.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return",
+  "node": "v24.21.0",
+  "startedAt": "2026-12-01T11:35:29.922Z",
+  "sources": [
+    {
+      "path": "tests/tools/bell-sequence-v7.test.mjs",
+      "snapshot": "00-bell-sequence-v7.test.mjs",
+      "sha256": "85b8a93ccee41ab149cbe9870efd1c451a7e73dfa99ec27aee1c0b5683c38322"
+    },
+    {
+      "path": "tools/lib/bell-sequence-v7.mjs",
+      "snapshot": "01-bell-sequence-v7.mjs",
+      "sha256": "4b30e29ca8f061f62721ddc0bb401b62a32255ab267dd581ec393fee0d13898e"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-sequence-v7.json",
+      "snapshot": "02-bell-sequence-v7.json",
+      "sha256": "c3f45d508e326f49c9fbe0014671eed17e9fb1da19c1a81af3c12bd20274e59d"
+    },
+    {
+      "path": "tools/lib/bell-character-profile.mjs",
+      "snapshot": "03-bell-character-profile.mjs",
+      "sha256": "d906b219f7e9c4d9ae29f0520e4f9884baad1828e1dd35bb82478422a3edd0bc"
+    },
+    {
+      "path": "tools/lib/bell-direct-release.mjs",
+      "snapshot": "04-bell-direct-release.mjs",
+      "sha256": "7d76fe92fd093313549a32d1374e288f4b2d7c4d04e36ad21cd38226b9589984"
+    },
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "snapshot": "05-bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa"
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "snapshot": "06-bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-profile-v6.json",
+      "snapshot": "07-bell-character-profile-v6.json",
+      "sha256": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/direct-release-v6.json",
+      "snapshot": "08-direct-release-v6.json",
+      "sha256": "beb7988ab715ebeabddf03b76edb1508dda78b67c9624da3bc31ae894d8c038a"
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "snapshot": "09-01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+    }
+  ],
+  "finishedAt": "2026-12-01T11:35:35.790Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "changedDuringRun": [],
+  "stdoutSha256": "e2fccc416d38482a587d7af2b93fe64701912c9639b84c77c943ec9a36b553c2",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

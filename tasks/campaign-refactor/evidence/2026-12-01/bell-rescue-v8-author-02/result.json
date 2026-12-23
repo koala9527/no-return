@@ -1,0 +1,81 @@
+{
+  "status": "FAILED",
+  "binding": [
+    {
+      "path": "tools/lib/bell-rescue-v8.mjs",
+      "sha256": "4d43385cd3cca83f2e491c631a1a07e6f1c04de4383159f065679b60403071ae",
+      "snapshot": "0-bell-rescue-v8.mjs"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-rescue-v8.json",
+      "sha256": "24d5f306eabadb94569369055ac46f902a8f855543ff548661ca9423c244b8f3",
+      "snapshot": "1-bell-rescue-v8.json"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-rescue-v8-plan.mjs",
+      "sha256": "19f4dda286ef9258296149d2115da2ee586b69d37ab42d26f4ad57640e401bc1",
+      "snapshot": "2-bell-rescue-v8-plan.mjs"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-rescue-v8-check.mjs",
+      "sha256": "3e578bddd2693367e9b467ea7cda71d6b32b02b755b483397330f01d370fd9f7",
+      "snapshot": "3-bell-rescue-v8-check.mjs"
+    },
+    {
+      "path": "tools/lib/bell-sequence-v7.mjs",
+      "sha256": "4b30e29ca8f061f62721ddc0bb401b62a32255ab267dd581ec393fee0d13898e",
+      "snapshot": "4-bell-sequence-v7.mjs"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-sequence-v7.json",
+      "sha256": "c3f45d508e326f49c9fbe0014671eed17e9fb1da19c1a81af3c12bd20274e59d",
+      "snapshot": "5-bell-sequence-v7.json"
+    },
+    {
+      "path": "tools/lib/bell-character-profile.mjs",
+      "sha256": "d906b219f7e9c4d9ae29f0520e4f9884baad1828e1dd35bb82478422a3edd0bc",
+      "snapshot": "6-bell-character-profile.mjs"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-profile-v6.json",
+      "sha256": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2",
+      "snapshot": "7-bell-character-profile-v6.json"
+    }
+  ],
+  "sampledEveryMs": 20,
+  "samples": 1901,
+  "ikCount": 0,
+  "ik": [],
+  "unsupportedCount": 0,
+  "unsupported": [],
+  "belowCount": 0,
+  "below": [],
+  "exactCollisionPairs": [
+    {
+      "timeMs": 20360,
+      "limbId": "upper-leg-0",
+      "componentId": "bell-half-south-edge-east",
+      "clearanceWorld": -1.2327551506919345,
+      "kind": "capsule-exact-box",
+      "samples": 5
+    },
+    {
+      "timeMs": 20360,
+      "limbId": "lower-leg-0",
+      "componentId": "bell-half-south-edge-east",
+      "clearanceWorld": -0.23275515069193453,
+      "kind": "capsule-exact-box",
+      "samples": 1
+    }
+  ],
+  "conservativePairs": [],
+  "boundary": [],
+  "inventoryMismatches": 0,
+  "limits": [
+    "20ms samples, not continuous proof",
+    "Capsule-capsule exact; finite cylinder treated as capsule is conservative at caps",
+    "Hollow bell/frustum, guide cells, finite foot boxes and full player joint oracle require independent additional review",
+    "Explicit hand1/handle0 intended grasp is listed; all other limbs checked",
+    "No damage/art/user approval"
+  ]
+}

@@ -1,0 +1,74 @@
+2026-11-28 / cross-PC headless tooling / READY for main-thread serial browser runs
+
+Scope:
+- tools/lib/headless-runtime.mjs (new)
+- tools/lib/browser-cdp.mjs (explicitly added to write scope by user)
+- tools/verify-campaign-graybox.mjs
+- tools/verify-map-tile-lab.mjs
+- tests/tools/headless-runtime.test.mjs (new)
+- this evidence directory only
+No src/package/lockfile edits, dependency install, commit, goal, subagent, desktop operation,
+existing browser profile access, or real browser launch was performed by this task.
+
+Final tool-only verification: verification-16S4z3/summary.json
+21/21 helper tests passed on Node v24.21.0 (exit 0).
+Five source/test files passed node --check; git diff --check passed.
+Both CLI --preflight modes passed with explicit installed Chrome AND Edge, without launching
+either browser, creating an output directory, contacting Vite or checking a game scene.
+Both actual CLIs rejected an absent CHROME_PATH with exit 1 and persisted FAIL/0-check reports.
+Reusing those output paths failed with exit 1/EEXIST and preserved the original report bytes.
+Those four expected-negative command outputs are retained, not relabeled as successful game checks.
+
+Lifecycle tests cover failed spawn, early exit, startup timeout, SIGTERM, graceful close,
+delayed process exit, failed cleanup, foreign debugger endpoint rejection, CDP connection/init
+failure and abrupt browser loss. An actual Node parent + Node descendant (no browser) was
+terminated via the runtime's owned-PID process-tree cleanup; both PIDs no longer existed.
+The crash test requires the original "browser crashed" error. On aborted/closed sockets the
+CDP wrapper skips Browser.close, awaits owned cleanup, then preserves the original reason.
+
+AST comparison with HEAD confirmed all 26 graybox and 28 tile-lab assertions unchanged,
+all original check calls unchanged, and original keyboard/touch-input helpers and navigation
+timings unchanged, including graybox 18..150ms taps + 45ms settle. This does not establish
+the unique root cause of the historical short-tap failure.
+Historical reports have identical SHA-256 to baseline-hashes.json:
+- graybox-route-smoke: FAIL, 11 completed checks, zero diagnostics
+- graybox-route-smoke-settled: PASS, 17 checks, zero diagnostics
+- map-tile-lab-ink-silhouette: PASS, 6 checks, zero diagnostics
+They remain historical observations. No candidate or graybox result is promoted to production,
+M01-M04 acceptance, player testing, or a newly executed browser result.
+
+Failure history retained:
+- 01-helper-tests.*: 17 PASS / 1 FAIL; bare -- incorrectly accepted; fixed argument validation.
+- 02-helper-tests.*: 20 PASS / 0 FAIL before the final abrupt-loss regression case was added.
+- ../headless-review-tests.log and ../headless-review-tests.exit.txt: main-thread 20 PASS / 1 FAIL
+  during that new regression. Original files were read only; references + SHA-256 recorded in
+  verification-16S4z3/parent-failure-references.json. Closed-socket error precedence fixed.
+- inspection-error.txt and formatting-error.txt retain inspection/formatting command failures.
+
+Main-thread usage from C:/Code/no-return (commands below were NOT run as browser checks here):
+
+$env:CHROME_PATH = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+# Alternative installed browser:
+# $env:CHROME_PATH = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+$env:ACCEPTANCE_URL = 'http://127.0.0.1:4179/'
+$env:ACCEPTANCE_OUTPUT = 'tasks/campaign-refactor/evidence/2026-11-28/graybox'
+node tools/verify-campaign-graybox.mjs --preflight
+node tools/verify-campaign-graybox.mjs
+# Wait until the preceding command has exited and preserve its exit code/logs, even on FAIL.
+$env:ACCEPTANCE_OUTPUT = 'tasks/campaign-refactor/evidence/2026-11-28/tile-lab'
+node tools/verify-map-tile-lab.mjs --preflight
+node tools/verify-map-tile-lab.mjs
+
+ACCEPTANCE_OUTPUT is relative to the caller's working directory, or accepts an absolute path.
+The exact leaf must not exist (even empty); parent directories are created as necessary.
+Use a new path for every retry. With no output override, each run creates a unique Temp directory
+and prints REPORT <absolute path>. Explicit invalid CHROME_PATH fails without silent fallback.
+Without CHROME_PATH, installed Chrome/Edge locations are detected without downloading anything.
+Every real launch owns a fresh Temp profile and OS-assigned loopback CDP port. Shutdown first
+uses CDP when available, then only the owned process tree, waits for exit, and removes that
+profile; cleanup failures fail the report. Browser stdout/stderr and cleanup metadata are retained
+in the report's launches entries. Real Chrome/Edge behavior is left for main-thread serial runs.
+
+Reproduce helper tests: node --test tests/tools/headless-runtime.test.mjs
+Reproduce this tool-only verification with fresh logs:
+node tasks/campaign-refactor/evidence/2026-11-28/headless-portability/verify-tooling.mjs

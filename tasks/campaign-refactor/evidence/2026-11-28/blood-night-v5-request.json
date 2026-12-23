@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "version": "v5",
+  "prompt": "Use case: precise-object-edit. Edit target is this Blood Night v4 full map. Preserve the upper TWO THIRDS exactly, including the restored east pavilion, the doorway below it, and the small bell roof with spacious southern yard. Change only the southeast evacuation route between the southern gate, herb shelter and bottom central staircase. This is a WALKABLE pale-earth lane, not just two ink lines. The lane starts at the existing opening in the southern gate courtyard's EAST wall, passes along the north and east of the herb shelter, bends southwest along the hillside, and joins the RIGHT side of the southern staircase. Its pale usable strip should be visibly continuous and about 3.5 percent of total image width, with no wall, rock or cross-stroke spanning it. Keep a separate thin shallow drainage channel along its outside edge, never occupying the walkable strip. At the staircase connection create a clear flat landing around normalized x0.51..0.60,y0.91..0.96. Interrupt the stair's RIGHT border completely at that landing so the walkway visibly enters the stairs; no continuous dark boundary may separate the route from the landing. Add two small irregular herb growing beds beside the existing southeastern shelter using sparse leaf/dot brush marks, with walking room around them. No signposts or decorative writing. Keep the gate roofs, herb shelter roof and stairs themselves, all northern architecture, current framing, warm paper and black-ink style. Do not revert any earlier layout improvements. No people, animals, labels, arrows, pseudo-text, UI, door leaves, dynamic props or comparison panels. Output the full square map as a new candidate; render at 2048x2048 if available, with no cropping.",
+  "referenced_image_paths": ["C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v4.png"],
+  "transparent_background": false,
+  "generatedSource": "C:/Users/lzorz/.codex/generated_images/01a21fd1-1e8a-74a0-9fa3-f344213eb2b8/call_50cfd5f8d14f46979060cb1658d2d86e.png",
+  "serviceResult": "SUCCEEDED",
+  "agentVisualResult": "route-improved-pending-independent-review",
+  "observations": ["Wide pale lane and separate outer edge drainage now visible around herb shelter; planted beds present.","Stair side connection remains to be checked; output size must be measured rather than inferred from prompt.","Restored east pavilion and reduced bell roof retained; strict overhead perspective unresolved."],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false
+}

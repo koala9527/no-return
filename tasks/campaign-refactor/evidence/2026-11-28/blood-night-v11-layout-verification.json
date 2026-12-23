@@ -1,0 +1,24 @@
+{
+  "kind": "blood-night-v11-layout-review-structural-verification",
+  "status": "PASS",
+  "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v11.png",
+  "sha256": "37d5f4a852f201668bee0fb62f30d87bc68b9e4761b0b42c82384c3929c1df00",
+  "width": 1254,
+  "height": 1254,
+  "counts": {
+    "arenas": 4,
+    "mainRoutes": 6,
+    "branchRoutes": 1,
+    "routeGaps": 2,
+    "checkpoints": 5,
+    "mainSequence": 12
+  },
+  "checks": [
+    "source hash and dimensions match the bound v11 image",
+    "all arena geometries and route/checkpoint points are integer image coordinates in bounds",
+    "all route clearances, arena feasibility and checkpoints remain ambiguous",
+    "gate gaps retain null polylines and ambiguous sequence steps",
+    "no world transform, collision, spawn, runtime or human approval is asserted"
+  ],
+  "note": "Structural and coordinate validation only; this does not prove visual non-intersection, navigation, collision, spawn, gameplay or M01 acceptance."
+}

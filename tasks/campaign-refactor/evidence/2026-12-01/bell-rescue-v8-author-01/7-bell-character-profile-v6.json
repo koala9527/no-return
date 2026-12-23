@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "id": "aque-unified-candidate-v6",
+  "date": "2026-12-01",
+  "status": "proposal-not-approved",
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false,
+  "sourceBindings": [
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-held-strike-v4.json",
+      "sha256": "59fd750d6755a003ec065af573dfd643120b228f579fcaa9c7768d6feb6cde2c"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5.json",
+      "sha256": "6a0da8e14ebac1e59b855d7242708fd74aa2bf7ffc457eaf63603ee5b9952237"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-proposal.json",
+      "sha256": "683f99f3d9d3038809988450071d750719a6286c8ffdeab81bf6c359006caec2"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-review.md",
+      "sha256": "294291a3cbd4b17cf66ef8d87f37d1368d877a4aa9ca078de3fcb6c54e5c9dd8"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/goal-progress-bell-v5.json",
+      "sha256": "1f2cf38f67aac0b374b1ccc2befe815fecab04d904010b1fbb9ceef8f0d92645"
+    },
+    {
+      "path": "public/art/actors/player/sheet-transparent.png",
+      "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e"
+    }
+  ],
+  "worldPerImage": 4.899521531100478,
+  "movementFullSizeWorld": 40,
+  "defaultRoot": [
+    949,
+    585.5061963380336,
+    248
+  ],
+  "defaultFacing": [
+    0,
+    1
+  ],
+  "dimensions": {
+    "upperArm": 20,
+    "forearm": 18,
+    "upperLeg": 24,
+    "lowerLeg": 32,
+    "torsoLength": 24,
+    "neckLength": 4,
+    "headRadius": 7,
+    "hipHalfWidth": 7,
+    "shoulderHalfWidth": 11,
+    "upperArmRadius": 2.25,
+    "forearmRadius": 2,
+    "upperLegRadius": 4,
+    "lowerLegRadius": 3,
+    "pelvisRadius": 6,
+    "torsoRadius": 8,
+    "neckRadius": 3,
+    "handRadius": 3,
+    "footLength": 14,
+    "footWidth": 7,
+    "footHeight": 4,
+    "movementHeight": 102
+  },
+  "poses": {
+    "stand": {
+      "pelvisLocal": [
+        0,
+        0,
+        60
+      ],
+      "torsoPitchDegrees": 0,
+      "feetLocal": [
+        [
+          0,
+          -7,
+          0
+        ],
+        [
+          0,
+          7,
+          0
+        ]
+      ],
+      "handsLocal": [
+        [
+          5,
+          -12,
+          48
+        ],
+        [
+          5,
+          12,
+          48
+        ]
+      ]
+    },
+    "sit": {
+      "pelvisLocal": [
+        -8,
+        0,
+        36
+      ],
+      "torsoPitchDegrees": 0,
+      "feetLocal": [
+        [
+          16,
+          -7,
+          0
+        ],
+        [
+          16,
+          7,
+          0
+        ]
+      ],
+      "handsLocal": [
+        [
+          0,
+          -18,
+          48
+        ],
+        [
+          0,
+          18,
+          48
+        ]
+      ]
+    },
+    "grip": {
+      "pelvisLocal": [
+        -8,
+        0,
+        36
+      ],
+      "torsoPitchDegrees": 0,
+      "feetLocal": [
+        [
+          16,
+          -7,
+          0
+        ],
+        [
+          16,
+          7,
+          0
+        ]
+      ],
+      "handsLocal": [
+        [
+          9.07140633433464,
+          -8,
+          67.05116740816368
+        ],
+        [
+          9.07140633433464,
+          8,
+          67.05116740816368
+        ]
+      ]
+    },
+    "withdraw": {
+      "pelvisLocal": [
+        -8,
+        0,
+        36
+      ],
+      "torsoPitchDegrees": 0,
+      "feetLocal": [
+        [
+          16,
+          -7,
+          0
+        ],
+        [
+          16,
+          7,
+          0
+        ]
+      ],
+      "handsLocal": [
+        [
+          0,
+          -18,
+          48
+        ],
+        [
+          0,
+          18,
+          48
+        ]
+      ]
+    },
+    "pillar": {
+      "pelvisLocal": [
+        0,
+        0,
+        60
+      ],
+      "torsoPitchDegrees": 8,
+      "feetLocal": [
+        [
+          0,
+          -7,
+          0
+        ],
+        [
+          0,
+          7,
+          0
+        ]
+      ],
+      "handsLocal": [
+        [
+          25,
+          -11,
+          78
+        ],
+        [
+          5,
+          12,
+          48
+        ]
+      ]
+    }
+  },
+  "visualReference": {
+    "path": "public/art/actors/player/sheet-transparent.png",
+    "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e",
+    "frameSizePx": 128,
+    "footAnchorPx": [
+      64,
+      114
+    ],
+    "displayScale": 1.16,
+    "meaning": "2D visual reference only; no bone lengths measured from pixels; a-que identity pending"
+  },
+  "designBasis": [
+    "One new candidate rest skeleton, fixed links20/18 arms and24/32 legs across all poses. Neither old17/15 nor24/24 approval is inherited.",
+    "102 standing crown height = pelvis60+torso24+neck4+head diameter14. Explicit authored proportions, not measured anatomy.",
+    "Seated pelvis36 above sole248 =>284; hip forward-8, knee/ankle forward16, upperleg24 horizontal and shank32 vertical. Head20 is initially tangent to thigh4 at knee endpoints with lateral hip offsets7; rootY computed from that contact, not arbitrary position. Full40 reservation retained.",
+    "Deterministic IK and authored animation are allowed; no true dynamics gate added."
+  ],
+  "limits": [
+    "All dimensions, pose targets, joint poles and support/load assumptions await human/art review.",
+    "The profile sampler reports finite target reach and actual bodies, not skin, anatomical limits or collision approval.",
+    "Unreachable targets retain fixed limb lengths and expose actual/requested endpoints; never stretch bones.",
+    "No unified full story timeline is claimed by separate pose presets."
+  ],
+  "lapFitDerivation": {
+    "headY": 591.8579710239613,
+    "headZ": 301.27326653810036,
+    "kneeZWorld": 284,
+    "headRadiusWorld": 20,
+    "thighRadiusWorld": 4,
+    "hipHalfWidthWorld": 7,
+    "headToKneeForwardDistanceWorld": 15.120656834401819,
+    "footForwardWorld": 16,
+    "rootYImage": 585.5061963380336,
+    "formula": "rootY=headY-(sqrt((20+4)^2-(headZ-284)^2-7^2)+16)/S",
+    "meaning": "Analytic tangent fixture; not load/balance or biomechanical approval"
+  }
+}

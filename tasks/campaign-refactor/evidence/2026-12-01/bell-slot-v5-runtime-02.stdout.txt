@@ -1,0 +1,8 @@
+PASS Bound v5 with real surface walking and explicit pending state
+PASS Actual slope-length walk reaches revised full44 anchor without low-plate overlap
+PASS Independent low-plate solid blocks full44 while revised anchor remains eligible
+PASS Cancel before release reverses rigid pose, preserves feet and adds no retained collider
+PASS Global time drives retry after clip parking; pause freezes tool and exactly one latch installs solid
+PASS Retained sheath remains independently solid for full44 foot, repeated pressure/replay rejected, southwest withdrawal stays open
+PASS Reset removes retained solid only; narrow page and zero diagnostics
+{"status":"PASS","checks":7,"samples":499,"out":"tasks\\campaign-refactor\\evidence\\2026-12-01\\bell-slot-v5-runtime-02"}

@@ -1,0 +1,37 @@
+[
+  {
+    "path": "tools/lib/browser-cdp.mjs",
+    "originalAssertions": 0,
+    "originalCheckCalls": 0,
+    "inputFunctions": [
+      "key",
+      "tap",
+      "click"
+    ],
+    "unchanged": true
+  },
+  {
+    "path": "tools/verify-campaign-graybox.mjs",
+    "originalAssertions": 26,
+    "originalCheckCalls": 11,
+    "inputFunctions": [
+      "labReady",
+      "walkTo",
+      "routePath",
+      "reset",
+      "goToLocation"
+    ],
+    "unchanged": true
+  },
+  {
+    "path": "tools/verify-map-tile-lab.mjs",
+    "originalAssertions": 28,
+    "originalCheckCalls": 6,
+    "inputFunctions": [
+      "waitForLab",
+      "tapAndRead",
+      "walkTo"
+    ],
+    "unchanged": true
+  }
+]

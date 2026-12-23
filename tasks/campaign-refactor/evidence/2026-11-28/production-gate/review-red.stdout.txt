@@ -1,0 +1,67 @@
+✖ review regression: rejects decoded experimental query %63ampaignTileLab (279.6236ms)
+✖ review regression: rejects decoded experimental query %63ampaignLab (276.665ms)
+✖ review regression: decodes real mask and rejects 18 uncovered white pixels despite declared zero (269.4961ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 996.5886
+
+✖ failing tests:
+
+test at tests\tools\campaign-production-gate.test.mjs:275:3
+✖ review regression: rejects decoded experimental query %63ampaignTileLab (279.6236ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at waiting (file:///C:/Code/no-return/tests/tools/campaign-production-gate.test.mjs:111:10)
+      at TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/campaign-production-gate.test.mjs:278:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\tools\campaign-production-gate.test.mjs:275:3
+✖ review regression: rejects decoded experimental query %63ampaignLab (276.665ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at waiting (file:///C:/Code/no-return/tests/tools/campaign-production-gate.test.mjs:111:10)
+      at TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/campaign-production-gate.test.mjs:278:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\tools\campaign-production-gate.test.mjs:282:1
+✖ review regression: decodes real mask and rejects 18 uncovered white pixels despite declared zero (269.4961ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at waiting (file:///C:/Code/no-return/tests/tools/campaign-production-gate.test.mjs:111:10)
+      at TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/campaign-production-gate.test.mjs:309:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,88 @@
+{
+  "kind": "image-review-page-qa-not-gameplay-or-human-approval",
+  "sourceBindings": [
+    {
+      "path": "tools/build-campaign-review.mjs",
+      "sha256": "38748837a030317f7a9f01a4aa04c62d1025ec9226ac409e2285665ebb46a667"
+    },
+    {
+      "path": "tools/build-campaign-scale-study.mjs",
+      "sha256": "e3337b3f89c71358f4544e32664a7860c9957e04135b9a411808bb9526b7129a"
+    },
+    {
+      "path": "tools/verify-review-image-retry.mjs",
+      "sha256": "309b7dfa7ca5c0bc34b6de188dc9f22a6c2bcaab03ce00acab9c851ab8ef0a2c"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/index.html",
+      "sha256": "4fa63c460365a839978fa09c4b459710607e10535806770611dd42dce60e46f9"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/scale-study.html",
+      "sha256": "55ae682faa2107ab4dfe0830e6b30753173cac2fa1216b1b8204eca397d54ff9"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/packet.json",
+      "sha256": "b01d03059cd46301d9e493e9ab15cf996e1c209e4c89101dbb8a807d40c54cb2"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/scale-study.json",
+      "sha256": "b4da660b0cae23edc284cce1b45947ba4f8d7729aefb7fd4461bfc306b8c83a4"
+    }
+  ],
+  "startedAt": "2026-12-01T02:34:10.070Z",
+  "checks": [
+    {
+      "name": "Ten originals, twenty unapproved revisions and independent reports bind to actual files",
+      "status": "PASS"
+    },
+    {
+      "name": "Four new revisions decode at native size and show pending status with 4×4 limitation",
+      "status": "PASS"
+    },
+    {
+      "name": "Real select input swaps v17/v18/v19/v20/v14 at archive while preserving both rulers and unapproved scope",
+      "status": "PASS"
+    },
+    {
+      "name": "390px layout fits; zero diagnostics; no files or review decisions altered by QA",
+      "status": "PASS"
+    }
+  ],
+  "productionApproved": false,
+  "humanSubmissionCreated": false,
+  "status": "PASS",
+  "errors": [],
+  "launch": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-k9qCdw",
+    "args": [
+      "--headless=new",
+      "--disable-background-networking",
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding",
+      "--disable-component-update",
+      "--disable-extensions",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--hide-scrollbars",
+      "--mute-audio",
+      "--autoplay-policy=no-user-gesture-required",
+      "--enable-unsafe-swiftshader",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=0",
+      "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-k9qCdw",
+      "--window-size=1280,1000",
+      "about:blank"
+    ],
+    "pid": 8368,
+    "stdout": "",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:50270/devtools/browser/0d32b6b9-704c-4de8-abb4-16c90a9f2a14\r\n[8368:30856:1201/103414.725:ERROR:chrome\\browser\\web_applications\\os_integration\\os_integration_manager.cc:270] Can't perform OS integration while the browser is shutting down.\r\n[8368:30856:1201/103414.732:ERROR:chrome\\browser\\web_applications\\externally_managed_app_manager.cc:681] https://www.youtube.com/s/notifications/manifest/cr_install.html from install source 1 failed to install with reason 21\r\n",
+    "exitCode": 0,
+    "signal": null,
+    "profileRemoved": true,
+    "port": 50270
+  },
+  "endedAt": "2026-12-01T02:34:14.868Z"
+}

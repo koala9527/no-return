@@ -1,0 +1,350 @@
+[
+  {
+    "id": "main-hall-roof",
+    "nativeWhitePixels": 13718,
+    "polygonCenterPixels": 219476,
+    "whiteMemberships": 219138,
+    "exclusivelyOwnedWhitePixels": 219138,
+    "blackPixelsInsidePolygon": 338,
+    "copiedWhiteFromNativeOwner": 219488,
+    "unassignedFromNativeOwner": {
+      "count": 350,
+      "bbox": {
+        "x": 1732,
+        "y": 648,
+        "width": 652,
+        "height": 299,
+        "maxXInclusive": 2383,
+        "maxYInclusive": 946
+      }
+    },
+    "whiteBounds": {
+      "x": 1732,
+      "y": 612,
+      "width": 652,
+      "height": 344,
+      "maxXInclusive": 2383,
+      "maxYInclusive": 955
+    },
+    "blackInsideBounds": {
+      "x": 1734,
+      "y": 621,
+      "width": 648,
+      "height": 299,
+      "maxXInclusive": 2381,
+      "maxYInclusive": 919
+    },
+    "perTile": {
+      "r00-c01": {
+        "whiteMemberships": 107166,
+        "exclusiveWhite": 107166,
+        "blackInside": 166,
+        "unassignedFromNativeOwner": 178
+      },
+      "r00-c02": {
+        "whiteMemberships": 111972,
+        "exclusiveWhite": 111972,
+        "blackInside": 172,
+        "unassignedFromNativeOwner": 172
+      }
+    },
+    "nativeExpandedWhiteExpectation": 219488
+  },
+  {
+    "id": "west-archive-roof",
+    "nativeWhitePixels": 5978,
+    "polygonCenterPixels": 95648,
+    "whiteMemberships": 95648,
+    "exclusivelyOwnedWhitePixels": 95648,
+    "blackPixelsInsidePolygon": 0,
+    "copiedWhiteFromNativeOwner": 95648,
+    "unassignedFromNativeOwner": {
+      "count": 0,
+      "bbox": null
+    },
+    "whiteBounds": {
+      "x": 472,
+      "y": 1684,
+      "width": 196,
+      "height": 488,
+      "maxXInclusive": 667,
+      "maxYInclusive": 2171
+    },
+    "blackInsideBounds": null,
+    "perTile": {
+      "r01-c00": {
+        "whiteMemberships": 71344,
+        "exclusiveWhite": 71344,
+        "blackInside": 0,
+        "unassignedFromNativeOwner": 0
+      },
+      "r02-c00": {
+        "whiteMemberships": 24304,
+        "exclusiveWhite": 24304,
+        "blackInside": 0,
+        "unassignedFromNativeOwner": 0
+      }
+    },
+    "nativeExpandedWhiteExpectation": 95648
+  },
+  {
+    "id": "bell-tower-roof",
+    "nativeWhitePixels": 2298,
+    "polygonCenterPixels": 36786,
+    "whiteMemberships": 36241,
+    "exclusivelyOwnedWhitePixels": 36241,
+    "blackPixelsInsidePolygon": 545,
+    "copiedWhiteFromNativeOwner": 36768,
+    "unassignedFromNativeOwner": {
+      "count": 527,
+      "bbox": {
+        "x": 3020,
+        "y": 1744,
+        "width": 252,
+        "height": 252,
+        "maxXInclusive": 3271,
+        "maxYInclusive": 1995
+      }
+    },
+    "whiteBounds": {
+      "x": 3020,
+      "y": 1744,
+      "width": 252,
+      "height": 252,
+      "maxXInclusive": 3271,
+      "maxYInclusive": 1995
+    },
+    "blackInsideBounds": {
+      "x": 3022,
+      "y": 1747,
+      "width": 248,
+      "height": 246,
+      "maxXInclusive": 3269,
+      "maxYInclusive": 1992
+    },
+    "perTile": {
+      "r01-c02": {
+        "whiteMemberships": 8057,
+        "exclusiveWhite": 8057,
+        "blackInside": 189,
+        "unassignedFromNativeOwner": 183
+      },
+      "r01-c03": {
+        "whiteMemberships": 28184,
+        "exclusiveWhite": 28184,
+        "blackInside": 356,
+        "unassignedFromNativeOwner": 344
+      }
+    },
+    "nativeExpandedWhiteExpectation": 36768
+  },
+  {
+    "id": "south-gate-front-roof",
+    "nativeWhitePixels": 4592,
+    "polygonCenterPixels": 73472,
+    "whiteMemberships": 73344,
+    "exclusivelyOwnedWhitePixels": 73344,
+    "blackPixelsInsidePolygon": 128,
+    "copiedWhiteFromNativeOwner": 73472,
+    "unassignedFromNativeOwner": {
+      "count": 128,
+      "bbox": {
+        "x": 1796,
+        "y": 3288,
+        "width": 600,
+        "height": 118,
+        "maxXInclusive": 2395,
+        "maxYInclusive": 3405
+      }
+    },
+    "whiteBounds": {
+      "x": 1796,
+      "y": 3280,
+      "width": 600,
+      "height": 128,
+      "maxXInclusive": 2395,
+      "maxYInclusive": 3407
+    },
+    "blackInsideBounds": {
+      "x": 1798,
+      "y": 3282,
+      "width": 596,
+      "height": 118,
+      "maxXInclusive": 2393,
+      "maxYInclusive": 3399
+    },
+    "perTile": {
+      "r03-c01": {
+        "whiteMemberships": 30912,
+        "exclusiveWhite": 30912,
+        "blackInside": 64,
+        "unassignedFromNativeOwner": 64
+      },
+      "r03-c02": {
+        "whiteMemberships": 42432,
+        "exclusiveWhite": 42432,
+        "blackInside": 64,
+        "unassignedFromNativeOwner": 64
+      }
+    },
+    "nativeExpandedWhiteExpectation": 73472
+  },
+  {
+    "id": "south-gate-back-roof",
+    "nativeWhitePixels": 1586,
+    "polygonCenterPixels": 25376,
+    "whiteMemberships": 25272,
+    "exclusivelyOwnedWhitePixels": 25272,
+    "blackPixelsInsidePolygon": 104,
+    "copiedWhiteFromNativeOwner": 25376,
+    "unassignedFromNativeOwner": {
+      "count": 104,
+      "bbox": {
+        "x": 1900,
+        "y": 2800,
+        "width": 260,
+        "height": 89,
+        "maxXInclusive": 2159,
+        "maxYInclusive": 2888
+      }
+    },
+    "whiteBounds": {
+      "x": 1900,
+      "y": 2788,
+      "width": 260,
+      "height": 104,
+      "maxXInclusive": 2159,
+      "maxYInclusive": 2891
+    },
+    "blackInsideBounds": {
+      "x": 1902,
+      "y": 2791,
+      "width": 256,
+      "height": 89,
+      "maxXInclusive": 2157,
+      "maxYInclusive": 2879
+    },
+    "perTile": {
+      "r02-c01": {
+        "whiteMemberships": 14508,
+        "exclusiveWhite": 14508,
+        "blackInside": 52,
+        "unassignedFromNativeOwner": 52
+      },
+      "r02-c02": {
+        "whiteMemberships": 10764,
+        "exclusiveWhite": 10764,
+        "blackInside": 52,
+        "unassignedFromNativeOwner": 52
+      }
+    },
+    "nativeExpandedWhiteExpectation": 25376
+  },
+  {
+    "id": "herb-shed-roof",
+    "nativeWhitePixels": 1959,
+    "polygonCenterPixels": 31326,
+    "whiteMemberships": 31225,
+    "exclusivelyOwnedWhitePixels": 31225,
+    "blackPixelsInsidePolygon": 101,
+    "copiedWhiteFromNativeOwner": 31344,
+    "unassignedFromNativeOwner": {
+      "count": 119,
+      "bbox": {
+        "x": 2592,
+        "y": 3152,
+        "width": 304,
+        "height": 93,
+        "maxXInclusive": 2895,
+        "maxYInclusive": 3244
+      }
+    },
+    "whiteBounds": {
+      "x": 2592,
+      "y": 3140,
+      "width": 304,
+      "height": 108,
+      "maxXInclusive": 2895,
+      "maxYInclusive": 3247
+    },
+    "blackInsideBounds": {
+      "x": 2594,
+      "y": 3143,
+      "width": 300,
+      "height": 93,
+      "maxXInclusive": 2893,
+      "maxYInclusive": 3235
+    },
+    "perTile": {
+      "r03-c02": {
+        "whiteMemberships": 31225,
+        "exclusiveWhite": 31225,
+        "blackInside": 101,
+        "unassignedFromNativeOwner": 119
+      }
+    },
+    "nativeExpandedWhiteExpectation": 31344
+  },
+  {
+    "id": "main-court-west-roof",
+    "nativeWhitePixels": 1323,
+    "polygonCenterPixels": 21168,
+    "whiteMemberships": 21168,
+    "exclusivelyOwnedWhitePixels": 21168,
+    "blackPixelsInsidePolygon": 0,
+    "copiedWhiteFromNativeOwner": 21168,
+    "unassignedFromNativeOwner": {
+      "count": 0,
+      "bbox": null
+    },
+    "whiteBounds": {
+      "x": 1384,
+      "y": 1192,
+      "width": 84,
+      "height": 252,
+      "maxXInclusive": 1467,
+      "maxYInclusive": 1443
+    },
+    "blackInsideBounds": null,
+    "perTile": {
+      "r01-c01": {
+        "whiteMemberships": 21168,
+        "exclusiveWhite": 21168,
+        "blackInside": 0,
+        "unassignedFromNativeOwner": 0
+      }
+    },
+    "nativeExpandedWhiteExpectation": 21168
+  },
+  {
+    "id": "main-court-east-roof",
+    "nativeWhitePixels": 1122,
+    "polygonCenterPixels": 17952,
+    "whiteMemberships": 17952,
+    "exclusivelyOwnedWhitePixels": 17952,
+    "blackPixelsInsidePolygon": 0,
+    "copiedWhiteFromNativeOwner": 17952,
+    "unassignedFromNativeOwner": {
+      "count": 0,
+      "bbox": null
+    },
+    "whiteBounds": {
+      "x": 2572,
+      "y": 1196,
+      "width": 68,
+      "height": 264,
+      "maxXInclusive": 2639,
+      "maxYInclusive": 1459
+    },
+    "blackInsideBounds": null,
+    "perTile": {
+      "r01-c02": {
+        "whiteMemberships": 17952,
+        "exclusiveWhite": 17952,
+        "blackInside": 0,
+        "unassignedFromNativeOwner": 0
+      }
+    },
+    "nativeExpandedWhiteExpectation": 17952
+  }
+]

@@ -1,0 +1,247 @@
+{
+  "kind": "projected-bell-space-feasibility-not-combat",
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-bell-v1.json",
+      "sha256": "0ee0af967209fa28b711c4f49b4dc0750d8529b282ef26b3d145a983477bc848"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "e52af35d9f5906e07294071760ff5f249823ad1157342a31c93f454373bd2efa"
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb"
+    },
+    {
+      "path": "tools/verify-bell-space.mjs",
+      "sha256": "551a705af32b3337a5a714cf58d090061c93b194b225e8c732c9ccd76ee6128b"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/attack-sector.ts",
+      "sha256": "65b5bfcb89d004ad491ddf5dd8dc1b46272c38c07d83f148c8d05ccbb3bf6e05"
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488"
+    },
+    {
+      "path": "src/config/weapon-config.ts",
+      "sha256": "d257b6dfa7c704b61ae416414bf3bf83ec0a8ccc2d7a4f0a96821e39dd152b2b"
+    }
+  ],
+  "startedAt": "2026-11-29T10:11:58.483Z",
+  "phases": [
+    {
+      "id": "first-high",
+      "durationHypothesisMs": 450,
+      "wait": {
+        "x": 949,
+        "y": 646
+      },
+      "verticalClearanceImagePx": 3.509765625,
+      "verticalClearanceWorld": 17.196172248803826,
+      "geometricWaitClear": true
+    },
+    {
+      "id": "first-cleared",
+      "durationHypothesisMs": 500,
+      "walkTimeMs": 342.96650717701004,
+      "remainingHypothesisMs": 157.03349282298996
+    },
+    {
+      "id": "second-high",
+      "durationHypothesisMs": 350,
+      "wait": {
+        "x": 949,
+        "y": 632
+      },
+      "verticalClearanceImagePx": 3.509765625,
+      "verticalClearanceWorld": 17.196172248803826,
+      "geometricWaitClear": true
+    },
+    {
+      "id": "second-cleared",
+      "durationHypothesisMs": 700,
+      "walkTimeMs": 489.9521531100147,
+      "remainingHypothesisMs": 210.0478468899853
+    },
+    {
+      "id": "third-low",
+      "durationHypothesisMs": 450,
+      "wait": {
+        "x": 949,
+        "y": 612
+      },
+      "verticalClearanceImagePx": 1.509765625,
+      "verticalClearanceWorld": 7.3971291866028706,
+      "geometricWaitClear": true
+    },
+    {
+      "id": "last-cleared",
+      "durationHypothesisMs": 1200,
+      "walkTimeMs": 808.4210526315242,
+      "remainingHypothesisMs": 391.57894736847584
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "old-y608-wait-conflicts",
+      "layerId": "stair",
+      "position": [
+        949,
+        608
+      ],
+      "againstPhase": "third-low",
+      "expected": "full-footbox-overlaps-envelope",
+      "note": "上轮y608只是可站位置；若采用本次第三摆投影，它会重叠，不能叫安全位。保留失败点，不缩小44脚框。",
+      "planarOverlap": true,
+      "layerMatches": true,
+      "observed": true
+    },
+    {
+      "id": "ground-same-xy-not-targeted",
+      "layerId": "ground",
+      "position": [
+        949,
+        602
+      ],
+      "againstPhase": "third-low",
+      "expected": "different-layer-not-targeted",
+      "note": "底层点合法且与上层扫掠同XY，但候选作用层不包含ground；不是所有同XY物件都受影响。",
+      "planarOverlap": true,
+      "layerMatches": false,
+      "observed": true
+    }
+  ],
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending",
+  "finalSpacing": {
+    "player": {
+      "x": 939,
+      "y": 591
+    },
+    "opponent": {
+      "x": 949,
+      "y": 579
+    },
+    "centerDistanceWorld": 76.53297290075038,
+    "nonoverlappingAABBs": true,
+    "inOldWeaponReferenceReachWhenAimedAtCenter": true,
+    "notValidated": [
+      "sheath insertion reach",
+      "actual boss attack/damage/window",
+      "hammer mechanism feasibility"
+    ]
+  },
+  "returned": {
+    "unitId": "bell",
+    "layerId": "ground",
+    "position": {
+      "x": 949,
+      "y": 699
+    },
+    "legal": true,
+    "transitionsTaken": [
+      "ground-enter-stair",
+      "stair-enter-half",
+      "half-return-stair",
+      "stair-return-ground"
+    ],
+    "crossings": [
+      {
+        "id": "ground-enter-stair",
+        "fromLayer": "ground",
+        "toLayer": "stair",
+        "fromPosition": {
+          "x": 949,
+          "y": 652.6281249999968
+        },
+        "seamPosition": {
+          "x": 949,
+          "y": 652
+        },
+        "toPosition": {
+          "x": 949,
+          "y": 651.9749999999967
+        }
+      },
+      {
+        "id": "stair-enter-half",
+        "fromLayer": "stair",
+        "toLayer": "half",
+        "fromPosition": {
+          "x": 949,
+          "y": 602.2031249999993
+        },
+        "seamPosition": {
+          "x": 949,
+          "y": 602
+        },
+        "toPosition": {
+          "x": 949,
+          "y": 601.5499999999993
+        }
+      },
+      {
+        "id": "half-return-stair",
+        "fromLayer": "half",
+        "toLayer": "stair",
+        "fromPosition": {
+          "x": 949,
+          "y": 601.4500000000007
+        },
+        "seamPosition": {
+          "x": 949,
+          "y": 602
+        },
+        "toPosition": {
+          "x": 949,
+          "y": 602.1031250000008
+        }
+      },
+      {
+        "id": "stair-return-ground",
+        "fromLayer": "stair",
+        "toLayer": "ground",
+        "fromPosition": {
+          "x": 949,
+          "y": 651.7406250000042
+        },
+        "seamPosition": {
+          "x": 949,
+          "y": 652
+        },
+        "toPosition": {
+          "x": 949,
+          "y": 652.3937500000043
+        }
+      }
+    ],
+    "blockedSteps": 0,
+    "simulationMs": 5830.430622009167
+  },
+  "status": "PASS_WITH_RETAINED_COUNTEREXAMPLES",
+  "endedAt": "2026-11-29T10:11:58.597Z"
+}

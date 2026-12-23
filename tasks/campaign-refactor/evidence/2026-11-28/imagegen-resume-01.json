@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "resumedGoalTurn": 1,
+  "input": "design/validation/ink-maps-2026-11-20/01-blood-night.png",
+  "prompt": "Use case: precise-object-edit. Edit the supplied Chapter 01 Blood Night map as a new candidate. Preserve its square composition, warm ivory rice paper, sparse charcoal ink wash, pale walkable ground, northern temple court, western archive, eastern bell tower, southern gate court, southeastern herb shelter and bottom-centre stairs. Repair four gameplay-space defects: (1) a clearly open east-side doorway in the northern temple wall near normalized (0.64,0.38); (2) a visible opening in the southern gate court's east wall and a broad pale evacuation walkway with a shallow drainage channel connecting to the herb shelter; (3) a smaller bell roof shifted north to leave a wide pale southern combat court and open south doorway; (4) a broad continuous pale path from the herb shelter to the southern stair landing, with a visible gap in the rocky edge. All walkable connections must visibly cut through intervening wall or cliff strokes. Keep three distinct small encounter grounds and one large northern court. Show exact 90-degree orthographic overhead roof plans, no facades or hanging posts. Keep everything else as close to the input as possible. No people, animals, dynamic door leaves, bells or hammers, text, pseudo-writing, arrows, labels, numbers, map symbols, grid, interface, border or saturated color. Return one coherent unannotated map image only.",
+  "transparent_background": false,
+  "status": "FAILED",
+  "httpStatus": 503,
+  "errorBody": {
+    "error": {
+      "code": null,
+      "message": "newapi.apps.viceme.ai: 503 Service Unavailable: No available channel for model mai-image-2.7 under group vip (distributor) (request id: 202611280349143991353658268d9d6Q3rgvc2a)",
+      "param": null,
+      "type": "api_error"
+    }
+  },
+  "output": null,
+  "liveJobHandle": null,
+  "fallback": {
+    "bundledCliExists": true,
+    "apiKeyConfiguredInCurrentProcess": false,
+    "networkCallExecuted": false,
+    "secretValueReadOrPrinted": false
+  },
+  "productionApproved": false
+}

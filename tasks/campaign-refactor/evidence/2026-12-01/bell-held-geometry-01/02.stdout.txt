@@ -1,0 +1,31 @@
+✔ binds main v4 snapshot, counts, stable IDs, and immutable old input (4.2422ms)
+✔ shell stays hollow, crown is solid, and geometric bounds do not mean contact (0.3107ms)
+✔ fixed descriptors contain physical radial surfaces in mixed units (1.0758ms)
+✔ v4 feet are flat at240; legacy rounded feet retain their old intrusion (0.1632ms)
+✔ shallow cradle retains complete height/width, moves legs explicitly, never edits v3 (0.2342ms)
+✔ permanent handles attach to same head in pre/core/post including impacts (4.1856ms)
+✔ full40/full44 plus248 body envelope; pressed plate stays above deck (2.2023ms)
+✔ slope full-foot envelope, half and ground numeric heights never inferred from labels (0.6604ms)
+✔ inactive NPC preparation is not silently sampled; external roots stay external (1.0673ms)
+✔ player preparation endpoints are continuous and no old NPC path is injected (1.5654ms)
+✔ same impact overrides every moving bounds/line/head while original frame stays fixed (1.8527ms)
+✔ impact reaches finite bell surface with30 incoming/-7.5 outgoing; no penetration inferred from bounds (2.0379ms)
+✔ 9200..9400 returned hold suppresses old rebound drift for whole carrier and root (4.2422ms)
+✔ finite arms preserve24+24 bones and root-relative shoulders while following (4.098ms)
+✔ join exact old t0/13300; whole old core remains untouched apart from separate persistent props (15.6686ms)
+✔ v3 RED1 independently reconstructs exact side-brace centerline inside original NPC40 (0.5955ms)
+✔ v3 RED2 independent annular-solid point lies strictly inside old depth4 cradle (0.3075ms)
+✔ v3 RED3 rope and west-bell crossbar centerlines intersect, finite radii5.5 (0.3468ms)
+✔ v3 RED4 independently evaluated guide point lies inside actual west bell wall (0.354ms)
+✔ v4 four corresponding witnesses no longer penetrate; no whole-path clearance claim (1.1841ms)
+✔ snapshot scan guide vs cradle is positive gap, and following body gap stays fixed for chosen send (45.5785ms)
+✔ clamps finite sample times; rejects malformed dimensions, unsupported shape and invalid overrides (100.676ms)
+✔ formula strings are inert; no implicit approval or JSON code execution (22.5258ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 392.2334

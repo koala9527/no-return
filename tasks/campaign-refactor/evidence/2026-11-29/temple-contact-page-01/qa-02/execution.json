@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "tools/verify-temple-contact-review.mjs",
+    "--out",
+    "tasks/campaign-refactor/evidence/2026-11-29/temple-contact-page-01/qa-02"
+  ],
+  "startedAt": "2026-11-29T14:12:29.144Z",
+  "endedAt": "2026-11-29T14:12:33.021Z",
+  "exitCode": 0,
+  "status": "PASS"
+}

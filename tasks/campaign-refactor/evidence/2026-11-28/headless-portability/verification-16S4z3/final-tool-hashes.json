@@ -1,0 +1,22 @@
+[
+  {
+    "path": "tools/lib/headless-runtime.mjs",
+    "sha256": "bbf66a4c96c024aac71b17b9ae5b6c43dc869f3130e79e6e30172e6222523765"
+  },
+  {
+    "path": "tools/lib/browser-cdp.mjs",
+    "sha256": "0b989b828061a1409940f3d6151ac5488334087ee24d770086cebd1968c29eb1"
+  },
+  {
+    "path": "tools/verify-campaign-graybox.mjs",
+    "sha256": "4ff896f605aa352cf3cac968eb212d38af9b66bf33a17a077ebebed04f832149"
+  },
+  {
+    "path": "tools/verify-map-tile-lab.mjs",
+    "sha256": "b662807ba85de9cec810873ba4d55ddd1061dab68def4b715994233b06af166a"
+  },
+  {
+    "path": "tests/tools/headless-runtime.test.mjs",
+    "sha256": "99fa508f05fe04dfba8407a09c4eafd6c4c6dd871c1ef7cac0b1bce848437d67"
+  }
+]

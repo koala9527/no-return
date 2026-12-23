@@ -1,0 +1,4224 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-12-01T05:51:48.217Z",
+  "checks": [
+    {
+      "name": "Bound v3 with real surface walking and explicit pending state",
+      "status": "PASS",
+      "initial": {
+        "unitId": "bell",
+        "layerId": "ground",
+        "position": {
+          "x": 949,
+          "y": 699
+        },
+        "legal": true,
+        "transitionsTaken": [],
+        "crossings": [],
+        "blockedSteps": 0,
+        "simulationMs": 0,
+        "extraObstacleIds": {
+          "ground": [],
+          "half": [],
+          "stair": []
+        },
+        "surfaceWalk": {
+          "fixedStepMs": 16.666666666666668,
+          "steps": 0,
+          "speedScalarWorldPerSecond": 0,
+          "commandedSpeedWorldPerSecond": 0,
+          "lastBudgetWorld": 0,
+          "totalBudgetWorld": 0,
+          "lastDistanceWorld": 0,
+          "totalDistanceWorld": 0,
+          "centerHeightWorld": 0,
+          "lastPath": [],
+          "supportPatchesApplied": false,
+          "dynamicFootBeamSupported": false,
+          "distanceMeaning": "center-path-on-original-ramp",
+          "productionApproved": false
+        },
+        "clockMs": 0,
+        "motionRunning": false,
+        "paused": false,
+        "steps": 0,
+        "fixedStepMs": 16.666666666666668,
+        "mechanism": {
+          "timeMs": 0,
+          "intervalId": "held",
+          "nextKeyframe": "outgoing-start",
+          "fraction": 0,
+          "angleDegrees": -45,
+          "slideWorld": 0,
+          "pivot": {
+            "x": 949,
+            "y": 634,
+            "z": 330.1818181818182
+          },
+          "head": {
+            "x": 928.7949761547673,
+            "y": 634,
+            "z": 231.18686881570153
+          },
+          "ropeEnd": {
+            "x": 931.6814081326576,
+            "y": 634,
+            "z": 245.32900443943248
+          },
+          "headRadiusWorld": 20,
+          "finished": false
+        },
+        "exactContact": false,
+        "exposureSteps": 0,
+        "exactEndpointSteps": 0,
+        "lastExposure": null,
+        "assemblyExposureSteps": 0,
+        "lastAssemblyExposure": null,
+        "recentAssemblyExposure": [],
+        "assemblyDiagnosticsConfigured": true,
+        "crossingsWithTime": [],
+        "recentExposure": [],
+        "productionApproved": false,
+        "diagnosticOnly": true,
+        "slot": {
+          "mode": "carried",
+          "elapsedMs": 0,
+          "reason": null,
+          "held": true,
+          "lockEvents": 0,
+          "pose": {
+            "timeMs": 0,
+            "phase": "held-clear",
+            "grip": [
+              958,
+              590.5,
+              274
+            ],
+            "tip": [
+              966.98046875,
+              590.5,
+              274
+            ],
+            "bounds": {
+              "min": [
+                957.7958984375,
+                590.2958984375,
+                273
+              ],
+              "max": [
+                967.1845703125,
+                590.7041015625,
+                275
+              ]
+            },
+            "seated": false,
+            "productionApproved": false
+          },
+          "beamStrokeWorld": 0,
+          "source": "authored-latch-state-not-mechanical-force",
+          "productionApproved": false
+        },
+        "history": [],
+        "lastPress": null,
+        "latchedCollider": false,
+        "ready": true,
+        "frames": 1,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "worldPerImage": 4.899521531100478
+      }
+    },
+    {
+      "name": "Actual slope-length walk reaches neutral slot during full-assembly clearance",
+      "status": "PASS",
+      "arrived": {
+        "unitId": "bell",
+        "layerId": "half",
+        "position": {
+          "x": 962.6067708333326,
+          "y": 596.3423252455839
+        },
+        "legal": true,
+        "transitionsTaken": [
+          "ground-enter-stair",
+          "stair-enter-half"
+        ],
+        "crossings": [
+          {
+            "id": "ground-enter-stair",
+            "fromLayer": "ground",
+            "toLayer": "stair",
+            "fromPosition": {
+              "x": 949,
+              "y": 652.0566406250027
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 652
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 651.583218025737
+            }
+          },
+          {
+            "id": "stair-enter-half",
+            "fromLayer": "stair",
+            "toLayer": "half",
+            "fromPosition": {
+              "x": 949,
+              "y": 602.4653721205835
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 602
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 601.7850335789169
+            }
+          }
+        ],
+        "blockedSteps": 0,
+        "simulationMs": 11916.666666666591,
+        "extraObstacleIds": {
+          "ground": [],
+          "half": [],
+          "stair": []
+        },
+        "surfaceWalk": {
+          "fixedStepMs": 16.666666666666668,
+          "steps": 715,
+          "speedScalarWorldPerSecond": 200,
+          "commandedSpeedWorldPerSecond": 200,
+          "lastBudgetWorld": 3.3333333333333335,
+          "totalBudgetWorld": 676.6666666666674,
+          "lastDistanceWorld": 3.3333333333331474,
+          "totalDistanceWorld": 676.6666666665768,
+          "centerHeightWorld": 240,
+          "lastPath": [
+            {
+              "x": 961.926432291666,
+              "y": 596.3423252455839,
+              "z": 240
+            },
+            {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839,
+              "z": 240
+            }
+          ],
+          "supportPatchesApplied": false,
+          "dynamicFootBeamSupported": false,
+          "distanceMeaning": "center-path-on-original-ramp",
+          "productionApproved": false
+        },
+        "clockMs": 10466.666666666644,
+        "motionRunning": true,
+        "paused": false,
+        "steps": 715,
+        "fixedStepMs": 16.666666666666668,
+        "mechanism": {
+          "timeMs": 10466.666666666644,
+          "intervalId": "parked-north",
+          "nextKeyframe": "window-end-hold",
+          "fraction": 0.2916666666666611,
+          "angleDegrees": 45,
+          "slideWorld": 362.56459330143537,
+          "pivot": {
+            "x": 949,
+            "y": 560,
+            "z": 560
+          },
+          "head": {
+            "x": 969.2050238452327,
+            "y": 560,
+            "z": 461.00505063388334
+          },
+          "ropeEnd": {
+            "x": 966.3185918673424,
+            "y": 560,
+            "z": 475.1471862576143
+          },
+          "headRadiusWorld": 20,
+          "finished": false
+        },
+        "exactContact": false,
+        "exposureSteps": 0,
+        "exactEndpointSteps": 0,
+        "lastExposure": {
+          "fromMs": 10449.999999999978,
+          "toMs": 10466.666666666644,
+          "actorEnvelope": {
+            "min": [
+              957.436197916666,
+              591.8520908705839,
+              240
+            ],
+            "max": [
+              967.0970052083326,
+              600.8325596205839,
+              336
+            ]
+          },
+          "possibleExposure": false,
+          "intervals": [],
+          "exactEndpointContacts": {
+            "from": false,
+            "to": false
+          },
+          "kind": "conservative-continuous-sphere-bounds-not-damage",
+          "physicalPoseApproved": false
+        },
+        "assemblyExposureSteps": 0,
+        "lastAssemblyExposure": {
+          "fromMs": 10449.999999999978,
+          "toMs": 10466.666666666644,
+          "sampledFromMs": 10449.999999999978,
+          "sampledToMs": 10466.666666666644,
+          "actorEnvelope": {
+            "min": [
+              957.436197916666,
+              591.8520908705839,
+              240
+            ],
+            "max": [
+              967.0970052083326,
+              600.8325596205839,
+              336
+            ]
+          },
+          "possibleExposure": false,
+          "componentIds": [],
+          "intervals": [
+            {
+              "fromMs": 10449.999999999978,
+              "toMs": 10453.333333333312,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            },
+            {
+              "fromMs": 10453.333333333312,
+              "toMs": 10456.666666666644,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            },
+            {
+              "fromMs": 10456.666666666644,
+              "toMs": 10459.999999999978,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            },
+            {
+              "fromMs": 10459.999999999978,
+              "toMs": 10463.33333333331,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            },
+            {
+              "fromMs": 10463.33333333331,
+              "toMs": 10466.666666666644,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            }
+          ],
+          "staticComponentIds": [],
+          "intervalLimitMs": 4,
+          "kind": "conservative-continuous-assembly-AABB-exposure-not-damage",
+          "supportReferencesExcluded": true,
+          "source": {
+            "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+            "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "width": 1254,
+            "height": 1254,
+            "actualViewImage": true,
+            "viewedOn": "2026-12-01"
+          },
+          "physicalPoseApproved": false,
+          "productionApproved": false
+        },
+        "recentAssemblyExposure": [],
+        "assemblyDiagnosticsConfigured": true,
+        "crossingsWithTime": [
+          {
+            "from": "ground",
+            "to": "stair",
+            "timeBefore": 0,
+            "timeAfter": 0,
+            "positionBefore": {
+              "x": 949,
+              "y": 652.0566406250027
+            },
+            "positionAfter": {
+              "x": 949,
+              "y": 651.583218025737
+            },
+            "exposure": false,
+            "assemblyExposure": false
+          },
+          {
+            "from": "stair",
+            "to": "half",
+            "timeBefore": 9966.666666666662,
+            "timeAfter": 9983.333333333328,
+            "positionBefore": {
+              "x": 949,
+              "y": 602.4653721205835
+            },
+            "positionAfter": {
+              "x": 949,
+              "y": 601.7850335789169
+            },
+            "exposure": false,
+            "assemblyExposure": false
+          }
+        ],
+        "recentExposure": [],
+        "productionApproved": false,
+        "diagnosticOnly": true,
+        "slot": {
+          "mode": "carried",
+          "elapsedMs": 0,
+          "reason": null,
+          "held": true,
+          "lockEvents": 0,
+          "pose": {
+            "timeMs": 0,
+            "phase": "held-clear",
+            "grip": [
+              958,
+              590.5,
+              274
+            ],
+            "tip": [
+              966.98046875,
+              590.5,
+              274
+            ],
+            "bounds": {
+              "min": [
+                957.7958984375,
+                590.2958984375,
+                273
+              ],
+              "max": [
+                967.1845703125,
+                590.7041015625,
+                275
+              ]
+            },
+            "seated": false,
+            "productionApproved": false
+          },
+          "beamStrokeWorld": 0,
+          "source": "authored-latch-state-not-mechanical-force",
+          "productionApproved": false
+        },
+        "history": [
+          {
+            "id": "interact",
+            "clockMs": 0,
+            "position": {
+              "x": 949,
+              "y": 699
+            },
+            "layerId": "ground",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "start",
+            "clockMs": 0,
+            "position": {
+              "x": 949,
+              "y": 645.6730060002801
+            },
+            "layerId": "stair",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          }
+        ],
+        "lastPress": null,
+        "latchedCollider": false,
+        "ready": true,
+        "frames": 707,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "worldPerImage": 4.899521531100478
+      }
+    },
+    {
+      "name": "Cancel before release reverses rigid pose, preserves feet and adds no retained collider",
+      "status": "PASS",
+      "beforeCancel": {
+        "unitId": "bell",
+        "layerId": "half",
+        "position": {
+          "x": 962.6067708333326,
+          "y": 596.3423252455839
+        },
+        "legal": true,
+        "transitionsTaken": [
+          "ground-enter-stair",
+          "stair-enter-half"
+        ],
+        "crossings": [
+          {
+            "id": "ground-enter-stair",
+            "fromLayer": "ground",
+            "toLayer": "stair",
+            "fromPosition": {
+              "x": 949,
+              "y": 652.0566406250027
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 652
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 651.583218025737
+            }
+          },
+          {
+            "id": "stair-enter-half",
+            "fromLayer": "stair",
+            "toLayer": "half",
+            "fromPosition": {
+              "x": 949,
+              "y": 602.4653721205835
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 602
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 601.7850335789169
+            }
+          }
+        ],
+        "blockedSteps": 0,
+        "simulationMs": 12283.333333333245,
+        "extraObstacleIds": {
+          "ground": [],
+          "half": [],
+          "stair": []
+        },
+        "surfaceWalk": {
+          "fixedStepMs": 16.666666666666668,
+          "steps": 737,
+          "speedScalarWorldPerSecond": 0,
+          "commandedSpeedWorldPerSecond": 0,
+          "lastBudgetWorld": 0,
+          "totalBudgetWorld": 676.6666666666674,
+          "lastDistanceWorld": 0,
+          "totalDistanceWorld": 676.6666666665768,
+          "centerHeightWorld": 240,
+          "lastPath": [
+            {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839,
+              "z": 240
+            },
+            {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839,
+              "z": 240
+            }
+          ],
+          "supportPatchesApplied": false,
+          "dynamicFootBeamSupported": false,
+          "distanceMeaning": "center-path-on-original-ramp",
+          "productionApproved": false
+        },
+        "clockMs": 10833.333333333298,
+        "motionRunning": true,
+        "paused": false,
+        "steps": 737,
+        "fixedStepMs": 16.666666666666668,
+        "mechanism": {
+          "timeMs": 10833.333333333298,
+          "intervalId": "parked-north",
+          "nextKeyframe": "window-end-hold",
+          "fraction": 0.38333333333332437,
+          "angleDegrees": 45,
+          "slideWorld": 362.56459330143537,
+          "pivot": {
+            "x": 949,
+            "y": 560,
+            "z": 560
+          },
+          "head": {
+            "x": 969.2050238452327,
+            "y": 560,
+            "z": 461.00505063388334
+          },
+          "ropeEnd": {
+            "x": 966.3185918673424,
+            "y": 560,
+            "z": 475.1471862576143
+          },
+          "headRadiusWorld": 20,
+          "finished": false
+        },
+        "exactContact": false,
+        "exposureSteps": 0,
+        "exactEndpointSteps": 0,
+        "lastExposure": {
+          "fromMs": 10816.666666666631,
+          "toMs": 10833.333333333298,
+          "actorEnvelope": {
+            "min": [
+              958.1165364583326,
+              591.8520908705839,
+              240
+            ],
+            "max": [
+              967.0970052083326,
+              600.8325596205839,
+              336
+            ]
+          },
+          "possibleExposure": false,
+          "intervals": [],
+          "exactEndpointContacts": {
+            "from": false,
+            "to": false
+          },
+          "kind": "conservative-continuous-sphere-bounds-not-damage",
+          "physicalPoseApproved": false
+        },
+        "assemblyExposureSteps": 0,
+        "lastAssemblyExposure": {
+          "fromMs": 10816.666666666631,
+          "toMs": 10833.333333333298,
+          "sampledFromMs": 10816.666666666631,
+          "sampledToMs": 10833.333333333298,
+          "actorEnvelope": {
+            "min": [
+              958.1165364583326,
+              591.8520908705839,
+              240
+            ],
+            "max": [
+              967.0970052083326,
+              600.8325596205839,
+              336
+            ]
+          },
+          "possibleExposure": false,
+          "componentIds": [],
+          "intervals": [
+            {
+              "fromMs": 10816.666666666631,
+              "toMs": 10819.999999999965,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            },
+            {
+              "fromMs": 10819.999999999965,
+              "toMs": 10823.333333333298,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            },
+            {
+              "fromMs": 10823.333333333298,
+              "toMs": 10826.666666666631,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            },
+            {
+              "fromMs": 10826.666666666631,
+              "toMs": 10829.999999999964,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            },
+            {
+              "fromMs": 10829.999999999964,
+              "toMs": 10833.333333333298,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            }
+          ],
+          "staticComponentIds": [],
+          "intervalLimitMs": 4,
+          "kind": "conservative-continuous-assembly-AABB-exposure-not-damage",
+          "supportReferencesExcluded": true,
+          "source": {
+            "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+            "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "width": 1254,
+            "height": 1254,
+            "actualViewImage": true,
+            "viewedOn": "2026-12-01"
+          },
+          "physicalPoseApproved": false,
+          "productionApproved": false
+        },
+        "recentAssemblyExposure": [],
+        "assemblyDiagnosticsConfigured": true,
+        "crossingsWithTime": [
+          {
+            "from": "ground",
+            "to": "stair",
+            "timeBefore": 0,
+            "timeAfter": 0,
+            "positionBefore": {
+              "x": 949,
+              "y": 652.0566406250027
+            },
+            "positionAfter": {
+              "x": 949,
+              "y": 651.583218025737
+            },
+            "exposure": false,
+            "assemblyExposure": false
+          },
+          {
+            "from": "stair",
+            "to": "half",
+            "timeBefore": 9966.666666666662,
+            "timeAfter": 9983.333333333328,
+            "positionBefore": {
+              "x": 949,
+              "y": 602.4653721205835
+            },
+            "positionAfter": {
+              "x": 949,
+              "y": 601.7850335789169
+            },
+            "exposure": false,
+            "assemblyExposure": false
+          }
+        ],
+        "recentExposure": [],
+        "productionApproved": false,
+        "diagnosticOnly": true,
+        "slot": {
+          "mode": "inserting",
+          "elapsedMs": 233.3333333333333,
+          "reason": null,
+          "held": true,
+          "lockEvents": 0,
+          "pose": {
+            "timeMs": 233.3333333333333,
+            "phase": "above-mouth",
+            "grip": [
+              955.41953125,
+              590.5,
+              259.3197037037037
+            ],
+            "tip": [
+              964.4,
+              590.5,
+              259.3197037037037
+            ],
+            "bounds": {
+              "min": [
+                955.2154296875,
+                590.2958984375,
+                258.3197037037037
+              ],
+              "max": [
+                964.6041015625,
+                590.7041015625,
+                260.3197037037037
+              ]
+            },
+            "seated": false,
+            "productionApproved": false
+          },
+          "beamStrokeWorld": 0,
+          "source": "authored-latch-state-not-mechanical-force",
+          "productionApproved": false
+        },
+        "history": [
+          {
+            "id": "interact",
+            "clockMs": 0,
+            "position": {
+              "x": 949,
+              "y": 699
+            },
+            "layerId": "ground",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "start",
+            "clockMs": 0,
+            "position": {
+              "x": 949,
+              "y": 645.6730060002801
+            },
+            "layerId": "stair",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "interact",
+            "clockMs": 10599.999999999973,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "inserting",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          }
+        ],
+        "lastPress": null,
+        "latchedCollider": false,
+        "ready": true,
+        "frames": 729,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "worldPerImage": 4.899521531100478
+      },
+      "cancelled": {
+        "unitId": "bell",
+        "layerId": "half",
+        "position": {
+          "x": 962.6067708333326,
+          "y": 596.3423252455839
+        },
+        "legal": true,
+        "transitionsTaken": [
+          "ground-enter-stair",
+          "stair-enter-half"
+        ],
+        "crossings": [
+          {
+            "id": "ground-enter-stair",
+            "fromLayer": "ground",
+            "toLayer": "stair",
+            "fromPosition": {
+              "x": 949,
+              "y": 652.0566406250027
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 652
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 651.583218025737
+            }
+          },
+          {
+            "id": "stair-enter-half",
+            "fromLayer": "stair",
+            "toLayer": "half",
+            "fromPosition": {
+              "x": 949,
+              "y": 602.4653721205835
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 602
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 601.7850335789169
+            }
+          }
+        ],
+        "blockedSteps": 0,
+        "simulationMs": 12533.333333333236,
+        "extraObstacleIds": {
+          "ground": [],
+          "half": [],
+          "stair": []
+        },
+        "surfaceWalk": {
+          "fixedStepMs": 16.666666666666668,
+          "steps": 752,
+          "speedScalarWorldPerSecond": 0,
+          "commandedSpeedWorldPerSecond": 0,
+          "lastBudgetWorld": 0,
+          "totalBudgetWorld": 676.6666666666674,
+          "lastDistanceWorld": 0,
+          "totalDistanceWorld": 676.6666666665768,
+          "centerHeightWorld": 240,
+          "lastPath": [
+            {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839,
+              "z": 240
+            },
+            {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839,
+              "z": 240
+            }
+          ],
+          "supportPatchesApplied": false,
+          "dynamicFootBeamSupported": false,
+          "distanceMeaning": "center-path-on-original-ramp",
+          "productionApproved": false
+        },
+        "clockMs": 11083.333333333288,
+        "motionRunning": true,
+        "paused": false,
+        "steps": 752,
+        "fixedStepMs": 16.666666666666668,
+        "mechanism": {
+          "timeMs": 11083.333333333288,
+          "intervalId": "parked-north",
+          "nextKeyframe": "window-end-hold",
+          "fraction": 0.4458333333333221,
+          "angleDegrees": 45,
+          "slideWorld": 362.56459330143537,
+          "pivot": {
+            "x": 949,
+            "y": 560,
+            "z": 560
+          },
+          "head": {
+            "x": 969.2050238452327,
+            "y": 560,
+            "z": 461.00505063388334
+          },
+          "ropeEnd": {
+            "x": 966.3185918673424,
+            "y": 560,
+            "z": 475.1471862576143
+          },
+          "headRadiusWorld": 20,
+          "finished": false
+        },
+        "exactContact": false,
+        "exposureSteps": 0,
+        "exactEndpointSteps": 0,
+        "lastExposure": {
+          "fromMs": 11066.666666666622,
+          "toMs": 11083.333333333288,
+          "actorEnvelope": {
+            "min": [
+              958.1165364583326,
+              591.8520908705839,
+              240
+            ],
+            "max": [
+              967.0970052083326,
+              600.8325596205839,
+              336
+            ]
+          },
+          "possibleExposure": false,
+          "intervals": [],
+          "exactEndpointContacts": {
+            "from": false,
+            "to": false
+          },
+          "kind": "conservative-continuous-sphere-bounds-not-damage",
+          "physicalPoseApproved": false
+        },
+        "assemblyExposureSteps": 0,
+        "lastAssemblyExposure": {
+          "fromMs": 11066.666666666622,
+          "toMs": 11083.333333333288,
+          "sampledFromMs": 11066.666666666622,
+          "sampledToMs": 11083.333333333288,
+          "actorEnvelope": {
+            "min": [
+              958.1165364583326,
+              591.8520908705839,
+              240
+            ],
+            "max": [
+              967.0970052083326,
+              600.8325596205839,
+              336
+            ]
+          },
+          "possibleExposure": false,
+          "componentIds": [],
+          "intervals": [
+            {
+              "fromMs": 11066.666666666622,
+              "toMs": 11069.999999999956,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            },
+            {
+              "fromMs": 11069.999999999956,
+              "toMs": 11073.333333333288,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            },
+            {
+              "fromMs": 11073.333333333288,
+              "toMs": 11076.666666666622,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            },
+            {
+              "fromMs": 11076.666666666622,
+              "toMs": 11079.999999999955,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            },
+            {
+              "fromMs": 11079.999999999955,
+              "toMs": 11083.333333333288,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            }
+          ],
+          "staticComponentIds": [],
+          "intervalLimitMs": 4,
+          "kind": "conservative-continuous-assembly-AABB-exposure-not-damage",
+          "supportReferencesExcluded": true,
+          "source": {
+            "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+            "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "width": 1254,
+            "height": 1254,
+            "actualViewImage": true,
+            "viewedOn": "2026-12-01"
+          },
+          "physicalPoseApproved": false,
+          "productionApproved": false
+        },
+        "recentAssemblyExposure": [],
+        "assemblyDiagnosticsConfigured": true,
+        "crossingsWithTime": [
+          {
+            "from": "ground",
+            "to": "stair",
+            "timeBefore": 0,
+            "timeAfter": 0,
+            "positionBefore": {
+              "x": 949,
+              "y": 652.0566406250027
+            },
+            "positionAfter": {
+              "x": 949,
+              "y": 651.583218025737
+            },
+            "exposure": false,
+            "assemblyExposure": false
+          },
+          {
+            "from": "stair",
+            "to": "half",
+            "timeBefore": 9966.666666666662,
+            "timeAfter": 9983.333333333328,
+            "positionBefore": {
+              "x": 949,
+              "y": 602.4653721205835
+            },
+            "positionAfter": {
+              "x": 949,
+              "y": 601.7850335789169
+            },
+            "exposure": false,
+            "assemblyExposure": false
+          }
+        ],
+        "recentExposure": [],
+        "productionApproved": false,
+        "diagnosticOnly": true,
+        "slot": {
+          "mode": "carried",
+          "elapsedMs": 0,
+          "reason": "user-cancelled-before-release",
+          "held": true,
+          "lockEvents": 0,
+          "pose": {
+            "timeMs": 0,
+            "phase": "held-clear",
+            "grip": [
+              958,
+              590.5,
+              274
+            ],
+            "tip": [
+              966.98046875,
+              590.5,
+              274
+            ],
+            "bounds": {
+              "min": [
+                957.7958984375,
+                590.2958984375,
+                273
+              ],
+              "max": [
+                967.1845703125,
+                590.7041015625,
+                275
+              ]
+            },
+            "seated": false,
+            "productionApproved": false
+          },
+          "beamStrokeWorld": 0,
+          "source": "authored-latch-state-not-mechanical-force",
+          "productionApproved": false
+        },
+        "history": [
+          {
+            "id": "interact",
+            "clockMs": 0,
+            "position": {
+              "x": 949,
+              "y": 699
+            },
+            "layerId": "ground",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "start",
+            "clockMs": 0,
+            "position": {
+              "x": 949,
+              "y": 645.6730060002801
+            },
+            "layerId": "stair",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "interact",
+            "clockMs": 10599.999999999973,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "inserting",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "cancel",
+            "clockMs": 10833.333333333298,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "withdrawing",
+            "elapsedMs": 233.3333333333333,
+            "lockEvents": 0
+          },
+          {
+            "id": "carried",
+            "clockMs": 11066.666666666622,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          }
+        ],
+        "lastPress": null,
+        "latchedCollider": false,
+        "ready": true,
+        "frames": 744,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "worldPerImage": 4.899521531100478
+      }
+    },
+    {
+      "name": "Global time drives retry after clip parking; pause freezes tool and exactly one latch installs solid",
+      "status": "PASS",
+      "paused": {
+        "unitId": "bell",
+        "layerId": "half",
+        "position": {
+          "x": 962.6067708333326,
+          "y": 596.3423252455839
+        },
+        "legal": true,
+        "transitionsTaken": [
+          "ground-enter-stair",
+          "stair-enter-half"
+        ],
+        "crossings": [
+          {
+            "id": "ground-enter-stair",
+            "fromLayer": "ground",
+            "toLayer": "stair",
+            "fromPosition": {
+              "x": 949,
+              "y": 652.0566406250027
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 652
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 651.583218025737
+            }
+          },
+          {
+            "id": "stair-enter-half",
+            "fromLayer": "stair",
+            "toLayer": "half",
+            "fromPosition": {
+              "x": 949,
+              "y": 602.4653721205835
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 602
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 601.7850335789169
+            }
+          }
+        ],
+        "blockedSteps": 0,
+        "simulationMs": 15033.333333333145,
+        "extraObstacleIds": {
+          "ground": [],
+          "half": [],
+          "stair": []
+        },
+        "surfaceWalk": {
+          "fixedStepMs": 16.666666666666668,
+          "steps": 902,
+          "speedScalarWorldPerSecond": 0,
+          "commandedSpeedWorldPerSecond": 0,
+          "lastBudgetWorld": 0,
+          "totalBudgetWorld": 676.6666666666674,
+          "lastDistanceWorld": 0,
+          "totalDistanceWorld": 676.6666666665768,
+          "centerHeightWorld": 240,
+          "lastPath": [
+            {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839,
+              "z": 240
+            },
+            {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839,
+              "z": 240
+            }
+          ],
+          "supportPatchesApplied": false,
+          "dynamicFootBeamSupported": false,
+          "distanceMeaning": "center-path-on-original-ramp",
+          "productionApproved": false
+        },
+        "clockMs": 13300,
+        "motionRunning": false,
+        "paused": true,
+        "steps": 902,
+        "fixedStepMs": 16.666666666666668,
+        "mechanism": {
+          "timeMs": 13300,
+          "intervalId": "parked-north",
+          "nextKeyframe": "window-end-hold",
+          "fraction": 1,
+          "angleDegrees": 45,
+          "slideWorld": 362.56459330143537,
+          "pivot": {
+            "x": 949,
+            "y": 560,
+            "z": 560
+          },
+          "head": {
+            "x": 969.2050238452327,
+            "y": 560,
+            "z": 461.00505063388334
+          },
+          "ropeEnd": {
+            "x": 966.3185918673424,
+            "y": 560,
+            "z": 475.1471862576143
+          },
+          "headRadiusWorld": 20,
+          "finished": true
+        },
+        "exactContact": false,
+        "exposureSteps": 0,
+        "exactEndpointSteps": 0,
+        "lastExposure": {
+          "fromMs": 13300,
+          "toMs": 13300,
+          "actorEnvelope": {
+            "min": [
+              958.1165364583326,
+              591.8520908705839,
+              240
+            ],
+            "max": [
+              967.0970052083326,
+              600.8325596205839,
+              336
+            ]
+          },
+          "possibleExposure": false,
+          "intervals": [],
+          "exactEndpointContacts": {
+            "from": false,
+            "to": false
+          },
+          "kind": "conservative-continuous-sphere-bounds-not-damage",
+          "physicalPoseApproved": false
+        },
+        "assemblyExposureSteps": 0,
+        "lastAssemblyExposure": {
+          "fromMs": 13300,
+          "toMs": 13300,
+          "sampledFromMs": 13300,
+          "sampledToMs": 13300,
+          "actorEnvelope": {
+            "min": [
+              958.1165364583326,
+              591.8520908705839,
+              240
+            ],
+            "max": [
+              967.0970052083326,
+              600.8325596205839,
+              336
+            ]
+          },
+          "possibleExposure": false,
+          "componentIds": [],
+          "intervals": [
+            {
+              "fromMs": 13300,
+              "toMs": 13300,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            }
+          ],
+          "staticComponentIds": [],
+          "intervalLimitMs": 4,
+          "kind": "conservative-continuous-assembly-AABB-exposure-not-damage",
+          "supportReferencesExcluded": true,
+          "source": {
+            "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+            "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "width": 1254,
+            "height": 1254,
+            "actualViewImage": true,
+            "viewedOn": "2026-12-01"
+          },
+          "physicalPoseApproved": false,
+          "productionApproved": false
+        },
+        "recentAssemblyExposure": [],
+        "assemblyDiagnosticsConfigured": true,
+        "crossingsWithTime": [
+          {
+            "from": "ground",
+            "to": "stair",
+            "timeBefore": 0,
+            "timeAfter": 0,
+            "positionBefore": {
+              "x": 949,
+              "y": 652.0566406250027
+            },
+            "positionAfter": {
+              "x": 949,
+              "y": 651.583218025737
+            },
+            "exposure": false,
+            "assemblyExposure": false
+          },
+          {
+            "from": "stair",
+            "to": "half",
+            "timeBefore": 9966.666666666662,
+            "timeAfter": 9983.333333333328,
+            "positionBefore": {
+              "x": 949,
+              "y": 602.4653721205835
+            },
+            "positionAfter": {
+              "x": 949,
+              "y": 601.7850335789169
+            },
+            "exposure": false,
+            "assemblyExposure": false
+          }
+        ],
+        "recentExposure": [],
+        "productionApproved": false,
+        "diagnosticOnly": true,
+        "slot": {
+          "mode": "inserting",
+          "elapsedMs": 249.99999999999994,
+          "reason": null,
+          "held": true,
+          "lockEvents": 0,
+          "pose": {
+            "timeMs": 249.99999999999994,
+            "phase": "above-mouth",
+            "grip": [
+              955.41953125,
+              590.5,
+              258.544
+            ],
+            "tip": [
+              964.4,
+              590.5,
+              258.544
+            ],
+            "bounds": {
+              "min": [
+                955.2154296875,
+                590.2958984375,
+                257.544
+              ],
+              "max": [
+                964.6041015625,
+                590.7041015625,
+                259.544
+              ]
+            },
+            "seated": false,
+            "productionApproved": false
+          },
+          "beamStrokeWorld": 0,
+          "source": "authored-latch-state-not-mechanical-force",
+          "productionApproved": false
+        },
+        "history": [
+          {
+            "id": "interact",
+            "clockMs": 0,
+            "position": {
+              "x": 949,
+              "y": 699
+            },
+            "layerId": "ground",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "start",
+            "clockMs": 0,
+            "position": {
+              "x": 949,
+              "y": 645.6730060002801
+            },
+            "layerId": "stair",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "interact",
+            "clockMs": 10599.999999999973,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "inserting",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "cancel",
+            "clockMs": 10833.333333333298,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "withdrawing",
+            "elapsedMs": 233.3333333333333,
+            "lockEvents": 0
+          },
+          {
+            "id": "carried",
+            "clockMs": 11066.666666666622,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "interact",
+            "clockMs": 13300,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "inserting",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          }
+        ],
+        "lastPress": null,
+        "latchedCollider": false,
+        "ready": true,
+        "frames": 895,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "worldPerImage": 4.899521531100478
+      },
+      "latched": {
+        "unitId": "bell",
+        "layerId": "half",
+        "position": {
+          "x": 962.6067708333326,
+          "y": 596.3423252455839
+        },
+        "legal": true,
+        "transitionsTaken": [
+          "ground-enter-stair",
+          "stair-enter-half"
+        ],
+        "crossings": [
+          {
+            "id": "ground-enter-stair",
+            "fromLayer": "ground",
+            "toLayer": "stair",
+            "fromPosition": {
+              "x": 949,
+              "y": 652.0566406250027
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 652
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 651.583218025737
+            }
+          },
+          {
+            "id": "stair-enter-half",
+            "fromLayer": "stair",
+            "toLayer": "half",
+            "fromPosition": {
+              "x": 949,
+              "y": 602.4653721205835
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 602
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 601.7850335789169
+            }
+          }
+        ],
+        "blockedSteps": 0,
+        "simulationMs": 15733.33333333312,
+        "extraObstacleIds": {
+          "ground": [],
+          "half": [
+            "retained-rigid-sheath"
+          ],
+          "stair": []
+        },
+        "surfaceWalk": {
+          "fixedStepMs": 16.666666666666668,
+          "steps": 944,
+          "speedScalarWorldPerSecond": 0,
+          "commandedSpeedWorldPerSecond": 0,
+          "lastBudgetWorld": 0,
+          "totalBudgetWorld": 676.6666666666674,
+          "lastDistanceWorld": 0,
+          "totalDistanceWorld": 676.6666666665768,
+          "centerHeightWorld": 240,
+          "lastPath": [
+            {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839,
+              "z": 240
+            },
+            {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839,
+              "z": 240
+            }
+          ],
+          "supportPatchesApplied": false,
+          "dynamicFootBeamSupported": false,
+          "distanceMeaning": "center-path-on-original-ramp",
+          "productionApproved": false
+        },
+        "clockMs": 13300,
+        "motionRunning": false,
+        "paused": false,
+        "steps": 944,
+        "fixedStepMs": 16.666666666666668,
+        "mechanism": {
+          "timeMs": 13300,
+          "intervalId": "parked-north",
+          "nextKeyframe": "window-end-hold",
+          "fraction": 1,
+          "angleDegrees": 45,
+          "slideWorld": 362.56459330143537,
+          "pivot": {
+            "x": 949,
+            "y": 560,
+            "z": 560
+          },
+          "head": {
+            "x": 969.2050238452327,
+            "y": 560,
+            "z": 461.00505063388334
+          },
+          "ropeEnd": {
+            "x": 966.3185918673424,
+            "y": 560,
+            "z": 475.1471862576143
+          },
+          "headRadiusWorld": 20,
+          "finished": true
+        },
+        "exactContact": false,
+        "exposureSteps": 0,
+        "exactEndpointSteps": 0,
+        "lastExposure": {
+          "fromMs": 13300,
+          "toMs": 13300,
+          "actorEnvelope": {
+            "min": [
+              958.1165364583326,
+              591.8520908705839,
+              240
+            ],
+            "max": [
+              967.0970052083326,
+              600.8325596205839,
+              336
+            ]
+          },
+          "possibleExposure": false,
+          "intervals": [],
+          "exactEndpointContacts": {
+            "from": false,
+            "to": false
+          },
+          "kind": "conservative-continuous-sphere-bounds-not-damage",
+          "physicalPoseApproved": false
+        },
+        "assemblyExposureSteps": 0,
+        "lastAssemblyExposure": {
+          "fromMs": 13300,
+          "toMs": 13300,
+          "sampledFromMs": 13300,
+          "sampledToMs": 13300,
+          "actorEnvelope": {
+            "min": [
+              958.1165364583326,
+              591.8520908705839,
+              240
+            ],
+            "max": [
+              967.0970052083326,
+              600.8325596205839,
+              336
+            ]
+          },
+          "possibleExposure": false,
+          "componentIds": [],
+          "intervals": [
+            {
+              "fromMs": 13300,
+              "toMs": 13300,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            }
+          ],
+          "staticComponentIds": [],
+          "intervalLimitMs": 4,
+          "kind": "conservative-continuous-assembly-AABB-exposure-not-damage",
+          "supportReferencesExcluded": true,
+          "source": {
+            "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+            "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "width": 1254,
+            "height": 1254,
+            "actualViewImage": true,
+            "viewedOn": "2026-12-01"
+          },
+          "physicalPoseApproved": false,
+          "productionApproved": false
+        },
+        "recentAssemblyExposure": [],
+        "assemblyDiagnosticsConfigured": true,
+        "crossingsWithTime": [
+          {
+            "from": "ground",
+            "to": "stair",
+            "timeBefore": 0,
+            "timeAfter": 0,
+            "positionBefore": {
+              "x": 949,
+              "y": 652.0566406250027
+            },
+            "positionAfter": {
+              "x": 949,
+              "y": 651.583218025737
+            },
+            "exposure": false,
+            "assemblyExposure": false
+          },
+          {
+            "from": "stair",
+            "to": "half",
+            "timeBefore": 9966.666666666662,
+            "timeAfter": 9983.333333333328,
+            "positionBefore": {
+              "x": 949,
+              "y": 602.4653721205835
+            },
+            "positionAfter": {
+              "x": 949,
+              "y": 601.7850335789169
+            },
+            "exposure": false,
+            "assemblyExposure": false
+          }
+        ],
+        "recentExposure": [],
+        "productionApproved": false,
+        "diagnosticOnly": true,
+        "slot": {
+          "mode": "latched",
+          "elapsedMs": 900,
+          "reason": null,
+          "held": false,
+          "lockEvents": 1,
+          "pose": {
+            "timeMs": 900,
+            "phase": "positive-stop",
+            "grip": [
+              959.01953125,
+              590.5,
+              246
+            ],
+            "tip": [
+              968,
+              590.5,
+              246
+            ],
+            "bounds": {
+              "min": [
+                958.8154296875,
+                590.2958984375,
+                245
+              ],
+              "max": [
+                968.2041015625,
+                590.7041015625,
+                247
+              ]
+            },
+            "seated": true,
+            "productionApproved": false
+          },
+          "beamStrokeWorld": 0,
+          "source": "authored-latch-state-not-mechanical-force",
+          "productionApproved": false
+        },
+        "history": [
+          {
+            "id": "interact",
+            "clockMs": 0,
+            "position": {
+              "x": 949,
+              "y": 699
+            },
+            "layerId": "ground",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "start",
+            "clockMs": 0,
+            "position": {
+              "x": 949,
+              "y": 645.6730060002801
+            },
+            "layerId": "stair",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "interact",
+            "clockMs": 10599.999999999973,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "inserting",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "cancel",
+            "clockMs": 10833.333333333298,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "withdrawing",
+            "elapsedMs": 233.3333333333333,
+            "lockEvents": 0
+          },
+          {
+            "id": "carried",
+            "clockMs": 11066.666666666622,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "interact",
+            "clockMs": 13300,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "inserting",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "latched",
+            "clockMs": 13300,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "latched",
+            "elapsedMs": 900,
+            "lockEvents": 1
+          }
+        ],
+        "lastPress": null,
+        "latchedCollider": true,
+        "ready": true,
+        "frames": 951,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "worldPerImage": 4.899521531100478
+      }
+    },
+    {
+      "name": "Retained sheath blocks complete44 foot, repeated pressure/replay rejected, southwest withdrawal stays open",
+      "status": "PASS",
+      "pressed": {
+        "unitId": "bell",
+        "layerId": "half",
+        "position": {
+          "x": 962.6067708333326,
+          "y": 596.3423252455839
+        },
+        "legal": true,
+        "transitionsTaken": [
+          "ground-enter-stair",
+          "stair-enter-half"
+        ],
+        "crossings": [
+          {
+            "id": "ground-enter-stair",
+            "fromLayer": "ground",
+            "toLayer": "stair",
+            "fromPosition": {
+              "x": 949,
+              "y": 652.0566406250027
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 652
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 651.583218025737
+            }
+          },
+          {
+            "id": "stair-enter-half",
+            "fromLayer": "stair",
+            "toLayer": "half",
+            "fromPosition": {
+              "x": 949,
+              "y": 602.4653721205835
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 602
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 601.7850335789169
+            }
+          }
+        ],
+        "blockedSteps": 0,
+        "simulationMs": 15883.333333333114,
+        "extraObstacleIds": {
+          "ground": [],
+          "half": [
+            "retained-rigid-sheath"
+          ],
+          "stair": []
+        },
+        "surfaceWalk": {
+          "fixedStepMs": 16.666666666666668,
+          "steps": 953,
+          "speedScalarWorldPerSecond": 0,
+          "commandedSpeedWorldPerSecond": 0,
+          "lastBudgetWorld": 0,
+          "totalBudgetWorld": 676.6666666666674,
+          "lastDistanceWorld": 0,
+          "totalDistanceWorld": 676.6666666665768,
+          "centerHeightWorld": 240,
+          "lastPath": [
+            {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839,
+              "z": 240
+            },
+            {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839,
+              "z": 240
+            }
+          ],
+          "supportPatchesApplied": false,
+          "dynamicFootBeamSupported": false,
+          "distanceMeaning": "center-path-on-original-ramp",
+          "productionApproved": false
+        },
+        "clockMs": 13300,
+        "motionRunning": false,
+        "paused": false,
+        "steps": 953,
+        "fixedStepMs": 16.666666666666668,
+        "mechanism": {
+          "timeMs": 13300,
+          "intervalId": "parked-north",
+          "nextKeyframe": "window-end-hold",
+          "fraction": 1,
+          "angleDegrees": 45,
+          "slideWorld": 362.56459330143537,
+          "pivot": {
+            "x": 949,
+            "y": 560,
+            "z": 560
+          },
+          "head": {
+            "x": 969.2050238452327,
+            "y": 560,
+            "z": 461.00505063388334
+          },
+          "ropeEnd": {
+            "x": 966.3185918673424,
+            "y": 560,
+            "z": 475.1471862576143
+          },
+          "headRadiusWorld": 20,
+          "finished": true
+        },
+        "exactContact": false,
+        "exposureSteps": 0,
+        "exactEndpointSteps": 0,
+        "lastExposure": {
+          "fromMs": 13300,
+          "toMs": 13300,
+          "actorEnvelope": {
+            "min": [
+              958.1165364583326,
+              591.8520908705839,
+              240
+            ],
+            "max": [
+              967.0970052083326,
+              600.8325596205839,
+              336
+            ]
+          },
+          "possibleExposure": false,
+          "intervals": [],
+          "exactEndpointContacts": {
+            "from": false,
+            "to": false
+          },
+          "kind": "conservative-continuous-sphere-bounds-not-damage",
+          "physicalPoseApproved": false
+        },
+        "assemblyExposureSteps": 0,
+        "lastAssemblyExposure": {
+          "fromMs": 13300,
+          "toMs": 13300,
+          "sampledFromMs": 13300,
+          "sampledToMs": 13300,
+          "actorEnvelope": {
+            "min": [
+              958.1165364583326,
+              591.8520908705839,
+              240
+            ],
+            "max": [
+              967.0970052083326,
+              600.8325596205839,
+              336
+            ]
+          },
+          "possibleExposure": false,
+          "componentIds": [],
+          "intervals": [
+            {
+              "fromMs": 13300,
+              "toMs": 13300,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            }
+          ],
+          "staticComponentIds": [],
+          "intervalLimitMs": 4,
+          "kind": "conservative-continuous-assembly-AABB-exposure-not-damage",
+          "supportReferencesExcluded": true,
+          "source": {
+            "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+            "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "width": 1254,
+            "height": 1254,
+            "actualViewImage": true,
+            "viewedOn": "2026-12-01"
+          },
+          "physicalPoseApproved": false,
+          "productionApproved": false
+        },
+        "recentAssemblyExposure": [],
+        "assemblyDiagnosticsConfigured": true,
+        "crossingsWithTime": [
+          {
+            "from": "ground",
+            "to": "stair",
+            "timeBefore": 0,
+            "timeAfter": 0,
+            "positionBefore": {
+              "x": 949,
+              "y": 652.0566406250027
+            },
+            "positionAfter": {
+              "x": 949,
+              "y": 651.583218025737
+            },
+            "exposure": false,
+            "assemblyExposure": false
+          },
+          {
+            "from": "stair",
+            "to": "half",
+            "timeBefore": 9966.666666666662,
+            "timeAfter": 9983.333333333328,
+            "positionBefore": {
+              "x": 949,
+              "y": 602.4653721205835
+            },
+            "positionAfter": {
+              "x": 949,
+              "y": 601.7850335789169
+            },
+            "exposure": false,
+            "assemblyExposure": false
+          }
+        ],
+        "recentExposure": [],
+        "productionApproved": false,
+        "diagnosticOnly": true,
+        "slot": {
+          "mode": "latched",
+          "elapsedMs": 900,
+          "reason": null,
+          "held": false,
+          "lockEvents": 1,
+          "pose": {
+            "timeMs": 900,
+            "phase": "positive-stop",
+            "grip": [
+              959.01953125,
+              590.5,
+              246
+            ],
+            "tip": [
+              968,
+              590.5,
+              246
+            ],
+            "bounds": {
+              "min": [
+                958.8154296875,
+                590.2958984375,
+                245
+              ],
+              "max": [
+                968.2041015625,
+                590.7041015625,
+                247
+              ]
+            },
+            "seated": true,
+            "productionApproved": false
+          },
+          "beamStrokeWorld": 0,
+          "source": "authored-latch-state-not-mechanical-force",
+          "productionApproved": false
+        },
+        "history": [
+          {
+            "id": "interact",
+            "clockMs": 0,
+            "position": {
+              "x": 949,
+              "y": 699
+            },
+            "layerId": "ground",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "start",
+            "clockMs": 0,
+            "position": {
+              "x": 949,
+              "y": 645.6730060002801
+            },
+            "layerId": "stair",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "interact",
+            "clockMs": 10599.999999999973,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "inserting",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "cancel",
+            "clockMs": 10833.333333333298,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "withdrawing",
+            "elapsedMs": 233.3333333333333,
+            "lockEvents": 0
+          },
+          {
+            "id": "carried",
+            "clockMs": 11066.666666666622,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "interact",
+            "clockMs": 13300,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "inserting",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "latched",
+            "clockMs": 13300,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "latched",
+            "elapsedMs": 900,
+            "lockEvents": 1
+          },
+          {
+            "id": "press-after-latch",
+            "clockMs": 13300,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "latched",
+            "elapsedMs": 900,
+            "lockEvents": 1
+          }
+        ],
+        "lastPress": {
+          "requestedStrokeWorld": 4,
+          "allowedStrokeWorld": 0,
+          "retriggerAllowed": false,
+          "latchConstraintOnly": true,
+          "forceVerified": false
+        },
+        "latchedCollider": true,
+        "ready": true,
+        "frames": 961,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "worldPerImage": 4.899521531100478
+      },
+      "blocked": {
+        "unitId": "bell",
+        "layerId": "half",
+        "position": {
+          "x": 959.8854166666662,
+          "y": 595.6619867039173
+        },
+        "legal": true,
+        "transitionsTaken": [
+          "ground-enter-stair",
+          "stair-enter-half"
+        ],
+        "crossings": [
+          {
+            "id": "ground-enter-stair",
+            "fromLayer": "ground",
+            "toLayer": "stair",
+            "fromPosition": {
+              "x": 949,
+              "y": 652.0566406250027
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 652
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 651.583218025737
+            }
+          },
+          {
+            "id": "stair-enter-half",
+            "fromLayer": "stair",
+            "toLayer": "half",
+            "fromPosition": {
+              "x": 949,
+              "y": 602.4653721205835
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 602
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 601.7850335789169
+            }
+          }
+        ],
+        "blockedSteps": 43,
+        "simulationMs": 16766.666666666457,
+        "extraObstacleIds": {
+          "ground": [],
+          "half": [
+            "retained-rigid-sheath"
+          ],
+          "stair": []
+        },
+        "surfaceWalk": {
+          "fixedStepMs": 16.666666666666668,
+          "steps": 1006,
+          "speedScalarWorldPerSecond": 133.33333333333331,
+          "commandedSpeedWorldPerSecond": 0,
+          "lastBudgetWorld": 0,
+          "totalBudgetWorld": 836.6666666666691,
+          "lastDistanceWorld": 0,
+          "totalDistanceWorld": 693.333333333242,
+          "centerHeightWorld": 240,
+          "lastPath": [
+            {
+              "x": 959.8854166666662,
+              "y": 595.6619867039173,
+              "z": 240
+            },
+            {
+              "x": 959.8854166666662,
+              "y": 595.6619867039173,
+              "z": 240
+            }
+          ],
+          "supportPatchesApplied": false,
+          "dynamicFootBeamSupported": false,
+          "distanceMeaning": "center-path-on-original-ramp",
+          "productionApproved": false
+        },
+        "clockMs": 13300,
+        "motionRunning": false,
+        "paused": false,
+        "steps": 1006,
+        "fixedStepMs": 16.666666666666668,
+        "mechanism": {
+          "timeMs": 13300,
+          "intervalId": "parked-north",
+          "nextKeyframe": "window-end-hold",
+          "fraction": 1,
+          "angleDegrees": 45,
+          "slideWorld": 362.56459330143537,
+          "pivot": {
+            "x": 949,
+            "y": 560,
+            "z": 560
+          },
+          "head": {
+            "x": 969.2050238452327,
+            "y": 560,
+            "z": 461.00505063388334
+          },
+          "ropeEnd": {
+            "x": 966.3185918673424,
+            "y": 560,
+            "z": 475.1471862576143
+          },
+          "headRadiusWorld": 20,
+          "finished": true
+        },
+        "exactContact": false,
+        "exposureSteps": 0,
+        "exactEndpointSteps": 0,
+        "lastExposure": {
+          "fromMs": 13300,
+          "toMs": 13300,
+          "actorEnvelope": {
+            "min": [
+              955.3951822916662,
+              591.1717523289173,
+              240
+            ],
+            "max": [
+              964.3756510416662,
+              600.1522210789173,
+              328
+            ]
+          },
+          "possibleExposure": false,
+          "intervals": [],
+          "exactEndpointContacts": {
+            "from": false,
+            "to": false
+          },
+          "kind": "conservative-continuous-sphere-bounds-not-damage",
+          "physicalPoseApproved": false
+        },
+        "assemblyExposureSteps": 0,
+        "lastAssemblyExposure": {
+          "fromMs": 13300,
+          "toMs": 13300,
+          "sampledFromMs": 13300,
+          "sampledToMs": 13300,
+          "actorEnvelope": {
+            "min": [
+              955.3951822916662,
+              591.1717523289173,
+              240
+            ],
+            "max": [
+              964.3756510416662,
+              600.1522210789173,
+              328
+            ]
+          },
+          "possibleExposure": false,
+          "componentIds": [],
+          "intervals": [
+            {
+              "fromMs": 13300,
+              "toMs": 13300,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            }
+          ],
+          "staticComponentIds": [],
+          "intervalLimitMs": 4,
+          "kind": "conservative-continuous-assembly-AABB-exposure-not-damage",
+          "supportReferencesExcluded": true,
+          "source": {
+            "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+            "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "width": 1254,
+            "height": 1254,
+            "actualViewImage": true,
+            "viewedOn": "2026-12-01"
+          },
+          "physicalPoseApproved": false,
+          "productionApproved": false
+        },
+        "recentAssemblyExposure": [],
+        "assemblyDiagnosticsConfigured": true,
+        "crossingsWithTime": [
+          {
+            "from": "ground",
+            "to": "stair",
+            "timeBefore": 0,
+            "timeAfter": 0,
+            "positionBefore": {
+              "x": 949,
+              "y": 652.0566406250027
+            },
+            "positionAfter": {
+              "x": 949,
+              "y": 651.583218025737
+            },
+            "exposure": false,
+            "assemblyExposure": false
+          },
+          {
+            "from": "stair",
+            "to": "half",
+            "timeBefore": 9966.666666666662,
+            "timeAfter": 9983.333333333328,
+            "positionBefore": {
+              "x": 949,
+              "y": 602.4653721205835
+            },
+            "positionAfter": {
+              "x": 949,
+              "y": 601.7850335789169
+            },
+            "exposure": false,
+            "assemblyExposure": false
+          }
+        ],
+        "recentExposure": [],
+        "productionApproved": false,
+        "diagnosticOnly": true,
+        "slot": {
+          "mode": "latched",
+          "elapsedMs": 900,
+          "reason": null,
+          "held": false,
+          "lockEvents": 1,
+          "pose": {
+            "timeMs": 900,
+            "phase": "positive-stop",
+            "grip": [
+              959.01953125,
+              590.5,
+              246
+            ],
+            "tip": [
+              968,
+              590.5,
+              246
+            ],
+            "bounds": {
+              "min": [
+                958.8154296875,
+                590.2958984375,
+                245
+              ],
+              "max": [
+                968.2041015625,
+                590.7041015625,
+                247
+              ]
+            },
+            "seated": true,
+            "productionApproved": false
+          },
+          "beamStrokeWorld": 0,
+          "source": "authored-latch-state-not-mechanical-force",
+          "productionApproved": false
+        },
+        "history": [
+          {
+            "id": "interact",
+            "clockMs": 0,
+            "position": {
+              "x": 949,
+              "y": 699
+            },
+            "layerId": "ground",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "start",
+            "clockMs": 0,
+            "position": {
+              "x": 949,
+              "y": 645.6730060002801
+            },
+            "layerId": "stair",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "interact",
+            "clockMs": 10599.999999999973,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "inserting",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "cancel",
+            "clockMs": 10833.333333333298,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "withdrawing",
+            "elapsedMs": 233.3333333333333,
+            "lockEvents": 0
+          },
+          {
+            "id": "carried",
+            "clockMs": 11066.666666666622,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "interact",
+            "clockMs": 13300,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "inserting",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "latched",
+            "clockMs": 13300,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "latched",
+            "elapsedMs": 900,
+            "lockEvents": 1
+          },
+          {
+            "id": "press-after-latch",
+            "clockMs": 13300,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "latched",
+            "elapsedMs": 900,
+            "lockEvents": 1
+          }
+        ],
+        "lastPress": {
+          "requestedStrokeWorld": 4,
+          "allowedStrokeWorld": 0,
+          "retriggerAllowed": false,
+          "latchConstraintOnly": true,
+          "forceVerified": false
+        },
+        "latchedCollider": true,
+        "ready": true,
+        "frames": 1013,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "worldPerImage": 4.899521531100478
+      },
+      "escaped": {
+        "unitId": "bell",
+        "layerId": "stair",
+        "position": {
+          "x": 949.0000000000001,
+          "y": 616.4250336691732
+        },
+        "legal": true,
+        "transitionsTaken": [
+          "ground-enter-stair",
+          "stair-enter-half",
+          "half-return-stair"
+        ],
+        "crossings": [
+          {
+            "id": "ground-enter-stair",
+            "fromLayer": "ground",
+            "toLayer": "stair",
+            "fromPosition": {
+              "x": 949,
+              "y": 652.0566406250027
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 652
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 651.583218025737
+            }
+          },
+          {
+            "id": "stair-enter-half",
+            "fromLayer": "stair",
+            "toLayer": "half",
+            "fromPosition": {
+              "x": 949,
+              "y": 602.4653721205835
+            },
+            "seamPosition": {
+              "x": 949,
+              "y": 602
+            },
+            "toPosition": {
+              "x": 949,
+              "y": 601.7850335789169
+            }
+          },
+          {
+            "id": "half-return-stair",
+            "fromLayer": "half",
+            "toLayer": "stair",
+            "fromPosition": {
+              "x": 949.0000000000001,
+              "y": 601.7850335789169
+            },
+            "seamPosition": {
+              "x": 949.0000000000001,
+              "y": 602
+            },
+            "toPosition": {
+              "x": 949.0000000000001,
+              "y": 602.4653721205835
+            }
+          }
+        ],
+        "blockedSteps": 43,
+        "simulationMs": 17699.999999999858,
+        "extraObstacleIds": {
+          "ground": [],
+          "half": [
+            "retained-rigid-sheath"
+          ],
+          "stair": []
+        },
+        "surfaceWalk": {
+          "fixedStepMs": 16.666666666666668,
+          "steps": 1062,
+          "speedScalarWorldPerSecond": 200,
+          "commandedSpeedWorldPerSecond": 200,
+          "lastBudgetWorld": 3.3333333333333335,
+          "totalBudgetWorld": 1012.2222222222266,
+          "lastDistanceWorld": 3.333333333332618,
+          "totalDistanceWorld": 868.8888888887781,
+          "centerHeightWorld": 194.0452708954188,
+          "lastPath": [
+            {
+              "x": 949.0000000000001,
+              "y": 615.9704019749073,
+              "z": 196.52508013686924
+            },
+            {
+              "x": 949.0000000000001,
+              "y": 616.4250336691732,
+              "z": 194.0452708954188
+            }
+          ],
+          "supportPatchesApplied": false,
+          "dynamicFootBeamSupported": false,
+          "distanceMeaning": "center-path-on-original-ramp",
+          "productionApproved": false
+        },
+        "clockMs": 13300,
+        "motionRunning": false,
+        "paused": false,
+        "steps": 1062,
+        "fixedStepMs": 16.666666666666668,
+        "mechanism": {
+          "timeMs": 13300,
+          "intervalId": "parked-north",
+          "nextKeyframe": "window-end-hold",
+          "fraction": 1,
+          "angleDegrees": 45,
+          "slideWorld": 362.56459330143537,
+          "pivot": {
+            "x": 949,
+            "y": 560,
+            "z": 560
+          },
+          "head": {
+            "x": 969.2050238452327,
+            "y": 560,
+            "z": 461.00505063388334
+          },
+          "ropeEnd": {
+            "x": 966.3185918673424,
+            "y": 560,
+            "z": 475.1471862576143
+          },
+          "headRadiusWorld": 20,
+          "finished": true
+        },
+        "exactContact": false,
+        "exposureSteps": 0,
+        "exactEndpointSteps": 0,
+        "lastExposure": {
+          "fromMs": 13300,
+          "toMs": 13300,
+          "actorEnvelope": {
+            "min": [
+              944.5097656250001,
+              611.4801675999073,
+              169.5530833954188
+            ],
+            "max": [
+              953.4902343750001,
+              620.9152680441732,
+              309.01726763686924
+            ]
+          },
+          "possibleExposure": false,
+          "intervals": [],
+          "exactEndpointContacts": {
+            "from": false,
+            "to": false
+          },
+          "kind": "conservative-continuous-sphere-bounds-not-damage",
+          "physicalPoseApproved": false
+        },
+        "assemblyExposureSteps": 0,
+        "lastAssemblyExposure": {
+          "fromMs": 13300,
+          "toMs": 13300,
+          "sampledFromMs": 13300,
+          "sampledToMs": 13300,
+          "actorEnvelope": {
+            "min": [
+              944.5097656250001,
+              611.4801675999073,
+              169.5530833954188
+            ],
+            "max": [
+              953.4902343750001,
+              620.9152680441732,
+              309.01726763686924
+            ]
+          },
+          "possibleExposure": false,
+          "componentIds": [],
+          "intervals": [
+            {
+              "fromMs": 13300,
+              "toMs": 13300,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            }
+          ],
+          "staticComponentIds": [],
+          "intervalLimitMs": 4,
+          "kind": "conservative-continuous-assembly-AABB-exposure-not-damage",
+          "supportReferencesExcluded": true,
+          "source": {
+            "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+            "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "width": 1254,
+            "height": 1254,
+            "actualViewImage": true,
+            "viewedOn": "2026-12-01"
+          },
+          "physicalPoseApproved": false,
+          "productionApproved": false
+        },
+        "recentAssemblyExposure": [],
+        "assemblyDiagnosticsConfigured": true,
+        "crossingsWithTime": [
+          {
+            "from": "ground",
+            "to": "stair",
+            "timeBefore": 0,
+            "timeAfter": 0,
+            "positionBefore": {
+              "x": 949,
+              "y": 652.0566406250027
+            },
+            "positionAfter": {
+              "x": 949,
+              "y": 651.583218025737
+            },
+            "exposure": false,
+            "assemblyExposure": false
+          },
+          {
+            "from": "stair",
+            "to": "half",
+            "timeBefore": 9966.666666666662,
+            "timeAfter": 9983.333333333328,
+            "positionBefore": {
+              "x": 949,
+              "y": 602.4653721205835
+            },
+            "positionAfter": {
+              "x": 949,
+              "y": 601.7850335789169
+            },
+            "exposure": false,
+            "assemblyExposure": false
+          },
+          {
+            "from": "half",
+            "to": "stair",
+            "timeBefore": 13300,
+            "timeAfter": 13300,
+            "positionBefore": {
+              "x": 949.0000000000001,
+              "y": 601.7850335789169
+            },
+            "positionAfter": {
+              "x": 949.0000000000001,
+              "y": 602.4653721205835
+            },
+            "exposure": false,
+            "assemblyExposure": false
+          }
+        ],
+        "recentExposure": [],
+        "productionApproved": false,
+        "diagnosticOnly": true,
+        "slot": {
+          "mode": "latched",
+          "elapsedMs": 900,
+          "reason": null,
+          "held": false,
+          "lockEvents": 1,
+          "pose": {
+            "timeMs": 900,
+            "phase": "positive-stop",
+            "grip": [
+              959.01953125,
+              590.5,
+              246
+            ],
+            "tip": [
+              968,
+              590.5,
+              246
+            ],
+            "bounds": {
+              "min": [
+                958.8154296875,
+                590.2958984375,
+                245
+              ],
+              "max": [
+                968.2041015625,
+                590.7041015625,
+                247
+              ]
+            },
+            "seated": true,
+            "productionApproved": false
+          },
+          "beamStrokeWorld": 0,
+          "source": "authored-latch-state-not-mechanical-force",
+          "productionApproved": false
+        },
+        "history": [
+          {
+            "id": "interact",
+            "clockMs": 0,
+            "position": {
+              "x": 949,
+              "y": 699
+            },
+            "layerId": "ground",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "start",
+            "clockMs": 0,
+            "position": {
+              "x": 949,
+              "y": 645.6730060002801
+            },
+            "layerId": "stair",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "interact",
+            "clockMs": 10599.999999999973,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "inserting",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "cancel",
+            "clockMs": 10833.333333333298,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "withdrawing",
+            "elapsedMs": 233.3333333333333,
+            "lockEvents": 0
+          },
+          {
+            "id": "carried",
+            "clockMs": 11066.666666666622,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "carried",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "interact",
+            "clockMs": 13300,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "inserting",
+            "elapsedMs": 0,
+            "lockEvents": 0
+          },
+          {
+            "id": "latched",
+            "clockMs": 13300,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "latched",
+            "elapsedMs": 900,
+            "lockEvents": 1
+          },
+          {
+            "id": "press-after-latch",
+            "clockMs": 13300,
+            "position": {
+              "x": 962.6067708333326,
+              "y": 596.3423252455839
+            },
+            "layerId": "half",
+            "slotMode": "latched",
+            "elapsedMs": 900,
+            "lockEvents": 1
+          }
+        ],
+        "lastPress": {
+          "requestedStrokeWorld": 4,
+          "allowedStrokeWorld": 0,
+          "retriggerAllowed": false,
+          "latchConstraintOnly": true,
+          "forceVerified": false
+        },
+        "latchedCollider": true,
+        "ready": true,
+        "frames": 1069,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "worldPerImage": 4.899521531100478
+      }
+    },
+    {
+      "name": "Reset removes retained solid only; narrow page and zero diagnostics",
+      "status": "PASS",
+      "reset": {
+        "unitId": "bell",
+        "layerId": "ground",
+        "position": {
+          "x": 949,
+          "y": 699
+        },
+        "legal": true,
+        "transitionsTaken": [],
+        "crossings": [],
+        "blockedSteps": 0,
+        "simulationMs": 33.333333333333336,
+        "extraObstacleIds": {
+          "ground": [],
+          "half": [],
+          "stair": []
+        },
+        "surfaceWalk": {
+          "fixedStepMs": 16.666666666666668,
+          "steps": 2,
+          "speedScalarWorldPerSecond": 0,
+          "commandedSpeedWorldPerSecond": 0,
+          "lastBudgetWorld": 0,
+          "totalBudgetWorld": 0,
+          "lastDistanceWorld": 0,
+          "totalDistanceWorld": 0,
+          "centerHeightWorld": 0,
+          "lastPath": [
+            {
+              "x": 949,
+              "y": 699,
+              "z": 0
+            },
+            {
+              "x": 949,
+              "y": 699,
+              "z": 0
+            }
+          ],
+          "supportPatchesApplied": false,
+          "dynamicFootBeamSupported": false,
+          "distanceMeaning": "center-path-on-original-ramp",
+          "productionApproved": false
+        },
+        "clockMs": 0,
+        "motionRunning": false,
+        "paused": false,
+        "steps": 2,
+        "fixedStepMs": 16.666666666666668,
+        "mechanism": {
+          "timeMs": 0,
+          "intervalId": "held",
+          "nextKeyframe": "outgoing-start",
+          "fraction": 0,
+          "angleDegrees": -45,
+          "slideWorld": 0,
+          "pivot": {
+            "x": 949,
+            "y": 634,
+            "z": 330.1818181818182
+          },
+          "head": {
+            "x": 928.7949761547673,
+            "y": 634,
+            "z": 231.18686881570153
+          },
+          "ropeEnd": {
+            "x": 931.6814081326576,
+            "y": 634,
+            "z": 245.32900443943248
+          },
+          "headRadiusWorld": 20,
+          "finished": false
+        },
+        "exactContact": false,
+        "exposureSteps": 0,
+        "exactEndpointSteps": 0,
+        "lastExposure": {
+          "fromMs": 0,
+          "toMs": 0,
+          "actorEnvelope": {
+            "min": [
+              944.509765625,
+              694.509765625,
+              0
+            ],
+            "max": [
+              953.490234375,
+              703.490234375,
+              88
+            ]
+          },
+          "possibleExposure": false,
+          "intervals": [],
+          "exactEndpointContacts": {
+            "from": false,
+            "to": false
+          },
+          "kind": "conservative-continuous-sphere-bounds-not-damage",
+          "physicalPoseApproved": false
+        },
+        "assemblyExposureSteps": 0,
+        "lastAssemblyExposure": {
+          "fromMs": 0,
+          "toMs": 0,
+          "sampledFromMs": 0,
+          "sampledToMs": 0,
+          "actorEnvelope": {
+            "min": [
+              944.509765625,
+              694.509765625,
+              0
+            ],
+            "max": [
+              953.490234375,
+              703.490234375,
+              88
+            ]
+          },
+          "possibleExposure": false,
+          "componentIds": [],
+          "intervals": [
+            {
+              "fromMs": 0,
+              "toMs": 0,
+              "componentIds": [],
+              "movingComponentIds": [],
+              "staticComponentIds": [],
+              "derivativeBounds": {
+                "slideWorldPerMs": 0,
+                "pivotWorldPerMs": 0,
+                "angleRadiansPerMs": 0
+              }
+            }
+          ],
+          "staticComponentIds": [],
+          "intervalLimitMs": 4,
+          "kind": "conservative-continuous-assembly-AABB-exposure-not-damage",
+          "supportReferencesExcluded": true,
+          "source": {
+            "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+            "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+            "width": 1254,
+            "height": 1254,
+            "actualViewImage": true,
+            "viewedOn": "2026-12-01"
+          },
+          "physicalPoseApproved": false,
+          "productionApproved": false
+        },
+        "recentAssemblyExposure": [],
+        "assemblyDiagnosticsConfigured": true,
+        "crossingsWithTime": [],
+        "recentExposure": [],
+        "productionApproved": false,
+        "diagnosticOnly": true,
+        "slot": {
+          "mode": "carried",
+          "elapsedMs": 0,
+          "reason": null,
+          "held": true,
+          "lockEvents": 0,
+          "pose": {
+            "timeMs": 0,
+            "phase": "held-clear",
+            "grip": [
+              958,
+              590.5,
+              274
+            ],
+            "tip": [
+              966.98046875,
+              590.5,
+              274
+            ],
+            "bounds": {
+              "min": [
+                957.7958984375,
+                590.2958984375,
+                273
+              ],
+              "max": [
+                967.1845703125,
+                590.7041015625,
+                275
+              ]
+            },
+            "seated": false,
+            "productionApproved": false
+          },
+          "beamStrokeWorld": 0,
+          "source": "authored-latch-state-not-mechanical-force",
+          "productionApproved": false
+        },
+        "history": [],
+        "lastPress": null,
+        "latchedCollider": false,
+        "ready": true,
+        "frames": 1072,
+        "keys": [],
+        "sourceSha": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8",
+        "worldPerImage": 4.899521531100478
+      }
+    }
+  ],
+  "samples": [
+    {
+      "position": {
+        "x": 949,
+        "y": 699
+      },
+      "layerId": "ground",
+      "clockMs": 0,
+      "simulationMs": 0,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 0,
+      "budget": 0
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 692.1966145833338
+      },
+      "layerId": "ground",
+      "clockMs": 0,
+      "simulationMs": 183.33333333333331,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 33.33333333333091,
+      "budget": 33.33333333333333
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 687.4342447916674
+      },
+      "layerId": "ground",
+      "clockMs": 0,
+      "simulationMs": 300,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 56.66666666666292,
+      "budget": 56.66666666666668
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 684.0325520833343
+      },
+      "layerId": "ground",
+      "clockMs": 0,
+      "simulationMs": 400.0000000000001,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 73.33333333332864,
+      "budget": 73.33333333333334
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 679.9505208333345
+      },
+      "layerId": "ground",
+      "clockMs": 0,
+      "simulationMs": 500.0000000000002,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 93.3333333333275,
+      "budget": 93.33333333333331
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 675.8684895833347
+      },
+      "layerId": "ground",
+      "clockMs": 0,
+      "simulationMs": 600,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 113.33333333332637,
+      "budget": 113.33333333333329
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 671.786458333335
+      },
+      "layerId": "ground",
+      "clockMs": 0,
+      "simulationMs": 699.9999999999998,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 133.33333333332524,
+      "budget": 133.3333333333333
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 667.7044270833352
+      },
+      "layerId": "ground",
+      "clockMs": 0,
+      "simulationMs": 799.9999999999995,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 153.3333333333241,
+      "budget": 153.33333333333334
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 664.302734375002
+      },
+      "layerId": "ground",
+      "clockMs": 0,
+      "simulationMs": 883.3333333333327,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 169.99999999998983,
+      "budget": 170.00000000000006
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 660.2207031250023
+      },
+      "layerId": "ground",
+      "clockMs": 0,
+      "simulationMs": 999.9999999999991,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 189.9999999999887,
+      "budget": 190.0000000000001
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 656.1386718750025
+      },
+      "layerId": "ground",
+      "clockMs": 0,
+      "simulationMs": 1099.9999999999993,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 209.99999999998755,
+      "budget": 210.00000000000017
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 652.0566406250027
+      },
+      "layerId": "ground",
+      "clockMs": 0,
+      "simulationMs": 1199.9999999999998,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 229.99999999998641,
+      "budget": 230.00000000000023
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 649.3100595544074
+      },
+      "layerId": "stair",
+      "clockMs": 0,
+      "simulationMs": 1300,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 249.99999999998235,
+      "budget": 250.00000000000028
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 647.4915327773438
+      },
+      "layerId": "stair",
+      "clockMs": 0,
+      "simulationMs": 1366.666666666667,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 263.33333333331285,
+      "budget": 263.3333333333336
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 646.5822693888119
+      },
+      "layerId": "stair",
+      "clockMs": 0,
+      "simulationMs": 1416.6666666666672,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 269.9999999999781,
+      "budget": 270.0000000000002
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 645.6730060002801
+      },
+      "layerId": "stair",
+      "clockMs": 0,
+      "simulationMs": 1450.0000000000007,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 276.6666666666434,
+      "budget": 276.66666666666686
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 645.6730060002801
+      },
+      "layerId": "stair",
+      "clockMs": 16.666666666666668,
+      "simulationMs": 1466.6666666666674,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 276.6666666666434,
+      "budget": 276.66666666666686
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 642.9452158346847
+      },
+      "layerId": "stair",
+      "clockMs": 3983.3333333333194,
+      "simulationMs": 5433.333333333342,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 296.6666666666384,
+      "budget": 296.66666666666674
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 639.7627939748234
+      },
+      "layerId": "stair",
+      "clockMs": 4099.999999999985,
+      "simulationMs": 5550.000000000011,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 319.9999999999668,
+      "budget": 319.99999999999994
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 637.0350038092279
+      },
+      "layerId": "stair",
+      "clockMs": 4199.999999999987,
+      "simulationMs": 5650.000000000013,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 339.9999999999626,
+      "budget": 339.99999999999983
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 634.3072136436324
+      },
+      "layerId": "stair",
+      "clockMs": 4299.999999999989,
+      "simulationMs": 5750.000000000015,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 359.9999999999584,
+      "budget": 359.9999999999997
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 631.124791783771
+      },
+      "layerId": "stair",
+      "clockMs": 4416.666666666658,
+      "simulationMs": 5866.666666666683,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 383.3333333332868,
+      "budget": 383.3333333333329
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 628.8516333124414
+      },
+      "layerId": "stair",
+      "clockMs": 4499.999999999993,
+      "simulationMs": 5950.000000000018,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 399.99999999995,
+      "budget": 399.9999999999995
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 626.123843146846
+      },
+      "layerId": "stair",
+      "clockMs": 4599.9999999999945,
+      "simulationMs": 6050.00000000002,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 419.99999999994577,
+      "budget": 419.9999999999994
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 623.8506846755164
+      },
+      "layerId": "stair",
+      "clockMs": 4683.333333333329,
+      "simulationMs": 6133.333333333355,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 436.66666666660893,
+      "budget": 436.66666666666595
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 621.1228945099209
+      },
+      "layerId": "stair",
+      "clockMs": 4783.333333333331,
+      "simulationMs": 6233.333333333357,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 456.6666666666047,
+      "budget": 456.66666666666583
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 618.3951043443254
+      },
+      "layerId": "stair",
+      "clockMs": 4883.333333333333,
+      "simulationMs": 6333.3333333333585,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 476.6666666666005,
+      "budget": 476.6666666666657
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 616.5765775672618
+      },
+      "layerId": "stair",
+      "clockMs": 4950.000000000001,
+      "simulationMs": 6400.000000000026,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 489.99999999993105,
+      "budget": 489.999999999999
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 616.1219458729959
+      },
+      "layerId": "stair",
+      "clockMs": 4966.666666666668,
+      "simulationMs": 6416.666666666693,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 493.3333333332637,
+      "budget": 493.3333333333323
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 614.3034190959323
+      },
+      "layerId": "stair",
+      "clockMs": 9583.333333333343,
+      "simulationMs": 11033.33333333329,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 506.66666666659336,
+      "budget": 506.66666666666555
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 611.5756289303368
+      },
+      "layerId": "stair",
+      "clockMs": 9700.000000000005,
+      "simulationMs": 11149.999999999953,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 526.6666666665891,
+      "budget": 526.6666666666657
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 608.3932070704755
+      },
+      "layerId": "stair",
+      "clockMs": 9816.666666666668,
+      "simulationMs": 11266.666666666615,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 549.9999999999173,
+      "budget": 549.9999999999993
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 605.18672628725
+      },
+      "layerId": "stair",
+      "clockMs": 9899.999999999998,
+      "simulationMs": 11349.999999999945,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 566.6666666665831,
+      "budget": 566.6666666666662
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 600.4243564955837
+      },
+      "layerId": "half",
+      "clockMs": 10016.66666666666,
+      "simulationMs": 11466.666666666608,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 589.9999999999151,
+      "budget": 589.9999999999998
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 597.0226637872505
+      },
+      "layerId": "half",
+      "clockMs": 10099.99999999999,
+      "simulationMs": 11549.999999999938,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 606.6666666665808,
+      "budget": 606.6666666666666
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 596.3423252455839
+      },
+      "layerId": "half",
+      "clockMs": 10133.333333333323,
+      "simulationMs": 11583.33333333327,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 609.9999999999139,
+      "budget": 610
+    },
+    {
+      "position": {
+        "x": 953.7623697916664,
+        "y": 596.3423252455839
+      },
+      "layerId": "half",
+      "clockMs": 10249.999999999985,
+      "simulationMs": 11699.999999999933,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 633.333333333246,
+      "budget": 633.3333333333336
+    },
+    {
+      "position": {
+        "x": 957.8444010416662,
+        "y": 596.3423252455839
+      },
+      "layerId": "half",
+      "clockMs": 10349.999999999982,
+      "simulationMs": 11799.999999999929,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 653.3333333332448,
+      "budget": 653.3333333333338
+    },
+    {
+      "position": {
+        "x": 962.6067708333326,
+        "y": 596.3423252455839
+      },
+      "layerId": "half",
+      "clockMs": 10466.666666666644,
+      "simulationMs": 11916.666666666591,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 676.6666666665768,
+      "budget": 676.6666666666674
+    },
+    {
+      "position": {
+        "x": 962.6067708333326,
+        "y": 596.3423252455839
+      },
+      "layerId": "half",
+      "clockMs": 10616.666666666639,
+      "simulationMs": 12066.666666666586,
+      "slot": "inserting",
+      "elapsed": 16.666666666666668,
+      "distance": 676.6666666665768,
+      "budget": 676.6666666666674
+    },
+    {
+      "position": {
+        "x": 962.6067708333326,
+        "y": 596.3423252455839
+      },
+      "layerId": "half",
+      "clockMs": 10866.66666666663,
+      "simulationMs": 12316.666666666577,
+      "slot": "withdrawing",
+      "elapsed": 199.99999999999997,
+      "distance": 676.6666666665768,
+      "budget": 676.6666666666674
+    },
+    {
+      "position": {
+        "x": 962.6067708333326,
+        "y": 596.3423252455839
+      },
+      "layerId": "half",
+      "clockMs": 13300,
+      "simulationMs": 14799.99999999982,
+      "slot": "inserting",
+      "elapsed": 16.666666666666668,
+      "distance": 676.6666666665768,
+      "budget": 676.6666666666674
+    },
+    {
+      "position": {
+        "x": 962.6067708333326,
+        "y": 596.3423252455839
+      },
+      "layerId": "half",
+      "clockMs": 13300,
+      "simulationMs": 15033.333333333145,
+      "slot": "inserting",
+      "elapsed": 249.99999999999994,
+      "distance": 676.6666666665768,
+      "budget": 676.6666666666674
+    },
+    {
+      "position": {
+        "x": 962.6067708333326,
+        "y": 596.3423252455839
+      },
+      "layerId": "half",
+      "clockMs": 13300,
+      "simulationMs": 15883.333333333114,
+      "slot": "latched",
+      "elapsed": 900,
+      "distance": 676.6666666665768,
+      "budget": 676.6666666666674
+    },
+    {
+      "position": {
+        "x": 962.6067708333326,
+        "y": 596.3423252455839
+      },
+      "layerId": "half",
+      "clockMs": 13300,
+      "simulationMs": 15933.333333333112,
+      "slot": "latched",
+      "elapsed": 900,
+      "distance": 676.6666666665768,
+      "budget": 676.6666666666674
+    },
+    {
+      "position": {
+        "x": 960.5657552083328,
+        "y": 596.3423252455839
+      },
+      "layerId": "half",
+      "clockMs": 13300,
+      "simulationMs": 15999.999999999778,
+      "slot": "latched",
+      "elapsed": 900,
+      "distance": 686.6666666665757,
+      "budget": 686.6666666666674
+    },
+    {
+      "position": {
+        "x": 959.8854166666662,
+        "y": 596.3423252455839
+      },
+      "layerId": "half",
+      "clockMs": 13300,
+      "simulationMs": 16016.666666666444,
+      "slot": "latched",
+      "elapsed": 900,
+      "distance": 689.9999999999088,
+      "budget": 690.0000000000008
+    },
+    {
+      "position": {
+        "x": 959.8854166666662,
+        "y": 595.6619867039173
+      },
+      "layerId": "half",
+      "clockMs": 13300,
+      "simulationMs": 16749.99999999979,
+      "slot": "latched",
+      "elapsed": 900,
+      "distance": 693.333333333242,
+      "budget": 836.6666666666691
+    },
+    {
+      "position": {
+        "x": 955.1230468749998,
+        "y": 595.6619867039173
+      },
+      "layerId": "half",
+      "clockMs": 13300,
+      "simulationMs": 16883.333333333132,
+      "slot": "latched",
+      "elapsed": 900,
+      "distance": 716.666666666574,
+      "budget": 860.0000000000027
+    },
+    {
+      "position": {
+        "x": 951.041015625,
+        "y": 595.6619867039173
+      },
+      "layerId": "half",
+      "clockMs": 13300,
+      "simulationMs": 16999.999999999807,
+      "slot": "latched",
+      "elapsed": 900,
+      "distance": 736.6666666665728,
+      "budget": 880.000000000003
+    },
+    {
+      "position": {
+        "x": 949.0000000000001,
+        "y": 595.6619867039173
+      },
+      "layerId": "half",
+      "clockMs": 13300,
+      "simulationMs": 17049.99999999981,
+      "slot": "latched",
+      "elapsed": 900,
+      "distance": 746.6666666665723,
+      "budget": 890.0000000000031
+    },
+    {
+      "position": {
+        "x": 949.0000000000001,
+        "y": 599.744017953917
+      },
+      "layerId": "half",
+      "clockMs": 13300,
+      "simulationMs": 17149.999999999818,
+      "slot": "latched",
+      "elapsed": 900,
+      "distance": 766.6666666665711,
+      "budget": 910.0000000000033
+    },
+    {
+      "position": {
+        "x": 949.0000000000001,
+        "y": 603.8260492039168
+      },
+      "layerId": "stair",
+      "clockMs": 13300,
+      "simulationMs": 17249.999999999825,
+      "slot": "latched",
+      "elapsed": 900,
+      "distance": 786.66666666657,
+      "budget": 930.0000000000035
+    },
+    {
+      "position": {
+        "x": 949.0000000000001,
+        "y": 608.3932070704755
+      },
+      "layerId": "stair",
+      "clockMs": 13300,
+      "simulationMs": 17366.6666666665,
+      "slot": "latched",
+      "elapsed": 900,
+      "distance": 809.999999999902,
+      "budget": 953.3333333333371
+    },
+    {
+      "position": {
+        "x": 949.0000000000001,
+        "y": 611.5756289303368
+      },
+      "layerId": "stair",
+      "clockMs": 13300,
+      "simulationMs": 17483.333333333176,
+      "slot": "latched",
+      "elapsed": 900,
+      "distance": 833.3333333332303,
+      "budget": 976.6666666666707
+    },
+    {
+      "position": {
+        "x": 949.0000000000001,
+        "y": 614.3034190959323
+      },
+      "layerId": "stair",
+      "clockMs": 13300,
+      "simulationMs": 17583.333333333183,
+      "slot": "latched",
+      "elapsed": 900,
+      "distance": 853.333333333226,
+      "budget": 996.666666666671
+    },
+    {
+      "position": {
+        "x": 949.0000000000001,
+        "y": 615.2126824844642
+      },
+      "layerId": "stair",
+      "clockMs": 13300,
+      "simulationMs": 17616.66666666652,
+      "slot": "latched",
+      "elapsed": 900,
+      "distance": 859.9999999998913,
+      "budget": 1003.3333333333377
+    },
+    {
+      "position": {
+        "x": 949.0000000000001,
+        "y": 615.2126824844642
+      },
+      "layerId": "stair",
+      "clockMs": 13300,
+      "simulationMs": 17649.999999999854,
+      "slot": "latched",
+      "elapsed": 900,
+      "distance": 859.9999999998913,
+      "budget": 1003.3333333333377
+    },
+    {
+      "position": {
+        "x": 949.0000000000001,
+        "y": 616.4250336691732
+      },
+      "layerId": "stair",
+      "clockMs": 13300,
+      "simulationMs": 17699.999999999858,
+      "slot": "latched",
+      "elapsed": 900,
+      "distance": 868.8888888887781,
+      "budget": 1012.2222222222266
+    },
+    {
+      "position": {
+        "x": 949,
+        "y": 699
+      },
+      "layerId": "ground",
+      "clockMs": 0,
+      "simulationMs": 33.333333333333336,
+      "slot": "carried",
+      "elapsed": 0,
+      "distance": 0,
+      "budget": 0
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v3.json",
+      "sha256": "bd956417ca316fa5b4441770f76f03a8871bd175e06365c0d7faa8c91867cebc"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110"
+    },
+    {
+      "path": "tools/lib/bell-assembly-study.mjs",
+      "sha256": "e66b3b13acf1ce6906c9552d92897b46b3b837f4431e4564b1de70b49121ebfa"
+    },
+    {
+      "path": "tools/lib/bell-surface-walk.mjs",
+      "sha256": "98452817d338345bd37b06c57525081e01a60252139d23c3eb90bc7d7cc9f046"
+    },
+    {
+      "path": "tools/lib/bell-motion-session.mjs",
+      "sha256": "e581f451812b14ed29e0658bf87a83b4d3e9d30e9ebf71a1626e5fb17fc9569d"
+    },
+    {
+      "path": "tools/lib/bell-slot-study.mjs",
+      "sha256": "6c3653da98a60961b39c4213be0f47b11441d5006f7ea0ee21cef1c2af993504"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-slot-v3-study.html",
+      "sha256": "f32d40e322535c39898e62e30984a59ffe8beadbaa6d8929569f0329df8a7957"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/bell-slot-v3-study.json",
+      "sha256": "e035878ed4f514cdc9a719f61f6cc72ef57f527e1fa891a1afb17f3ff6cb65b4"
+    },
+    {
+      "path": "tools/build-bell-slot-study.mjs",
+      "sha256": "9bc539024de619221e7b7dc33620e31f99bec4d7108087839a4a00b24a08e4d1"
+    },
+    {
+      "path": "tools/verify-bell-slot-study.mjs",
+      "sha256": "6503e2a55d616c2f0640910a88a27cce911a8cc5916fa1ccb41f0380ca33f696"
+    }
+  ],
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending",
+  "firstTimePlayers": 0,
+  "limits": [
+    "Real CDP input candidate only; no coordinate/layer/clock injection.",
+    "Surface ramp adapter does not animate8world low plate or real crouch/arms.",
+    "Latch is an authored neutral/retention constraint, not strength or reliable mechanism proof.",
+    "No NPC pillar/held/strike integration in this local viewer."
+  ],
+  "browserErrors": [],
+  "launchInfo": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-VccdW4",
+    "args": [
+      "--headless=new",
+      "--disable-background-networking",
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding",
+      "--disable-component-update",
+      "--disable-extensions",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--hide-scrollbars",
+      "--mute-audio",
+      "--autoplay-policy=no-user-gesture-required",
+      "--enable-unsafe-swiftshader",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=0",
+      "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-VccdW4",
+      "--window-size=1440,1250",
+      "about:blank"
+    ],
+    "pid": 30896,
+    "stdout": "",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:51536/devtools/browser/1312848f-13c1-4684-a4fe-8805d9693ab9\r\nCreated TensorFlow Lite XNNPACK delegate for CPU.\r\n",
+    "exitCode": 0,
+    "signal": null,
+    "profileRemoved": true,
+    "port": 51536
+  },
+  "endedAt": "2026-12-01T05:52:07.052Z"
+}

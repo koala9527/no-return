@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "command": "node --test --test-reporter=tap tests/tools/interior-study.test.mjs",
+  "startedAt": "2026-11-29T09:10:44.122Z",
+  "finishedAt": "2026-11-29T09:10:44.568Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "node": "v24.21.0",
+  "sourceBefore": [
+    {
+      "path": "tests/tools/interior-study.test.mjs",
+      "sha256": "bf010825ccd34fb55199e591702c342129c3dead59a8522d73dc6b8fc6b6e49d"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "cc11b7dbd5e8eb263857923894534681e3c35a6a78024e7a0d253d4fb41c47d6"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    }
+  ],
+  "sourceAfter": [
+    {
+      "path": "tests/tools/interior-study.test.mjs",
+      "sha256": "bf010825ccd34fb55199e591702c342129c3dead59a8522d73dc6b8fc6b6e49d"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "cc11b7dbd5e8eb263857923894534681e3c35a6a78024e7a0d253d4fb41c47d6"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    }
+  ],
+  "priorLogs": [
+    {
+      "path": "boundary-repro-01.execution.json",
+      "sha256": "4eebddda17eb9497b73c343b8d300e7f5900e74270375cbbf8cc54c058065b30"
+    },
+    {
+      "path": "boundary-repro-01.exit.txt",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "boundary-repro-01.stderr.txt",
+      "sha256": "ccbf8d5ec6f424ce830a5348f9a201b29ecf27c4c475ef9589d318fac393a389"
+    },
+    {
+      "path": "boundary-repro-01.stdout.txt",
+      "sha256": "ae3220b3b546a2af4db6a68cbf42f33133c80a5991b0c0f0b04fe3463c43154b"
+    },
+    {
+      "path": "run-01.execution.json",
+      "sha256": "347cf084a382297d8a845c36c6faeacc986274102fc7a431e82969ee2078caa9"
+    },
+    {
+      "path": "run-01.exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "run-01.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run-01.stdout.txt",
+      "sha256": "b21be9566008b215ee2d4f96f4b21b14caf1735b1ad7755ff9f4bb6de2149343"
+    },
+    {
+      "path": "run-02.execution.json",
+      "sha256": "4257c0ed963096c81f7c9a44d6592bcaa590dd7b8f31411bfd4f461dbea68a07"
+    },
+    {
+      "path": "run-02.exit.txt",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "run-02.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run-02.stdout.txt",
+      "sha256": "933c7e4db6fbb5ceae55e83208a74e1b58b8f4ea3ec2f7e261677869c6722dc7"
+    }
+  ],
+  "priorLogsUnchanged": true,
+  "classification": "GREEN",
+  "productionApproved": false,
+  "scope": "single independent unit file; boundary diagonal tangents and inward recovery, rejected resolver next-state preservation, all existing 64 route segments retained"
+}

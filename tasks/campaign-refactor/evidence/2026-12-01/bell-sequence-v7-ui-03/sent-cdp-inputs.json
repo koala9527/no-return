@@ -1,0 +1,142 @@
+[
+  {
+    "type": "click",
+    "id": "zoom",
+    "x": 665.265625,
+    "y": 178.2734375
+  },
+  {
+    "type": "click",
+    "id": "third",
+    "x": 367.265625,
+    "y": 178.2734375
+  },
+  {
+    "type": "click",
+    "id": "blocked",
+    "x": 555.265625,
+    "y": 178.2734375
+  },
+  {
+    "type": "mouseWheel",
+    "deltaY": 225.90625,
+    "deltaX": 0,
+    "x": 1488,
+    "y": 1230
+  },
+  {
+    "type": "click",
+    "id": "phase-select",
+    "x": 229.734375,
+    "y": 97.265625
+  },
+  {
+    "type": "key",
+    "code": "Home"
+  },
+  {
+    "type": "key",
+    "code": "ArrowDown"
+  },
+  {
+    "type": "key",
+    "code": "Enter"
+  },
+  {
+    "type": "click",
+    "id": "scrub",
+    "x": 1034.4,
+    "y": 61.265625
+  },
+  {
+    "type": "mouseWheel",
+    "deltaY": -108.125,
+    "deltaX": 0,
+    "x": 1488,
+    "y": 1230
+  },
+  {
+    "type": "click",
+    "id": "reset",
+    "x": 183.3828125,
+    "y": 60.2734375
+  },
+  {
+    "type": "key",
+    "code": "ArrowRight"
+  },
+  {
+    "type": "key",
+    "code": "KeyR"
+  },
+  {
+    "type": "key",
+    "code": "Space"
+  },
+  {
+    "type": "key",
+    "code": "Space"
+  },
+  {
+    "type": "key",
+    "code": "Space"
+  },
+  {
+    "type": "click",
+    "id": "reset",
+    "x": 183.3828125,
+    "y": 60.2734375
+  },
+  {
+    "type": "click",
+    "id": "play",
+    "x": 80.25,
+    "y": 60.2734375
+  },
+  {
+    "type": "mouseWheel",
+    "deltaY": 301.6875,
+    "deltaX": 0,
+    "x": 1488,
+    "y": 1230
+  },
+  {
+    "type": "click",
+    "id": "focus-away",
+    "x": 121.6640625,
+    "y": 1225.2890625
+  },
+  {
+    "type": "mouseWheel",
+    "deltaY": -5000,
+    "deltaX": 0,
+    "x": 380,
+    "y": 760
+  },
+  {
+    "type": "click",
+    "id": "reset",
+    "x": 154.5859375,
+    "y": 236.5
+  },
+  {
+    "type": "click",
+    "id": "blocked",
+    "x": 135,
+    "y": 282.5
+  },
+  {
+    "type": "mouseWheel",
+    "deltaY": 1407.140625,
+    "deltaX": 0,
+    "x": 378,
+    "y": 794
+  },
+  {
+    "type": "mouseWheel",
+    "deltaY": 0,
+    "deltaX": 790,
+    "x": 195,
+    "y": 579.140625
+  }
+]

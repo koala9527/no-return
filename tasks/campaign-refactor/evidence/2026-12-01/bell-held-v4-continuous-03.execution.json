@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "tools/verify-bell-held-geometry.mjs",
+    "tasks/campaign-refactor/evidence/2026-12-01/bell-held-v4-continuous-03.json"
+  ],
+  "startedAt": "2026-12-01T07:16:46.542Z",
+  "endedAt": "2026-12-01T07:16:53.658Z",
+  "exitCode": 0,
+  "signal": null,
+  "scriptSha256": "34cd76ac6a1d146c8aacbc259e6d58ff7c70cf630212b29e706f0ea13aaf56a1"
+}

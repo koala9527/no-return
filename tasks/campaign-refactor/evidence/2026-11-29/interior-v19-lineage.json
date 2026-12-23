@@ -1,0 +1,25 @@
+{
+  "kind": "image-file-lineage-and-rgb-difference-only",
+  "date": "2026-11-29",
+  "status": "PASS",
+  "version": "v19",
+  "source": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v19.png",
+  "sha256": "f29c7a7904029e1d919ed31998c8894bf25ab03513d30ad6b8780a58a3a3803b",
+  "width": 1254,
+  "height": 1254,
+  "requestSha256": "6fca254305b4bd35932997f38d041261eeb7182b7d78d99616db5f2ca64269a9",
+  "resultSha256": "417ad2fc8bb9dfb70d53858435e1d17ba977577e12955899f2cc5c818c3ecb92",
+  "inputHashesUnchanged": true,
+  "pngPixelsMatchOriginal": true,
+  "divisibleBy4": false,
+  "pixelComparison": {
+    "reference": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v18.png",
+    "changedPixels": 1542396,
+    "totalPixels": 1572516,
+    "maxChannelDelta": 162,
+    "meanAbsoluteChannelDelta": 2.1870577681456553
+  },
+  "productionApproved": false,
+  "humanReview": "pending",
+  "note": "PASS checks byte preservation and metadata only. Actual changes beyond the requested region are reported, never treated as registration or visual approval."
+}

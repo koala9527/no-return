@@ -1,0 +1,139 @@
+{
+  "status": "PASS",
+  "binding": [
+    {
+      "path": "tools/lib/bell-rescue-v8.mjs",
+      "sha256": "e4e1fc5fb72d53a991eb15191c26a8a1a8b3da72d33f11950710c31b0ea47490",
+      "snapshot": "0-bell-rescue-v8.mjs"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-rescue-v8.json",
+      "sha256": "dd36b3e5629cf1b9cd6ae59fe1449a55e046b8579888a4d4d4bd0f288650af4d",
+      "snapshot": "1-bell-rescue-v8.json"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-rescue-v8-plan.mjs",
+      "sha256": "63e3d2174c8568183a163a6d7bb22f258c404e3c192a7673de2d84f8b1ed37d4",
+      "snapshot": "2-bell-rescue-v8-plan.mjs"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-rescue-v8-check.mjs",
+      "sha256": "c5a5584071b7d8ea72363d680cdd09711f14fe536fecb4906f2bb22767bcf14d",
+      "snapshot": "3-bell-rescue-v8-check.mjs"
+    },
+    {
+      "path": "tools/lib/bell-sequence-v7.mjs",
+      "sha256": "4b30e29ca8f061f62721ddc0bb401b62a32255ab267dd581ec393fee0d13898e",
+      "snapshot": "4-bell-sequence-v7.mjs"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-sequence-v7.json",
+      "sha256": "c3f45d508e326f49c9fbe0014671eed17e9fb1da19c1a81af3c12bd20274e59d",
+      "snapshot": "5-bell-sequence-v7.json"
+    },
+    {
+      "path": "tools/lib/bell-character-profile.mjs",
+      "sha256": "d906b219f7e9c4d9ae29f0520e4f9884baad1828e1dd35bb82478422a3edd0bc",
+      "snapshot": "6-bell-character-profile.mjs"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-profile-v6.json",
+      "sha256": "3f18252f83035f2b3493799ef60fdd9bbf94c9cf9b7634788135482855b702b2",
+      "snapshot": "7-bell-character-profile-v6.json"
+    }
+  ],
+  "sampledEveryMs": 20,
+  "samples": 1901,
+  "ikCount": 0,
+  "ik": [],
+  "unsupportedCount": 0,
+  "unsupported": [],
+  "belowCount": 0,
+  "below": [],
+  "exactCollisionPairs": [],
+  "conservativePairs": [],
+  "boundary": [],
+  "inventoryMismatches": 0,
+  "contactErrors": [],
+  "full40ReservationOverlaps": [
+    {
+      "timeMs": 9000,
+      "componentId": "v6-seat-leg-0",
+      "kind": "full40-conservative-reservation-overlap-not-finite-body-collision",
+      "samples": 41
+    },
+    {
+      "timeMs": 9000,
+      "componentId": "v6-seat-leg-1",
+      "kind": "full40-conservative-reservation-overlap-not-finite-body-collision",
+      "samples": 41
+    },
+    {
+      "timeMs": 9000,
+      "componentId": "v6-seat-leg-2",
+      "kind": "full40-conservative-reservation-overlap-not-finite-body-collision",
+      "samples": 98
+    },
+    {
+      "timeMs": 9000,
+      "componentId": "v6-seat-leg-3",
+      "kind": "full40-conservative-reservation-overlap-not-finite-body-collision",
+      "samples": 98
+    },
+    {
+      "timeMs": 24760,
+      "componentId": "retained-v5-receiver-envelope",
+      "kind": "full40-conservative-reservation-overlap-not-finite-body-collision",
+      "samples": 194
+    },
+    {
+      "timeMs": 24760,
+      "componentId": "v7-sheath-rest",
+      "kind": "full40-conservative-reservation-overlap-not-finite-body-collision",
+      "samples": 194
+    },
+    {
+      "timeMs": 24960,
+      "componentId": "v7-retained-sheath",
+      "kind": "full40-conservative-reservation-overlap-not-finite-body-collision",
+      "samples": 168
+    },
+    {
+      "timeMs": 26240,
+      "componentId": "cradle-plate",
+      "kind": "full40-conservative-reservation-overlap-not-finite-body-collision",
+      "samples": 144
+    },
+    {
+      "timeMs": 26340,
+      "componentId": "cradle-leg-west",
+      "kind": "full40-conservative-reservation-overlap-not-finite-body-collision",
+      "samples": 130
+    },
+    {
+      "timeMs": 27560,
+      "componentId": "bell-lower-band",
+      "kind": "full40-conservative-reservation-overlap-not-finite-body-collision",
+      "samples": 55
+    },
+    {
+      "timeMs": 27560,
+      "componentId": "bell-shoulder",
+      "kind": "full40-conservative-reservation-overlap-not-finite-body-collision",
+      "samples": 55
+    }
+  ],
+  "changedDuringRun": [],
+  "prefixInstallation": {
+    "samples": 451,
+    "checked": "only changed bell/yoke/hanger bounds against actual v7 NPC+moving+key, 0..9000; player owned by Parfit",
+    "overlaps": []
+  },
+  "limits": [
+    "20ms samples, not continuous proof",
+    "Capsule-capsule exact; finite cylinder treated as capsule is conservative at caps",
+    "Hollow bell/frustum, guide cells, finite foot boxes and full player joint oracle require independent additional review",
+    "Explicit hand1/handle0 intended grasp is listed; all other limbs checked",
+    "No damage/art/user approval"
+  ]
+}

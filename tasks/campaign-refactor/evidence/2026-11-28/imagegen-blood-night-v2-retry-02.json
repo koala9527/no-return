@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "goalTurn": 2,
+  "purpose": "M01 spatial revision service revalidation after the first turn",
+  "input": "design/validation/ink-maps-2026-11-20/01-blood-night.png",
+  "inputSha256": "b12235d8dea8def2dcdbf00aac96cfd109be7b813211a6b019d21db8d55231f9",
+  "transparent_background": false,
+  "prompt": "Use case: precise-object-edit. This image is the edit target for Chapter 01 Blood Night in the wuxia game No Return. Make a new unapproved spatial revision candidate, preserving the square composition and the same restrained warm ivory rice-paper, pale-ground, charcoal ink-wash brush style. Preserve northern temple, western archive, eastern bell courtyard, southern gate courtyard, southeastern herb shelter and bottom central stairs. Four specific spatial repairs only: open a clearly visible empty doorway in the northern temple's east wall near normalized (0.64,0.38); open the south gate courtyard's east wall and connect it by a broad pale evacuation path alongside a shallow open drainage channel to the herb shelter; enlarge the bell courtyard's pale southern fighting area by reducing and shifting its roof north, keeping a wide southern door; connect the herb shelter to the southern stair landing by a broad unbroken pale walkway through a visible opening in the rocky edge. Do not leave wall strokes across walkable openings. Maintain three distinct small encounter grounds and one large temple encounter ground. Exact vertical 90-degree overhead: roofs only as top plans, no facades or hanging posts. Spacious pale ground must leave black silhouettes readable. No characters, animals, dynamic door leaves, bell hammers, text, pseudo-writing, arrows, labels, numbers, symbols, grid, UI, frame or saturated red. Return one complete environment image, with no annotations or comparison panel. Keep everything outside the four repair regions as close to the original as possible.",
+  "status": "FAILED",
+  "httpStatus": 503,
+  "errorBody": {
+    "error": {
+      "code": null,
+      "message": "newapi.apps.viceme.ai: 503 Service Unavailable: No available channel for model mai-image-2.7 under group vip (distributor) (request id: 202611280316221265388098268d9d6ZhabiZ7a)",
+      "param": null,
+      "type": "api_error"
+    }
+  },
+  "output": null,
+  "liveJobHandle": null,
+  "fallbackExecuted": false,
+  "productionApproved": false
+}

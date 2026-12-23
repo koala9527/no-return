@@ -1,0 +1,14 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "tasks/campaign-refactor/evidence/2026-11-28/polygon-audit/audit.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return",
+  "node": "v24.21.0",
+  "startedAt": "2026-11-28T04:49:54.819Z",
+  "finishedAt": "2026-11-28T04:49:58.305Z",
+  "exitCode": 0,
+  "meaning": "audit completed, not candidate acceptance",
+  "output": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\polygon-audit\\run-tFfRmF",
+  "sourceScriptSha256": "fce5d08228f6f92fdf6e9792ea0447ef3aed7f9bbc908c1e018fc31d2c429dc0"
+}

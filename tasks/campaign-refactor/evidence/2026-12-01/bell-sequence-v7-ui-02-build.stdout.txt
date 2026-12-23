@@ -1,0 +1,1 @@
+{"output":"tasks/campaign-refactor/review-2026-11-28/bell-sequence-v7-review","sourceBindings":27,"durationMs":9000,"htmlSha256":"75f154ed74aab1b024cfee2a165118e9f6d25c72eb4655ca57e75e3298de564f","productionApproved":false,"userReview":"pending","artReview":"pending"}

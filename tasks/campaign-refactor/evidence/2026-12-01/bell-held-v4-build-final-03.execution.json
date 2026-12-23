@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "tools/build-bell-held-review.mjs"
+  ],
+  "startedAt": "2026-12-01T07:14:13.503Z",
+  "endedAt": "2026-12-01T07:14:13.927Z",
+  "exitCode": 0,
+  "signal": null,
+  "reason": "Rename ambiguous manifest inactiveNpcPreparation:false to explicit npcPreparationActive:false; no geometry or behavior change",
+  "scriptSha256": "7c8538f20959db302b031d14c88572aa5e05c53e1b7bb2dce4c2c0d7b0357a83"
+}

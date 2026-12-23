@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "tool": "built-in image_gen",
+  "version": "v4",
+  "prompt": "Use case: precise-object-edit. This single supplied image is the exact edit target, map v2. Edit ONLY the narrow northern temple courtyard EAST wall area approximately x620..705, y280..425 of this 1024-square image. Everywhere outside that small area must remain visually identical to the supplied image, especially the small bell roof in its enlarged courtyard and the southern gate east passage with curved drainage. Inside the edit area, restore a small narrow vertically oriented pavilion roof, centered at (660,328), footprint about 58 wide by 80 high, shaped like the existing WEST-wall pavilion centered at (365,328), but without copying or moving the west pavilion. Close the current east-wall gap behind this restored roof. Then cut a separate empty pale doorway through the east wall BELOW the restored pavilion: wall absent from y382 to y413 at x655, with clean open ground on both sides. The opening is below the roof, NOT under the roof and NOT at its original gap. No new pillars, facades, door leaves, labels or symbols. Preserve exact placement and size of every other roof, wall, courtyard, walkway, drainage channel, herb shelter, southern stair, tree and rock. Do not redraw the southern half. Match warm paper and expressive black ink. One full square map, no annotations, UI, people, text or comparison panels.",
+  "referenced_image_paths": ["C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-28/01-blood-night-v2.png"],
+  "transparent_background": false,
+  "generatedSource": "C:/Users/lzorz/.codex/generated_images/01a21fd1-1e8a-74a0-9fa3-f344213eb2b8/call_a85e4d4953974d759f7eaadd98842d8c.png",
+  "serviceResult": "SUCCEEDED",
+  "agentVisualResult": "partial-improvement-pending-independent-review",
+  "observations": ["East pavilion restored; doorway now below roof, but exact placement/clear width still need checking.","Small bell roof and southern east-side drainage retained visually.","Southern stair connection and strict overhead perspective remain unresolved."],
+  "userReview": "pending",
+  "artReview": "pending",
+  "productionApproved": false
+}

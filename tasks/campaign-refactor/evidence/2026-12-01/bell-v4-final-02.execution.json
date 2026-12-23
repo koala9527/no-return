@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "tasks/campaign-refactor/evidence/2026-12-01/verify-bell-v4-final.mjs"
+  ],
+  "startedAt": "2026-12-01T07:18:52.010Z",
+  "endedAt": "2026-12-01T07:18:54.555Z",
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "{\"status\":\"PASS\",\"bindings\":89,\"complete\":false,\"dest\":\"C:\\\\Code\\\\no-return\\\\tasks/campaign-refactor/evidence/2026-12-01/goal-progress-bell-v4.json\"}\n",
+  "stderr": ""
+}

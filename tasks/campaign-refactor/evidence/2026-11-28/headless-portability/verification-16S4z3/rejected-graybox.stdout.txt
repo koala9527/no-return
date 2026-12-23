@@ -1,0 +1,2 @@
+FAIL: 0 graybox browser checks
+REPORT C:\Code\no-return\tasks\campaign-refactor\evidence\2026-11-28\headless-portability\verification-16S4z3\graybox-invalid-path\browser-verification.json

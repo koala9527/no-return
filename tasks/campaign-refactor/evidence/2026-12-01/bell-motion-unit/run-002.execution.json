@@ -1,0 +1,203 @@
+{
+  "status": "GREEN",
+  "run": "run-002",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "--test",
+    "--test-reporter=tap",
+    "tests/tools/bell-mechanism-study.test.mjs",
+    "tests/tools/bell-motion-session.test.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return",
+  "startedAt": "2026-12-01T04:51:24.026Z",
+  "endedAt": "2026-12-01T04:51:24.564Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "node": "v24.21.0",
+  "counts": {
+    "tests": 67,
+    "pass": 67,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "sourceHashesBefore": [
+    {
+      "path": "tests/tools/bell-mechanism-study.test.mjs",
+      "sha256": "456eae06e0aa6f5ef001a28ecc9e6a9159201d4edce0f53e9ccc1bc919f3ecf4"
+    },
+    {
+      "path": "tests/tools/bell-motion-session.test.mjs",
+      "sha256": "424d2f7b7deb416325cf4ebc1421c1b5b9754b7476131acc1dbe12d84b8e40f8"
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110"
+    },
+    {
+      "path": "tools/lib/bell-motion-session.mjs",
+      "sha256": "e581f451812b14ed29e0658bf87a83b4d3e9d30e9ebf71a1626e5fb17fc9569d"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/gameplay/collision/types.ts",
+      "sha256": "ac54b1d122cdf3fbc1fe9a310814f5117ae7717dab94678b49461807c50a0a15"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21"
+    }
+  ],
+  "sourceHashesAfter": [
+    {
+      "path": "tests/tools/bell-mechanism-study.test.mjs",
+      "sha256": "456eae06e0aa6f5ef001a28ecc9e6a9159201d4edce0f53e9ccc1bc919f3ecf4"
+    },
+    {
+      "path": "tests/tools/bell-motion-session.test.mjs",
+      "sha256": "424d2f7b7deb416325cf4ebc1421c1b5b9754b7476131acc1dbe12d84b8e40f8"
+    },
+    {
+      "path": "tools/lib/bell-mechanism-study.mjs",
+      "sha256": "c8d15607e903a5a9d7c872e9fa07254820737a973b719251d7aa2f0d98f4f110"
+    },
+    {
+      "path": "tools/lib/bell-motion-session.mjs",
+      "sha256": "e581f451812b14ed29e0658bf87a83b4d3e9d30e9ebf71a1626e5fb17fc9569d"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "a990c1a8b513db65a82f28be1d272088b0a2d1fab28e292897026027c421d6a3"
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/gameplay/collision/types.ts",
+      "sha256": "ac54b1d122cdf3fbc1fe9a310814f5117ae7717dab94678b49461807c50a0a15"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-mechanism-v2.json",
+      "sha256": "7defe9e7a93de6fe771ca68ad1c02979c3f6324583ef8eee54d74961bcf43425"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21"
+    }
+  ],
+  "sourcesUnchanged": true,
+  "oldRedHashesBefore": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-pre-integration/bell-mechanism-study.before.mjs",
+      "sha256": "7151e5a0cd9ca8a978cfc8cb4b4a2755c35df9d8c03198450e1c6883b80eda9e"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-pre-integration/verification.json",
+      "sha256": "221214be1dfc894642a5439794f96615ba9740744d7e1132b0a78579df7eaa01"
+    }
+  ],
+  "oldRedHashesAfter": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-pre-integration/bell-mechanism-study.before.mjs",
+      "sha256": "7151e5a0cd9ca8a978cfc8cb4b4a2755c35df9d8c03198450e1c6883b80eda9e"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-pre-integration/verification.json",
+      "sha256": "221214be1dfc894642a5439794f96615ba9740744d7e1132b0a78579df7eaa01"
+    }
+  ],
+  "oldRedUnchanged": true,
+  "oldRedMatchesBrief001": true,
+  "oldEvidenceHashesBefore": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/brief-001.json",
+      "sha256": "f38dd4919683362578ef6a32cabef76e5926d5d13219de8147d95297ee83326f"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/brief-001.md",
+      "sha256": "9d6c02a5250f3b0a703e764c18c42ed346ade02d3982f6bd5ae902e71588c70c"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/run-001.execution.json",
+      "sha256": "7d3b92ebaae0d919b832e7019a69089ba12cdd6d55f0e9478fcc3c31d68c5258"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/run-001.exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/run-001.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/run-001.stdout.txt",
+      "sha256": "ed99e69eca3b6835f800dc0fb89852b3a6ae403ada1f8340d105eb37474c966c"
+    }
+  ],
+  "oldEvidenceHashesAfter": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/brief-001.json",
+      "sha256": "f38dd4919683362578ef6a32cabef76e5926d5d13219de8147d95297ee83326f"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/brief-001.md",
+      "sha256": "9d6c02a5250f3b0a703e764c18c42ed346ade02d3982f6bd5ae902e71588c70c"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/run-001.execution.json",
+      "sha256": "7d3b92ebaae0d919b832e7019a69089ba12cdd6d55f0e9478fcc3c31d68c5258"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/run-001.exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/run-001.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-motion-unit/run-001.stdout.txt",
+      "sha256": "ed99e69eca3b6835f800dc0fb89852b3a6ae403ada1f8340d105eb37474c966c"
+    }
+  ],
+  "oldEvidenceUnchanged": true,
+  "scope": "Two necessary P3 session history tests added; candidate head/core and real interior session joint run only. Guide callbacks are injected fixtures, no assembly mathematics or production acceptance."
+}

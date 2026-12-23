@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "kind": "campaign-increment-verification",
+  "recordedAt": "2026-11-28T06:46:06.784Z",
+  "goal": {
+    "scope": "complete A-G",
+    "statusLastObserved": "active",
+    "milestones": {
+      "A01": "accepted-reused",
+      "A02": "accepted-reused",
+      "M01": "waiting",
+      "M02": "waiting",
+      "M03": "waiting",
+      "M04": "waiting"
+    },
+    "BthroughG": "not-delivered; retain dependencies"
+  },
+  "git": {
+    "head": {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb",
+      "stderr": ""
+    },
+    "branch": {
+      "command": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exitCode": 0,
+      "stdout": "codex/story-campaign",
+      "stderr": ""
+    },
+    "divergence": {
+      "command": [
+        "git",
+        "rev-list",
+        "--left-right",
+        "--count",
+        "HEAD...origin/codex/story-campaign"
+      ],
+      "exitCode": 0,
+      "stdout": "0\t0",
+      "stderr": ""
+    },
+    "status": {
+      "command": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exitCode": 0,
+      "stdout": "M design/validation/ink-maps-2026-11-20/README.md\n M src/scenes/campaign-map-tile-lab-scene.ts\n M tasks/campaign-refactor/active-execution.md\n M tasks/campaign-refactor/plan.md\n M tasks/campaign-refactor/todo.md\n M tools/lib/browser-cdp.mjs\n M tools/verify-campaign-graybox.mjs\n M tools/verify-map-tile-lab.mjs\n M vite.config.ts\n?? tasks/campaign-refactor/evidence/2026-11-28/\n?? tasks/campaign-refactor/execution-2026-11-28.md\n?? tasks/campaign-refactor/review-2026-11-28/\n?? tests/tools/campaign-production-gate.test.mjs\n?? tests/tools/headless-runtime.test.mjs\n?? tools/build-campaign-review.mjs\n?? tools/campaign-production-gate.mjs\n?? tools/lib/headless-runtime.mjs\n?? tools/serve-acceptance.mjs\n?? tools/verify-map-dual-actors.mjs",
+      "stderr": ""
+    },
+    "whitespace": {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'tools/lib/browser-cdp.mjs', LF will be replaced by CRLF the next time Git touches it"
+    },
+    "committedThisIncrement": false,
+    "pushedThisIncrement": false
+  },
+  "verification": {
+    "checks": [
+      {
+        "name": "jest",
+        "count": 499,
+        "exitCode": 0,
+        "log": "tasks/campaign-refactor/evidence/2026-11-28/dual-actors/jest.log"
+      },
+      {
+        "name": "typecheck-final",
+        "count": null,
+        "exitCode": 0,
+        "log": "tasks/campaign-refactor/evidence/2026-11-28/dual-actors/typecheck-final.log"
+      },
+      {
+        "name": "build",
+        "count": null,
+        "exitCode": 0,
+        "log": "tasks/campaign-refactor/evidence/2026-11-28/dual-actors/build.log"
+      },
+      {
+        "name": "runtime-02",
+        "count": 8,
+        "exitCode": 0,
+        "log": "tasks/campaign-refactor/evidence/2026-11-28/dual-actors/runtime-02.log"
+      },
+      {
+        "name": "single-actor-regression",
+        "count": 6,
+        "exitCode": 0,
+        "log": "tasks/campaign-refactor/evidence/2026-11-28/dual-actors/single-actor-regression.log"
+      }
+    ],
+    "productionGate": {
+      "tests": 119,
+      "passed": 119,
+      "exitCode": 0,
+      "record": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/review-fix/final-verification.json"
+    },
+    "reviewPage": {
+      "checks": 2,
+      "status": "PASS"
+    },
+    "staticIntegration": {
+      "checks": 5,
+      "status": "PASS"
+    }
+  },
+  "candidate": {
+    "status": "unapproved",
+    "production": {
+      "status": "waiting",
+      "passed": false
+    },
+    "rawMaskCounts": {
+      "whitePixels": 521216,
+      "unassignedWhitePixels": 1228,
+      "multiplyAssignedWhitePixels": 0,
+      "groupWhitePixels": {
+        "main-hall-roof": 219138,
+        "west-archive-roof": 95648,
+        "bell-tower-roof": 36241,
+        "south-gate-front-roof": 73344,
+        "south-gate-back-roof": 25272,
+        "herb-shed-roof": 31225,
+        "main-court-west-roof": 21168,
+        "main-court-east-roof": 17952
+      },
+      "unassignedExamples": [
+        [
+          2366,
+          648
+        ],
+        [
+          2367,
+          648
+        ],
+        [
+          2366,
+          649
+        ],
+        [
+          2367,
+          649
+        ],
+        [
+          2366,
+          650
+        ],
+        [
+          2367,
+          650
+        ],
+        [
+          2366,
+          651
+        ],
+        [
+          2367,
+          651
+        ]
+      ],
+      "multiplyAssignedExamples": []
+    },
+    "rejectedRuntimeTiles": 8,
+    "report": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/candidate-audit.json",
+    "notRerunAfterCompatibilityFix": true,
+    "assetsUnchanged": true
+  },
+  "humanGates": {
+    "userArtApprovals": "pending; not inferred",
+    "approvedRevisedMaster": false,
+    "firstTimePlayers": {
+      "required": 5,
+      "collected": 0,
+      "milestone": "C03"
+    }
+  },
+  "imageEdit": {
+    "httpStatus": 502,
+    "status": "FAILED",
+    "output": null,
+    "liveJobHandle": null,
+    "record": "tasks/campaign-refactor/evidence/2026-11-28/imagegen-permission-resume-01.json"
+  },
+  "boundaries": {
+    "computerUseUsed": false,
+    "desktopOrExistingBrowserControlled": false,
+    "headlessProfilesRemoved": true,
+    "acceptanceServerStopped": true,
+    "renderClaim": "actual sprite/image display depths; no automated pixel-visibility proof",
+    "productionCollisionAndSpawns": false,
+    "oldEntranceAndSaveImplementation": "unchanged"
+  },
+  "files": [
+    {
+      "path": "src/scenes/campaign-map-tile-lab-scene.ts",
+      "bytes": 30806,
+      "sha256": "4b0483c69d4ff4c49232d9a546ecf929ff2deec14d2e708ca739229d487236c8"
+    },
+    {
+      "path": "tools/verify-map-dual-actors.mjs",
+      "bytes": 9374,
+      "sha256": "a1c45522b3f4c2cd4594733f735d05c99362318733da36d3b967f541cbb58ece"
+    },
+    {
+      "path": "tools/campaign-production-gate.mjs",
+      "bytes": 30640,
+      "sha256": "041c8af633ed7a2deb097cf877a2c083df2bdda21b1fc98dd31d5894deff0852"
+    },
+    {
+      "path": "tests/tools/campaign-production-gate.test.mjs",
+      "bytes": 45069,
+      "sha256": "810548df67f9961983d1334aa2d963427f4f3e4d42edf9571402b227dbcd5094"
+    },
+    {
+      "path": "tools/build-campaign-review.mjs",
+      "bytes": 13928,
+      "sha256": "ad5b81aff9c057529980b40e3b3f2f88c4dba5c0719250b9a56f851ae09f2945"
+    },
+    {
+      "path": "tasks/campaign-refactor/active-execution.md",
+      "bytes": 17273,
+      "sha256": "f463b7b0d8681bc6e9d6250d208b44ddc0ac8ad987712b4867cdd1bca1afeae9"
+    },
+    {
+      "path": "tasks/campaign-refactor/plan.md",
+      "bytes": 20094,
+      "sha256": "2787d404d12d2cb412a627d84f4347c16dc0453bb18331e82ae0400b39d32e72"
+    },
+    {
+      "path": "tasks/campaign-refactor/todo.md",
+      "bytes": 17915,
+      "sha256": "9cec908e6f97d0e18171e098fade9f25afe003bbe482021ea2ec4a57a6817f37"
+    },
+    {
+      "path": "tasks/campaign-refactor/execution-2026-11-28.md",
+      "bytes": 16367,
+      "sha256": "64300bbca325f87000b98bb3e446f11900f425c747f3706ba0f80c0153bafb04"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/README.md",
+      "bytes": 10110,
+      "sha256": "d31dcd7be5cddad76765c6476b53f26ceed3393d5d904b2db769199ce87e5649"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/index.html",
+      "bytes": 51152,
+      "sha256": "a0c5bdd5c2cd66c0f657b6f2cdf31ef2cec9ef239da8c67593540c02d446019b"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/packet.json",
+      "bytes": 25132,
+      "sha256": "ad59fc6af64b66dbb698f1ee6bca45e2466d81ad2cbbc96b13baa848ed0c05cd"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/dual-actors/runtime-02/browser-verification.json",
+      "bytes": 9812,
+      "sha256": "ddf8f540fb3ce9e54a6b00a8c7e037d933b62bc1cadf25a0ad3a7a98842d4a95"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/dual-actors/independent-review.md",
+      "bytes": 14932,
+      "sha256": "8a53a39c1726492e7f4ab2e1468d5d12c3ba54b7cfbe5b565f28d885207c290c"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/review-fix/final-verification.json",
+      "bytes": 17489,
+      "sha256": "d6e189cfa4960bd54ee43bd5b32ac5623ac1715505c9e8c37fb03484c214413b"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/polygon-gate/independent-review.md",
+      "bytes": 27806,
+      "sha256": "ddb1adeaccf2792b29a48dc0e03cc6e7db4683a3201635cf3536f6522c56a4d3"
+    }
+  ]
+}

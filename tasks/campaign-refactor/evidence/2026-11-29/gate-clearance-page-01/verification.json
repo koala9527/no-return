@@ -1,0 +1,146 @@
+{
+  "kind": "isolated-headless-gate-clearance-page-qa-not-gameplay",
+  "startedAt": "2026-11-29T13:44:53.969Z",
+  "status": "FAIL",
+  "checks": [],
+  "sources": [
+    {
+      "path": "tools/build-gate-clearance-review.mjs",
+      "sha256": "9fc7fd7b639cfafcbc964e9ceffab34658db2349698e1c7fd4447b776f0b5e83"
+    },
+    {
+      "path": "tools/verify-gate-clearance-review.mjs",
+      "sha256": "1a144a540bc58f92ec836ac5e569a60e37c918861c204ce6a3426dca5fffbd31"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/gate-clearance-review.html",
+      "sha256": "f3095fd03f112f3e87d70ca5878261e5b45fd788165a8993cf99e4f7ba618724"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/gate-clearance-review.json",
+      "sha256": "70c54b2eab5848005aa104cd72c7c09f68916598a0826b62d9f8daf2b5c130ea"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/gate-pillar-clearance-v2.json",
+      "sha256": "276e0ae62677e0de4a3b37e14062cea5d2bf5531672b70c77ea6c1ecb38319cb"
+    },
+    {
+      "path": "tools/lib/browser-cdp.mjs",
+      "sha256": "0b989b828061a1409940f3d6151ac5488334087ee24d770086cebd1968c29eb1"
+    },
+    {
+      "path": "tools/lib/headless-runtime.mjs",
+      "sha256": "bbf66a4c96c024aac71b17b9ae5b6c43dc869f3130e79e6e30172e6222523765"
+    }
+  ],
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending",
+  "scope": "CLI file URL, fresh owned profile, actual CDP mouse/keyboard controls; no existing browser, full game regression, collision acceptance or art approval.",
+  "node": "v24.21.0",
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/gate-pillar-clearance-v2.json",
+      "sha256": "276e0ae62677e0de4a3b37e14062cea5d2bf5531672b70c77ea6c1ecb38319cb"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-gate-archive-v1.json",
+      "sha256": "785e343e1e212a7989441dc450188f8abff5487db06965b337da5a52fdc1a062"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/encounter-space-gate-archive-v1.md",
+      "sha256": "5bb286d5a59777b2b32642e196314f6df4179e31e23fea0dd41853e2e4f7f972"
+    },
+    {
+      "path": "design/narrative/01-blood-night.md",
+      "sha256": "775cae6fbe2ee2f2843a3419f00c38878c1601c2315a276a7bf1c88a008403e9"
+    },
+    {
+      "path": "design/gdd/campaign-ten-chapters.md",
+      "sha256": "adf8e3badc5ffa0972064cc617de6f831566e51deadd4ac0d6c318ff36b35db7"
+    },
+    {
+      "path": "src/config/player-config.ts",
+      "sha256": "827ce107369b67bae9bcc6c00062c05d4dfb2624bfd2d300347440f093cda488"
+    },
+    {
+      "path": "src/gameplay/player/player-controller.ts",
+      "sha256": "f9ab2bf85564c928c5fe7a56d3a84b9d9bd68d2ff71babb4b106249b3a2327fd"
+    },
+    {
+      "path": "src/gameplay/player/movement.ts",
+      "sha256": "20e1120f303d4b6007fca6e0bc9863f3f8207112691bf8a0f213f724bb7972fd"
+    },
+    {
+      "path": "src/gameplay/collision/attack-sector.ts",
+      "sha256": "65b5bfcb89d004ad491ddf5dd8dc1b46272c38c07d83f148c8d05ccbb3bf6e05"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/scenes/battle-scene.ts",
+      "sha256": "3d4ea2608b12e2e26448292069cc6b711a5b01e1fa39a5ad7fb9db2ebc2201cd"
+    },
+    {
+      "path": "src/config/weapon-config.ts",
+      "sha256": "d257b6dfa7c704b61ae416414bf3bf83ec0a8ccc2d7a4f0a96821e39dd152b2b"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png",
+      "sha256": "390fc6f24833add5d7892e73753ad726a37049196ed7b2ca33145a5ebde048c8"
+    }
+  ],
+  "error": "Error: Page initialization timeout\n    at file:///C:/Code/no-return/tools/verify-gate-clearance-review.mjs:64:62",
+  "browserErrors": [
+    {
+      "kind": "exception",
+      "text": "SyntaxError: Invalid or unexpected token"
+    }
+  ],
+  "requests": [
+    "file:///C:/Code/no-return/tasks/campaign-refactor/review-2026-11-28/gate-clearance-review.html",
+    "file:///C:/Code/no-return/design/validation/ink-maps-2026-11-20/revisions-2026-11-29/01-blood-night-v14.png"
+  ],
+  "launchInfo": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "profile": "C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-xUsSHk",
+    "args": [
+      "--headless=new",
+      "--disable-background-networking",
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding",
+      "--disable-component-update",
+      "--disable-extensions",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--hide-scrollbars",
+      "--mute-audio",
+      "--autoplay-policy=no-user-gesture-required",
+      "--enable-unsafe-swiftshader",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=0",
+      "--user-data-dir=C:\\Users\\lzorz\\AppData\\Local\\Temp\\no-return-headless-xUsSHk",
+      "--window-size=1440,1100",
+      "about:blank"
+    ],
+    "pid": 31660,
+    "stdout": "",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:56351/devtools/browser/e5115f2e-afd4-4e33-b0e1-f5989f4b241a\r\n",
+    "exitCode": 0,
+    "signal": null,
+    "profileRemoved": true,
+    "port": 56351
+  },
+  "endedAt": "2026-11-29T13:45:04.798Z"
+}

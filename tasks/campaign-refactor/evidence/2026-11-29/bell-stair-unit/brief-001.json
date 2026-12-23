@@ -1,0 +1,98 @@
+{
+  "status": "FAIL_IMPLEMENTATION_DEFECT",
+  "createdAt": "2026-11-29T10:33:55.395Z",
+  "candidate": {
+    "tests": 74,
+    "passed": 70,
+    "failed": 4
+  },
+  "existingInterior": {
+    "tests": 36,
+    "passed": 36,
+    "failed": 0
+  },
+  "runs": [
+    {
+      "id": "run-001",
+      "tests": 64,
+      "passed": 61,
+      "failed": 3,
+      "exitCode": 1,
+      "testFixtureFailure": "X blocker y111 exactly touched the box and did not overlap; corrected to y110 in test only.",
+      "implementationFailures": 2
+    },
+    {
+      "id": "run-002",
+      "tests": 110,
+      "passed": 106,
+      "failed": 4,
+      "exitCode": 1
+    }
+  ],
+  "sourcesStableApartFromNewTest": true,
+  "sourceHashes": [
+    {
+      "path": "tests/tools/bell-stair-study.test.mjs",
+      "sha256": "880be261c41098bf47d0583cbd6797b68aba28815d981dad2196b8158074b7a4"
+    },
+    {
+      "path": "tests/tools/interior-study.test.mjs",
+      "sha256": "bf010825ccd34fb55199e591702c342129c3dead59a8522d73dc6b8fc6b6e49d"
+    },
+    {
+      "path": "tools/lib/interior-study.mjs",
+      "sha256": "e52af35d9f5906e07294071760ff5f249823ad1157342a31c93f454373bd2efa"
+    },
+    {
+      "path": "tools/lib/bell-stair-study.mjs",
+      "sha256": "0b020018156116eff567cf5000cabe4b3cdf29f36560bf44713ba5132d70d4bb"
+    },
+    {
+      "path": "tools/build-campaign-interior-study.mjs",
+      "sha256": "e636ba6d1ae8d7db4c2a7d7e03caf27f5f31555b93bbbe2e4e0fa1b4c7f5eb17"
+    },
+    {
+      "path": "src/gameplay/collision/move-resolver.ts",
+      "sha256": "3683922e92f661e42eca2313dd9ec349ad862f5c1fe01c127165294b1d0c6602"
+    },
+    {
+      "path": "src/gameplay/collision/overlap.ts",
+      "sha256": "917d480269d367aa57d1b34128ac42ac3a216c145e08bd5b50b0fc3ac36b7bce"
+    },
+    {
+      "path": "src/gameplay/collision/types.ts",
+      "sha256": "ac54b1d122cdf3fbc1fe9a310814f5117ae7717dab94678b49461807c50a0a15"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/interior-structure-proposal.json",
+      "sha256": "9a4d61d03280ba42202aa55b8518e2395e36d6a826852241f0512504a9491c17"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-29/bell-stair-space-v1.json",
+      "sha256": "f703247755afae462fcf0eca47f6710eda658bf6fd1f8d3bd6c84003d6a82d21"
+    }
+  ],
+  "defect": {
+    "owner": "main agent; no library/data/builder edits by tester",
+    "path": "tools/lib/interior-study.mjs",
+    "summary": "resolveMove result is checked only for legal endpoint; finite but oversized/opposite displacement is committed.",
+    "reproduction": "Open three-layer fixture, scale=1, half=10, start=(100,109), seam y100; move up 100ms (five requested -4 steps). At call1 or call3 return y=-20 or y=+4.",
+    "observedOversized": "from y109 to y89, or y101 to y81, recorded as a 20-world-unit crossing; frame ends y73.",
+    "observedOpposite": "Requested -4 but accepted +4; frame ends y97 instead of rejecting at last good y109/y101.",
+    "expected": "Validate resolver components before using/committing them: finite, each axis within bounded requested direction and magnitude. Throw on violation and preserve last successful XY/layer/crossings.",
+    "failedTests": [
+      "faulty resolver oversized legal displacement at substep 1 cannot commit a bad position or crossing",
+      "faulty resolver oversized legal displacement at substep 3 cannot commit a bad position or crossing",
+      "faulty resolver opposite legal displacement at substep 1 cannot commit a bad position or crossing",
+      "faulty resolver opposite legal displacement at substep 3 cannot commit a bad position or crossing"
+    ]
+  },
+  "communication": {
+    "attempt": "send_message_to_thread to identified native ancestor",
+    "result": "Tool rejected ancestor messaging; no native collaboration send tool exposed. This saved briefing and final response are the handoff."
+  },
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending",
+  "scope": "Independent unit/model/geometry only. No browser/ComputerUse, production acceptance, library/data/builder edit."
+}

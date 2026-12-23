@@ -1,0 +1,19 @@
+{
+  "captures": [
+    {
+      "path": "tools/build-gate-clearance-review.mjs",
+      "snapshot": "pre-visual-fix-build-gate-clearance-review.mjs",
+      "sha256": "980e0d8cb18e1bce785a8c1ea6f89f8bab8de5813785f342c29e8ad49476e1fd"
+    },
+    {
+      "path": "tools/verify-gate-clearance-review.mjs",
+      "snapshot": "pre-visual-fix-verify-gate-clearance-review.mjs",
+      "sha256": "8cc92af696f145db771b978e19eb9e51e2348f673146e1cef623722dd8c126f8"
+    },
+    {
+      "path": "tasks/campaign-refactor/review-2026-11-28/gate-clearance-review.html",
+      "snapshot": "pre-visual-fix-gate-clearance-review.html",
+      "sha256": "a3687a63381a01be00b0a861143adf7b2461e93c03b5cda294030c2893010ed0"
+    }
+  ]
+}

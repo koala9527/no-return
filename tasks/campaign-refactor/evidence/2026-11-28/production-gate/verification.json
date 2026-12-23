@@ -1,0 +1,122 @@
+{
+  "recordedAt": "2026-11-28T02:08:33.282Z",
+  "cwd": "C:\\Code\\no-return",
+  "node": "v24.21.0",
+  "allowedWriteScope": [
+    "tools/campaign-production-gate.mjs",
+    "tests/tools/campaign-production-gate.test.mjs",
+    "tasks/campaign-refactor/evidence/2026-11-28/production-gate/"
+  ],
+  "commands": [
+    {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "--check",
+        "tools/campaign-production-gate.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "--check",
+        "tests/tools/campaign-production-gate.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "git",
+      "args": [
+        "diff",
+        "--exit-code",
+        "--",
+        "tools/map-pipeline.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "trailingWhitespace": [],
+  "tests": {
+    "executionRecord": "tests-first.execution.json",
+    "exitCode": 0,
+    "passed": 53,
+    "failed": 0,
+    "fixtures": "synthetic only"
+  },
+  "actualCandidate": {
+    "executionRecord": "pending-check.execution.json",
+    "exitCode": 1,
+    "technical": "passed",
+    "production": "waiting",
+    "issues": 43
+  },
+  "mapPipeline": {
+    "path": "tools/map-pipeline.mjs",
+    "sha256": "409d6529393926730ab8b264400a1adc877d4334abbec5149e9ea46903453118",
+    "gitTrackedDiffExitCode": 0
+  },
+  "files": [
+    {
+      "path": "tools/campaign-production-gate.mjs",
+      "bytes": 23006,
+      "sha256": "5a01f87930f8b463d40c6bf0ef44f834c6b783d2bf0b302fb7f1069066a4c1aa"
+    },
+    {
+      "path": "tests/tools/campaign-production-gate.test.mjs",
+      "bytes": 21029,
+      "sha256": "3dfce279d7cc64c5c6680879f3cce9855399326acc4a06328c5e90a4b4f4f188"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-check.execution.json",
+      "bytes": 384,
+      "sha256": "924fc1a7673918907579c0fd1374ad9ee40fa39e325e0c1bbdbb589c95b2a0a3"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-check.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-manifest.json",
+      "bytes": 10168,
+      "sha256": "9ff2d80dc7487c4853fff7fe799fd1d9602663c54c605c864827dbe1b178a8b2"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/pending-report.json",
+      "bytes": 19449,
+      "sha256": "97b8260d8a5bc2c21bebcff0c514a99caffe93bc6d86b6bb007a77f99d2e5b7a"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/README.md",
+      "bytes": 11781,
+      "sha256": "93555d196b741afb3cb6544cfad9ea7dc2c92e689317f910ab305a221dfaeeb1"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/tests-first.execution.json",
+      "bytes": 327,
+      "sha256": "2a60b620e31f0318f22c909d2659dbd152039b2f69374193377307295f557a3d"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/tests-first.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-11-28/production-gate/tests-first.stdout.txt",
+      "bytes": 3220,
+      "sha256": "689ff705cf286c069655be2a203ee4cdf16d45eda58ec65ffd6e2b0c994ead17"
+    }
+  ],
+  "limitations": [
+    "No genuine approvals created",
+    "No new game runtime or player observations collected",
+    "C03 independently deferred",
+    "Repository has concurrent work outside this task; no claim about other workers writes"
+  ]
+}

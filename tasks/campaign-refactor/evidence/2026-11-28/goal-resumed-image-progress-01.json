@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "source": "get_goal response observed during resumed image editing turn",
+  "status": "active",
+  "scope": "full A-G; M01-M04 before B-G; C03 requires at least five actual first-time players",
+  "currentTurn": "fresh user-resumed turn with meaningful image editing progress",
+  "carriedForwardBlockedCount": 0,
+  "progress": ["Preserved v3-v12 originals, input/output hashes and exact prompts", "Independent reviews and per-version review packet integration", "v8 improved landing; v9 incorrectly removed northern wall and is retained as a regression", "v10 widened east passage, v11 opened landing edge, v12 reduced three local facade cues"],
+  "firstIncompleteItem": "M01",
+  "productionApproved": false,
+  "humanReview": "pending",
+  "actualFirstTimePlayerRecords": 0,
+  "git": {
+    "branch": "codex/story-campaign",
+    "head": "9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb",
+    "remoteRef": "refs/heads/codex/story-campaign",
+    "remoteObservedVia": "git ls-remote origin refs/heads/codex/story-campaign",
+    "remoteSha": "9ca4c6b0b4f50280a38ac74ad594a5cfe0ea7adb",
+    "localChanges": "uncommitted, unpushed"
+  },
+  "method": "CLI, files, built-in imagegen and isolated headless QA; no desktop or existing-browser control",
+  "limitations": ["Known visual issues remain; no approved world dimensions or HD master", "1254px outputs not evenly divisible by 4", "Old mask and runtime results do not apply to new revisions", "Historical service failures and blocked audits remain unchanged"]
+}

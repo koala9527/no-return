@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   {
++     kind: 'warning',
++     text: 'Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently'
++   }
++ ]
+- []
+
+    at file:///C:/Code/no-return/tools/verify-bell-sequence-v7-review.mjs:149:78

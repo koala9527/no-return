@@ -1,0 +1,592 @@
+{
+  "schemaVersion": 1,
+  "kind": "campaign-production-gate-report",
+  "technical": {
+    "status": "passed",
+    "verifier": "tools/map-pipeline.mjs#verifyMap",
+    "result": {
+      "chapterId": "blood-night",
+      "width": 4096,
+      "height": 4096,
+      "tiles": 32
+    }
+  },
+  "maskOwnership": {
+    "status": "not-run"
+  },
+  "production": {
+    "status": "waiting",
+    "passed": false
+  },
+  "milestones": {
+    "M01": {
+      "status": "waiting",
+      "issues": [
+        {
+          "stage": "M01",
+          "code": "MANIFEST",
+          "path": "$",
+          "message": "Manifest status must be ready; pending cannot pass"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_COVERAGE",
+          "path": "reviews",
+          "message": "review chapterIds must be a nonempty stable-ID array"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_SOURCE",
+          "path": "reviews[0]",
+          "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[0].approvals.user",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[0].approvals.art",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_SOURCE",
+          "path": "reviews[1]",
+          "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[1].approvals.user",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[1].approvals.art",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_SOURCE",
+          "path": "reviews[2]",
+          "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[2].approvals.user",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[2].approvals.art",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_SOURCE",
+          "path": "reviews[3]",
+          "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[3].approvals.user",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[3].approvals.art",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_SOURCE",
+          "path": "reviews[4]",
+          "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[4].approvals.user",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[4].approvals.art",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_SOURCE",
+          "path": "reviews[5]",
+          "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[5].approvals.user",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[5].approvals.art",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_SOURCE",
+          "path": "reviews[6]",
+          "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[6].approvals.user",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[6].approvals.art",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_SOURCE",
+          "path": "reviews[7]",
+          "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[7].approvals.user",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[7].approvals.art",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_SOURCE",
+          "path": "reviews[8]",
+          "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[8].approvals.user",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[8].approvals.art",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_SOURCE",
+          "path": "reviews[9]",
+          "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[9].approvals.user",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M01",
+          "code": "REVIEW_APPROVAL",
+          "path": "reviews[9].approvals.art",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        }
+      ],
+      "waitingFor": []
+    },
+    "M02": {
+      "status": "waiting",
+      "issues": [
+        {
+          "stage": "M02",
+          "code": "PILOT_IDENTITY",
+          "path": "pilot",
+          "message": "M02-M04 require the ready chapter-01 pilot"
+        },
+        {
+          "stage": "M02",
+          "code": "HIGH_RESOLUTION",
+          "path": "pilot.highResolution",
+          "message": "Expected schemaVersion 1 high-resolution-provenance record"
+        }
+      ],
+      "waitingFor": [
+        "M01"
+      ]
+    },
+    "M03": {
+      "status": "waiting",
+      "issues": [
+        {
+          "stage": "M03",
+          "code": "TILE_BINDING",
+          "path": "pilot.tiles",
+          "message": "Tile metadata still describes candidate, pending, nearest-neighbour or non-production assets"
+        },
+        {
+          "stage": "M03",
+          "code": "MASK_PROVENANCE",
+          "path": "pilot.mask",
+          "message": "Expected schemaVersion 1 mask-provenance record"
+        },
+        {
+          "stage": "M03",
+          "code": "INDEPENDENT_DATA",
+          "path": "pilot.collision",
+          "message": "Expected schemaVersion 1 collision-data record"
+        },
+        {
+          "stage": "M03",
+          "code": "INDEPENDENT_DATA",
+          "path": "pilot.spawns",
+          "message": "Expected schemaVersion 1 spawn-data record"
+        },
+        {
+          "stage": "M03",
+          "code": "PRODUCTION_APPROVAL",
+          "path": "pilot.approvals.user",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M03",
+          "code": "PRODUCTION_APPROVAL",
+          "path": "pilot.approvals.art",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        }
+      ],
+      "waitingFor": [
+        "M01",
+        "M02"
+      ]
+    },
+    "M04": {
+      "status": "waiting",
+      "issues": [
+        {
+          "stage": "M04",
+          "code": "RUNTIME_PLAN",
+          "path": "pilot.runtime.plan",
+          "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+        },
+        {
+          "stage": "M04",
+          "code": "RUNTIME_REPORT",
+          "path": "pilot.runtime.reports[0]",
+          "message": "Expected schemaVersion 1 campaign-runtime-report record"
+        },
+        {
+          "stage": "M04",
+          "code": "RUNTIME_COVERAGE",
+          "path": "pilot.runtime",
+          "message": "Incomplete production runtime coverage: traversal:horizontal, traversal:vertical, dual-actor:front-to-back, dual-actor:back-to-front, render:seams, render:unoccluded, render:mask-ownership"
+        }
+      ],
+      "waitingFor": [
+        "M01",
+        "M02",
+        "M03"
+      ]
+    }
+  },
+  "runtimeCoverage": {
+    "required": [
+      "dual-actor:back-to-front",
+      "dual-actor:front-to-back",
+      "render:mask-ownership",
+      "render:seams",
+      "render:unoccluded",
+      "traversal:horizontal",
+      "traversal:vertical"
+    ],
+    "covered": []
+  },
+  "issues": [
+    {
+      "stage": "M01",
+      "code": "MANIFEST",
+      "path": "$",
+      "message": "Manifest status must be ready; pending cannot pass"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_COVERAGE",
+      "path": "reviews",
+      "message": "review chapterIds must be a nonempty stable-ID array"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_SOURCE",
+      "path": "reviews[0]",
+      "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[0].approvals.user",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[0].approvals.art",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_SOURCE",
+      "path": "reviews[1]",
+      "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[1].approvals.user",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[1].approvals.art",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_SOURCE",
+      "path": "reviews[2]",
+      "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[2].approvals.user",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[2].approvals.art",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_SOURCE",
+      "path": "reviews[3]",
+      "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[3].approvals.user",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[3].approvals.art",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_SOURCE",
+      "path": "reviews[4]",
+      "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[4].approvals.user",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[4].approvals.art",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_SOURCE",
+      "path": "reviews[5]",
+      "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[5].approvals.user",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[5].approvals.art",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_SOURCE",
+      "path": "reviews[6]",
+      "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[6].approvals.user",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[6].approvals.art",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_SOURCE",
+      "path": "reviews[7]",
+      "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[7].approvals.user",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[7].approvals.art",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_SOURCE",
+      "path": "reviews[8]",
+      "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[8].approvals.user",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[8].approvals.art",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_SOURCE",
+      "path": "reviews[9]",
+      "message": "Review requires ready status, stable chapter/map IDs and locked integer world bounds"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[9].approvals.user",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M01",
+      "code": "REVIEW_APPROVAL",
+      "path": "reviews[9].approvals.art",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M02",
+      "code": "PILOT_IDENTITY",
+      "path": "pilot",
+      "message": "M02-M04 require the ready chapter-01 pilot"
+    },
+    {
+      "stage": "M02",
+      "code": "HIGH_RESOLUTION",
+      "path": "pilot.highResolution",
+      "message": "Expected schemaVersion 1 high-resolution-provenance record"
+    },
+    {
+      "stage": "M03",
+      "code": "TILE_BINDING",
+      "path": "pilot.tiles",
+      "message": "Tile metadata still describes candidate, pending, nearest-neighbour or non-production assets"
+    },
+    {
+      "stage": "M03",
+      "code": "MASK_PROVENANCE",
+      "path": "pilot.mask",
+      "message": "Expected schemaVersion 1 mask-provenance record"
+    },
+    {
+      "stage": "M03",
+      "code": "INDEPENDENT_DATA",
+      "path": "pilot.collision",
+      "message": "Expected schemaVersion 1 collision-data record"
+    },
+    {
+      "stage": "M03",
+      "code": "INDEPENDENT_DATA",
+      "path": "pilot.spawns",
+      "message": "Expected schemaVersion 1 spawn-data record"
+    },
+    {
+      "stage": "M03",
+      "code": "PRODUCTION_APPROVAL",
+      "path": "pilot.approvals.user",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M03",
+      "code": "PRODUCTION_APPROVAL",
+      "path": "pilot.approvals.art",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M04",
+      "code": "RUNTIME_PLAN",
+      "path": "pilot.runtime.plan",
+      "message": "Missing artifact reference or lowercase SHA-256 (pending is not evidence)"
+    },
+    {
+      "stage": "M04",
+      "code": "RUNTIME_REPORT",
+      "path": "pilot.runtime.reports[0]",
+      "message": "Expected schemaVersion 1 campaign-runtime-report record"
+    },
+    {
+      "stage": "M04",
+      "code": "RUNTIME_COVERAGE",
+      "path": "pilot.runtime",
+      "message": "Incomplete production runtime coverage: traversal:horizontal, traversal:vertical, dual-actor:front-to-back, dual-actor:back-to-front, render:seams, render:unoccluded, render:mask-ownership"
+    }
+  ],
+  "c03": {
+    "status": "deferred",
+    "blocksM01M04": false,
+    "minimumRealFirstTimePlayers": 5,
+    "validation": "Not implemented here: require real first-time humans, unique participant identities, wall-clock and gameplay timings; agents/scripts are ineligible."
+  }
+}

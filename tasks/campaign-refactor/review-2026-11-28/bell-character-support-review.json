@@ -1,0 +1,75 @@
+{
+  "kind": "static-source-and-support-review",
+  "sourceBindings": [
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-slot-v5.json",
+      "sha256": "6a0da8e14ebac1e59b855d7242708fd74aa2bf7ffc457eaf63603ee5b9952237"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-proposal.json",
+      "sha256": "683f99f3d9d3038809988450071d750719a6286c8ffdeab81bf6c359006caec2"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-source-audit.json",
+      "sha256": "7acde6193a23a3e9b5ae0e008428896d78fedf4cb0943a77ddbc01275cd97b92"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-character-source-audit.md",
+      "sha256": "6ab382cf580924a3d382d2aaf300b54515dce202f542bb0bf81a6c591110d9a4"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-final-verification.json",
+      "sha256": "bd13e102015fbd33e27bb163a89b3b483c25d0d040d67b0f3c603dfc08ce77c8"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-support-v5-review.md",
+      "sha256": "e196fc5e10053d650f3a4862a71751e1d5d5c45fe4dd072ef8614e0684566582"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-review.md",
+      "sha256": "294291a3cbd4b17cf66ef8d87f37d1368d877a4aa9ca078de3fcb6c54e5c9dd8"
+    },
+    {
+      "path": "tasks/campaign-refactor/evidence/2026-12-01/bell-grip-contact-v5-run-01.stdout.json",
+      "sha256": "52683197b00ad5169829056dd943ef8eea7b6f822f59002b74f72901be39c1fa"
+    },
+    {
+      "path": "public/art/actors/player/sheet-transparent.png",
+      "sha256": "695b7a16371f6f0c464410f06d726895774acd78a49e1afcb878732c6c5bca3e"
+    }
+  ],
+  "productionApproved": false,
+  "userReview": "pending",
+  "artReview": "pending",
+  "firstTimePlayers": 0,
+  "actualFootHullImage": [
+    [
+      973.1630859375,
+      583.975390625
+    ],
+    [
+      974.7958984375,
+      583.975390625
+    ],
+    [
+      976.8369140625,
+      585.975390625
+    ],
+    [
+      976.8369140625,
+      588.424609375
+    ],
+    [
+      975.2041015625,
+      588.424609375
+    ],
+    [
+      973.1630859375,
+      586.424609375
+    ]
+  ],
+  "limits": [
+    "Static diagrams only; no gait, physics or approval.",
+    "Historical17/15 and24/24 rig dimensions remain separate; no automatic new rig selection."
+  ]
+}

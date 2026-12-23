@@ -1,0 +1,16 @@
+{
+  "label": "helper-tests",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "--test",
+    "tests/tools/headless-runtime.test.mjs"
+  ],
+  "cwd": "C:\\Code\\no-return",
+  "env": {
+    "HEADLESS_TEST_ROOT": "C:\\Code\\no-return\\tasks\\campaign-refactor\\evidence\\2026-11-28\\headless-portability\\verification-16S4z3\\fixtures"
+  },
+  "expectedExitCode": 0,
+  "exitCode": 0,
+  "signal": null,
+  "browserLaunched": false
+}

@@ -1,0 +1,228 @@
+{
+  "kind": "candidate-polygon-technical-audit",
+  "classification": "technical-only-unapproved-candidate",
+  "production": {
+    "status": "waiting",
+    "passed": false
+  },
+  "sources": [
+    {
+      "path": "design/validation/ink-maps-2026-11-20/chapter-one-layout.json",
+      "sha256": "c9cc4ac91a71a6eb2ad0793d258cd65fc0caf96a51f7a68e14a688792507274c",
+      "bytes": 4072
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/candidates-2026-11-21/chapter-one-4096-tiles/manifest.json",
+      "sha256": "d7e9359d09ec8b860c599f96f356cababaf3d3d59a67fa182eeff7024a3886ad",
+      "bytes": 9471
+    },
+    {
+      "path": "design/validation/ink-maps-2026-11-20/candidates-2026-11-21/01-blood-night_x4-occlusion-candidate.png",
+      "sha256": "9b6e95c5803721652edefbe66097a528178c77e55d1d27fdc9c3ec5b61580b81",
+      "bytes": 59646
+    },
+    {
+      "path": "src/gameplay/level/campaign-occlusion.ts",
+      "sha256": "1ca29a1e8d2d3f3442d3f6e606b8720ff9936e7107f67fad9ba7ae41dafa0e39",
+      "bytes": 8649
+    }
+  ],
+  "width": 4096,
+  "height": 4096,
+  "worldBounds": {
+    "x": 0,
+    "width": 8192,
+    "height": 8192,
+    "y": 0
+  },
+  "coordinateMapping": {
+    "layoutPixels": {
+      "width": 1024,
+      "height": 1024
+    },
+    "polygonScale": 4,
+    "runtimeDepthAnchorUnit": "mother-image-pixels",
+    "gateDepthAnchorUnit": "world-y",
+    "worldY": "worldBounds.y + runtimeDepthAnchorY * worldBounds.height / imageHeight"
+  },
+  "semantics": "mask-intersect-polygons",
+  "computed": {
+    "whitePixels": 521216,
+    "unassignedWhitePixels": 1228,
+    "multiplyAssignedWhitePixels": 0,
+    "groupWhitePixels": {
+      "main-hall-roof": 219138,
+      "west-archive-roof": 95648,
+      "bell-tower-roof": 36241,
+      "south-gate-front-roof": 73344,
+      "south-gate-back-roof": 25272,
+      "herb-shed-roof": 31225,
+      "main-court-west-roof": 21168,
+      "main-court-east-roof": 17952
+    },
+    "unassignedExamples": [
+      [
+        2366,
+        648
+      ],
+      [
+        2367,
+        648
+      ],
+      [
+        2366,
+        649
+      ],
+      [
+        2367,
+        649
+      ],
+      [
+        2366,
+        650
+      ],
+      [
+        2367,
+        650
+      ],
+      [
+        2366,
+        651
+      ],
+      [
+        2367,
+        651
+      ]
+    ],
+    "multiplyAssignedExamples": []
+  },
+  "runtimeOracle": {
+    "whitePixels": 521216,
+    "unassignedWhitePixels": 1228,
+    "multiplyAssignedWhitePixels": 0,
+    "groupWhitePixels": {
+      "main-hall-roof": 219138,
+      "west-archive-roof": 95648,
+      "bell-tower-roof": 36241,
+      "south-gate-front-roof": 73344,
+      "south-gate-back-roof": 25272,
+      "herb-shed-roof": 31225,
+      "main-court-west-roof": 21168,
+      "main-court-east-roof": 17952
+    }
+  },
+  "runtimeMatches": true,
+  "tileVerification": {
+    "chapterId": "blood-night",
+    "width": 4096,
+    "height": 4096,
+    "tiles": 32
+  },
+  "runtimeExtractorTiles": [
+    {
+      "row": 0,
+      "col": 0,
+      "status": "passed",
+      "whitePixels": 0
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "status": "rejected",
+      "error": "Unassigned white pixel (1736, 696)"
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "status": "rejected",
+      "error": "Unassigned white pixel (2366, 648)"
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "status": "passed",
+      "whitePixels": 0
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "status": "passed",
+      "whitePixels": 71344
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "status": "passed",
+      "whitePixels": 21168
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "status": "rejected",
+      "error": "Unassigned white pixel (3021, 1744)"
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "status": "rejected",
+      "error": "Unassigned white pixel (3268, 1744)"
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "status": "passed",
+      "whitePixels": 24304
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "status": "rejected",
+      "error": "Unassigned white pixel (1912, 2800)"
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "status": "rejected",
+      "error": "Unassigned white pixel (2146, 2800)"
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "status": "passed",
+      "whitePixels": 0
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "status": "passed",
+      "whitePixels": 0
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "status": "rejected",
+      "error": "Unassigned white pixel (1812, 3292)"
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "status": "rejected",
+      "error": "Unassigned white pixel (2882, 3152)"
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "status": "passed",
+      "whitePixels": 0
+    }
+  ],
+  "originalMaskUnmodified": true,
+  "filteredWhitePixels": 0,
+  "decodedMaskSha256": "3bffb93219020c288143fca69a163f31ec54b267f9843db8ce2db766657359cf",
+  "notes": [
+    "No approvals created or inferred",
+    "No scene, browser or game run",
+    "Runtime extractor receives actual unfiltered candidate mask tiles and synthetic opaque colour pixels; this is a geometry check, not visual acceptance",
+    "Historical nearest-neighbour fringe is preserved; layout x4 is a technical candidate mapping only"
+  ]
+}

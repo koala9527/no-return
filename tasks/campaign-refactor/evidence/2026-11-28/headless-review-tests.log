@@ -1,0 +1,58 @@
+✔ explicit CHROME_PATH takes priority, including paths with spaces (1.5775ms)
+✔ bad explicit browser paths never silently fall back (0.4319ms)
+✔ Windows fallback locates installed Chrome and x86 Edge using this PC environment (0.4899ms)
+✔ Linux PATH and macOS application fallbacks are absolute, with no download (0.2696ms)
+✔ arguments require headless, isolated profile and loopback debugger while retaining rendering flags (0.7847ms)
+✔ explicit output refuses old reports and default outputs are unique (13.7613ms)
+✔ preflight inspects configuration without creating a directory or connecting (1.7911ms)
+✔ successful mocked launch owns a fresh profile and cleanup is awaited and idempotent (4.7223ms)
+✔ graceful exit avoids force termination and waits for profile removal (3.9435ms)
+✔ asynchronous spawn failure retains original error and removes only the new profile (64.7677ms)
+✔ synchronous spawn failure and startup timeout both clean their isolated profiles (121.7212ms)
+✔ early child exit retains stderr and exit code (61.377ms)
+✔ invalid viewport or isolation overrides fail before allocating a profile (1.8024ms)
+✔ foreign debugger endpoints cannot be attached and startup cleanup still runs (123.2383ms)
+✔ cleanup failure is retained alongside the startup failure and profile is kept (124.9762ms)
+✔ startup interruption cleans up and removes its signal listeners (63.2061ms)
+✔ timeout waits for actual child exit before deleting its profile (187.3159ms)
+✔ CDP connection and initialization failures close the owned runtime (20.4614ms)
+✖ successful mocked CDP keeps input behavior and graceful close; a crashed browser cannot close as PASS (10.6838ms)
+✔ acceptance cleanup continues across failures and cannot leave a PASS report (1.4226ms)
+✔ real non-browser Node process tree is stopped after startup timeout (1247.7685ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 20
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2135.0446
+
+✖ failing tests:
+
+test at tests\tools\headless-runtime.test.mjs:262:1
+✖ successful mocked CDP keeps input behavior and graceful close; a crashed browser cannot close as PASS (10.6838ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /browser crashed/. Input:
+  
+  'Error: CDP socket is closed: Browser.close'
+  
+      at async TestContext.<anonymous> (file:///C:/Code/no-return/tests/tools/headless-runtime.test.mjs:291:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: CDP socket is closed: Browser.close
+        at file:///C:/Code/no-return/tools/lib/browser-cdp.mjs:65:55
+        at new Promise (<anonymous>)
+        at send (file:///C:/Code/no-return/tools/lib/browser-cdp.mjs:64:56)
+        at file:///C:/Code/no-return/tools/lib/browser-cdp.mjs:20:33
+        at Object.close (file:///C:/Code/no-return/tests/tools/headless-runtime.test.mjs:269:50)
+        at file:///C:/Code/no-return/tools/lib/browser-cdp.mjs:20:21
+        at close (file:///C:/Code/no-return/tools/lib/browser-cdp.mjs:28:5)
+        at AbortSignal.interrupted (file:///C:/Code/no-return/tools/lib/browser-cdp.mjs:32:10)
+        at [nodejs.internal.kHybridDispatch] (node:internal/event_target:848:20)
+        at AbortSignal.dispatchEvent (node:internal/event_target:789:26),
+    expected: /browser crashed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
